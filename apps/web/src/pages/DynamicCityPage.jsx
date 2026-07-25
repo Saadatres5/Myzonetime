@@ -12,6 +12,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import CityPage from './CityPage.jsx';
+import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
 function buildSchema(city, slug, faqs) {
   return {
@@ -233,6 +234,18 @@ export default function DynamicCityPage() {
             </div>
           </div>
         </section>
+
+        <div className="border-t border-border/40 container max-w-3xl mx-auto px-4">
+          <PageContentEnricher
+            variant="city"
+            data={{
+              cityName: city.name,
+              timezone: city.timezone,
+              utcOffset: city.utcOffset,
+              country: city.country,
+            }}
+          />
+        </div>
 
         <FAQSection faqs={faqs} includeSchema={false} title={`${city.name} Time Zone — FAQ`} />
       </CityPage>

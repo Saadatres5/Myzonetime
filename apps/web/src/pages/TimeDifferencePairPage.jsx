@@ -28,6 +28,7 @@ import { citiesData } from '@/data/citiesData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
 // ── City slug → citiesData lookup map ────────────────────────────────────────
 const SLUG_TO_ID = {
@@ -610,6 +611,23 @@ export default function TimeDifferencePairPage() {
 
         </div>
       </main>
+
+      {/* ── Enriched editorial content ── */}
+      <div className="border-t border-border/40">
+        <div className="container max-w-3xl mx-auto px-4">
+          <PageContentEnricher
+            variant="timeDiff"
+            data={{
+              city1Name: city1.name,
+              city2Name: city2.name,
+              city1Country: city1.country,
+              city2Country: city2.country,
+              city1Tz: city1.timezone,
+              city2Tz: city2.timezone,
+            }}
+          />
+        </div>
+      </div>
 
       {/* ── FAQ section ── */}
       <FAQSection
