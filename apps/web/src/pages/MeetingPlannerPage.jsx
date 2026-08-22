@@ -277,9 +277,9 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>Meeting Planner — Online Meeting Scheduler for Global Teams | MyZoneTime</title>
-        <meta name="description" content="Free online meeting scheduler for global teams. Find the best meeting time across worldwide time zones with automatic DST-aware overlap and shareable links." />
-        <meta name="keywords" content="online meeting scheduler, meeting planner, schedule meetings across time zones, global team scheduling, business hours overlap" />
+        <title>Meeting Planner — Free International Meeting Scheduler | MyZoneTime</title>
+        <meta name="description" content="Free international meeting planner for worldwide teams. Add up to 7 cities, see color-coded overlapping business hours instantly, and share the schedule — no signup, DST-aware." />
+        <meta name="keywords" content="meeting planner, international meeting planner, global meeting planner, meeting scheduler, world meeting planner, meeting planner time zones, online meeting scheduler, schedule meetings across time zones" />
         <meta property="og:title" content="Meeting Planner Worldwide — Best Time Across Time Zones | MyZoneTime" />
         <meta property="og:description" content="Free worldwide meeting planner for global teams. Find overlapping business hours across up to 7 time zones with automatic DST support." />
         <meta property="og:image" content="https://myzonetime.com/favicon.svg" />
@@ -298,10 +298,10 @@ export default function MeetingPlannerPage() {
           {/* ── Header ── */}
           <div className="text-center space-y-4">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Global Meeting Planner
+              International Meeting Planner
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              The free online meeting scheduler for worldwide teams. Find the best meeting time across time zones — add up to 7 cities, get colour-coded business hours, automatic DST, and shareable links.
+              A free global meeting planner and scheduler for worldwide teams. Find the best meeting time across time zones — add up to 7 cities, get colour-coded business hours, automatic DST, and shareable links.
             </p>
             {/* Feature pills */}
             <div className="flex flex-wrap justify-center gap-2 pt-1">

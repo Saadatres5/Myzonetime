@@ -68,8 +68,10 @@ export default function DynamicCityPage() {
   const faqs = city.faqs.map(f => ({ question: f.q, answer: f.a }));
   const schema = buildSchema(city, citySlug, faqs);
 
-  const title = `Current Time in ${city.name} — ${city.country} (${city.utcLabel}) | MyZoneTime`;
-  const description = `Check the current local time in ${city.name}, ${city.country}. View live clock, ${city.tzName} (${city.tzAbbr}), UTC offset ${city.utcLabel}, ${city.dst ? 'daylight saving time info,' : 'no daylight saving,'} and time zone details.`;
+  // Title mirrors how people actually search ("istanbul time", "time in istanbul",
+  // "current time istanbul") and reads as a direct answer in the results list.
+  const title = `${city.name} Time Now — Current Local Time in ${city.country} | MyZoneTime`;
+  const description = `What time is it in ${city.name} right now? See the live, second-by-second local clock, ${city.tzName} (${city.tzAbbr}), UTC offset ${city.utcLabel}, ${city.dst ? 'and daylight saving time dates' : 'with no daylight saving time changes'} — updated automatically.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
   return (
