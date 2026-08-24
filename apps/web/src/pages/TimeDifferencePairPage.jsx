@@ -28,6 +28,7 @@ import { citiesData } from '@/data/citiesData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
 // ── City slug → citiesData lookup map ────────────────────────────────────────
 const SLUG_TO_ID = {
@@ -322,10 +323,14 @@ export default function TimeDifferencePairPage() {
   const canonicalUrl = `https://myzonetime.com/time-difference/${canonical1}-and-${canonical2}`;
 
   // ── Meta strings ──
-  const pageTitle = `Time Difference: ${city1.name} vs ${city2.name} — ${offset1}/${offset2} | MyZoneTime`;
+  // Title leads with the answer (hours ahead/behind) since that's what searchers
+  // scan the results page for, while keeping "Time Difference" for query match.
+  const pageTitle = diff === 0
+    ? `${city1.name} to ${city2.name} Time Difference: Same Time Zone | MyZoneTime`
+    : `${city1.name} to ${city2.name} Time Difference: ${fmtDiff(diffAbs)} ${diff > 0 ? 'Ahead' : 'Behind'} | MyZoneTime`;
   const pageDesc = diff === 0
-    ? `${city1.name} and ${city2.name} are in the same time zone (${offset1}). No time difference. Free live clock, meeting overlap, and scheduling tips.`
-    : `${city2.name} is ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} right now. Live clocks, best meeting times, and DST-aware scheduling guide.`;
+    ? `${city1.name} and ${city2.name} are in the same time zone right now (${offset1}) — no time difference. See live clocks for both cities, the best meeting hours, and how DST could change this.`
+    : `${city2.name} is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset2} vs ${offset1}). See live clocks for both cities, the best overlapping meeting hours, and how daylight saving time affects this gap.`;
 
   // ── FAQ data ──
   const faqs = [
@@ -610,6 +615,23 @@ export default function TimeDifferencePairPage() {
 
         </div>
       </main>
+
+      {/* ── Enriched editorial content ── */}
+      <div className="border-t border-border/40">
+        <div className="container max-w-3xl mx-auto px-4">
+          <PageContentEnricher
+            variant="timeDiff"
+            data={{
+              city1Name: city1.name,
+              city2Name: city2.name,
+              city1Country: city1.country,
+              city2Country: city2.country,
+              city1Tz: city1.timezone,
+              city2Tz: city2.timezone,
+            }}
+          />
+        </div>
+      </div>
 
       {/* ── FAQ section ── */}
       <FAQSection

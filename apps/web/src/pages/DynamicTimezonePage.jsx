@@ -11,6 +11,7 @@ import { getCityData } from '@/data/cityPageData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
 function LiveClock({ ianaTz }) {
   const [time, setTime] = useState('');
@@ -249,6 +250,18 @@ export default function DynamicTimezonePage() {
               </Link>
             </div>
           </section>
+
+          <div className="border-t border-border/40 mt-8">
+            <PageContentEnricher
+              variant="timezone"
+              data={{
+                abbr: data.abbr,
+                fullName: data.name,
+                utcOffset: data.utcLabel || data.offset,
+                countries: data.countries || [],
+              }}
+            />
+          </div>
 
           <FAQSection faqs={faqs} includeSchema={false} title={`${data.abbr} — Frequently Asked Questions`} />
         </section>
