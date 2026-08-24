@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# Block all query parameter URLs — these are shared tool states, not indexable pages
+# e.g. /meeting-planner?cities=dxb,lon or /timezone-converter?from=Europe/London
+Disallow: /*?*
+
+# Block internal paths
+Disallow: /health
+Disallow: /api/
+Disallow: /embed/
+
+Sitemap: https://myzonetime.com/sitemap-index.xml
 Sitemap: https://myzonetime.com/sitemap.xml

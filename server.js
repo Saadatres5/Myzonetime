@@ -94,7 +94,16 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── 5a. JSON body parser (needed for API proxy) ───────────────────────────
+// ─── 4b. Noindex all query-parameter URLs ────────────────────────────────────
+// URLs like /meeting-planner?cities=dxb,lon are shared tool states, not pages.
+// Even though robots.txt blocks crawling, add X-Robots-Tag as belt-and-suspenders
+// so if Google somehow accesses them, they are never indexed.
+app.use((req, res, next) => {
+  if (req.query && Object.keys(req.query).length > 0) {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  next();
+});
 app.use(express.json({ limit: '16kb' }));
 
 // ─── 5b. Anthropic API proxy (/api/ai-meeting) ─────────────────────────────
@@ -145,23 +154,25 @@ app.use("/assets", express.static(path.join(DIST, "assets"), {
   immutable: true,
 }));
 
-// ─── 6. robots.txt (SEO FIX: was missing Sitemap declaration) ──────────────
+// ─── 6. robots.txt ──────────────────────────────────────────────────────────
 app.get("/robots.txt", (req, res) => {
   res.set("Content-Type", "text/plain");
-  // NOTE: Do NOT set X-Robots-Tag: noindex on robots.txt — it would confuse crawlers
-  const sitemapUrl = `${BASE}/sitemap-index.xml`;
+  res.set("Cache-Control", "public, max-age=86400"); // cache 24h
   res.send(
 `User-agent: *
 Allow: /
 
-# Block parameter-based URLs (crawl budget protection)
+# Block all query parameter URLs — these are shared tool states, not indexable pages
+# e.g. /meeting-planner?cities=dxb,lon or /timezone-converter?from=Europe/London
 Disallow: /*?*
 
-# Block internal/utility paths
+# Block internal paths
 Disallow: /health
 Disallow: /api/
+Disallow: /embed/
 
-Sitemap: ${sitemapUrl}
+Sitemap: ${BASE}/sitemap-index.xml
+Sitemap: ${BASE}/sitemap.xml
 `
   );
 });

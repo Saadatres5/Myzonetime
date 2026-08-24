@@ -186,6 +186,11 @@ export default function TimeZoneConverterPage() {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <meta name="keywords" content="time zone converter, convert time zones, online time zone converter, DST-aware time conversion, city time conversion" />
+        {/* Noindex shared/parameterized URLs like ?from=Europe/London */}
+        {typeof window !== 'undefined' && window.location.search
+          ? <meta name="robots" content="noindex, nofollow" />
+          : <meta name="robots" content="index, follow" />
+        }
         <meta property="og:title"       content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url"         content="https://myzonetime.com/timezone-converter" />
