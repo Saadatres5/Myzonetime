@@ -205,20 +205,20 @@ export default function TimeDifferenceCalculatorPage() {
 
       <nav aria-hidden="true" className="sr-only">
         <a href="/time-difference/new-york-and-london">New York and London</a>
-        <a href="/time-difference/dubai-and-london">Dubai and London</a>
-        <a href="/time-difference/dubai-and-new-york">Dubai and New York</a>
-        <a href="/time-difference/tokyo-and-new-york">Tokyo and New York</a>
+        <a href="/time-difference/london-and-dubai">Dubai and London</a>
+        <a href="/time-difference/new-york-and-dubai">Dubai and New York</a>
+        <a href="/time-difference/new-york-and-tokyo">Tokyo and New York</a>
         <a href="/time-difference/london-and-sydney">London and Sydney</a>
-        <a href="/time-difference/singapore-and-london">Singapore and London</a>
-        <a href="/time-difference/riyadh-and-london">Riyadh and London</a>
-        <a href="/time-difference/istanbul-and-dubai">Istanbul and Dubai</a>
+        <a href="/time-difference/london-and-singapore">Singapore and London</a>
+        <a href="/time-difference/london-and-riyadh">Riyadh and London</a>
+        <a href="/time-difference/dubai-and-istanbul">Istanbul and Dubai</a>
         <a href="/time-difference/paris-and-dubai">Paris and Dubai</a>
-        <a href="/time-difference/sydney-and-dubai">Sydney and Dubai</a>
+        <a href="/time-difference/dubai-and-sydney">Sydney and Dubai</a>
         <a href="/time-difference/new-york-and-dubai">New York and Dubai</a>
-        <a href="/time-difference/bangkok-and-london">Bangkok and London</a>
-        <a href="/time-difference/kuala-lumpur-and-london">Kuala Lumpur and London</a>
-        <a href="/time-difference/tokyo-and-london">Tokyo and London</a>
-        <a href="/time-difference/singapore-and-new-york">Singapore and New York</a>
+        <a href="/time-difference/london-and-bangkok">Bangkok and London</a>
+        <a href="/time-difference/london-and-kuala-lumpur">Kuala Lumpur and London</a>
+        <a href="/time-difference/london-and-tokyo">Tokyo and London</a>
+        <a href="/time-difference/new-york-and-singapore">Singapore and New York</a>
       </nav>
     </main>
   );

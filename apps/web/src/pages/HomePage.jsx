@@ -123,7 +123,7 @@ export default function HomePage() {
       height: 512,
       caption: 'MyZoneTime — World Clock & Time Zone Tools',
     },
-    image: { '@type': 'ImageObject', url: `${BASE}/og-image.jpg`, width: 1200, height: 630 },
+    image: { '@type': 'ImageObject', url: `${BASE}/og-image.png`, width: 1200, height: 630 },
     description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, meeting planners, Hijri calendar, and AI-powered scheduling tools for 500+ cities worldwide.',
     knowsAbout: [
       { '@type': 'Thing', name: 'Time zones', sameAs: 'https://en.wikipedia.org/wiki/Time_zone' },
@@ -264,7 +264,7 @@ export default function HomePage() {
         <meta property="og:url" content="https://myzonetime.com/" />
         <meta property="og:title" content="World Clock, Time Zone Converter &amp; Meeting Planner — Live Time in 500+ Cities | MyZoneTime" />
         <meta property="og:description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Trusted by global teams." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/jpeg" />
@@ -400,7 +400,7 @@ export default function HomePage() {
                   alt=""
                   aria-hidden="true"
                   loading={index === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={index === 0 ? 'high' : 'low'}
+                  fetchpriority={index === 0 ? 'high' : 'low'}
                   decoding="async"
                   width="400"
                   height="200"

@@ -75,7 +75,7 @@ export default function AboutPage() {
         <meta name="description" content="MyZoneTime offers free world clocks, time zone converters, meeting planners, and Hijri calendar for 500+ cities globally." />
         <meta property="og:title" content="About MyZoneTime — Free Global Time Intelligence Platform" />
         <meta property="og:description" content="Free world clocks, time zone tools, meeting planners, and Hijri calendar for 500+ cities worldwide." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <StructuredData schemas={[webPageSchema, orgSchema]} />
 

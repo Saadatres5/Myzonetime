@@ -83,12 +83,12 @@ export default function NewYork() {
         <meta property="og:url" content="https://myzonetime.com/new-york" />
         <meta property="og:title" content="New York Time — Live Clock EST/EDT | MyZoneTime" />
         <meta property="og:description" content="Live clock for New York City. Eastern Time — EST (UTC−5) in winter, EDT (UTC−4) in summer. NYSE hours and time differences." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:title" content="New York Time — EST/EDT Live Clock | MyZoneTime" />
         <meta name="twitter:description" content="Live time in New York City. EST winter, EDT summer. Compare with London, Dubai, Los Angeles." />
-        <meta name="twitter:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/new-york" />
       <StructuredData schema={schema} />

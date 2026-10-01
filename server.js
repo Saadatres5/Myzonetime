@@ -27,6 +27,14 @@ const PORT = process.env.PORT || 3000;
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://myzonetime.com";
 const DIST = path.join(__dirname, "apps/web/dist");
 
+// Shared /time-difference/ URL rules (same module the React app, sitemap
+// generator and pre-renderer use). Loaded once at startup; the server only
+// begins listening after this resolves (see bottom of file).
+let PAIRS = null;
+const PAIRS_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/timeDiffPairs.js")).href)
+  .then(m => { PAIRS = m; })
+  .catch(err => { console.error("Could not load timeDiffPairs.js:", err.message); });
+
 // ─── 1. Compression ────────────────────────────────────────────────────────
 app.use(compression({ level: 6 }));
 
@@ -178,6 +186,7 @@ Sitemap: ${BASE}/sitemap.xml
 });
 
 // ─── Sitemap cache (1 hour) — prevents slow generation causing 403 timeouts ─
+const DEPLOY_DATE = new Date().toISOString().split('T')[0]; // lastmod = last deploy, not 'now'
 const _sitemapCache = new Map();
 function getCached(key, buildFn) {
   const hit = _sitemapCache.get(key);
@@ -193,9 +202,9 @@ const FALLBACK_CITY_PATHS = [
   '/singapore','/sydney','/bangkok','/istanbul','/kuala-lumpur','/oslo','/riyadh',
 ];
 const FALLBACK_TZ_PATHS = [
-  '/timezone/gst','/timezone/gmt','/timezone/bst','/timezone/est','/timezone/edt',
-  '/timezone/cet','/timezone/cest','/timezone/jst','/timezone/sgt','/timezone/aest',
-  '/timezone/ict','/timezone/trt','/timezone/myt','/timezone/ast',
+  '/timezone/utc','/timezone/gmt','/timezone/est','/timezone/edt','/timezone/cst',
+  '/timezone/pst','/timezone/ist','/timezone/gst','/timezone/cet','/timezone/eet',
+  '/timezone/jst','/timezone/sgt','/timezone/aest','/timezone/msk',
 ];
 
 // ─── Sitemap helpers ───────────────────────────────────────────────────────
@@ -216,7 +225,7 @@ function sendXml(res, body) {
 // ─── sitemap-index — dual routes (.xml + extension-less WAF bypass) ─────────
 app.get(['/sitemap-index.xml', '/sitemap-index'], (req, res) => {
   const xml = getCached('index', () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = DEPLOY_DATE;
     return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>${BASE}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
@@ -231,7 +240,7 @@ app.get(['/sitemap-index.xml', '/sitemap-index'], (req, res) => {
 // ─── sitemap.xml — core tool pages ─────────────────────────────────────────
 app.get(['/sitemap.xml', '/sitemap'], (req, res) => {
   const xml = getCached('sitemap', () => {
-  const today = new Date().toISOString().split('T')[0];
+  const today = DEPLOY_DATE;
   const urls = CORE_ROUTES
     .concat([
       { path: '/privacy-policy',     priority: '0.3', changefreq: 'yearly'  },
@@ -249,7 +258,7 @@ app.get(['/sitemap.xml', '/sitemap'], (req, res) => {
 // ─── city-sitemap — dual routes, cached, with fallback ───────────────────
 app.get(['/city-sitemap.xml', '/city-sitemap'], (req, res) => {
   const xml = getCached('city', () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = DEPLOY_DATE;
     try {
       const paths = getCityRoutePaths();
       const list = paths.length > 0 ? paths : FALLBACK_CITY_PATHS;
@@ -264,7 +273,7 @@ app.get(['/city-sitemap.xml', '/city-sitemap'], (req, res) => {
 // ─── timezone-sitemap — dual routes, cached, with fallback ─────────────────
 app.get(['/timezone-sitemap.xml', '/timezone-sitemap'], (req, res) => {
   const xml = getCached('timezone', () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = DEPLOY_DATE;
     const indexUrl = xmlUrl(`${BASE}/timezone`, today, 'weekly', '0.8');
     try {
       const paths = getTimezoneRoutePaths().filter(p => p !== '@timezone-index@');
@@ -277,11 +286,11 @@ app.get(['/timezone-sitemap.xml', '/timezone-sitemap'], (req, res) => {
   sendXml(res, xml);
 });
 
-// ─── time-difference-sitemap — dual routes, CACHED (528 URLs) ───────────────
+// ─── time-difference-sitemap — dual routes, CACHED (canonical, indexable pairs only) ───────────────
 app.get(['/time-difference-sitemap.xml', '/time-difference-sitemap'], (req, res) => {
   const xml = getCached('timediff', () => {
-    const today = new Date().toISOString().split('T')[0];
-    const urls = TIME_DIFFERENCE_ROUTES
+    const today = DEPLOY_DATE;
+    const urls = getTimeDifferenceRoutes()
       .map(r => xmlUrl(`${BASE}${r.path}`, today, r.changefreq, r.priority))
       .join('\n');
     return `${sitemapHeader()}\n${urls}\n${sitemapFooter()}`;
@@ -400,22 +409,12 @@ const CORE_ROUTES = [
   { path: "/es",                         priority: "0.8", changefreq: "daily"   },
 ];
 
-const TIME_DIFFERENCE_ROUTES = [
-  { path: '/time-difference/new-york-and-london',     priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/dubai-and-london',        priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/dubai-and-new-york',      priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/tokyo-and-new-york',      priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/london-and-sydney',       priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/singapore-and-london',    priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/riyadh-and-london',       priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/istanbul-and-dubai',      priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/paris-and-dubai',         priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/sydney-and-dubai',        priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/bangkok-and-london',      priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/kuala-lumpur-and-london', priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/tokyo-and-london',        priority: '0.7', changefreq: 'weekly' },
-  { path: '/time-difference/singapore-and-new-york',  priority: '0.7', changefreq: 'weekly' },
-];
+function getTimeDifferenceRoutes() {
+  if (!PAIRS) return [];
+  return [...PAIRS.INDEXABLE_PAIRS].sort().map(slug => ({
+    path: `/time-difference/${slug}`, priority: '0.6', changefreq: 'weekly',
+  }));
+}
 
 const ROUTES = uniqueRoutes([
   ...CORE_ROUTES,
@@ -425,7 +424,6 @@ const ROUTES = uniqueRoutes([
     priority: path === '@timezone-index@' ? '0.8' : '0.7',
     changefreq: 'weekly',
   })),
-  ...TIME_DIFFERENCE_ROUTES,
   { path: "/privacy-policy",    priority: "0.3", changefreq: "yearly"  },
   { path: "/terms-of-service",  priority: "0.3", changefreq: "yearly"  },
   { path: "/contact-us",        priority: "0.4", changefreq: "yearly"  },
@@ -635,19 +633,36 @@ function citySchema(city, location, timezone, country) {
 // instead of the blank index.html shell.
 
 const INDEX_HTML_PATH = path.join(DIST, "index.html");
+// prerender.mjs saves a clean copy of the Vite output as _shell.html because
+// it overwrites dist/index.html with the pre-rendered homepage.
+const SHELL_HTML_PATH = path.join(DIST, "_shell.html");
 
-function renderHtml(routePath) {
-  if (!fs.existsSync(INDEX_HTML_PATH)) {
+// Remove the default (homepage) head tags so route-specific ones are the only ones.
+function stripDefaultHead(html) {
+  return html
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+    .replace(/<meta\s+name="(?:description|robots|keywords)"[^>]*>\s*/gi, "")
+    .replace(/<meta\s+(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/gi, "")
+    .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "");
+}
+
+function renderHtml(routePath, opts = {}) {
+  if (!fs.existsSync(INDEX_HTML_PATH) && !fs.existsSync(SHELL_HTML_PATH)) {
     return "<html><body><h1>Build not found. Run npm run build.</h1></body></html>";
   }
 
-  const meta  = META[routePath] || {
+  const meta  = { ...(META[routePath] || {
     title:       `${SITE_NAME} — World Clock & Time Zone Tools`,
     description: "Free online world clock, time zone converter, and time tools.",
     canonical:   `${BASE}${routePath}`,
-  };
+  }) };
   // Dynamic meta generation for routes not present in the static META map
-  if (!META[routePath]) {
+  if (opts.notFound) {
+    meta.title = `Page Not Found | ${SITE_NAME}`;
+    meta.description = "This page does not exist.";
+    meta.canonical = null;
+    meta.noindex = true;
+  } else if (!META[routePath]) {
     // Helper: turn 'new-york' -> 'New York'
     const formatSlug = s => s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
@@ -689,8 +704,8 @@ function renderHtml(routePath) {
     }
   }
 
-  const ogImage = `${BASE}/favicon.svg`;
-  const h1Tag   = meta.h1 ? `<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">${meta.h1}</h1>` : "";
+  if (opts.noindex) meta.noindex = true;
+  const ogImage = `${BASE}/og-image.png`;
   const robotsMeta = meta.noindex
     ? `<meta name="robots" content="noindex, follow" />`
     : `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />`;
@@ -702,11 +717,11 @@ function renderHtml(routePath) {
   const injected = `
     <title>${meta.title}</title>
     <meta name="description" content="${meta.description}" />
-    <link rel="canonical" href="${meta.canonical}" />
+    ${meta.canonical ? `<link rel="canonical" href="${meta.canonical}" />` : ""}
     ${robotsMeta}
     <meta property="og:title" content="${meta.title}" />
     <meta property="og:description" content="${meta.description}" />
-    <meta property="og:url" content="${meta.canonical}" />
+    ${meta.canonical ? `<meta property="og:url" content="${meta.canonical}" />` : ""}
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${SITE_NAME}" />
@@ -716,19 +731,17 @@ function renderHtml(routePath) {
     <meta name="twitter:image" content="${ogImage}" />
     ${schemaTag}`;
 
-  let html = fs.readFileSync(INDEX_HTML_PATH, "utf8");
-  // Remove the static <!-- SSR meta tags injected by server/index.js go here --> comment
-  html = html.replace(/<!-- SSR meta tags injected by server\/index\.js go here -->/g, injected);
-  // Replace SSR_H1_INJECT placeholder
-  html = html.replace(/<!-- SSR_H1_INJECT -->/g, h1Tag);
-
+  const shellPath = fs.existsSync(SHELL_HTML_PATH) ? SHELL_HTML_PATH : INDEX_HTML_PATH;
+  let html = stripDefaultHead(fs.readFileSync(shellPath, "utf8"));
+  html = html.replace("<!--app-head-->", injected).replace("<!--app-html-->", "");
   return html;
 }
 
 // ─── 13. Static files from dist/ ──────────────────────────────────────────
 app.use(express.static(DIST, {
   maxAge: "1h",
-  index: false,   // We handle index.html ourselves below
+  index: false,      // We handle index.html ourselves below
+  redirect: false,   // never bounce /dubai -> /dubai/ (we serve one URL: no trailing slash)
   setHeaders: (res, filePath) => {
     if (filePath.endsWith(".xml") || filePath.endsWith(".txt")) {
       res.set("Cache-Control", "public, max-age=3600");
@@ -736,47 +749,77 @@ app.use(express.static(DIST, {
   },
 }));
 
-// ─── 14. SPA catch-all — serve pre-rendered HTML first, fall back to shell ─
+// ─── 14. SPA catch-all — real status codes, one canonical URL per page ─────
 const KNOWN_ROUTES = new Set(ROUTES.map(r => r.path));
-const SPA_ROUTE_PATTERNS = [
-  /^\/(?:converter|newyork|abudhabi|world_clock|contact-us|timezone(?:\/.*)?|time-difference(?:\/.*)?|embed\/world-clock|world-clock-widget|404)$/,
-  /^\/[a-z0-9-]+$/,
-];
+KNOWN_ROUTES.add("/embed/world-clock");
+
+// Old URLs → permanent (server-side) redirects, not client-side <Navigate> on a 200.
+const REDIRECTS = {
+  "/converter":   "/timezone-converter",
+  "/newyork":     "/new-york",
+  "/abudhabi":    "/abu-dhabi",
+  "/world_clock": "/world-clock",
+};
 
 function isKnownRoute(pathname) {
-  if (KNOWN_ROUTES.has(pathname)) return true;
-  return SPA_ROUTE_PATTERNS.some(pattern => pattern.test(pathname));
+  return KNOWN_ROUTES.has(pathname);
 }
 
 app.get("*", (req, res) => {
-  const routePath = req.path.replace(/\/$/, "") || "/";
-  const isKnown   = isKnownRoute(routePath);
+  const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+  const rawPath = req.path;
 
-  if (!isKnown) {
-    res.status(404);
+  // Normalise: lowercase + no trailing slash (one URL per page)
+  let routePath = rawPath.replace(/\/+$/, "") || "/";
+  if (routePath !== routePath.toLowerCase()) routePath = routePath.toLowerCase();
+  if (routePath !== rawPath) return res.redirect(301, routePath + qs);
+
+  if (REDIRECTS[routePath]) return res.redirect(301, REDIRECTS[routePath] + qs);
+
+  let isKnown;
+  let noindex = false;
+  if (routePath.startsWith("/time-difference/")) {
+    const slug = routePath.slice("/time-difference/".length);
+    if (!PAIRS) {
+      isKnown = true;                       // module failed to load: don't hard-fail the site
+    } else {
+      const canon = PAIRS.canonicalPairSlug(slug);
+      if (!canon) {
+        isKnown = false;                    // unknown pair → real 404
+      } else if (canon !== slug) {
+        return res.redirect(301, `/time-difference/${canon}${qs}`);  // legacy / reversed order
+      } else {
+        isKnown = true;
+        noindex = !PAIRS.isIndexablePair(canon);  // usable, but not a page we want indexed
+      }
+    }
+  } else {
+    isKnown = isKnownRoute(routePath);
   }
 
-  const canonical = `${BASE}${isKnown ? routePath : req.path}`;
-  res.set("Link", `<${canonical}>; rel="canonical"`);
+  if (!isKnown) res.status(404);
+
   res.set("Content-Type", "text/html; charset=utf-8");
   res.set("Cache-Control", isKnown ? "public, s-maxage=300, stale-while-revalidate=86400" : "no-store");
+  if (isKnown) res.set("Link", `<${BASE}${routePath}>; rel="canonical"`);
+  if (!isKnown || noindex || routePath === "/embed/world-clock") res.set("X-Robots-Tag", "noindex, follow");
 
-  // ── PRIORITY: serve pre-rendered static HTML from dist/<route>/index.html ──
-  // This gives Googlebot full pre-rendered content (not the SPA shell).
-  const prerenderedPath = routePath === "/"
-    ? path.join(DIST, "index.html")
-    : path.join(DIST, routePath.replace(/^\//, ""), "index.html");
-
-  if (fs.existsSync(prerenderedPath)) {
-    return res.send(fs.readFileSync(prerenderedPath, "utf8"));
+  // Pre-rendered HTML (known routes only)
+  if (isKnown && !noindex) {
+    const prerenderedPath = routePath === "/"
+      ? path.join(DIST, "index.html")
+      : path.join(DIST, routePath.replace(/^\//, ""), "index.html");
+    if (fs.existsSync(prerenderedPath)) {
+      return res.send(fs.readFileSync(prerenderedPath, "utf8"));
+    }
   }
 
-  // ── FALLBACK: inject meta into SPA shell for unprerendered routes ──────────
-  res.send(renderHtml(routePath));
+  // Fallback: SPA shell with route-specific meta
+  res.send(renderHtml(routePath, { noindex, notFound: !isKnown }));
 });
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
-app.listen(PORT, "0.0.0.0", () => {
+PAIRS_READY.then(() => app.listen(PORT, "0.0.0.0", () => {
   console.log(`MyZoneTime running on port ${PORT} [${process.env.NODE_ENV || "development"}]`);
 
   // ── IndexNow ping on every deploy ──────────────────────────────────────────
@@ -805,6 +848,6 @@ app.listen(PORT, "0.0.0.0", () => {
       .catch(e => console.log(`IndexNow [${engine.split('/')[2]}] error: ${e.message}`));
     });
   }
-});
+}));
 
 module.exports = app;

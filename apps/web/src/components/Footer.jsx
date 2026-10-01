@@ -44,11 +44,11 @@ export default function Footer() {
 
   const timeDiffLinks = [
     { to: '/time-difference/new-york-and-london',   label: 'New York ↔ London' },
-    { to: '/time-difference/dubai-and-london',      label: 'Dubai ↔ London' },
-    { to: '/time-difference/dubai-and-new-york',    label: 'Dubai ↔ New York' },
+    { to: '/time-difference/london-and-dubai',      label: 'Dubai ↔ London' },
+    { to: '/time-difference/new-york-and-dubai',    label: 'Dubai ↔ New York' },
     { to: '/time-difference/london-and-singapore',  label: 'London ↔ Singapore' },
-    { to: '/time-difference/sydney-and-london',     label: 'Sydney ↔ London' },
-    { to: '/time-difference/riyadh-and-london',     label: 'Riyadh ↔ London' },
+    { to: '/time-difference/london-and-sydney',     label: 'Sydney ↔ London' },
+    { to: '/time-difference/london-and-riyadh',     label: 'Riyadh ↔ London' },
   ];
 
   return (

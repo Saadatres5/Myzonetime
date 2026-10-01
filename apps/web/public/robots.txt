@@ -1,11 +1,10 @@
 User-agent: *
 Allow: /
 
-# Block all query parameter URLs — these are shared tool states, not indexable pages
-# e.g. /meeting-planner?cities=dxb,lon or /timezone-converter?from=Europe/London
+# Query-string URLs are shared tool states, not indexable pages
 Disallow: /*?*
 
-# Block internal paths
+# Internal paths
 Disallow: /health
 Disallow: /api/
 Disallow: /embed/

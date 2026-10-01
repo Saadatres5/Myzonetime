@@ -281,7 +281,7 @@ Rules:
         <meta name="description" content="AI meeting planner for global teams. Get instant best time slots across any city — DST-aware, free, no signup required." />
         <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
         <meta property="og:description" content="Tell the AI your cities and date. Get the best meeting time worldwide with local times, DST notes, alternatives, and tips — instantly." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
         <meta name="twitter:description" content="AI-powered global meeting scheduler. Describe your meeting, get optimal times across worldwide time zones." />

@@ -47,10 +47,10 @@ export const TRANSLATIONS = {
     // Time differences (popular Gulf queries)
     diffSection: 'فروق التوقيت الشائعة',
     diffs: [
-      { label: 'دبي → لندن', path: '/time-difference/dubai-and-london' },
-      { label: 'دبي → نيويورك', path: '/time-difference/dubai-and-new-york' },
-      { label: 'دبي → الهند', path: '/time-difference/dubai-and-india' },
-      { label: 'الرياض → لندن', path: '/time-difference/riyadh-and-london' },
+      { label: 'دبي → لندن', path: '/time-difference/london-and-dubai' },
+      { label: 'دبي → نيويورك', path: '/time-difference/new-york-and-dubai' },
+      { label: 'دبي → الهند', path: '/time-difference/dubai-and-mumbai' },
+      { label: 'الرياض → لندن', path: '/time-difference/london-and-riyadh' },
       { label: 'أبوظبي → سنغافورة', path: '/time-difference/abu-dhabi-and-singapore' },
     ],
     // FAQ
@@ -97,11 +97,11 @@ export const TRANSLATIONS = {
     ],
     diffSection: 'लोकप्रिय समय अंतर',
     diffs: [
-      { label: 'दुबई → मुंबई', path: '/time-difference/dubai-and-india' },
-      { label: 'लंदन → दिल्ली', path: '/time-difference/london-and-india' },
-      { label: 'न्यूयॉर्क → मुंबई', path: '/time-difference/new-york-and-india' },
-      { label: 'सिंगापुर → दिल्ली', path: '/time-difference/singapore-and-india' },
-      { label: 'टोक्यो → मुंबई', path: '/time-difference/tokyo-and-india' },
+      { label: 'दुबई → मुंबई', path: '/time-difference/dubai-and-mumbai' },
+      { label: 'लंदन → दिल्ली', path: '/time-difference/london-and-delhi' },
+      { label: 'न्यूयॉर्क → मुंबई', path: '/time-difference/new-york-and-mumbai' },
+      { label: 'सिंगापुर → दिल्ली', path: '/time-difference/singapore-and-delhi' },
+      { label: 'टोक्यो → मुंबई', path: '/time-difference/mumbai-and-tokyo' },
     ],
     faqs: [
       { question: 'दुबई और भारत में कितने घंटे का फ़र्क है?', answer: 'दुबई (UTC+4) भारतीय समय (IST, UTC+5:30) से 1 घंटा 30 मिनट पीछे है। जब दुबई में दोपहर 12 बजे होते हैं, तो भारत में 1:30 बज रहे होते हैं।' },
@@ -146,10 +146,10 @@ export const TRANSLATIONS = {
     ],
     diffSection: 'Diferencias Horarias Populares',
     diffs: [
-      { label: 'Madrid → Nueva York', path: '/time-difference/madrid-and-new-york' },
-      { label: 'Madrid → Londres', path: '/time-difference/madrid-and-london' },
-      { label: 'Buenos Aires → Madrid', path: '/time-difference/buenos-aires-and-madrid' },
-      { label: 'Ciudad de México → Madrid', path: '/time-difference/mexico-city-and-madrid' },
+      { label: 'Madrid → Nueva York', path: '/time-difference/new-york-and-madrid' },
+      { label: 'Madrid → Londres', path: '/time-difference/london-and-madrid' },
+      { label: 'Buenos Aires → Madrid', path: '/time-difference/madrid-and-buenos-aires' },
+      { label: 'Ciudad de México → Madrid', path: '/time-difference/madrid-and-mexico-city' },
       { label: 'Londres → Tokio', path: '/time-difference/london-and-tokyo' },
     ],
     faqs: [

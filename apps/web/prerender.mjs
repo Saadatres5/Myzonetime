@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir   = path.resolve(__dirname, 'dist');
 const template  = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+// Keep the untouched Vite output: server.js uses it as the shell for routes that are not pre-rendered.
+fs.writeFileSync(path.join(distDir, '_shell.html'), template, 'utf-8');
 
 // Find the entry-server output file (filename has hash)
 const serverAssetsDir = path.join(distDir, 'server', 'assets');
@@ -76,32 +78,15 @@ const STATIC_ROUTES = [
   '/es',
 ];
 
-// Dynamic city routes from cityPageData
-const CITY_SLUGS = [
-  'dubai', 'abu-dhabi', 'riyadh', 'doha', 'muscat', 'kuwait-city', 'tehran',
-  'mumbai', 'delhi', 'karachi', 'lahore', 'dhaka', 'colombo', 'kathmandu',
-  'singapore', 'tokyo', 'hong-kong', 'seoul', 'beijing', 'jakarta', 'manila',
-  'london', 'paris', 'berlin', 'rome', 'madrid', 'amsterdam', 'istanbul', 'oslo', 'moscow',
-  'zurich', 'vienna', 'stockholm', 'brussels', 'lisbon', 'athens', 'warsaw', 'prague', 'budapest',
-  'new-york', 'los-angeles', 'chicago', 'toronto', 'vancouver', 'miami', 'mexico-city', 'bogota', 'lima',
-  'sao-paulo', 'buenos-aires',
-  'sydney', 'melbourne', 'perth', 'auckland',
-  'cairo', 'nairobi', 'johannesburg', 'lagos', 'accra', 'addis-ababa', 'casablanca',
-  'bangkok', 'kuala-lumpur',
-];
+// Dynamic routes come straight from the data files, so we never pre-render
+// a slug that has no page (that used to produce empty "not found" HTML files).
+const { CITY_SEO_DATA } = await import('./src/data/cityPageData.js');
+const { TIMEZONE_DATA } = await import('./src/data/timezoneData.js');
+const { INDEXABLE_PAIRS } = await import('./src/seo/timeDiffPairs.js');
 
-// Dynamic timezone routes
-const TZ_SLUGS = ['utc', 'gmt', 'est', 'edt', 'cst', 'pst', 'ist', 'gst', 'cet', 'eet', 'jst', 'aest', 'sgt', 'mst'];
-
-// Time-difference pair routes (highest-traffic pairs)
-const TD_PAIRS = [
-  'dubai-and-london', 'dubai-and-new-york', 'dubai-and-india',
-  'dubai-and-singapore', 'london-and-new-york', 'london-and-dubai',
-  'new-york-and-london', 'tokyo-and-london', 'singapore-and-london',
-  'istanbul-and-dubai', 'paris-and-dubai', 'sydney-and-dubai',
-  'new-york-and-dubai', 'bangkok-and-london', 'kuala-lumpur-and-london',
-  'tokyo-and-london', 'singapore-and-new-york',
-];
+const CITY_SLUGS = Object.keys(CITY_SEO_DATA);
+const TZ_SLUGS   = Object.keys(TIMEZONE_DATA);
+const TD_PAIRS   = [...INDEXABLE_PAIRS];
 
 const ALL_ROUTES = [
   ...STATIC_ROUTES,
@@ -136,7 +121,16 @@ async function prerender() {
         : '';
 
       // Inject rendered HTML + head tags into template
-      let page = template
+      // The template carries default (homepage) title/description/robots/canonical/
+      // og/twitter tags. Strip them first so each page only has its OWN tags —
+      // otherwise every page ships two canonicals and the first one points at "/".
+      const stripped = template
+        .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
+        .replace(/<meta\s+name="(?:description|robots|keywords)"[^>]*>\s*/gi, '')
+        .replace(/<meta\s+(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/gi, '')
+        .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+
+      let page = stripped
         .replace('<!--app-head-->', headTags)
         .replace('<!--app-html-->', html);
 

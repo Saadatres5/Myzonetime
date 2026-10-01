@@ -96,7 +96,7 @@ export default function TimeManagementTipsPage() {
     datePublished: TODAY,
     dateModified: TODAY,
     mainEntityOfPage: { '@id': `${BASE}/time-management-tips#webpage` },
-    image: `${BASE}/og-image.svg`,
+    image: `${BASE}/og-image.png`,
   };
 
   const webPageSchema = {
@@ -125,7 +125,7 @@ export default function TimeManagementTipsPage() {
         <meta name="description" content="8 research-backed time management tips: prioritization, time blocking, energy management, and practical strategies for today." />
         <meta property="og:title" content="Effective Time Management Tips | MyZoneTime" />
         <meta property="og:description" content="8 proven time management strategies — Eisenhower Matrix, time blocking, the two-minute rule, and more." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <StructuredData schemas={[webPageSchema, articleSchema]} />
 

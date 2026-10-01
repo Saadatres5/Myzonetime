@@ -84,12 +84,12 @@ export default function London() {
         <meta property="og:url" content="https://myzonetime.com/london" />
         <meta property="og:title" content="London Time — Live Clock GMT/BST | MyZoneTime" />
         <meta property="og:description" content="Live clock for London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. Business hours, LSE trading hours, and time differences." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:title" content="London Time — GMT/BST Live Clock | MyZoneTime" />
         <meta name="twitter:description" content="Live time in London, UK. GMT in winter, BST in summer. Compare with New York, Dubai, Sydney." />
-        <meta name="twitter:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/london" />
       <StructuredData schema={schema} />

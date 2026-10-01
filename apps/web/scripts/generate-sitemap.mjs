@@ -28,6 +28,7 @@ const STATIC_PAGES = [
   { url: '/hijri-calendar',              priority: '0.8', freq: 'daily' },
   { url: '/india-time',                  priority: '0.7', freq: 'daily' },
   { url: '/sunrise-sunset',              priority: '0.7', freq: 'daily' },
+  { url: '/prayer-times',                priority: '0.7', freq: 'daily' },
   { url: '/week-number',                 priority: '0.7', freq: 'weekly' },
   { url: '/unix-time',                   priority: '0.6', freq: 'daily' },
   { url: '/stopwatch',                   priority: '0.6', freq: 'monthly' },
@@ -58,16 +59,17 @@ async function getCitySlugs() {
   return Object.keys(mod.CITY_SEO_DATA).filter(s => !TIER1_CITIES.includes(s));
 }
 
-// ── Timezone pages ───────────────────────────────────────────────────────────
-const TZ_SLUGS = ['utc', 'gmt', 'est', 'edt', 'cst', 'pst', 'ist', 'gst', 'cet', 'eet', 'jst', 'aest', 'sgt', 'mst'];
+// ── Timezone pages (read from the data file so the sitemap can't list a 404) ─
+async function getTimezoneSlugs() {
+  const mod = await import('../src/data/timezoneData.js');
+  return Object.keys(mod.TIMEZONE_DATA);
+}
 
-// ── Time-difference pair pages (highest-traffic pairs) ──────────────────────
-const TD_PAIRS = [
-  'dubai-and-london', 'dubai-and-new-york', 'dubai-and-india', 'dubai-and-singapore',
-  'london-and-new-york', 'london-and-dubai', 'new-york-and-london', 'tokyo-and-london',
-  'singapore-and-london', 'istanbul-and-dubai', 'paris-and-dubai', 'sydney-and-dubai',
-  'new-york-and-dubai', 'bangkok-and-london', 'kuala-lumpur-and-london', 'singapore-and-new-york',
-];
+// ── Time-difference pair pages: canonical + indexable only ───────────────────
+async function getPairSlugs() {
+  const mod = await import('../src/seo/timeDiffPairs.js');
+  return [...mod.INDEXABLE_PAIRS].sort();
+}
 
 function urlEntry({ url, priority, freq, lastmod = TODAY }) {
   return `  <url>
@@ -80,13 +82,15 @@ function urlEntry({ url, priority, freq, lastmod = TODAY }) {
 
 async function generate() {
   const citySlugs = await getCitySlugs();
+  const tzSlugs = await getTimezoneSlugs();
+  const pairSlugs = await getPairSlugs();
 
   const entries = [
     ...STATIC_PAGES.map(urlEntry),
     ...TIER1_CITIES.map(slug => urlEntry({ url: `/${slug}`, priority: '0.8', freq: 'daily' })),
     ...citySlugs.map(slug => urlEntry({ url: `/${slug}`, priority: '0.7', freq: 'daily' })),
-    ...TZ_SLUGS.map(tz => urlEntry({ url: `/timezone/${tz}`, priority: '0.6', freq: 'weekly' })),
-    ...TD_PAIRS.map(pair => urlEntry({ url: `/time-difference/${pair}`, priority: '0.6', freq: 'weekly' })),
+    ...tzSlugs.map(tz => urlEntry({ url: `/timezone/${tz}`, priority: '0.6', freq: 'weekly' })),
+    ...pairSlugs.map(pair => urlEntry({ url: `/time-difference/${pair}`, priority: '0.6', freq: 'weekly' })),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -104,6 +108,15 @@ ${entries.join('\n')}
   const robots = `User-agent: *
 Allow: /
 
+# Query-string URLs are shared tool states, not indexable pages
+Disallow: /*?*
+
+# Internal paths
+Disallow: /health
+Disallow: /api/
+Disallow: /embed/
+
+Sitemap: ${SITE}/sitemap-index.xml
 Sitemap: ${SITE}/sitemap.xml
 `;
   const robotsPath = path.resolve(__dirname, '../public/robots.txt');

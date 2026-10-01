@@ -195,11 +195,11 @@ export default function TimeZoneConverterPage() {
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url"         content="https://myzonetime.com/timezone-converter" />
         <meta property="og:type"        content="website" />
-        <meta property="og:image"       content="https://myzonetime.com/og-image.svg" />
+        <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card"        content="summary_large_image" />
         <meta name="twitter:title"       content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image"       content="https://myzonetime.com/og-image.svg" />
+        <meta name="twitter:image"       content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/timezone-converter" />
       <StructuredData schema={schema} breadcrumbSchema={breadcrumb} />

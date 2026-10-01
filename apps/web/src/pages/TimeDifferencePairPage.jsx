@@ -30,124 +30,13 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
-// ── City slug → citiesData lookup map ────────────────────────────────────────
-const SLUG_TO_ID = {
-  'new-york':         'nyc',
-  'london':           'lon',
-  'dubai':            'dxb',
-  'singapore':        'sin',
-  'sydney':           'syd',
-  'tokyo':            'tyo',
-  'riyadh':           'ruh',
-  'abu-dhabi':        'auh',
-  'oslo':             'osl',
-  'paris':            'par',
-  'istanbul':         'ist',
-  'bangkok':          'bkk',
-  'kuala-lumpur':     'kul',
-  'hong-kong':        'hkg',
-  'mumbai':           'bom',
-  'toronto':          'yyz',
-  'los-angeles':      'lax',
-  'chicago':          'chi2',
-  'amsterdam':        'ams',
-  'berlin':           'ber',
-  'doha':             'doh',
-  'cairo':            'cai',
-  'nairobi':          'nai',
-  'johannesburg':     'jnb',
-  'auckland':         'akl',
-  'delhi':            'del',
-  'karachi':          'khi',
-  'lahore':           'lhe',
-  'rome':             'rom',
-  'madrid':           'mad',
-  'beijing':          'bej',
-  'seoul':            'sel',
-  'muscat':           'mct',
-  'kuwait-city':      'kwi',
-  'moscow':           'mow',
-  'frankfurt':        'fra',
-  'zurich':           'zur',
-  'brussels':         'bru',
-  'vienna':           'vie',
-  'warsaw':           'waw',
-  'athens':           'ath',
-  'stockholm':        'sto',
-  'copenhagen':       'cph',
-  'helsinki':         'hel',
-  'lisbon':           'lis',
-  'dublin':           'dub',
-  'melbourne':        'mel',
-  'brisbane':         'bne',
-  'perth':            'per',
-  'san-francisco':    'sfc',
-  'seattle':          'sea',
-  'miami':            'mia',
-  'boston':           'bos',
-  'washington-dc':    'wdc',
-  'houston':          'hou',
-  'dallas':           'dal',
-  'denver':           'den',
-  'las-vegas':        'las',
-  'montreal':         'yul',
-  'vancouver':        'yvr',
-  'mexico-city':      'mex',
-  'sao-paulo':        'sao',
-  'buenos-aires':     'bue',
-  'bogota':           'bog',
-  'lima':             'lim',
-  'santiago':         'scl',
-  'lagos':            'lax2',
-  'addis-ababa':      'add',
-  'accra':            'acc',
-  'casablanca':       'cas',
-  'tunis':            'tun',
-  'algiers':          'alg',
-  'manila':           'mnl',
-  'jakarta':          'jkt',
-  'colombo':          'cmb',
-  'dhaka':            'dac',
-  'kathmandu':        'ktm',
-  'tehran':           'thr',
-  'baghdad':          'bgw',
-  'amman':            'amm',
-  'beirut':           'bey',
-  'tel-aviv':         'tlv',
-  'kyiv':             'kyi',
-  'bucharest':        'buc',
-  'budapest':         'bud',
-  'prague':           'pra',
-  'sofia':            'sof',
-  'zagreb':           'zag',
-  'tallinn':          'tal',
-  'riga':             'rig',
-  'vilnius':          'vil',
-  'reykjavik':        'rey',
-  'taipei':           'tpe',
-  'osaka':            'osa',
-};
-
-// ── Canonical pair ordering ────────────────────────────────────────────────────
-// Defines the "canonical" slug order for each pair.
-// The lower-index slug in this array goes first.
-const CANONICAL_ORDER = [
-  'new-york','los-angeles','chicago','toronto',
-  'london','oslo','paris','berlin','amsterdam',
-  'dubai','abu-dhabi','riyadh','doha','istanbul','cairo',
-  'mumbai','singapore','kuala-lumpur','bangkok','hong-kong','tokyo',
-  'nairobi','johannesburg',
-  'sydney','auckland',
-];
-
-function getCanonicalOrder(slug1, slug2) {
-  const i1 = CANONICAL_ORDER.indexOf(slug1);
-  const i2 = CANONICAL_ORDER.indexOf(slug2);
-  if (i1 === -1 && i2 === -1) return [slug1, slug2];
-  if (i1 === -1) return [slug2, slug1];
-  if (i2 === -1) return [slug1, slug2];
-  return i1 <= i2 ? [slug1, slug2] : [slug2, slug1];
-}
+import {
+  SLUG_TO_ID,
+  splitPair,
+  canonicalOrder,
+  pairPath,
+  isIndexablePair,
+} from '@/seo/timeDiffPairs.js';
 
 // ── Time helpers ──────────────────────────────────────────────────────────────
 
@@ -233,62 +122,89 @@ function formatUTCHour(utcH, tz) {
   }).format(d);
 }
 
+// ── DST + conversion helpers ─────────────────────────────────────────────────
+
+function offsetMinutes(timezone, date) {
+  try {
+    const part = new Intl.DateTimeFormat('en-US', { timeZone: timezone, timeZoneName: 'longOffset' })
+      .formatToParts(date).find(p => p.type === 'timeZoneName')?.value || 'GMT';
+    const m = part.match(/GMT([+-])(\d{2}):?(\d{2})?/);
+    if (!m) return 0;
+    return (m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3] || '0', 10));
+  } catch { return 0; }
+}
+
+/** true when the zone's UTC offset differs between January and July. */
+function observesDst(timezone) {
+  const y = new Date().getUTCFullYear();
+  return offsetMinutes(timezone, new Date(Date.UTC(y, 0, 15))) !== offsetMinutes(timezone, new Date(Date.UTC(y, 6, 15)));
+}
+
+const TABLE_HOURS = [6, 9, 12, 15, 18, 21];
+
+/** Rows like: 9:00 AM in city1 = 2:00 PM in city2 (+0 day). */
+function getConversionRows(tz1, tz2) {
+  const rows = [];
+  const base = new Date();
+  for (let utcH = 0; utcH < 24; utcH++) {
+    const d = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), utcH, 0, 0));
+    const parts1 = new Intl.DateTimeFormat('en-US', { timeZone: tz1, hour: 'numeric', minute: 'numeric', hour12: false, day: 'numeric' }).formatToParts(d);
+    const h1 = parseInt(parts1.find(p => p.type === 'hour').value, 10) % 24;
+    const min1 = parseInt(parts1.find(p => p.type === 'minute').value, 10);
+    if (min1 !== 0 || !TABLE_HOURS.includes(h1)) continue;
+    const day1 = parts1.find(p => p.type === 'day').value;
+    const day2 = new Intl.DateTimeFormat('en-US', { timeZone: tz2, day: 'numeric' }).format(d);
+    const fmt = tz => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+    const dayShift = Number(day2) === Number(day1) ? '' : (Number(day2) > Number(day1) || Number(day1) - Number(day2) > 20 ? ' (next day)' : ' (previous day)');
+    rows.push({ h1, left: fmt(tz1), right: fmt(tz2) + dayShift });
+  }
+  return rows.sort((a, b) => a.h1 - b.h1);
+}
+
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function TimeDifferencePairPage() {
-  const { pair } = useParams(); // e.g. "new-york-and-london" or legacy "new-york-london"
+  const { pair } = useParams(); // canonical "london-and-dubai"; legacy/reversed forms are redirected
 
-  // Parse pair into two slugs
-  // New canonical format: "city1-and-city2"
-  // Legacy fallback: try all hyphen split points
-  const [slug1, slug2] = useMemo(() => {
-    if (!pair) return [null, null];
-
-    // Try new canonical "-and-" separator first
-    const andIdx = pair.indexOf('-and-');
-    if (andIdx !== -1) {
-      const s1 = pair.slice(0, andIdx);
-      const s2 = pair.slice(andIdx + 5);
-      if (SLUG_TO_ID[s1] && SLUG_TO_ID[s2]) return [s1, s2];
-    }
-
-    // Legacy fallback: try all hyphen cut points
-    const parts = pair.split('-');
-    for (let i = 1; i < parts.length; i++) {
-      const s1 = parts.slice(0, i).join('-');
-      const s2 = parts.slice(i).join('-');
-      if (SLUG_TO_ID[s1] && SLUG_TO_ID[s2]) return [s1, s2];
-    }
-    return [null, null];
+  // Resolve once. Every hook below runs unconditionally (before any early
+  // return) so the component obeys the Rules of Hooks when the route param changes.
+  const resolved = useMemo(() => {
+    const parts = splitPair(pair);
+    if (!parts) return null;
+    const [a, b] = canonicalOrder(parts[0], parts[1]);
+    const c1 = citiesData.find(c => c.id === SLUG_TO_ID[a]);
+    const c2 = citiesData.find(c => c.id === SLUG_TO_ID[b]);
+    if (!c1 || !c2) return null;
+    return { slug1: a, slug2: b, city1: c1, city2: c2, canonicalSlug: `${a}-and-${b}` };
   }, [pair]);
 
-  // Redirect legacy format to canonical -and- format
-  const [canonical1, canonical2] = slug1 && slug2
-    ? getCanonicalOrder(slug1, slug2)
-    : [slug1, slug2];
+  const tz1 = resolved?.city1.timezone || 'UTC';
+  const tz2 = resolved?.city2.timezone || 'UTC';
 
-  // Redirect legacy hyphen-only URLs to new -and- format
-  const isLegacyFormat = slug1 && slug2 && pair && !pair.includes('-and-');
-  if (isLegacyFormat) {
-    return <Navigate to={`/time-difference/${canonical1}-and-${canonical2}`} replace />;
-  }
+  const [times, setTimes] = useState(() => ({ t1: getLiveTime(tz1), t2: getLiveTime(tz2) }));
+  const [diff, setDiff] = useState(() => getHoursDiff(tz1, tz2));
 
-  // Redirect reversed pairs to canonical
-  const isReversed = slug1 && slug2 && canonical1 !== slug1;
-  if (isReversed) {
-    return <Navigate to={`/time-difference/${canonical1}-and-${canonical2}`} replace />;
-  }
+  useEffect(() => {
+    const tick = () => {
+      setTimes({ t1: getLiveTime(tz1), t2: getLiveTime(tz2) });
+      setDiff(getHoursDiff(tz1, tz2));
+    };
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, [tz1, tz2]);
 
-  const city1 = slug1 ? citiesData.find(c => c.id === SLUG_TO_ID[slug1]) : null;
-  const city2 = slug2 ? citiesData.find(c => c.id === SLUG_TO_ID[slug2]) : null;
-
-  // 404 if pair is not recognised
-  if (!city1 || !city2) {
+  // Unknown pair: real "not found" page, kept out of the index.
+  if (!resolved) {
     return (
       <main className="flex-1 container mx-auto px-4 py-20 text-center max-w-2xl">
+        <Helmet>
+          <title>City pair not found | MyZoneTime</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
         <h1 className="text-3xl font-bold mb-4">City pair not found</h1>
         <p className="text-muted-foreground mb-8">
-          We don't have a page for "{pair}" yet. Try the{' '}
+          We don't have a page for this pair of cities. Use the{' '}
           <Link to="/time-difference-calculator" className="text-primary underline">
             Time Difference Calculator
           </Link>{' '}
@@ -299,19 +215,17 @@ export default function TimeDifferencePairPage() {
     );
   }
 
-  const [times, setTimes] = useState({ t1: getLiveTime(city1.timezone), t2: getLiveTime(city2.timezone) });
-  const [diff, setDiff] = useState(getHoursDiff(city1.timezone, city2.timezone));
-  const overlapHours = getBestMeetingWindow(city1.timezone, city2.timezone);
+  // Legacy ("city1-city2") and reversed URLs go to the one canonical URL.
+  if (pair !== resolved.canonicalSlug) {
+    return <Navigate to={`/time-difference/${resolved.canonicalSlug}`} replace />;
+  }
 
-  useEffect(() => {
-    const tick = () => {
-      setTimes({ t1: getLiveTime(city1.timezone), t2: getLiveTime(city2.timezone) });
-      setDiff(getHoursDiff(city1.timezone, city2.timezone));
-    };
-    tick();
-    const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
-  }, [city1.timezone, city2.timezone]);
+  const { slug1, slug2, city1, city2, canonicalSlug } = resolved;
+  const indexable = isIndexablePair(canonicalSlug);
+  const overlapHours = getBestMeetingWindow(city1.timezone, city2.timezone);
+  const conversionRows = getConversionRows(city1.timezone, city2.timezone);
+  const dst1 = observesDst(city1.timezone);
+  const dst2 = observesDst(city2.timezone);
 
   const offset1 = getUTCOffset(city1.timezone);
   const offset2 = getUTCOffset(city2.timezone);
@@ -320,7 +234,7 @@ export default function TimeDifferencePairPage() {
   const diffAbs = Math.abs(diff);
   const ahead = diff > 0 ? city2.name : city1.name;
   const behind = diff > 0 ? city1.name : city2.name;
-  const canonicalUrl = `https://myzonetime.com/time-difference/${canonical1}-and-${canonical2}`;
+  const canonicalUrl = `https://myzonetime.com/time-difference/${canonicalSlug}`;
 
   // ── Meta strings ──
   // Title leads with the answer (hours ahead/behind) since that's what searchers
@@ -362,7 +276,7 @@ export default function TimeDifferencePairPage() {
     },
     {
       question: `Do ${city1.name} and ${city2.name} observe daylight saving time?`,
-      answer: `Daylight saving time (DST) varies by city. If either city observes DST, the time difference between them will shift by 1 hour when their clocks change. Cities like Dubai, Singapore, Tokyo, and Riyadh do not observe DST. Use the live clock above to always see the current, accurate difference.`,
+      answer: `${city1.name} ${dst1 ? 'observes' : 'does not observe'} daylight saving time and ${city2.name} ${dst2 ? 'observes' : 'does not observe'} it. ${dst1 || dst2 ? 'When clocks change in either city, the gap between them shifts by one hour for part of the year.' : 'Because neither city changes its clocks, the difference between them is the same all year.'}`,
     },
   ];
 
@@ -410,7 +324,7 @@ export default function TimeDifferencePairPage() {
         '@id': canonicalUrl + '#city1',
         name: city1.name,
         additionalProperty: [
-          { '@type': 'PropertyValue', name: 'IANA Time Zone', value: city1.tz },
+          { '@type': 'PropertyValue', name: 'IANA Time Zone', value: city1.timezone },
         ],
       },
       {
@@ -418,7 +332,7 @@ export default function TimeDifferencePairPage() {
         '@id': canonicalUrl + '#city2',
         name: city2.name,
         additionalProperty: [
-          { '@type': 'PropertyValue', name: 'IANA Time Zone', value: city2.tz },
+          { '@type': 'PropertyValue', name: 'IANA Time Zone', value: city2.timezone },
         ],
       },
     ],
@@ -429,20 +343,21 @@ export default function TimeDifferencePairPage() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
+        <meta name="robots" content={indexable ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow'} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:type" content="image/png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDesc} />
-        <meta name="twitter:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:image:alt" content="MyZoneTime — Time Difference Tool" />
       </Helmet>
 
-      <CanonicalTag pathname={`/time-difference/${canonical1}-and-${canonical2}`} />
+      <CanonicalTag pathname={`/time-difference/${slug1}-and-${slug2}`} />
       <StructuredData schema={pairSchema} />
 
       <main className="flex-1 container mx-auto px-4 py-10 max-w-4xl">
@@ -574,6 +489,38 @@ export default function TimeDifferencePairPage() {
             </p>
           </section>
 
+          {/* ── Conversion table (unique per pair) ── */}
+          {conversionRows.length > 0 && (
+            <section aria-labelledby="conversion-heading" className="space-y-3">
+              <h2 id="conversion-heading" className="text-xl font-semibold">
+                {city1.name} to {city2.name} time conversion table
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm border border-border/40 rounded-xl">
+                  <thead className="bg-muted/50">
+                    <tr>
+                      <th className="text-left px-4 py-2 font-medium">{city1.name}</th>
+                      <th className="text-left px-4 py-2 font-medium">{city2.name}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {conversionRows.map(r => (
+                      <tr key={r.h1} className="border-t border-border/40">
+                        <td className="px-4 py-2">{r.left}</td>
+                        <td className="px-4 py-2">{r.right}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Based on today's offsets. {dst1 || dst2
+                  ? `${[dst1 && city1.name, dst2 && city2.name].filter(Boolean).join(' and ')} change${dst1 && dst2 ? '' : 's'} clocks for daylight saving time, so this table can shift by an hour during the year.`
+                  : `Neither ${city1.name} nor ${city2.name} uses daylight saving time, so this difference stays the same all year.`}
+              </p>
+            </section>
+          )}
+
           {/* ── Related pairs ── */}
           <section aria-labelledby="related-heading" className="space-y-3">
             <h2 id="related-heading" className="text-base font-semibold text-foreground">Related time differences</h2>
@@ -597,7 +544,7 @@ export default function TimeDifferencePairPage() {
                   return (
                     <Link
                       key={`${p.a}-${p.b}`}
-                      to={`/time-difference/${p.a}-${p.b}`}
+                      to={pairPath(p.a, p.b)}
                       className="px-3 py-1.5 rounded-full bg-muted border border-border/40 hover:bg-muted/70 hover:text-primary transition-colors"
                     >
                       {c1.name} ↔ {c2.name}

@@ -962,7 +962,7 @@ function formatCitySlug(slug) {
 function getDynamicSEO(pathname) {
   const cleanPath = pathname.replace(/\/$/, '') || '/';
 
-  // /time-difference/:pair — e.g. /time-difference/dubai-and-london
+  // /time-difference/:pair — e.g. /time-difference/london-and-dubai
   if (cleanPath.startsWith('/time-difference/')) {
     const tail = cleanPath.replace('/time-difference/', '');
     const parts = tail.split('-and-');
@@ -995,7 +995,7 @@ function getDynamicSEO(pathname) {
         },
       };
     }
-    // Legacy slug without "-and-" (e.g. /time-difference/istanbul-dubai)
+    // Legacy slug without "-and-" (e.g. /time-difference/dubai-and-istanbul)
     const dashIdx = tail.indexOf('-', tail.indexOf('-') + 1);
     if (dashIdx > 0) {
       return {

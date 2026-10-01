@@ -37,9 +37,9 @@ const relatedCities = [
 
 // Time-difference quick links
 const timeDiffLinks = [
-  { label: 'Istanbul vs London',   path: '/time-difference/istanbul-london'   },
-  { label: 'Istanbul vs New York', path: '/time-difference/istanbul-new-york' },
-  { label: 'Istanbul vs Dubai',    path: '/time-difference/istanbul-dubai'    },
+  { label: 'Istanbul vs London',   path: '/time-difference/london-and-istanbul'   },
+  { label: 'Istanbul vs New York', path: '/time-difference/new-york-and-istanbul' },
+  { label: 'Istanbul vs Dubai',    path: '/time-difference/dubai-and-istanbul'    },
 ];
 
 const faqs = [
@@ -148,7 +148,7 @@ export default function Istanbul() {
         <meta name="description" content="Live clock for Istanbul, Turkey. Turkey Time (TRT, UTC+3), no DST since 2016. Business hours, weather, best time to call Istanbul." />
         <meta property="og:title" content="Current Time in Istanbul, Turkey — UTC+3 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Istanbul. Turkey Time (TRT), UTC+3 year-round. No DST since 2016." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Current Time in Istanbul, Turkey | MyZoneTime" />
         <meta name="twitter:description" content="Live clock for Istanbul. Turkey Time (TRT), UTC+3. No daylight saving." />

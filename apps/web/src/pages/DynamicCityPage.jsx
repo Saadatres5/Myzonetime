@@ -8,6 +8,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Clock, Globe, ArrowRight, Sun, Info } from 'lucide-react';
 import { getCityData } from '@/data/cityPageData.js';
+import { pairPath } from '@/seo/timeDiffPairs.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -89,14 +90,14 @@ export default function DynamicCityPage() {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content="https://myzonetime.com/og-image.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://myzonetime.com/og-image.svg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname={`/${citySlug}`} />
       <StructuredData schema={schema} />
@@ -172,7 +173,7 @@ export default function DynamicCityPage() {
                 return (
                   <Link
                     key={slug}
-                    to={`/time-difference/${citySlug}-and-${slug}`}
+                    to={pairPath(citySlug, slug) || "/time-difference-calculator"}
                     className="flex items-center justify-between px-4 py-3 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors text-sm"
                   >
                     <span>{city.name} vs {label}</span>

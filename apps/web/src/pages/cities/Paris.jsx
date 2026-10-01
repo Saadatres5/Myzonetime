@@ -28,8 +28,8 @@ const relatedCities = [
 ];
 
 const timeDiffLinks = [
-  { label: 'Paris vs London',   path: '/time-difference/paris-london'   },
-  { label: 'Paris vs New York', path: '/time-difference/paris-new-york' },
+  { label: 'Paris vs London',   path: '/time-difference/london-and-paris'   },
+  { label: 'Paris vs New York', path: '/time-difference/new-york-and-paris' },
 ];
 
 const faqs = [
@@ -137,7 +137,7 @@ export default function Paris() {
         <meta name="description" content="Live clock for Paris, France. Central European Time (CET/CEST, UTC+1/+2). Business hours, weather, best time to call Paris." />
         <meta property="og:title" content="Current Time in Paris, France — CET/CEST | MyZoneTime" />
         <meta property="og:description" content="Live clock for Paris. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="geo.region" content="FR-75" />
         <meta name="geo.placename" content="Paris, France" />

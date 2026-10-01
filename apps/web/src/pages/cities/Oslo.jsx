@@ -29,8 +29,8 @@ const relatedCities = [
 ];
 
 const timeDiffLinks = [
-  { label: 'Oslo vs London',   path: '/time-difference/oslo-london'   },
-  { label: 'Oslo vs New York', path: '/time-difference/oslo-new-york' },
+  { label: 'Oslo vs London',   path: '/time-difference/london-and-oslo'   },
+  { label: 'Oslo vs New York', path: '/time-difference/new-york-and-oslo' },
 ];
 
 const faqs = [
@@ -128,7 +128,7 @@ export default function Oslo() {
         <meta name="description" content="Live clock for Oslo, Norway. Central European Time (CET/CEST, UTC+1/+2). Business hours, weather, best time to call Oslo." />
         <meta property="og:title" content="Current Time in Oslo, Norway — CET/CEST | MyZoneTime" />
         <meta property="og:description" content="Live clock for Oslo. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="geo.region" content="NO-03" />
         <meta name="geo.placename" content="Oslo, Norway" />

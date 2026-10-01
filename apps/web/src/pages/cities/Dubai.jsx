@@ -96,14 +96,14 @@ export default function Dubai() {
         <meta property="og:url" content="https://myzonetime.com/dubai" />
         <meta property="og:title" content="Dubai Time — Live Clock, GST UTC+4 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Dubai, UAE. Gulf Standard Time (GST, UTC+4). No daylight saving ever. Business hours, call windows, and time differences." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:title" content="Dubai Time — Live Clock GST UTC+4 | MyZoneTime" />
         <meta name="twitter:description" content="Live time in Dubai, UAE. GST (UTC+4), no daylight saving. Compare with London, New York, India." />
-        <meta name="twitter:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/dubai" />
       <StructuredData schema={schema} />

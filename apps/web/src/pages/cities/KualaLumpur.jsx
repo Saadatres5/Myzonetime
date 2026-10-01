@@ -28,7 +28,7 @@ const relatedCities = [
 ];
 
 const timeDiffLinks = [
-  { label: 'KL vs London', path: '/time-difference/london-kuala-lumpur' },
+  { label: 'KL vs London', path: '/time-difference/london-and-kuala-lumpur' },
 ];
 
 const faqs = [
@@ -136,7 +136,7 @@ export default function KualaLumpur() {
         <meta name="description" content="Live clock for Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8), no DST. Business hours, weather, and best time to call KL." />
         <meta property="og:title" content="Current Time in Kuala Lumpur, Malaysia — UTC+8 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Kuala Lumpur. Malaysia Time (MYT), UTC+8. No DST." />
-        <meta property="og:image" content="https://myzonetime.com/og-image.jpg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="geo.region" content="MY-14" />
         <meta name="geo.placename" content="Kuala Lumpur, Malaysia" />
