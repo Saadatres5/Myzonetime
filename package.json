@@ -1,7 +1,7 @@
 {
   "name": "myzonetime",
   "version": "1.0.0",
-  "description": "MyZoneTime — World Clock & Time Zone Converter. Live time in 500+ cities.",
+  "description": "MyZoneTime \u2014 World Clock & Time Zone Converter. Live time in 500+ cities.",
   "private": true,
   "engines": {
     "node": ">=18.0.0",
@@ -20,7 +20,7 @@
     "tz-lookup": "^6.1.25"
   },
   "dependencies": {
-    "compression": "^1.7.4",
+    "compression": "^1.8.2",
     "express": "^4.18.2",
     "helmet": "^7.1.0"
   },
@@ -34,6 +34,8 @@
   "author": "MyZoneTime",
   "license": "MIT",
   "overrides": {
-    "body-parser": "1.20.6"
+    "body-parser": "1.20.9",
+    "proxy-addr": "2.0.8",
+    "qs": "6.16.1"
   }
 }
