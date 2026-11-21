@@ -35,7 +35,7 @@ export default function TimezoneIndexPage() {
   return (
     <>
       <Helmet>
-        <title>All Time Zones — UTC Offsets, Countries & DST Rules | MyZoneTime</title>
+        <title>All Time Zones — UTC Offsets, Countries & DST Rules</title>
         <meta name="description" content="Browse every major time zone: UTC, GMT, EST, PST, IST, GST, CET, JST and more. See UTC offsets, DST rules, and current local time." />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="All Time Zones — UTC Offsets & DST Rules | MyZoneTime" />

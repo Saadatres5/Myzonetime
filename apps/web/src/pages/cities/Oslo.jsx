@@ -4,6 +4,7 @@
  * CET (UTC+1) in winter, CEST (UTC+2) in summer.
  */
 
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -124,7 +125,7 @@ export default function Oslo() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Current Time in Oslo, Norway — Live Clock CET/CEST | MyZoneTime</title>
+        <title>Oslo Time Now — Live Clock, CET/CEST | MyZoneTime</title>
         <meta name="description" content="Live clock for Oslo, Norway. Central European Time (CET/CEST, UTC+1/+2). Business hours, weather, best time to call Oslo." />
         <meta property="og:title" content="Current Time in Oslo, Norway — CET/CEST | MyZoneTime" />
         <meta property="og:description" content="Live clock for Oslo. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
@@ -162,7 +163,7 @@ export default function Oslo() {
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild className="rounded-full px-6">
-              <Link to="/timezone-converter?from=Europe/Oslo"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Oslo Time</Link>
+              <NoCrawlLink to="/timezone-converter?from=Europe/Oslo"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Oslo Time</NoCrawlLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-6">
               <Link to="/meeting-planner"><Globe2 className="w-4 h-4 mr-2" />Meeting Planner</Link>

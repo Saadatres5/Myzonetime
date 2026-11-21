@@ -277,8 +277,8 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>Meeting Planner — Free International Meeting Scheduler | MyZoneTime</title>
-        <meta name="description" content="Free international meeting planner for worldwide teams. Add up to 7 cities, see color-coded overlapping business hours instantly, and share the schedule — no signup, DST-aware." />
+        <title>International Meeting Planner — Best Time Across Time Zones</title>
+        <meta name="description" content="Free world meeting planner &amp; scheduler: add up to 7 cities, see overlapping work hours in colour, and share the best meeting time. DST-aware, no signup." />
         <meta name="keywords" content="meeting planner, international meeting planner, global meeting planner, meeting scheduler, world meeting planner, meeting planner time zones, online meeting scheduler, schedule meetings across time zones" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search

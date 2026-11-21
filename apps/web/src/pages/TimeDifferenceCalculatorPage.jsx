@@ -61,14 +61,14 @@ export default function TimeDifferenceCalculatorPage() {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://myzonetime.com" },
-      { "@type": "ListItem", "position": 2, "name": "Time Difference Calculator", "item": "https://myzonetime.com/time-difference" }
+      { "@type": "ListItem", "position": 2, "name": "Time Difference Calculator", "item": "https://myzonetime.com/time-difference-calculator" }
     ]
   };
 
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Time Difference Calculator — Find Time Difference Between Cities | MyZoneTime</title>
+        <title>Time Difference Calculator Between Cities | MyZoneTime</title>
         <meta name="description" content="Calculate the exact time difference between any two cities. DST-aware, free tool with meeting window suggestions for remote teams." />
         <meta property="og:title" content="Time Difference Calculator | MyZoneTime" />
         <meta property="og:description" content="Find the exact time difference between any two cities. Get meeting window suggestions instantly." />
@@ -81,7 +81,7 @@ export default function TimeDifferenceCalculatorPage() {
         <meta name="twitter:description" content="Calculate the exact time difference between any two cities globally." />
         <meta name="twitter:image" content="https://myzonetime.com/favicon.svg" />
       </Helmet>
-      <CanonicalTag pathname="/time-difference" />
+      <CanonicalTag pathname="/time-difference-calculator" />
       <StructuredData schema={schema} breadcrumbSchema={breadcrumbSchema} />
 
       {/* Hero Section */}

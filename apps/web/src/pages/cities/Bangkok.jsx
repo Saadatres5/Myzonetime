@@ -3,6 +3,7 @@
  * Indochina Time (ICT), UTC+7. No DST.
  */
 
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -122,7 +123,7 @@ export default function Bangkok() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Bangkok Time — Live Clock, ICT UTC+7 | MyZoneTime</title>
+        <title>Bangkok Time Now — Live Clock, ICT UTC+7 | MyZoneTime</title>
         <meta name="description" content="Live clock for Bangkok, Thailand. Indochina Time (ICT, UTC+7), no DST. Business hours, weather, and best time to call Bangkok." />
         <meta property="og:title" content="Current Time in Bangkok, Thailand — UTC+7 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Bangkok. Indochina Time (ICT), UTC+7. No DST." />
@@ -159,7 +160,7 @@ export default function Bangkok() {
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild className="rounded-full px-6">
-              <Link to="/timezone-converter?from=Asia/Bangkok"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Bangkok Time</Link>
+              <NoCrawlLink to="/timezone-converter?from=Asia/Bangkok"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Bangkok Time</NoCrawlLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-6">
               <Link to="/meeting-planner"><Globe2 className="w-4 h-4 mr-2" />Meeting Planner</Link>

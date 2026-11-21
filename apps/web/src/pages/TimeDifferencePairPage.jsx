@@ -20,6 +20,7 @@
  *   ideal for AI answer engine citation.
  */
 
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
@@ -83,6 +84,27 @@ function getHoursDiff(tz1, tz2) {
     const d2 = new Date(now.toLocaleString('en-US', { timeZone: tz2 }));
     return (d2 - d1) / 3600000; // hours
   } catch { return 0; }
+}
+
+
+// Gap in hours (city2 minus city1) sampled on the 1st of every month, so meta tags stay
+// correct all year instead of freezing whatever the gap was on the day the site was built.
+function monthlyGapHours(tz1, tz2) {
+  const off = (tz, date) => {
+    try {
+      const v = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' })
+        .formatToParts(date).find(x => x.type === 'timeZoneName')?.value || 'GMT';
+      const m = v.match(/GMT([+-])(\d{1,2}):?(\d{2})?/);
+      return m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0)) : 0;
+    } catch { return 0; }
+  };
+  const y = new Date().getUTCFullYear();
+  const set = new Set();
+  for (let mth = 0; mth < 12; mth++) {
+    const d = new Date(Date.UTC(y, mth, 1, 12));
+    set.add((off(tz2, d) - off(tz1, d)) / 60);
+  }
+  return [...set].sort((a, b) => a - b);
 }
 
 function fmtDiff(diff) {
@@ -239,12 +261,27 @@ export default function TimeDifferencePairPage() {
   // ── Meta strings ──
   // Title leads with the answer (hours ahead/behind) since that's what searchers
   // scan the results page for, while keeping "Time Difference" for query match.
-  const pageTitle = diff === 0
-    ? `${city1.name} to ${city2.name} Time Difference: Same Time Zone | MyZoneTime`
-    : `${city1.name} to ${city2.name} Time Difference: ${fmtDiff(diffAbs)} ${diff > 0 ? 'Ahead' : 'Behind'} | MyZoneTime`;
-  const pageDesc = diff === 0
-    ? `${city1.name} and ${city2.name} are in the same time zone right now (${offset1}) — no time difference. See live clocks for both cities, the best meeting hours, and how DST could change this.`
-    : `${city2.name} is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset2} vs ${offset1}). See live clocks for both cities, the best overlapping meeting hours, and how daylight saving time affects this gap.`;
+  const gaps = monthlyGapHours(city1.timezone, city2.timezone);
+  const absGaps = gaps.map(Math.abs);
+  const lo = Math.min(...absGaps), hi = Math.max(...absGaps);
+  const varies = lo !== hi;
+  const num = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
+  const unit = (n) => (n === 1 ? 'hour' : 'hours');
+  const dir = diff > 0 ? 'ahead of' : 'behind';
+  const titleCore = diff === 0 && !varies
+    ? `${city1.name} to ${city2.name} Time Difference: Same Time`
+    : varies
+      ? `${city1.name} to ${city2.name} Time Difference: ${num(lo)}–${num(hi)} Hours`
+      : `${city1.name} to ${city2.name} Time Difference: ${num(lo)} ${unit(lo)} ${diff > 0 ? 'Ahead' : 'Behind'}`;
+  const pageTitle = titleCore.length <= 46 ? `${titleCore} | MyZoneTime` : titleCore;
+  const gapText = diff === 0 && !varies
+    ? 'are in the same time zone — no time difference'
+    : varies
+      ? `is ${num(lo)}–${num(hi)} hours ${dir} ${city1.name} depending on daylight saving`
+      : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} all year`;
+  const pageDesc = diff === 0 && !varies
+    ? `${city1.name} and ${city2.name} ${gapText}. See live clocks, the best meeting hours and a handy conversion table.`
+    : `${city2.name} ${gapText}. See live clocks, the best overlapping meeting hours and a handy conversion table.`;
 
   // ── FAQ data ──
   const faqs = [
@@ -442,7 +479,7 @@ export default function TimeDifferencePairPage() {
                   ))}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Use the <Link to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="text-primary hover:underline">Meeting Planner</Link> for a full colour-coded grid including DST adjustments for any date.
+                  Use the <NoCrawlLink to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="text-primary hover:underline">Meeting Planner</NoCrawlLink> for a full colour-coded grid including DST adjustments for any date.
                 </p>
               </>
             ) : (
@@ -453,9 +490,9 @@ export default function TimeDifferencePairPage() {
                 <p className="text-sm text-muted-foreground">
                   With a {fmtDiff(diffAbs)} time difference, when one city is in business hours the other is typically outside them. Recommend using asynchronous communication (email, recorded video) or scheduling at the edge of business hours in the city that adjusts better.
                 </p>
-                <Link to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
+                <NoCrawlLink to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
                   <CalendarDays className="w-4 h-4" aria-hidden="true" /> Open full meeting planner →
-                </Link>
+                </NoCrawlLink>
               </div>
             )}
           </section>
@@ -484,7 +521,7 @@ export default function TimeDifferencePairPage() {
               are approaching), use the{' '}
               <Link to="/timezone-converter" className="text-primary hover:underline">Time Zone Converter</Link>{' '}
               or the{' '}
-              <Link to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="text-primary hover:underline">Meeting Planner</Link>{' '}
+              <NoCrawlLink to={`/meeting-planner?cities=${SLUG_TO_ID[slug1]},${SLUG_TO_ID[slug2]}`} className="text-primary hover:underline">Meeting Planner</NoCrawlLink>{' '}
               with the date selector.
             </p>
           </section>

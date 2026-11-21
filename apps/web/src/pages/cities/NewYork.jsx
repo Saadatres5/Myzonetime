@@ -71,7 +71,7 @@ export default function NewYork() {
   return (
     <>
       <Helmet>
-        <title>New York Time — Live Clock, EST/EDT | MyZoneTime</title>
+        <title>New York Time Now — Live Clock, EST/EDT | MyZoneTime</title>
         <meta name="description" content="Current time in New York. EST (UTC−5) winter, EDT (UTC−4) summer. NYSE hours, DST dates, and time differences to other cities." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="US-NY" />

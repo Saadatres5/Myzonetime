@@ -1,3 +1,4 @@
+import PrivacySettingsButton from './PrivacySettingsButton.jsx';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Twitter, Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
@@ -161,6 +162,7 @@ export default function Footer() {
             <Link to="/about"             className="hover:text-primary transition-colors">About</Link>
             <Link to="/privacy-policy"  className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-primary transition-colors">Terms of Service</Link>
+            <PrivacySettingsButton className="hover:text-primary transition-colors" />
             <Link to="/contact-us"      className="hover:text-primary transition-colors">Contact</Link>
             <Link to="/world-clock-widget" className="hover:text-primary transition-colors">Embed Widget</Link>
           </nav>

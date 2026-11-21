@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Clock, Globe, ArrowRight, Sun, Info } from 'lucide-react';
 import { getCityData } from '@/data/cityPageData.js';
-import { pairPath } from '@/seo/timeDiffPairs.js';
+import { pairPath, isIndexablePair, canonicalPairSlug } from '@/seo/timeDiffPairs.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -59,6 +59,8 @@ function buildSchema(city, slug, faqs) {
   };
 }
 
+const KNOWN_HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
+
 export default function DynamicCityPage() {
   const { citySlug } = useParams();
   const city = getCityData(citySlug);
@@ -66,13 +68,23 @@ export default function DynamicCityPage() {
   // Redirect unknown slugs to 404
   if (!city) return <Navigate to="/404" replace />;
 
+  // Only link to cities that actually have a page (avoids links to 404s)
+  const existingRelated = (city.relatedCities || []).filter(slug => !!getCityData(slug) || KNOWN_HAND_BUILT.has(slug));
+  // Only link to time-difference pages that are real, indexable pages
+  const pairLinks = existingRelated.slice(0, 6).map(slug => {
+    const canon = canonicalPairSlug(`${citySlug}-and-${slug}`);
+    if (!canon || !isIndexablePair(canon)) return null;
+    const rel = getCityData(slug);
+    return { slug, href: `/time-difference/${canon}`, label: rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
+  }).filter(Boolean);
+
   const faqs = city.faqs.map(f => ({ question: f.q, answer: f.a }));
   const schema = buildSchema(city, citySlug, faqs);
 
   // Title mirrors how people actually search ("istanbul time", "time in istanbul",
   // "current time istanbul") and reads as a direct answer in the results list.
-  const title = `${city.name} Time Now — Current Local Time in ${city.country} | MyZoneTime`;
-  const description = `What time is it in ${city.name} right now? See the live, second-by-second local clock, ${city.tzName} (${city.tzAbbr}), UTC offset ${city.utcLabel}, ${city.dst ? 'and daylight saving time dates' : 'with no daylight saving time changes'} — updated automatically.`;
+  const title = `${city.name} Time Now — Live Clock (${city.tzAbbr}, ${city.utcLabel})`;
+  const description = `What time is it in ${city.name} right now? Live local clock, ${city.tzAbbr} (${city.utcLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
   return (
@@ -138,12 +150,12 @@ export default function DynamicCityPage() {
         </section>
 
         {/* Related cities internal links */}
-        {city.relatedCities?.length > 0 && (
+        {existingRelated.length > 0 && (
           <section className="py-10 border-t border-border/40">
             <div className="container max-w-3xl mx-auto">
               <h2 className="text-2xl font-bold tracking-tight mb-6">Time in Related Cities</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {city.relatedCities.map(slug => {
+                {existingRelated.map(slug => {
                   const rel = getCityData(slug);
                   const label = rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
                   return (
@@ -162,28 +174,26 @@ export default function DynamicCityPage() {
           </section>
         )}
 
-        {/* Time difference links */}
+        {/* Time difference links — only pairs that are indexable pages */}
+        {pairLinks.length > 0 && (
         <section className="py-10 border-t border-border/40">
           <div className="container max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold tracking-tight mb-6">Time Difference from {city.name}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {(city.relatedCities || []).slice(0, 6).map(slug => {
-                const rel = getCityData(slug);
-                const label = rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-                return (
+              {pairLinks.map(({ slug, label, href }) => (
                   <Link
                     key={slug}
-                    to={pairPath(citySlug, slug) || "/time-difference-calculator"}
+                    to={href}
                     className="flex items-center justify-between px-4 py-3 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors text-sm"
                   >
                     <span>{city.name} vs {label}</span>
                     <ArrowRight className="w-4 h-4 text-primary shrink-0" />
                   </Link>
-                );
-              })}
+              ))}
             </div>
           </div>
         </section>
+        )}
 
         {/* Tools links */}
         <section className="py-10 border-t border-border/40">

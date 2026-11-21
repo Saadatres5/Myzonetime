@@ -60,6 +60,10 @@ FileETag None
   Header always set Referrer-Policy           "strict-origin-when-cross-origin"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   Header always set Permissions-Policy        "camera=(), microphone=(), geolocation=(self)"
+  # The embeddable world-clock widget must be frameable from other sites
+  <If "%{REQUEST_URI} =~ m#^/embed/#">
+    Header always unset X-Frame-Options
+  </If>
 </IfModule>
 
 # Browser caching

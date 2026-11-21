@@ -177,8 +177,8 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = `Time Zone Converter — Convert ${fromCity.name} to ${toCity.name} Time | MyZoneTime`;
-  const pageDesc  = `Free time zone converter. Currently: ${fromCity.name} (${fromOffset}) is ${diffStr} ${toCity.name} (${toOffset}). DST-aware, 500+ cities. No signup needed.`;
+  const pageTitle = `Time Zone Converter — Free, DST-Aware, 500+ Cities`;
+  const pageDesc  = `Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.`;
 
   return (
     <main className="flex-1 w-full" id="main-content">
@@ -271,7 +271,7 @@ export default function TimeZoneConverterPage() {
 
         {/* Ad */}
         <div className="mt-6">
-          <AdSenseAd slot={AD_SLOTS?.CONVERTER_BANNER || 'converter'} format="banner" minHeight={90} />
+          <AdSenseAd slot={AD_SLOTS.CONVERTER_BANNER} format="banner" minHeight={90} />
         </div>
 
         {/* Conversion table */}

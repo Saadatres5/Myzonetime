@@ -247,7 +247,7 @@ export default function HomePage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
-        <title>World Clock, Time Zone Converter &amp; Meeting Planner — Live Time in 500+ Cities | MyZoneTime</title>
+        <title>MyZoneTime — World Clock, Time Zone Converter & Meeting Planner</title>
         <meta name="description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. No signup required." />
         <meta name="keywords" content="world clock, time zone converter, meeting planner, time difference calculator, convert time zones, international meeting planner" />
         <meta name="author" content="MyZoneTime" />
@@ -262,7 +262,7 @@ export default function HomePage() {
         <meta property="og:site_name" content="MyZoneTime" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content="https://myzonetime.com/" />
-        <meta property="og:title" content="World Clock, Time Zone Converter &amp; Meeting Planner — Live Time in 500+ Cities | MyZoneTime" />
+        <meta property="og:title" content="MyZoneTime — World Clock, Time Zone Converter & Meeting Planner" />
         <meta property="og:description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Trusted by global teams." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />

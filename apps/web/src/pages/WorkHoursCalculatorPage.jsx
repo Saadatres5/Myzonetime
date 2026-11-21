@@ -87,9 +87,9 @@ export default function WorkHoursCalculatorPage() {
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Work Hours Calculator — Calculate Working Hours | MyZoneTime</title>
-        <meta name="description" content="Calculate total work hours between two times. Perfect for tracking billable hours and work time." />
+        <meta name="description" content="Free work hours calculator: enter start and end times and breaks to get total hours worked, ideal for timesheets, payroll and billable hours." />
         <meta property="og:title" content="Work Hours Calculator — Calculate Working Hours | MyZoneTime" />
-        <meta property="og:description" content="Calculate total work hours between two times. Perfect for tracking billable hours and work time." />
+        <meta property="og:description" content="Free work hours calculator: enter start and end times and breaks to get total hours worked, ideal for timesheets, payroll and billable hours." />
         <meta property="og:image" content="https://myzonetime.com/favicon.svg" />
         
         {/* Twitter Card Meta Tags */}
