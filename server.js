@@ -23,6 +23,9 @@ const helmet     = require("helmet");
 const compression = require("compression");
 
 const app  = express();
+// Behind Hostinger's proxy: trust exactly one hop so req.ip is the real client and
+// a visitor cannot dodge rate limits by forging X-Forwarded-For.
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://myzonetime.com";
 const DIST = path.join(__dirname, "apps/web/dist");
@@ -45,13 +48,22 @@ app.use(
       directives: {
         defaultSrc:  ["'self'"],
         scriptSrc:   ["'self'", "'unsafe-inline'", "https://pagead2.googlesyndication.com",
+                      "https://*.googlesyndication.com", "https://partner.googleadservices.com",
+                      "https://www.googletagservices.com", "https://fundingchoices.google.com",
+                      "https://*.adtrafficquality.google",
                       "https://www.googletagmanager.com", "https://www.google-analytics.com",
                       "https://adservice.google.com", "https://googleads.g.doubleclick.net"],
         styleSrc:    ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc:     ["'self'", "https://fonts.gstatic.com"],
         imgSrc:      ["'self'", "data:", "https:", "https://images.unsplash.com"],
-        connectSrc:  ["'self'", "https://api.open-meteo.com", "https://www.google-analytics.com", "https://api.groq.com"],
-        frameSrc:    ["https://googleads.g.doubleclick.net", "https://tpc.googlesyndication.com"],
+        connectSrc:  ["'self'", "https://api.open-meteo.com", "https://www.google-analytics.com", "https://api.groq.com",
+                      "https://pagead2.googlesyndication.com", "https://*.googlesyndication.com",
+                      "https://googleads.g.doubleclick.net", "https://*.doubleclick.net",
+                      "https://fundingchoices.google.com", "https://*.adtrafficquality.google"],
+        frameSrc:    ["https://googleads.g.doubleclick.net", "https://tpc.googlesyndication.com",
+                      "https://*.googlesyndication.com", "https://*.doubleclick.net",
+                      "https://fundingchoices.google.com", "https://www.google.com",
+                      "https://*.adtrafficquality.google"],
         frameAncestors: ["'self'"],          // prevents clickjacking
         objectSrc:   ["'none'"],
         baseUri:     ["'self'"],             // prevents base tag injection
@@ -65,6 +77,17 @@ app.use(
     crossOriginResourcePolicy: { policy: "cross-origin" },             // allows CDN assets
   })
 );
+
+// The world-clock widget (/embed/*) exists to be iframed on other people's sites.
+// Everywhere else we keep clickjacking protection (frame-ancestors 'self').
+app.use((req, res, next) => {
+  if (req.path.startsWith("/embed/")) {
+    res.removeHeader("X-Frame-Options");
+    const csp = res.getHeader("Content-Security-Policy");
+    if (csp) res.setHeader("Content-Security-Policy", String(csp).replace(/frame-ancestors [^;]*/, "frame-ancestors *"));
+  }
+  next();
+});
 
 // ─── 3. HTTPS + non-www redirect (defence-in-depth — .htaccess does this too) ─
 app.use((req, res, next) => {
@@ -87,10 +110,15 @@ app.use((req, res, next) => {
   // Exempt all major search engine crawlers from rate limiting
   if (ua.includes('googlebot') || ua.includes('bingbot') || ua.includes('yandex') ||
       ua.includes('duckduckbot') || ua.includes('slurp') || ua.includes('facebookexternalhit') ||
-      ua.includes('twitterbot') || ua.includes('linkedinbot') || ua.includes('applebot')) {
+      ua.includes('twitterbot') || ua.includes('linkedinbot') || ua.includes('applebot') ||
+      // AI search / answer-engine crawlers
+      ua.includes('gptbot') || ua.includes('oai-searchbot') || ua.includes('chatgpt-user') ||
+      ua.includes('claudebot') || ua.includes('claude-searchbot') || ua.includes('claude-user') ||
+      ua.includes('perplexitybot') || ua.includes('perplexity-user') || ua.includes('google-extended') ||
+      ua.includes('bingpreview') || ua.includes('duckassistbot')) {
     return next();
   }
-  const ip  = req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress || "unknown";
+  const ip  = req.ip || req.socket.remoteAddress || "unknown";
   const now = Date.now();
   const win = rateLimitMap.get(ip) || { count: 0, reset: now + 60_000 };
   if (now > win.reset) { win.count = 0; win.reset = now + 60_000; }
@@ -118,7 +146,7 @@ app.use(express.json({ limit: '16kb' }));
 // Keeps the Anthropic API key server-side; browser calls /api/ai-meeting.
 const AI_RATE = new Map(); // simple per-IP rate limit: 20 req/min
 app.post('/api/ai-meeting', async (req, res) => {
-  const ip  = req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress || 'unknown';
+  const ip  = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
   const ai  = AI_RATE.get(ip) || { count: 0, reset: now + 60_000 };
   if (now > ai.reset) { ai.count = 0; ai.reset = now + 60_000; }
@@ -274,13 +302,13 @@ app.get(['/city-sitemap.xml', '/city-sitemap'], (req, res) => {
 app.get(['/timezone-sitemap.xml', '/timezone-sitemap'], (req, res) => {
   const xml = getCached('timezone', () => {
     const today = DEPLOY_DATE;
-    const indexUrl = xmlUrl(`${BASE}/timezone`, today, 'weekly', '0.8');
+    const indexUrl = '';
     try {
       const paths = getTimezoneRoutePaths().filter(p => p !== '@timezone-index@');
       const list = paths.length > 0 ? paths : FALLBACK_TZ_PATHS;
-      return `${sitemapHeader()}\n${indexUrl}\n${list.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
+      return `${sitemapHeader()}\n${list.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
     } catch(e) {
-      return `${sitemapHeader()}\n${indexUrl}\n${FALLBACK_TZ_PATHS.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
+      return `${sitemapHeader()}\n${FALLBACK_TZ_PATHS.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
     }
   });
   sendXml(res, xml);
@@ -335,6 +363,20 @@ function parseTopLevelObjectKeys(filePath, exportName) {
   while (j < objectBody.length) {
     const ch = objectBody[j];
     if (depth === 0) {
+      // Keys may be bare (dubai:) or quoted ('abu-dhabi':). Quoted keys were
+      // previously skipped, so every hyphenated city/timezone 404'd.
+      if (ch === "'" || ch === '"') {
+        const q = ch;
+        let k = j + 1, key = '';
+        while (k < objectBody.length && objectBody[k] !== q && objectBody[k] !== '\n') { key += objectBody[k]; k++; }
+        if (objectBody[k] === q) {
+          let m = k + 1;
+          while (m < objectBody.length && /\s/.test(objectBody[m])) m++;
+          if (objectBody[m] === ':' && /^[A-Za-z0-9_\-\/]+$/.test(key)) { keys.push(key); j = m + 1; continue; }
+        }
+        j++;
+        continue;
+      }
       if (/[A-Za-z0-9_\-]/.test(ch)) {
         let key = '';
         while (j < objectBody.length && /[A-Za-z0-9_\-]/.test(objectBody[j])) {
@@ -404,6 +446,7 @@ const CORE_ROUTES = [
   { path: "/time-management-tips",       priority: "0.5", changefreq: "monthly" },
   { path: "/windows-time-settings",      priority: "0.5", changefreq: "monthly" },
   { path: "/timezone",                   priority: "0.8", changefreq: "weekly"  },
+  { path: "/about",                      priority: "0.4", changefreq: "yearly"  },
   { path: "/ar",                         priority: "0.8", changefreq: "daily"   },
   { path: "/hi",                         priority: "0.8", changefreq: "daily"   },
   { path: "/es",                         priority: "0.8", changefreq: "daily"   },
@@ -471,14 +514,14 @@ const META = {
     h1: "World Clock",
   },
   "/timezone-converter": {
-    title: "Time Zone Converter — Convert Time Between Any Two Cities | MyZoneTime",
-    description: "Convert time between any two cities or time zones instantly. Free online time zone converter for travellers and remote teams.",
+    title: "Time Zone Converter — Free, DST-Aware, 500+ Cities",
+    description: "Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",
   },
   "/meeting-planner": {
-    title: "Meeting Planner — Find the Best Time Across Time Zones | MyZoneTime",
-    description: "Schedule meetings with participants in different time zones. Find overlapping business hours across multiple cities, free.",
+    title: "International Meeting Planner — Best Time Across Time Zones",
+    description: "Free world meeting planner & scheduler: add up to 7 cities, see overlapping work hours in colour, and share the best meeting time. DST-aware, no signup.",
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
@@ -752,6 +795,21 @@ app.use(express.static(DIST, {
 // ─── 14. SPA catch-all — real status codes, one canonical URL per page ─────
 const KNOWN_ROUTES = new Set(ROUTES.map(r => r.path));
 KNOWN_ROUTES.add("/embed/world-clock");
+// Safety net: every pre-rendered page is, by definition, a real page. Never serve
+// a 404 status for something that has a built index.html.
+(function addPrerenderedRoutes() {
+  try {
+    const walk = (dir, rel) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (!e.isDirectory() || e.name === "assets") continue;
+        const sub = path.join(dir, e.name), r = `${rel}/${e.name}`;
+        if (fs.existsSync(path.join(sub, "index.html"))) KNOWN_ROUTES.add(r);
+        walk(sub, r);
+      }
+    };
+    if (fs.existsSync(DIST)) walk(DIST, "");
+  } catch (e) { console.error("prerender route scan failed:", e.message); }
+})();
 
 // Old URLs → permanent (server-side) redirects, not client-side <Navigate> on a 200.
 const REDIRECTS = {

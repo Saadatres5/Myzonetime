@@ -196,6 +196,16 @@ const EXTRA_PAIRS = [
   'london-and-nairobi',
   'karachi-and-lahore',
   'amsterdam-and-sydney',
+  // Linked from the /ar, /hi and /es home pages — must be real, indexable pages
+  'dubai-and-mumbai',
+  'london-and-delhi',
+  'london-and-madrid',
+  'madrid-and-buenos-aires',
+  'madrid-and-mexico-city',
+  'mumbai-and-tokyo',
+  'new-york-and-madrid',
+  'new-york-and-mumbai',
+  'singapore-and-delhi',
 ];
 
 export const INDEXABLE_PAIRS = new Set([

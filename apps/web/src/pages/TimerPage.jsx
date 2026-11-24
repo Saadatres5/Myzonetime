@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { toast } from 'sonner';
+import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 
@@ -252,6 +253,7 @@ export default function TimerPage() {
           </p>
         </div>
       </section>
+      <ToolGuide id="timer" />
     </main>
   );
 }

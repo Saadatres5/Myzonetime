@@ -92,7 +92,7 @@ export default function TimeCalculatorPage() {
     '@type': 'WebPage',
     '@id': `${BASE}/time-calculator#webpage`,
     url: `${BASE}/time-calculator`,
-    name: 'Time Calculator — Add, Subtract & Find Time Duration | MyZoneTime',
+    name: 'Time Calculator — Add & Subtract Hours and Minutes',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
     dateModified: TODAY,
@@ -110,8 +110,8 @@ export default function TimeCalculatorPage() {
     <>
       <CanonicalTag pathname="/time-calculator" />
       <Helmet>
-        <title>Time Calculator — Add, Subtract & Find Time Duration | MyZoneTime</title>
-        <meta name="description" content="Free time calculator. Add or subtract hours and minutes, or find the exact duration between two times. Instant, no signup." />
+        <title>Time Calculator — Add & Subtract Hours and Minutes</title>
+        <meta name="description" content="Free time calculator: add or subtract hours, minutes and seconds, or find the exact duration between two times. Instant results, no signup." />
         <meta property="og:title" content="Time Calculator | MyZoneTime" />
         <meta property="og:description" content="Add, subtract, or find the duration between times instantly. Free online time calculator." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

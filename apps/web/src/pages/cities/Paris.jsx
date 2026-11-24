@@ -3,6 +3,7 @@
  * Central European Time (CET, UTC+1) in winter, CEST (UTC+2) in summer.
  */
 
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -133,7 +134,7 @@ export default function Paris() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Current Time in Paris, France — Live Clock CET/CEST | MyZoneTime</title>
+        <title>Paris Time Now — Live Clock, CET/CEST | MyZoneTime</title>
         <meta name="description" content="Live clock for Paris, France. Central European Time (CET/CEST, UTC+1/+2). Business hours, weather, best time to call Paris." />
         <meta property="og:title" content="Current Time in Paris, France — CET/CEST | MyZoneTime" />
         <meta property="og:description" content="Live clock for Paris. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
@@ -170,7 +171,7 @@ export default function Paris() {
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild className="rounded-full px-6">
-              <Link to="/timezone-converter?from=Europe/Paris"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Paris Time</Link>
+              <NoCrawlLink to="/timezone-converter?from=Europe/Paris"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Paris Time</NoCrawlLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-6">
               <Link to="/meeting-planner"><Globe2 className="w-4 h-4 mr-2" />Meeting Planner</Link>

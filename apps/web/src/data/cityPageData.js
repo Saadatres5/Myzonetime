@@ -1193,6 +1193,128 @@ export const CITY_SEO_DATA = {
     relatedTimezones: ['sgt'],
   },
 
+  // ── BATCH 1 (2026-11) ────────────────────────────────────────────────────
+
+  baghdad: {
+    name: "Baghdad", country: "Iraq", countryCode: "IQ", region: "Middle East",
+    timezone: "Asia/Baghdad", utcOffset: "+3:00", utcLabel: "UTC+3",
+    tzName: "Arabia Standard Time", tzAbbr: "AST", dst: false,
+    lat: 33.3152, lon: 44.3661, geoRegion: "IQ-BG",
+    currency: "IQD", callingCode: "+964",
+    heroDescription: "Baghdad runs on Arabia Standard Time (AST, UTC+3) all year. Iraq stopped using daylight saving time in 2008, so the offset to London, Dubai and Istanbul stays predictable.",
+    overview: "Baghdad is the capital and largest city of Iraq, a city of around eight million people on the Tigris River. Iraq uses Arabia Standard Time (UTC+3) permanently, one hour behind the UAE and level with Riyadh, Kuwait City and Istanbul. The working week runs Sunday to Thursday, with Friday and Saturday as the weekend, so overlap with Western offices is short: Baghdad's 9:00 AM start is only 6:00 AM in London in summer and 1:00 AM in New York. Many international calls with Baghdad are therefore placed in the Iraqi afternoon.",
+    faqs: [
+      { q: "What time zone is Baghdad in?", a: "Baghdad is on Arabia Standard Time (AST), UTC+3, the same as Riyadh and Kuwait City." },
+      { q: "Does Iraq observe daylight saving time?", a: "No. Iraq abolished daylight saving time in 2008, so Baghdad stays at UTC+3 all year." },
+      { q: "What is the time difference between Baghdad and London?", a: "Baghdad is 3 hours ahead of London in winter (GMT) and 2 hours ahead in summer (BST)." },
+      { q: "What is the time difference between Baghdad and Dubai?", a: "Baghdad (UTC+3) is 1 hour behind Dubai (UTC+4) all year." },
+      { q: "What is the time difference between Baghdad and New York?", a: "Baghdad is 8 hours ahead of New York in winter (EST) and 7 hours ahead in summer (EDT)." },
+      { q: "What are the working days in Iraq?", a: "Most offices in Iraq work Sunday to Thursday. Friday and Saturday are the weekend." },
+    ],
+    relatedCities: ["kuwait-city", "riyadh", "tehran", "istanbul", "dubai"],
+    relatedTimezones: ["ast", "msk", "gst"],
+  },
+
+  islamabad: {
+    name: "Islamabad", country: "Pakistan", countryCode: "PK", region: "Asia",
+    timezone: "Asia/Karachi", utcOffset: "+5:00", utcLabel: "UTC+5",
+    tzName: "Pakistan Standard Time", tzAbbr: "PKT", dst: false,
+    lat: 33.6844, lon: 73.0479, geoRegion: "PK-IS",
+    currency: "PKR", callingCode: "+92",
+    heroDescription: "Islamabad uses Pakistan Standard Time (PKT, UTC+5) year-round. It is one hour ahead of Dubai and 30 minutes behind India.",
+    overview: "Islamabad is the purpose-built capital of Pakistan, set against the Margalla Hills next to Rawalpindi. It uses Pakistan Standard Time (UTC+5) with no daylight saving, the same clock as Karachi and Lahore. The federal government and diplomatic missions are based here, and Pakistan's federal offices run Monday to Friday with a shorter Friday. The half-hour gap to India Standard Time and the one-hour gap to Dubai are the most common conversions for Islamabad-based teams working with the Gulf and South Asia.",
+    faqs: [
+      { q: "What time zone is Islamabad in?", a: "Islamabad is in Pakistan Standard Time (PKT), UTC+5, the same as the rest of Pakistan." },
+      { q: "Does Islamabad observe daylight saving time?", a: "No. Pakistan has not used daylight saving time since 2009, so Islamabad stays on UTC+5 all year." },
+      { q: "Is Islamabad time the same as Karachi?", a: "Yes. The whole of Pakistan uses a single time zone, so there is no time difference between Islamabad, Karachi and Lahore." },
+      { q: "What is the time difference between Islamabad and Dubai?", a: "Islamabad is 1 hour ahead of Dubai. When it is 3:00 PM in Islamabad it is 2:00 PM in Dubai." },
+      { q: "What is the time difference between Islamabad and London?", a: "Islamabad is 5 hours ahead of London in winter (GMT) and 4 hours ahead in summer (BST)." },
+      { q: "What is the time difference between Islamabad and New York?", a: "Islamabad is 10 hours ahead of New York in winter (EST) and 9 hours ahead in summer (EDT)." },
+    ],
+    relatedCities: ["lahore", "karachi", "delhi", "dubai", "london"],
+    relatedTimezones: ["pkt", "ist", "gst"],
+  },
+
+  frankfurt: {
+    name: "Frankfurt", country: "Germany", countryCode: "DE", region: "Europe",
+    timezone: "Europe/Berlin", utcOffset: "+1:00", utcLabel: "UTC+1",
+    tzName: "Central European Time", tzAbbr: "CET", dst: true,
+    lat: 50.1109, lon: 8.6821, geoRegion: "DE-HE",
+    currency: "EUR", callingCode: "+49",
+    heroDescription: "Frankfurt uses Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) from late March to late October, the same as Berlin.",
+    overview: "Frankfurt am Main is Germany's financial centre and home to the European Central Bank, the Deutsche Börse and Frankfurt Airport, one of the busiest hubs in Europe. It shares Berlin's time zone, so there is no time difference anywhere in Germany. Because the UK and the European Union change clocks on the same days, Frankfurt is exactly one hour ahead of London all year. Against the United States the gap is usually six hours to New York, narrowing to five hours for a few weeks in March and late October when the US has changed but Europe has not.",
+    faqs: [
+      { q: "What time zone is Frankfurt in?", a: "Frankfurt is in Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) in summer." },
+      { q: "Does Frankfurt observe daylight saving time?", a: "Yes. Clocks go forward on the last Sunday in March and back on the last Sunday in October." },
+      { q: "What is the time difference between Frankfurt and London?", a: "Frankfurt is 1 hour ahead of London throughout the year, because Germany and the UK change clocks on the same dates." },
+      { q: "What is the time difference between Frankfurt and New York?", a: "Frankfurt is 6 hours ahead of New York for most of the year. For roughly three weeks in March and one week in late October or early November the gap is 5 hours." },
+      { q: "What is the time difference between Frankfurt and Dubai?", a: "Dubai (UTC+4) is 3 hours ahead of Frankfurt in winter and 2 hours ahead in summer, since Dubai has no daylight saving time." },
+      { q: "When does the Frankfurt Stock Exchange trade?", a: "Xetra, the main electronic market of the Frankfurt Stock Exchange, trades from 9:00 AM to 5:30 PM Central European time on business days." },
+    ],
+    relatedCities: ["berlin", "zurich", "amsterdam", "london", "paris"],
+    relatedTimezones: ["cet", "cest", "gmt"],
+  },
+
+  seattle: {
+    name: "Seattle", country: "United States", countryCode: "US", region: "Americas",
+    timezone: "America/Los_Angeles", utcOffset: "-8:00", utcLabel: "UTC−8",
+    tzName: "Pacific Standard Time", tzAbbr: "PST", dst: true,
+    lat: 47.6062, lon: -122.3321, geoRegion: "US-WA",
+    currency: "USD", callingCode: "+1",
+    heroDescription: "Seattle uses Pacific Standard Time (PST, UTC−8) in winter and Pacific Daylight Time (PDT, UTC−7) from the second Sunday in March to the first Sunday in November.",
+    overview: "Seattle is the largest city in Washington state and a major technology, aerospace and logistics centre; Amazon, Microsoft and Boeing all have large operations in the region. It uses Pacific time, the same as Los Angeles, San Francisco and Vancouver. Seattle is three hours behind New York all year, and 8 hours behind London for most of the year. That makes the Seattle morning a good window for reaching Asia the previous evening, while European colleagues are only reachable early in the Seattle day.",
+    faqs: [
+      { q: "What time zone is Seattle in?", a: "Seattle is in the Pacific time zone: PST (UTC−8) in winter and PDT (UTC−7) in summer." },
+      { q: "Does Seattle observe daylight saving time?", a: "Yes. Seattle moves from PST to PDT on the second Sunday in March and returns to PST on the first Sunday in November, so the local offset to UTC is −8 in winter and −7 in summer." },
+      { q: "What is the time difference between Seattle and New York?", a: "Seattle is 3 hours behind New York all year. When it is noon in Seattle it is 3:00 PM in New York." },
+      { q: "What is the time difference between Seattle and London?", a: "Seattle is 8 hours behind London for most of the year. For roughly three weeks in March and one week around late October and early November the gap is 7 hours because the US and UK change clocks on different dates." },
+      { q: "What is the time difference between Seattle and Tokyo?", a: "Tokyo is 17 hours ahead of Seattle in winter and 16 hours ahead in summer. Tokyo does not use daylight saving time." },
+      { q: "Is Seattle the same time as Los Angeles?", a: "Yes. Seattle and Los Angeles share the Pacific time zone and change their clocks on the same dates." },
+    ],
+    relatedCities: ["los-angeles", "vancouver", "chicago", "new-york", "tokyo"],
+    relatedTimezones: ["pst", "pdt", "mst"],
+  },
+
+  dallas: {
+    name: "Dallas", country: "United States", countryCode: "US", region: "Americas",
+    timezone: "America/Chicago", utcOffset: "-6:00", utcLabel: "UTC−6",
+    tzName: "Central Standard Time", tzAbbr: "CST", dst: true,
+    lat: 32.7767, lon: -96.797, geoRegion: "US-TX",
+    currency: "USD", callingCode: "+1",
+    heroDescription: "Dallas uses Central Standard Time (CST, UTC−6) in winter and Central Daylight Time (CDT, UTC−5) from the second Sunday in March to the first Sunday in November.",
+    overview: "Dallas anchors the Dallas–Fort Worth metroplex, one of the largest urban areas in the United States and a hub for energy, banking, telecoms and aviation. It sits in the Central time zone, one hour behind New York and two hours ahead of Los Angeles. DFW Airport makes Dallas a common connection point, and the Central time zone's midday overlaps both coasts: a 10:00 AM Dallas call is 11:00 AM in New York and 8:00 AM in Los Angeles. Against Europe, Dallas is 6 hours behind London for most of the year.",
+    faqs: [
+      { q: "What time zone is Dallas in?", a: "Dallas is in the Central time zone: CST (UTC−6) in winter and CDT (UTC−5) in summer." },
+      { q: "Does Dallas observe daylight saving time?", a: "Yes. Dallas switches from CST to CDT on the second Sunday in March and back on the first Sunday in November, so its UTC offset is −6 in winter and −5 in summer." },
+      { q: "What is the time difference between Dallas and New York?", a: "Dallas is 1 hour behind New York all year." },
+      { q: "What is the time difference between Dallas and Los Angeles?", a: "Dallas is 2 hours ahead of Los Angeles all year." },
+      { q: "What is the time difference between Dallas and London?", a: "Dallas is 6 hours behind London for most of the year, and 5 hours behind during the few weeks in March and late October when the US and UK are on different schedules." },
+      { q: "What is the time difference between Dallas and Dubai?", a: "Dubai is 10 hours ahead of Dallas in winter and 9 hours ahead in summer, because Dubai does not change its clocks." },
+    ],
+    relatedCities: ["chicago", "new-york", "los-angeles", "mexico-city", "miami"],
+    relatedTimezones: ["cst", "cdt", "est"],
+  },
+
+  montreal: {
+    name: "Montreal", country: "Canada", countryCode: "CA", region: "Americas",
+    timezone: "America/Toronto", utcOffset: "-5:00", utcLabel: "UTC−5",
+    tzName: "Eastern Standard Time", tzAbbr: "EST", dst: true,
+    lat: 45.5019, lon: -73.5674, geoRegion: "CA-QC",
+    currency: "CAD", callingCode: "+1",
+    heroDescription: "Montreal uses Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) from the second Sunday in March to the first Sunday in November.",
+    overview: "Montreal is the largest city in Quebec and Canada's second-largest city, a bilingual centre for aerospace, video games, finance and universities. It is in the Eastern time zone, so its clocks match New York, Toronto and Washington DC. That alignment with the US East Coast, and a six-hour gap to Paris in most weeks, make Montreal a natural bridge between North America and French-speaking Europe and Africa. Quebec follows the same daylight saving dates as the United States.",
+    faqs: [
+      { q: "What time zone is Montreal in?", a: "Montreal is in the Eastern time zone: EST (UTC−5) in winter and EDT (UTC−4) in summer." },
+      { q: "Is Montreal the same time as New York?", a: "Yes. Montreal and New York share the Eastern time zone and change clocks on the same dates." },
+      { q: "Does Montreal observe daylight saving time?", a: "Yes. Montreal changes from EST to EDT on the second Sunday in March and back on the first Sunday in November, so the offset to UTC is −5 in winter and −4 in summer." },
+      { q: "What is the time difference between Montreal and Paris?", a: "Paris is 6 hours ahead of Montreal for most of the year. For about three weeks in March and one week around late October and early November the gap is 5 hours." },
+      { q: "What is the time difference between Montreal and London?", a: "London is 5 hours ahead of Montreal for most of the year, and 4 hours ahead when the US has changed clocks but the UK has not." },
+      { q: "What is the time difference between Montreal and Dubai?", a: "Dubai is 9 hours ahead of Montreal in winter and 8 hours ahead in summer." },
+    ],
+    relatedCities: ["toronto", "new-york", "paris", "london", "vancouver"],
+    relatedTimezones: ["est", "edt", "cest"],
+  },
+
 };
 
 // Generate slug from city name

@@ -225,6 +225,179 @@ export const TIMEZONE_DATA = {
     relatedTimezones: ['ast', 'eet', 'gst', 'gmt'],
     relatedCities: ['moscow', 'istanbul', 'saint-petersburg'],
   },
+
+  // ── BATCH 1 (2026-11) ────────────────────────────────────────────────────
+
+  aedt: {
+    abbr: "AEDT", fullName: "Australian Eastern Daylight Time", offset: "+11:00", utcLabel: "UTC+11",
+    ianaTz: "Australia/Sydney", dst: true,
+    countries: ["Australia (New South Wales, Victoria, ACT, Tasmania — summer only)"],
+    cities: ["Sydney", "Melbourne", "Canberra", "Hobart"],
+    description: "Australian Eastern Daylight Time (AEDT) is UTC+11, the daylight saving time used by New South Wales, Victoria, the Australian Capital Territory and Tasmania. Clocks go forward one hour at 2:00 AM on the first Sunday in October and back at 3:00 AM on the first Sunday in April, so AEDT runs through the Southern Hemisphere summer. Queensland, the Northern Territory and Western Australia never use it, which means the gap between Sydney and Brisbane grows to one hour for six months of the year. South Australia and Broken Hill follow a separate half-hour zone, Australian Central Daylight Time (UTC+10:30).",
+    faqs: [
+      { q: "What is AEDT?", a: "AEDT is Australian Eastern Daylight Time, UTC+11. It is the summer clock for Sydney, Melbourne, Canberra and Hobart, one hour ahead of Australian Eastern Standard Time (AEST, UTC+10)." },
+      { q: "When does AEDT start and end?", a: "AEDT starts at 2:00 AM on the first Sunday in October, when clocks move forward to 3:00 AM, and ends at 3:00 AM on the first Sunday in April, when clocks move back to 2:00 AM AEST." },
+      { q: "Does Queensland use AEDT?", a: "No. Queensland stays on AEST (UTC+10) all year, so during AEDT Sydney and Melbourne are one hour ahead of Brisbane." },
+      { q: "What is the time difference between AEDT and GMT?", a: "AEDT (UTC+11) is 11 hours ahead of GMT. When the UK is on British Summer Time (UTC+1), the gap between London and Sydney is 10 hours." },
+      { q: "What is the time difference between AEDT and New York?", a: "AEDT is 16 hours ahead of Eastern Standard Time (UTC−5) and 15 hours ahead of Eastern Daylight Time (UTC−4). Because the hemispheres change clocks at different times, the gap shifts by an hour in several weeks of the year." },
+    ],
+    relatedTimezones: ["aest", "nzst", "jst", "sgt"],
+    relatedCities: ["sydney", "melbourne", "auckland"],
+  },
+
+  ast: {
+    abbr: "AST", fullName: "Arabia Standard Time", offset: "+3:00", utcLabel: "UTC+3",
+    ianaTz: "Asia/Riyadh", dst: false,
+    countries: ["Saudi Arabia", "Iraq", "Kuwait", "Qatar", "Bahrain", "Yemen"],
+    cities: ["Riyadh", "Jeddah", "Mecca", "Baghdad", "Kuwait City", "Doha", "Manama"],
+    description: "Arabia Standard Time (AST) is UTC+3, the permanent time zone of the Arabian Peninsula's western and central states and Iraq. None of these countries observes daylight saving time, so the offset to UTC never changes. It sits one hour behind the Gulf Standard Time used in the UAE and Oman (UTC+4) and the same distance ahead of Eastern European Time in winter. Note that on this site AST means Arabia Standard Time; in North America the same letters usually mean Atlantic Standard Time (UTC−4), used in Puerto Rico and parts of Atlantic Canada.",
+    faqs: [
+      { q: "What is Arabia Standard Time (AST)?", a: "AST is UTC+3, the standard time of Saudi Arabia, Iraq, Kuwait, Qatar, Bahrain and Yemen. It does not change during the year." },
+      { q: "Is AST the same as Atlantic Standard Time?", a: "No. Arabia Standard Time is UTC+3. Atlantic Standard Time, also abbreviated AST, is UTC−4 and is used in places such as Puerto Rico and Nova Scotia in winter. The two are seven hours apart." },
+      { q: "Does Saudi Arabia observe daylight saving time?", a: "No. Saudi Arabia has used UTC+3 all year for decades, so Riyadh and Jeddah never change their clocks." },
+      { q: "What is the time difference between AST and Dubai?", a: "Dubai uses Gulf Standard Time (UTC+4), so it is one hour ahead of AST. When it is noon in Riyadh it is 1:00 PM in Dubai." },
+      { q: "What is the time difference between AST and London?", a: "AST (UTC+3) is 3 hours ahead of London in winter (GMT) and 2 hours ahead in summer (British Summer Time)." },
+    ],
+    relatedTimezones: ["gst", "msk", "eet", "pkt"],
+    relatedCities: ["riyadh", "doha", "kuwait-city", "baghdad"],
+  },
+
+  bst: {
+    abbr: "BST", fullName: "British Summer Time", offset: "+1:00", utcLabel: "UTC+1",
+    ianaTz: "Europe/London", dst: true,
+    countries: ["United Kingdom (summer only)"],
+    cities: ["London", "Manchester", "Edinburgh", "Cardiff", "Belfast", "Birmingham"],
+    description: "British Summer Time (BST) is UTC+1, the daylight saving time of the United Kingdom. Clocks go forward at 1:00 AM GMT on the last Sunday in March and back at 2:00 AM BST on the last Sunday in October, giving lighter evenings through spring and summer. Between those dates London is one hour ahead of Greenwich Mean Time and level with Central European Time in winter. The UK has experimented with other arrangements: from 1968 to 1971 it kept British Standard Time (UTC+1) all year, and during the Second World War it used Double Summer Time (UTC+2). The abbreviation BST can also mean Bangladesh Standard Time (UTC+6), so check the context.",
+    faqs: [
+      { q: "What is British Summer Time (BST)?", a: "BST is UTC+1, the UK's daylight saving time. It runs from the last Sunday in March to the last Sunday in October." },
+      { q: "When do the clocks change in the UK?", a: "Clocks go forward one hour at 1:00 AM on the last Sunday in March (GMT becomes BST) and back one hour at 2:00 AM on the last Sunday in October (BST becomes GMT)." },
+      { q: "What is the difference between GMT and BST?", a: "GMT is UTC+0 and is used in the UK in winter. BST is UTC+1 and is used in summer. London is therefore on GMT roughly five months of the year and on BST roughly seven." },
+      { q: "Is BST the same as Central European Time?", a: "In winter, Central European Time (UTC+1) matches BST, but the two are not the same zone: when the UK is on BST in summer, central Europe is on CEST (UTC+2), so Paris and Berlin stay one hour ahead of London all year." },
+      { q: "Does Ireland use BST?", a: "Ireland uses Irish Standard Time, also UTC+1, over the same dates, so Dublin and London share the same clock time all year." },
+    ],
+    relatedTimezones: ["gmt", "cest", "utc", "est"],
+    relatedCities: ["london", "paris", "new-york"],
+  },
+
+  cdt: {
+    abbr: "CDT", fullName: "Central Daylight Time", offset: "-5:00", utcLabel: "UTC−5",
+    ianaTz: "America/Chicago", dst: true,
+    countries: ["United States (central states, summer)", "Canada (Manitoba and parts of Ontario, Saskatchewan border areas, summer)"],
+    cities: ["Chicago", "Dallas", "Houston", "Austin", "Minneapolis", "New Orleans", "Kansas City", "Winnipeg"],
+    description: "Central Daylight Time (CDT) is UTC−5, the summer clock for the central United States and parts of Canada. It runs from the second Sunday in March to the first Sunday in November, when clocks move one hour ahead of Central Standard Time (CST, UTC−6). The Central zone includes Chicago, Dallas, Houston and the Mississippi valley, and it is home to major commodity and futures trading at the CME Group. Mexico, which once followed the same schedule, ended nationwide daylight saving time in 2022, so Mexico City now stays on CST all year and is an hour behind Chicago in summer.",
+    faqs: [
+      { q: "What is Central Daylight Time (CDT)?", a: "CDT is UTC−5, the daylight saving time used in the US Central time zone from the second Sunday in March to the first Sunday in November." },
+      { q: "What is the difference between CDT and CST?", a: "CST is UTC−6 (winter). CDT is UTC−5 (summer). Moving from CST to CDT puts clocks forward one hour." },
+      { q: "Which US states use Central time?", a: "All or most of Illinois, Wisconsin, Minnesota, Iowa, Missouri, Arkansas, Louisiana, Mississippi, Alabama, Oklahoma and Texas, plus parts of several other states, including Kansas, Nebraska, the Dakotas, Tennessee, Kentucky, Indiana, Michigan and Florida." },
+      { q: "What is the time difference between CDT and London?", a: "CDT (UTC−5) is 6 hours behind London in summer (BST, UTC+1). For a few weeks in March and in late October the gap is 5 hours because the US and UK change clocks on different dates." },
+      { q: "Is Mexico City on CDT?", a: "Not any more. Mexico abolished most daylight saving time in 2022, so Mexico City stays on UTC−6 all year and matches Chicago only in winter." },
+    ],
+    relatedTimezones: ["cst", "est", "mst", "pdt"],
+    relatedCities: ["chicago", "dallas", "mexico-city"],
+  },
+
+  cest: {
+    abbr: "CEST", fullName: "Central European Summer Time", offset: "+2:00", utcLabel: "UTC+2",
+    ianaTz: "Europe/Berlin", dst: true,
+    countries: ["Germany", "France", "Italy", "Spain", "Netherlands", "Belgium", "Switzerland", "Austria", "Poland", "Czechia", "Hungary", "Norway", "Sweden", "Denmark"],
+    cities: ["Berlin", "Paris", "Rome", "Madrid", "Amsterdam", "Vienna", "Zurich", "Stockholm", "Oslo", "Warsaw", "Prague", "Budapest", "Brussels"],
+    description: "Central European Summer Time (CEST) is UTC+2, the daylight saving time of most of continental Europe. Across the European Union, clocks move forward at 01:00 UTC on the last Sunday in March and back at 01:00 UTC on the last Sunday in October, so every country changes at the same instant. CEST places Berlin, Paris, Rome and Madrid two hours ahead of UTC and one hour ahead of London, which is on British Summer Time. Spain follows Central European Time even though most of it lies in the geographic range of UTC+0 or UTC−1, which gives Madrid unusually late sunsets in summer.",
+    faqs: [
+      { q: "What is CEST?", a: "CEST is Central European Summer Time, UTC+2. It is used from the last Sunday in March to the last Sunday in October by most countries in central and western continental Europe." },
+      { q: "What is the difference between CET and CEST?", a: "CET (Central European Time) is UTC+1 and is used in winter. CEST is UTC+2 and is used in summer, one hour later." },
+      { q: "When do the clocks change in Europe?", a: "At 01:00 UTC on the last Sunday in March (forward one hour) and the last Sunday in October (back one hour). In Paris and Berlin that is 2:00 AM becoming 3:00 AM in March, and 3:00 AM becoming 2:00 AM in October." },
+      { q: "What is the time difference between CEST and London?", a: "CEST (UTC+2) is 1 hour ahead of London in summer, when the UK is on BST (UTC+1). The gap is also 1 hour in winter between CET and GMT." },
+      { q: "What is the time difference between CEST and New York?", a: "CEST is 6 hours ahead of Eastern Daylight Time (UTC−4). For a short period in March and late October the gap is 5 hours because the US and Europe switch on different dates." },
+    ],
+    relatedTimezones: ["cet", "eet", "bst", "edt"],
+    relatedCities: ["paris", "berlin", "rome", "madrid"],
+  },
+
+  kst: {
+    abbr: "KST", fullName: "Korea Standard Time", offset: "+9:00", utcLabel: "UTC+9",
+    ianaTz: "Asia/Seoul", dst: false,
+    countries: ["South Korea", "North Korea"],
+    cities: ["Seoul", "Busan", "Incheon", "Daegu", "Daejeon", "Pyongyang"],
+    description: "Korea Standard Time (KST) is UTC+9, the single time zone of South Korea and, since 2018, North Korea. South Korea does not use daylight saving time today, although it ran it briefly in 1987 and 1988 around the Seoul Olympics. KST has the same offset as Japan Standard Time, so Seoul and Tokyo always show the same clock time. North Korea moved its clocks 30 minutes back to UTC+8:30 in 2015 and returned to UTC+9 in May 2018 after the inter-Korean summit. For business, KST is 5 hours ahead of Dubai and 9 hours ahead of London in winter.",
+    faqs: [
+      { q: "What is Korea Standard Time (KST)?", a: "KST is UTC+9, the standard time of South Korea and North Korea. It stays the same all year." },
+      { q: "Does South Korea have daylight saving time?", a: "No. South Korea last used daylight saving time in 1987 and 1988. Clocks remain at UTC+9 throughout the year." },
+      { q: "Is KST the same as Japan time?", a: "Yes. Korea Standard Time and Japan Standard Time are both UTC+9, so Seoul and Tokyo have no time difference." },
+      { q: "What is the time difference between KST and London?", a: "KST is 9 hours ahead of London in winter (GMT) and 8 hours ahead in summer (BST)." },
+      { q: "What is the time difference between KST and New York?", a: "KST is 14 hours ahead of New York in winter (EST) and 13 hours ahead during US daylight saving time (EDT)." },
+    ],
+    relatedTimezones: ["jst", "sgt", "hkt", "aedt"],
+    relatedCities: ["seoul", "tokyo", "beijing"],
+  },
+
+  mst: {
+    abbr: "MST", fullName: "Mountain Standard Time", offset: "-7:00", utcLabel: "UTC−7",
+    ianaTz: "America/Denver", dst: false,
+    countries: ["United States (Mountain states, winter; Arizona all year)", "Canada (Alberta, eastern British Columbia, winter)", "Mexico (Sonora)"],
+    cities: ["Denver", "Salt Lake City", "Phoenix", "Albuquerque", "Boise", "Calgary", "Edmonton"],
+    description: "Mountain Standard Time (MST) is UTC−7, the winter time of the Rocky Mountain region of the United States and Canada. Most Mountain-zone places switch to Mountain Daylight Time (MDT, UTC−6) from the second Sunday in March to the first Sunday in November. Arizona is the major exception: apart from the Navajo Nation, the state stays on MST all year, so in summer Phoenix has the same clock time as Los Angeles rather than Denver. Sonora in Mexico also keeps UTC−7 permanently. MST sits one hour behind Central time and one hour ahead of Pacific time.",
+    faqs: [
+      { q: "What is Mountain Standard Time (MST)?", a: "MST is UTC−7, the standard time for the US and Canadian Rocky Mountain region during winter." },
+      { q: "Does Arizona observe daylight saving time?", a: "Most of Arizona does not. Phoenix and the rest of the state use MST all year, except the Navajo Nation, which follows daylight saving time." },
+      { q: "What is the difference between MST and MDT?", a: "MST is UTC−7 and MDT is UTC−6. MDT is used from the second Sunday in March to the first Sunday in November." },
+      { q: "What is the time difference between MST and London?", a: "MST is 7 hours behind London in winter (GMT). In summer, Denver on MDT is 7 hours behind London on BST, while Phoenix on MST is 8 hours behind." },
+      { q: "What is the time difference between MST and New York?", a: "MST is 2 hours behind Eastern Standard Time. Over the summer, Denver is 2 hours behind New York, while Phoenix is 3 hours behind." },
+    ],
+    relatedTimezones: ["cst", "pst", "pdt", "est"],
+    relatedCities: ["los-angeles", "chicago", "vancouver"],
+  },
+
+  nzst: {
+    abbr: "NZST", fullName: "New Zealand Standard Time", offset: "+12:00", utcLabel: "UTC+12",
+    ianaTz: "Pacific/Auckland", dst: false,
+    countries: ["New Zealand", "Antarctica (Ross Dependency)"],
+    cities: ["Auckland", "Wellington", "Christchurch", "Hamilton", "Dunedin"],
+    description: "New Zealand Standard Time (NZST) is UTC+12, used in winter by New Zealand. From the last Sunday in September to the first Sunday in April the country moves to New Zealand Daylight Time (NZDT, UTC+13), which is why Auckland is one of the first major cities in the world to start each new day. The Chatham Islands keep their own zone, 45 minutes ahead of the mainland (UTC+12:45 standard, UTC+13:45 in summer). NZST is two hours ahead of Sydney's winter time and about 12 hours ahead of London in winter, so calls between New Zealand and Europe or the Americas fall at the edge of the working day.",
+    faqs: [
+      { q: "What is New Zealand Standard Time (NZST)?", a: "NZST is UTC+12, used in New Zealand from the first Sunday in April to the last Sunday in September." },
+      { q: "When does New Zealand change its clocks?", a: "Clocks go forward one hour at 2:00 AM on the last Sunday in September (NZST to NZDT) and back one hour at 3:00 AM on the first Sunday in April (NZDT to NZST)." },
+      { q: "What is the time difference between NZST and Sydney?", a: "In winter, Auckland (NZST, UTC+12) is 2 hours ahead of Sydney (AEST, UTC+10). In summer, both are on daylight saving, so the gap is 2 hours (NZDT UTC+13 vs AEDT UTC+11), with small differences in the weeks when only one country has changed." },
+      { q: "What is the time difference between NZST and London?", a: "NZST is 12 hours ahead of London in winter (GMT). When New Zealand is on NZDT and the UK on GMT the gap is 13 hours; when both are on daylight saving at different times it can be 11 or 12." },
+      { q: "Does the Chatham Islands use NZST?", a: "No. The Chatham Islands use Chatham Standard Time, UTC+12:45, which is 45 minutes ahead of mainland New Zealand." },
+    ],
+    relatedTimezones: ["aedt", "aest", "jst", "sgt"],
+    relatedCities: ["auckland", "sydney", "melbourne"],
+  },
+
+  pdt: {
+    abbr: "PDT", fullName: "Pacific Daylight Time", offset: "-7:00", utcLabel: "UTC−7",
+    ianaTz: "America/Los_Angeles", dst: true,
+    countries: ["United States (California, Oregon, Washington, Nevada — summer)", "Canada (British Columbia — summer)"],
+    cities: ["Los Angeles", "San Francisco", "Seattle", "San Diego", "Portland", "Las Vegas", "Vancouver"],
+    description: "Pacific Daylight Time (PDT) is UTC−7, the summer time of the US and Canadian west coast. It starts on the second Sunday in March, when clocks jump from 2:00 AM to 3:00 AM, and ends on the first Sunday in November, when they fall back to PST (UTC−8). The Pacific zone covers Hollywood and Silicon Valley, so many film, technology and gaming announcements are timed to 9:00 or 10:00 AM PDT. During PDT, Los Angeles is 3 hours behind New York, 8 hours behind London on BST and 15 hours behind Tokyo.",
+    faqs: [
+      { q: "What is Pacific Daylight Time (PDT)?", a: "PDT is UTC−7, the daylight saving time of the Pacific zone, observed from the second Sunday in March to the first Sunday in November." },
+      { q: "What is the difference between PST and PDT?", a: "PST is UTC−8 (winter) and PDT is UTC−7 (summer). Moving to PDT puts clocks forward one hour." },
+      { q: "What is the time difference between PDT and London?", a: "PDT is 8 hours behind London in summer (BST). In the weeks in March and late October when the US and UK are on different schedules, the gap is 7 hours." },
+      { q: "What is the time difference between PDT and Dubai?", a: "Dubai (UTC+4) is 11 hours ahead of PDT. When PST is in effect in winter, Dubai is 12 hours ahead." },
+      { q: "Which cities use Pacific time?", a: "Los Angeles, San Francisco, San Diego, Seattle, Portland, Las Vegas and Vancouver, along with most of California, Oregon, Washington and Nevada and British Columbia." },
+    ],
+    relatedTimezones: ["pst", "mst", "cdt", "edt"],
+    relatedCities: ["los-angeles", "seattle", "vancouver"],
+  },
+
+  pkt: {
+    abbr: "PKT", fullName: "Pakistan Standard Time", offset: "+5:00", utcLabel: "UTC+5",
+    ianaTz: "Asia/Karachi", dst: false,
+    countries: ["Pakistan"],
+    cities: ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Peshawar", "Quetta"],
+    description: "Pakistan Standard Time (PKT) is UTC+5, the single time zone covering the whole of Pakistan. Daylight saving time was tried briefly in 2002 and again in 2008 and 2009 but has not been used since, so Karachi, Lahore and Islamabad keep the same clock all year. PKT is one hour ahead of Dubai and 30 minutes behind India Standard Time (UTC+5:30), an unusual half-hour offset that catches many schedulers out. Pakistan's federal government works Monday to Friday, with a shortened Friday for congregational prayers, which shapes the best times to call.",
+    faqs: [
+      { q: "What is Pakistan Standard Time (PKT)?", a: "PKT is UTC+5, the standard time of the whole of Pakistan. It does not change during the year." },
+      { q: "Does Pakistan have daylight saving time?", a: "Not currently. Pakistan used daylight saving time briefly in 2002, 2008 and 2009 but has not used it since." },
+      { q: "What is the time difference between Pakistan and India?", a: "India Standard Time (UTC+5:30) is 30 minutes ahead of PKT. When it is 12:00 noon in Lahore it is 12:30 PM in Delhi." },
+      { q: "What is the time difference between Pakistan and Dubai?", a: "Dubai (UTC+4) is 1 hour behind PKT. When it is 5:00 PM in Karachi it is 4:00 PM in Dubai." },
+      { q: "What is the time difference between Pakistan and London?", a: "PKT is 5 hours ahead of London in winter (GMT) and 4 hours ahead in summer (BST)." },
+    ],
+    relatedTimezones: ["ist", "gst", "ast", "sgt"],
+    relatedCities: ["karachi", "lahore", "islamabad", "dubai"],
+  },
+
 };
 
 export function getAllTimezoneKeys() {

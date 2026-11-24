@@ -72,7 +72,7 @@ export default function London() {
   return (
     <>
       <Helmet>
-        <title>London Time — Live Clock, GMT/BST | MyZoneTime</title>
+        <title>London Time Now — Live Clock, GMT/BST | MyZoneTime</title>
         <meta name="description" content="Current time in London, UK. GMT (UTC+0) winter, BST (UTC+1) summer. Business hours, DST dates, time differences to NY and Dubai." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="GB-ENG" />

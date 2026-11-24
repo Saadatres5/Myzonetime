@@ -71,7 +71,7 @@ export default function AboutPage() {
     <>
       <CanonicalTag pathname="/about" />
       <Helmet>
-        <title>About MyZoneTime — Free Global Time Tools for 500+ Cities | MyZoneTime</title>
+        <title>About MyZoneTime — Free Time Tools for 500+ Cities</title>
         <meta name="description" content="MyZoneTime offers free world clocks, time zone converters, meeting planners, and Hijri calendar for 500+ cities globally." />
         <meta property="og:title" content="About MyZoneTime — Free Global Time Intelligence Platform" />
         <meta property="og:description" content="Free world clocks, time zone tools, meeting planners, and Hijri calendar for 500+ cities worldwide." />

@@ -37,6 +37,8 @@ export default function DynamicTimezonePage() {
 
   if (!data) return <Navigate to="/404" replace />;
 
+  const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
+
   const faqs = data.faqs.map(f => ({ question: f.q, answer: f.a }));
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
   const title = `${data.abbr} — ${data.fullName} (${data.utcLabel}) | MyZoneTime`;
@@ -215,11 +217,11 @@ export default function DynamicTimezonePage() {
           </section>
 
           {/* Related timezones */}
-          {data.relatedTimezones?.length > 0 && (
+          {existingRelatedTz.length > 0 && (
             <section>
               <h2 className="text-2xl font-bold mb-4">Related Time Zones</h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {data.relatedTimezones.map(relKey => (
+                {existingRelatedTz.map(relKey => (
                   <Link key={relKey} to={`/timezone/${relKey}`}
                     className="flex items-center justify-between px-4 py-3 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors text-sm font-medium uppercase tracking-wide">
                     {relKey}

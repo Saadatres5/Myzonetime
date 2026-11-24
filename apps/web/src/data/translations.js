@@ -117,7 +117,7 @@ export const TRANSLATIONS = {
     locale: 'es_ES',
     langName: 'Español',
     flag: '🇪🇸',
-    homeTitle: 'Reloj Mundial y Convertidor de Zonas Horarias — Gratis | MyZoneTime',
+    homeTitle: 'Reloj Mundial y Convertidor de Zonas Horarias | MyZoneTime',
     homeDesc: 'Reloj mundial gratuito para 500+ ciudades. Convierte zonas horarias, planifica reuniones, verifica fechas. Sin registro.',
     heroTitle: 'Reloj Mundial y Convertidor de Zonas Horarias',
     heroSubtitle: 'La hora exacta en más de 500 ciudades del mundo — gratis y sin registro',

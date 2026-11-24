@@ -24,6 +24,8 @@ export const AD_SLOTS = {
   FOOTER_LEADERBOARD:  '2320643248', // Footer leaderboard                — high viewability
   TIME_DIFF_INLINE:    '2320643248', // Inline on time-difference pages
   TIMEZONE_PAGE:       '2320643248', // Timezone detail pages
+  CITY_BANNER:         '2320643248', // City page banner
+  CONVERTER_BANNER:    '2320643248', // Converter page banner
 };
 
 export default function AdSenseAd({

@@ -4,7 +4,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = 'May 4, 2026';
+  const lastUpdated = 'November 19, 2026';
 
   const schema = {
     '@type': 'WebPage',
@@ -66,10 +66,16 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-foreground">3. Cookies &amp; Advertising</h2>
             <p>
-              MyZoneTime uses Google AdSense to display advertisements. Google AdSense may use cookies and similar tracking technologies to show personalised ads based on your browsing behaviour. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+              MyZoneTime uses Google AdSense to display advertisements. Google and its advertising partners may use cookies, device identifiers and similar technologies to serve ads based on your visits to this and other websites, to measure ad performance, and to prevent fraud and abuse. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet.
             </p>
             <p>
-              We do not directly set advertising cookies. All advertising-related cookies are governed by Google's privacy policy.
+              We do not directly set advertising cookies; they are set by Google and its partners. See <a href="https://policies.google.com/technologies/partner-sites" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
+            </p>
+            <p>
+              <strong className="text-foreground">Your choices.</strong> Where required by law (for example in the European Economic Area, the United Kingdom and Switzerland), we ask for your consent through a Google-certified consent message before personalised ads are shown. You can change or withdraw your choice at any time using the <em>Privacy Settings</em> link in the site footer. You can also opt out of personalised advertising through <a href="https://adssettings.google.com" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or through <a href="https://www.aboutads.info" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">aboutads.info</a> and <a href="https://www.youronlinechoices.eu" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a>. Declining personalised ads does not remove ads; it means they are not tailored to your interests.
+            </p>
+            <p>
+              Our site is not directed at children under 13, and we do not knowingly collect personal information from them.
             </p>
           </section>
 
@@ -83,7 +89,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-foreground">5. Your Rights</h2>
             <p>
-              Because we do not store personal accounts or server-side profiles, you retain full control over your data. You can clear your saved cities and preferences at any time by clearing your browser's local storage or cache. If you have granted location permissions, you can revoke them directly through your browser settings.
+              Because we do not store personal accounts or server-side profiles, you retain full control over your data. If you are in the EEA, UK or a similar jurisdiction, you have rights to access, correct, delete and object to the processing of personal data held about you; contact us below and we will respond promptly. You can clear your saved cities and preferences at any time by clearing your browser's local storage or cache. If you have granted location permissions, you can revoke them directly through your browser settings.
             </p>
           </section>
 
@@ -93,6 +99,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-6 space-y-1.5">
               <li><strong className="text-foreground">Open-Meteo</strong> — open-source weather API. No personal data is shared.</li>
               <li><strong className="text-foreground">Google AdSense</strong> — advertising network. Subject to <a href="https://policies.google.com/privacy" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+              <li><strong className="text-foreground">AI Meeting Planner (Groq)</strong> — if you use the AI Meeting Planner, the text you type is sent through our server to Groq's API to generate a response. Please do not enter personal, confidential or sensitive information. We do not store these requests.</li>
               <li><strong className="text-foreground">Unsplash</strong> — city photography. No user data is shared.</li>
             </ul>
           </section>

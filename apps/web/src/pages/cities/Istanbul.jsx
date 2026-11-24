@@ -10,6 +10,7 @@
  *    misconception worth calling out clearly in the FAQ.
  */
 
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -144,7 +145,7 @@ export default function Istanbul() {
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       {/* Client-side Helmet fallback — SSR tags set in server.js */}
       <Helmet>
-        <title>Istanbul Time — Live Clock, TRT UTC+3 | MyZoneTime</title>
+        <title>Istanbul Time Now — Live Clock, TRT UTC+3 | MyZoneTime</title>
         <meta name="description" content="Live clock for Istanbul, Turkey. Turkey Time (TRT, UTC+3), no DST since 2016. Business hours, weather, best time to call Istanbul." />
         <meta property="og:title" content="Current Time in Istanbul, Turkey — UTC+3 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Istanbul. Turkey Time (TRT), UTC+3 year-round. No DST since 2016." />
@@ -194,10 +195,10 @@ export default function Istanbul() {
           {/* CTA buttons */}
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild className="rounded-full px-6">
-              <Link to="/timezone-converter?from=Asia/Istanbul">
+              <NoCrawlLink to="/timezone-converter?from=Asia/Istanbul">
                 <ArrowRightLeft className="w-4 h-4 mr-2" aria-hidden="true" />
                 Convert Istanbul Time
-              </Link>
+              </NoCrawlLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-6">
               <Link to="/meeting-planner">
