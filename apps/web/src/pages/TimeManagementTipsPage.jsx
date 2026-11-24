@@ -103,7 +103,7 @@ export default function TimeManagementTipsPage() {
     '@type': 'WebPage',
     '@id': `${BASE}/time-management-tips#webpage`,
     url: `${BASE}/time-management-tips`,
-    name: 'Effective Time Management Tips — 8 Proven Strategies | MyZoneTime',
+    name: 'Time Management Tips — 8 Proven Strategies | MyZoneTime',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
     dateModified: TODAY,

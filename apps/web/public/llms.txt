@@ -1,0 +1,34 @@
+# MyZoneTime
+
+> MyZoneTime is a free world clock and time zone toolkit: live time in 500+ cities, a time zone converter, a meeting planner, a time difference calculator, a Hijri calendar and other time tools. No sign-up required.
+
+Time zone data follows the IANA time zone database and is daylight-saving aware. Pages are free to read and cite; please link to the page you used.
+
+## Core tools
+- [World Clock](https://myzonetime.com/world-clock): live clocks for 500+ cities
+- [Time Zone Converter](https://myzonetime.com/timezone-converter): convert a time between any two places
+- [Meeting Planner](https://myzonetime.com/meeting-planner): find the best meeting time across time zones
+- [AI Meeting Planner](https://myzonetime.com/ai-meeting-planner): describe a meeting in plain language and get suggested times
+- [Time Difference Calculator](https://myzonetime.com/time-difference-calculator): hours between any two cities
+- [Time Calculator](https://myzonetime.com/time-calculator): add and subtract hours and minutes
+- [Hijri Calendar](https://myzonetime.com/hijri-calendar): Islamic date and converter
+- [India Time Now](https://myzonetime.com/india-time): current time in India (IST, UTC+5:30)
+
+## Reference pages
+- [Time zones by abbreviation](https://myzonetime.com/timezone): EST, PST, GMT, IST, GST, AEST and more
+- [Time zones by country](https://myzonetime.com/time-zones-in): USA, Canada, Australia, Russia and others
+- [Time zone conversions](https://myzonetime.com/convert): for example PST to IST, EST to GMT
+- [Daylight saving time 2027](https://myzonetime.com/daylight-saving-time-2027)
+
+## City and comparison pages
+- City pages use the form https://myzonetime.com/dubai, /london, /new-york, /tokyo and so on.
+- Comparison pages use the form https://myzonetime.com/time-difference/london-and-dubai
+
+## For agents
+- [MCP server card](https://myzonetime.com/.well-known/mcp/server-card.json): read-only MCP server at https://myzonetime.com/mcp with tools get_current_time, convert_time, time_difference
+- Every page is also available as Markdown: request it with the header `Accept: text/markdown`
+- Browser agents: the same three tools are registered through WebMCP (navigator.modelContext)
+- [Contact](https://myzonetime.com/contact-us): info@myzonetime.com
+
+## Sitemap
+- https://myzonetime.com/sitemap-index.xml

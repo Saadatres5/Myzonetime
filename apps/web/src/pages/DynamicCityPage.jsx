@@ -83,7 +83,9 @@ export default function DynamicCityPage() {
 
   // Title mirrors how people actually search ("istanbul time", "time in istanbul",
   // "current time istanbul") and reads as a direct answer in the results list.
-  const title = `${city.name} Time Now — Live Clock (${city.tzAbbr}, ${city.utcLabel})`;
+  // Keep titles ≲60 chars: dual-offset labels like "UTC+1 / UTC+2 (CEST)" get cut off in Google.
+  const shortUtc = String(city.utcLabel || '').split('/')[0].trim();
+  const title = `${city.name} Time Now — Live Clock (${city.tzAbbr}, ${shortUtc})`;
   const description = `What time is it in ${city.name} right now? Live local clock, ${city.tzAbbr} (${city.utcLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 

@@ -112,7 +112,7 @@ export const SEO = {
   },
 
   '/ai-meeting-planner': {
-    title: 'AI Meeting Planner — Smart Scheduler for Global Teams | MyZoneTime',
+    title: 'AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime',
     description:
       'AI-powered meeting planner that finds the best meeting time across time zones automatically. Smart global team scheduler with business hours detection. Free to use.',
     keywords:
@@ -552,7 +552,7 @@ export const SEO = {
   },
 
   '/timezone/aest': {
-    title: 'AEST Time Zone — Australian Eastern Standard Time (UTC+10) | MyZoneTime',
+    title: 'AEST Time Zone — Australian Eastern Standard Time (UTC+10)',
     description:
       'Australian Eastern Standard Time (AEST) is UTC+10. Used by Sydney, Melbourne, Brisbane in winter. During summer, NSW and Victoria switch to AEDT (UTC+11). See current AEST time.',
     keywords:
@@ -1025,7 +1025,7 @@ function getDynamicSEO(pathname) {
     const citySlug = cleanPath.slice(1);
     const cityName = formatCitySlug(citySlug);
     return {
-      title: `Current Time in ${cityName} — Local Clock & Time Zone | MyZoneTime`,
+      title: `Current Time in ${cityName} — Live Local Clock | MyZoneTime`,
       description: `Check the current local time in ${cityName}. Live city clock, time zone details, UTC offset, and DST-aware time conversion for international scheduling.`,
       keywords: `current time in ${cityName.toLowerCase()}, ${cityName.toLowerCase()} time, ${cityName.toLowerCase()} time zone, what time is it in ${cityName.toLowerCase()}`,
       canonical: `https://myzonetime.com${cleanPath}`,

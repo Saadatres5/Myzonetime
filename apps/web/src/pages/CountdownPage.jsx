@@ -4,6 +4,7 @@ import { Calendar as CalendarIcon, Type, RotateCcw } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
+import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 
@@ -229,6 +230,7 @@ export default function CountdownPage() {
           </div>
         </div>
       </section>
+      <ToolGuide id="countdown" />
     </main>
   );
 }

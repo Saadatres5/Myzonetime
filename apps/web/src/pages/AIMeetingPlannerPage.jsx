@@ -277,7 +277,7 @@ Rules:
     <>
       <CanonicalTag path="/ai-meeting-planner" />
       <Helmet>
-        <title>AI Meeting Planner Worldwide — Smart Global Time Zone Scheduler | MyZoneTime</title>
+        <title>AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime</title>
         <meta name="description" content="AI meeting planner for global teams. Get instant best time slots across any city — DST-aware, free, no signup required." />
         <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
         <meta property="og:description" content="Tell the AI your cities and date. Get the best meeting time worldwide with local times, DST notes, alternatives, and tips — instantly." />

@@ -134,6 +134,12 @@ async function prerender() {
         .replace('<!--app-head-->', headTags)
         .replace('<!--app-html-->', html);
 
+      // Carry <html lang/dir> from Helmet (e.g. /ar, /hi, /es) into the static file.
+      const htmlAttrs = helmet?.htmlAttributes?.toString()?.trim();
+      if (htmlAttrs) {
+        page = page.replace(/<html[^>]*>/i, `<html ${htmlAttrs}>`);
+      }
+
       // Write to dist directory
       const filePath = url === '/'
         ? path.join(distDir, 'index.html')

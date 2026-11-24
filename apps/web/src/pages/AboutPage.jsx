@@ -2,6 +2,7 @@
  * AboutPage.jsx — Route: /about
  * Critical E-E-A-T page. Establishes brand identity, expertise, and trust signals.
  */
+import { businessSchemaFields } from '@/data/businessInfo.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -40,6 +41,7 @@ export default function AboutPage() {
     description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, international meeting planners, Hijri calendar, and AI-powered scheduling tools for 500+ cities worldwide. Built for global remote teams, international businesses, and the Muslim world.',
     logo: { '@type': 'ImageObject', url: `${BASE}/favicon.svg`, width: 512, height: 512 },
     foundingLocation: { '@type': 'Place', name: 'United Arab Emirates' },
+    ...businessSchemaFields(),
     areaServed: { '@type': 'Place', name: 'Worldwide' },
     sameAs: [
       'https://twitter.com/myzonetime',
@@ -71,7 +73,7 @@ export default function AboutPage() {
     <>
       <CanonicalTag pathname="/about" />
       <Helmet>
-        <title>About MyZoneTime — Free Global Time Tools for 500+ Cities | MyZoneTime</title>
+        <title>About MyZoneTime — Free Time Tools for 500+ Cities</title>
         <meta name="description" content="MyZoneTime offers free world clocks, time zone converters, meeting planners, and Hijri calendar for 500+ cities globally." />
         <meta property="og:title" content="About MyZoneTime — Free Global Time Intelligence Platform" />
         <meta property="og:description" content="Free world clocks, time zone tools, meeting planners, and Hijri calendar for 500+ cities worldwide." />

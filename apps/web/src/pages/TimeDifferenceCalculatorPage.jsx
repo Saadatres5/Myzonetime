@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Clock, ArrowRightLeft, Lightbulb } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
@@ -220,6 +221,7 @@ export default function TimeDifferenceCalculatorPage() {
         <a href="/time-difference/london-and-tokyo">Tokyo and London</a>
         <a href="/time-difference/new-york-and-singapore">Singapore and New York</a>
       </nav>
+      <ToolGuide id="time-difference-calculator" withFaq={false} />
     </main>
   );
 }

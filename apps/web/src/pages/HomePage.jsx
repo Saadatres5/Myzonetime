@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { BUSINESS, businessSchemaFields } from '@/data/businessInfo.js';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Globe2, Calendar, ArrowRightLeft, MapPin, Thermometer, Clock, Search, Moon, Timer } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -148,10 +149,18 @@ export default function HomePage() {
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'AI Meeting Planner', url: `${BASE}/ai-meeting-planner` } },
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Hijri Calendar', url: `${BASE}/hijri-calendar` } },
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Time Difference Calculator', url: `${BASE}/time-difference-calculator` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Work Hours Calculator', url: `${BASE}/work-hours` } },
+        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Work Hours Calculator', url: `${BASE}/work-hours-calculator` } },
       ],
     },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', availableLanguage: ['English', 'Arabic'], url: `${BASE}/contact` },
+    ...businessSchemaFields(),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      availableLanguage: ['English', 'Arabic'],
+      url: `${BASE}/contact-us`,
+      ...(BUSINESS.email ? { email: BUSINESS.email } : {}),
+      ...(BUSINESS.telephone ? { telephone: BUSINESS.telephone } : {}),
+    },
     areaServed: { '@type': 'Place', name: 'Worldwide' },
   };
 
@@ -230,7 +239,7 @@ export default function HomePage() {
       { '@type': 'SiteNavigationElement', name: 'AI Meeting Planner',         url: `${BASE}/ai-meeting-planner` },
       { '@type': 'SiteNavigationElement', name: 'Time Difference Calculator', url: `${BASE}/time-difference-calculator` },
       { '@type': 'SiteNavigationElement', name: 'Hijri Calendar',             url: `${BASE}/hijri-calendar` },
-      { '@type': 'SiteNavigationElement', name: 'Work Hours Calculator',      url: `${BASE}/work-hours` },
+      { '@type': 'SiteNavigationElement', name: 'Work Hours Calculator',      url: `${BASE}/work-hours-calculator` },
     ],
   };
 
@@ -247,7 +256,7 @@ export default function HomePage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
-        <title>MyZoneTime — World Clock, Time Zone Converter & Meeting Planner</title>
+        <title>World Clock & Time Zone Converter — MyZoneTime</title>
         <meta name="description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. No signup required." />
         <meta name="keywords" content="world clock, time zone converter, meeting planner, time difference calculator, convert time zones, international meeting planner" />
         <meta name="author" content="MyZoneTime" />

@@ -106,6 +106,7 @@ ${entries.join('\n')}
 
   // ── robots.txt ──────────────────────────────────────────────────────────
   const robots = `User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Query-string URLs are shared tool states, not indexable pages
