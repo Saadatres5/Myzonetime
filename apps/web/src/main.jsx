@@ -2,6 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from '@/App';
 import '@/index.css';
+import { registerWebMcpTools } from '@/webmcp.js';
+
+// Expose time tools to in-browser agents (WebMCP). No-op where unsupported.
+registerWebMcpTools();
 
 const rootEl = document.getElementById('root');
 

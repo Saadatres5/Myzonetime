@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { BUSINESS, businessSchemaFields } from '@/data/businessInfo.js';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Globe2, Calendar, ArrowRightLeft, MapPin, Thermometer, Clock, Search, Moon, Timer } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -148,10 +149,18 @@ export default function HomePage() {
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'AI Meeting Planner', url: `${BASE}/ai-meeting-planner` } },
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Hijri Calendar', url: `${BASE}/hijri-calendar` } },
         { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Time Difference Calculator', url: `${BASE}/time-difference-calculator` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Work Hours Calculator', url: `${BASE}/work-hours` } },
+        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Work Hours Calculator', url: `${BASE}/work-hours-calculator` } },
       ],
     },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', availableLanguage: ['English', 'Arabic'], url: `${BASE}/contact` },
+    ...businessSchemaFields(),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      availableLanguage: ['English', 'Arabic'],
+      url: `${BASE}/contact-us`,
+      ...(BUSINESS.email ? { email: BUSINESS.email } : {}),
+      ...(BUSINESS.telephone ? { telephone: BUSINESS.telephone } : {}),
+    },
     areaServed: { '@type': 'Place', name: 'Worldwide' },
   };
 
@@ -230,7 +239,7 @@ export default function HomePage() {
       { '@type': 'SiteNavigationElement', name: 'AI Meeting Planner',         url: `${BASE}/ai-meeting-planner` },
       { '@type': 'SiteNavigationElement', name: 'Time Difference Calculator', url: `${BASE}/time-difference-calculator` },
       { '@type': 'SiteNavigationElement', name: 'Hijri Calendar',             url: `${BASE}/hijri-calendar` },
-      { '@type': 'SiteNavigationElement', name: 'Work Hours Calculator',      url: `${BASE}/work-hours` },
+      { '@type': 'SiteNavigationElement', name: 'Work Hours Calculator',      url: `${BASE}/work-hours-calculator` },
     ],
   };
 

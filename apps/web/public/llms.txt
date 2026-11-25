@@ -24,5 +24,11 @@ Time zone data follows the IANA time zone database and is daylight-saving aware.
 - City pages use the form https://myzonetime.com/dubai, /london, /new-york, /tokyo and so on.
 - Comparison pages use the form https://myzonetime.com/time-difference/london-and-dubai
 
+## For agents
+- [MCP server card](https://myzonetime.com/.well-known/mcp/server-card.json): read-only MCP server at https://myzonetime.com/mcp with tools get_current_time, convert_time, time_difference
+- Every page is also available as Markdown: request it with the header `Accept: text/markdown`
+- Browser agents: the same three tools are registered through WebMCP (navigator.modelContext)
+- [Contact](https://myzonetime.com/contact-us): info@myzonetime.com
+
 ## Sitemap
 - https://myzonetime.com/sitemap-index.xml

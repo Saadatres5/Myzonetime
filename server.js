@@ -170,13 +170,18 @@ app.post('/api/ai-meeting', async (req, res) => {
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model:      'llama-3.3-70b-versatile',
-        max_tokens: 1024,
+        // llama-3.3-70b-versatile was shut down by Groq on 2026-08-16. Override with AI_MODEL if Groq retires this one too.
+        model:      process.env.AI_MODEL || 'openai/gpt-oss-120b',
+        max_tokens: 2048,                 // reasoning models spend part of this on thinking
+        reasoning_effort: 'low',          // fast answers for scheduling questions
         messages:   [{ role: 'system', content: system || '' }, ...messages],
       }),
     });
     const data = await upstream.json();
-    if (!upstream.ok) return res.status(upstream.status).json({ error: data?.error?.message || 'AI error.' });
+    if (!upstream.ok) {
+      console.error('AI upstream error', upstream.status, data?.error?.message || '');   // visible in your host logs
+      return res.status(upstream.status === 401 ? 503 : upstream.status).json({ error: data?.error?.message || 'AI error.' });
+    }
     // Normalise to Anthropic-style response shape the frontend expects
     res.json({ content: [{ text: data.choices?.[0]?.message?.content || '' }] });
   } catch (err) {
@@ -196,6 +201,7 @@ app.get("/robots.txt", (req, res) => {
   res.set("Cache-Control", "public, max-age=86400"); // cache 24h
   res.send(
 `User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Block all query parameter URLs — these are shared tool states, not indexable pages
@@ -333,16 +339,146 @@ app.get("/ads.txt", (req, res) => {
 });
 
 // ─── 8. llms.txt ───────────────────────────────────────────────────────────
+// Served from the built file (apps/web/public/llms.txt) so it can be edited as plain Markdown.
 app.get("/llms.txt", (req, res) => {
-  res.set("Content-Type", "text/plain");
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.set("Cache-Control", "public, max-age=3600");
+  const file = path.join(DIST, "llms.txt");
+  if (fs.existsSync(file)) return res.send(fs.readFileSync(file, "utf8"));
   res.send(
-`# MyZoneTime — AI/LLM Crawler Policy
-# https://llmstxt.org
+`# MyZoneTime
 
-User-agent: *
-Allow: /
+> Free world clock and time zone tools: live time in 500+ cities, time zone converter, meeting planner and time difference calculator.
+
+## Tools
+- [World Clock](${BASE}/world-clock): live clocks for 500+ cities
+- [Time Zone Converter](${BASE}/timezone-converter): convert a time between places
+- [Meeting Planner](${BASE}/meeting-planner): find the best meeting time across time zones
 `
   );
+});
+
+// ─── 9. Agent-ready endpoints: Markdown negotiation, MCP server, server card ──
+// timeTools.js is shared with the browser (WebMCP) so both expose identical tools.
+let TT = null;
+const TT_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/lib/timeTools.js")).href)
+  .then(m => { TT = m; })
+  .catch(err => { console.error("Could not load timeTools.js:", err.message); });
+
+const MCP_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const MCP_INFO = { name: "myzonetime", title: "MyZoneTime", version: "1.0.0" };
+const MCP_INSTRUCTIONS =
+  "Read-only time zone tools. Use city names (e.g. 'Dubai') or IANA zones (e.g. 'Asia/Dubai'). " +
+  "Results are daylight-saving aware. Pages on " + BASE + " are also available as Markdown via 'Accept: text/markdown'.";
+
+function agentCors(res) {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.set("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Session-Id");
+  res.set("Cross-Origin-Resource-Policy", "cross-origin");   // helmet default would block cross-origin readers
+}
+
+// Does the client prefer Markdown over HTML? (explicit "text/markdown" only; browsers never send it)
+function prefersMarkdown(accept) {
+  if (!accept || !/text\/markdown/i.test(accept)) return false;
+  let md = -1, html = -1;
+  accept.split(",").forEach((part, i) => {
+    const [type, ...params] = part.trim().toLowerCase().split(";");
+    const qp = params.map(p => p.trim()).find(p => p.startsWith("q="));
+    const q = qp ? parseFloat(qp.slice(2)) : 1;
+    if (type === "text/markdown" && md < 0) md = q > 0 ? q + (1 - i / 1000) * 0.0001 : 0;
+    if (type === "text/html" && html < 0) html = q > 0 ? q + (1 - i / 1000) * 0.0001 : 0;
+  });
+  return md > 0 && md >= html;
+}
+
+app.use((req, res, next) => {
+  if ((req.method !== "GET" && req.method !== "HEAD") || !prefersMarkdown(req.headers.accept)) return next();
+  const p = req.path.replace(/\/+$/, "") || "/";
+  if (p !== p.toLowerCase() || p.includes("..") || /\.[a-z0-9]+$/i.test(p) ||
+      p.startsWith("/api") || p.startsWith("/mcp") || p.startsWith("/.well-known") || p === "/health") return next();
+  const file = p === "/" ? path.join(DIST, "index.md") : path.join(DIST, p.slice(1), "index.md");
+  if (!fs.existsSync(file)) return next();           // no Markdown for this route → normal HTML flow
+  const md = fs.readFileSync(file, "utf8");
+  res.vary("Accept");
+  res.set("Content-Type", "text/markdown; charset=utf-8");
+  res.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=86400");
+  res.set("x-markdown-tokens", String(Math.ceil(md.length / 4)));
+  res.set("Link", `<${BASE}${p === "/" ? "/" : p}>; rel="canonical"`);
+  res.send(md);
+});
+
+function mcpHandle(msg) {
+  const isObj = msg && typeof msg === "object" && !Array.isArray(msg);
+  if (!isObj || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+    return { jsonrpc: "2.0", id: isObj && msg.id !== undefined ? msg.id : null, error: { code: -32600, message: "Invalid Request" } };
+  }
+  const hasId = msg.id !== undefined && msg.id !== null;
+  if (!hasId) return null;                                   // notification: no response
+  const ok = result => ({ jsonrpc: "2.0", id: msg.id, result });
+  const err = (code, message) => ({ jsonrpc: "2.0", id: msg.id, error: { code, message } });
+  const params = msg.params && typeof msg.params === "object" ? msg.params : {};
+  switch (msg.method) {
+    case "initialize": {
+      const v = MCP_VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : MCP_VERSIONS[0];
+      return ok({ protocolVersion: v, capabilities: { tools: { listChanged: false } }, serverInfo: MCP_INFO, instructions: MCP_INSTRUCTIONS });
+    }
+    case "ping": return ok({});
+    case "tools/list": return TT ? ok({ tools: TT.TOOL_DEFS }) : err(-32603, "Tools unavailable");
+    case "tools/call": {
+      if (!TT) return err(-32603, "Tools unavailable");
+      if (typeof params.name !== "string" || !TT.TOOL_DEFS.some(t => t.name === params.name)) return err(-32602, "Unknown tool");
+      return ok(TT.runTool(params.name, params.arguments));
+    }
+    default: return err(-32601, "Method not found");
+  }
+}
+
+app.options(["/mcp", "/.well-known/mcp/server-card.json"], (req, res) => { agentCors(res); res.status(204).end(); });
+
+app.post("/mcp", (req, res) => {
+  agentCors(res);
+  res.set("Cache-Control", "no-store");
+  const body = req.body;
+  if (body === undefined || body === null || typeof body !== "object" || (Array.isArray(body) && body.length === 0)) {
+    return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Send a JSON-RPC 2.0 message with Content-Type: application/json" } });
+  }
+  if (Array.isArray(body)) {
+    const out = body.slice(0, 20).map(mcpHandle).filter(Boolean);
+    return out.length ? res.json(out) : res.status(202).end();
+  }
+  const out = mcpHandle(body);
+  return out ? res.json(out) : res.status(202).end();
+});
+
+// Streamable HTTP allows a server to decline the optional SSE stream with 405.
+app.all("/mcp", (req, res) => {
+  agentCors(res);
+  res.set("Allow", "POST, OPTIONS").status(405).json({ error: "Use POST with a JSON-RPC 2.0 body. See " + BASE + "/.well-known/mcp/server-card.json" });
+});
+app.use("/mcp", (err, req, res, next) => {                   // malformed JSON body
+  agentCors(res);
+  res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+});
+
+app.get("/.well-known/mcp/server-card.json", (req, res) => {
+  agentCors(res);
+  res.set("Cache-Control", "public, max-age=3600");
+  res.json({
+    name: MCP_INFO.name,
+    version: MCP_INFO.version,
+    description: "Free world clock and time zone tools: current time in any city, time zone conversion and time difference. Read-only, no authentication.",
+    endpoint: `${BASE}/mcp`,
+    serverInfo: MCP_INFO,
+    protocolVersion: MCP_VERSIONS[0],
+    transport: { type: "streamable-http", endpoint: `${BASE}/mcp` },
+    capabilities: { tools: { listChanged: false } },
+    authentication: { required: false },
+    websiteUrl: BASE,
+    documentationUrl: `${BASE}/llms.txt`,
+    instructions: MCP_INSTRUCTIONS,
+    tools: TT ? TT.TOOL_DEFS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })) : [],
+  });
 });
 
 // ─── 10. Health check (noindex) ────────────────────────────────────────────
@@ -857,6 +993,7 @@ app.get("*", (req, res) => {
 
   if (!isKnown) res.status(404);
 
+  res.vary("Accept");
   res.set("Content-Type", "text/html; charset=utf-8");
   res.set("Cache-Control", isKnown ? "public, s-maxage=300, stale-while-revalidate=86400" : "no-store");
   if (isKnown) res.set("Link", `<${BASE}${routePath}>; rel="canonical"`);
@@ -877,7 +1014,7 @@ app.get("*", (req, res) => {
 });
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
-PAIRS_READY.then(() => app.listen(PORT, "0.0.0.0", () => {
+Promise.all([PAIRS_READY, TT_READY]).then(() => app.listen(PORT, "0.0.0.0", () => {
   console.log(`MyZoneTime running on port ${PORT} [${process.env.NODE_ENV || "development"}]`);
 
   // ── IndexNow ping on every deploy ──────────────────────────────────────────
