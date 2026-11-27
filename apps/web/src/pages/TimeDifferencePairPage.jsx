@@ -267,6 +267,9 @@ export default function TimeDifferencePairPage() {
   const varies = lo !== hi;
   const num = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
   const unit = (n) => (n === 1 ? 'hour' : 'hours');
+  const annualGapText = varies
+    ? `The time difference ranges from ${num(lo)} to ${num(hi)} hours during the year as the cities' UTC offsets change.`
+    : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
   const dir = diff > 0 ? 'ahead of' : 'behind';
   const titleCore = diff === 0 && !varies
     ? `${city1.name} to ${city2.name} Time Difference: Same Time`
@@ -275,7 +278,7 @@ export default function TimeDifferencePairPage() {
       : `${city1.name} to ${city2.name} Time Difference: ${num(lo)} ${unit(lo)} ${diff > 0 ? 'Ahead' : 'Behind'}`;
   const pageTitle = titleCore.length <= 46 ? `${titleCore} | MyZoneTime` : titleCore;
   const gapText = diff === 0 && !varies
-    ? 'are in the same time zone — no time difference'
+    ? 'currently have the same local time — no time difference'
     : varies
       ? `is ${num(lo)}–${num(hi)} hours ${dir} ${city1.name} depending on daylight saving`
       : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} all year`;
@@ -288,8 +291,8 @@ export default function TimeDifferencePairPage() {
     {
       question: `What is the time difference between ${city1.name} and ${city2.name}?`,
       answer: diff === 0
-        ? `${city1.name} and ${city2.name} are in the same time zone. Both use ${offset1}, so there is no time difference between them.`
-        : `${city2.name} (${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset1}). This difference can shift by 1 hour during daylight saving time transitions.`,
+        ? `${city1.name} and ${city2.name} currently have the same local time at ${offset1}. ${annualGapText}`
+        : `${city2.name} (${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset1}). ${annualGapText}`,
     },
     {
       question: `What is the best time to schedule a meeting between ${city1.name} and ${city2.name}?`,
@@ -300,7 +303,7 @@ export default function TimeDifferencePairPage() {
     {
       question: `Is ${city1.name} ahead of or behind ${city2.name}?`,
       answer: diff === 0
-        ? `${city1.name} and ${city2.name} are in the same time zone — neither is ahead or behind the other.`
+        ? `${city1.name} and ${city2.name} currently have the same local time, so neither is ahead or behind the other.`
         : `${ahead} is ${fmtDiff(diffAbs)} ahead of ${behind} right now.`,
     },
     {
@@ -313,7 +316,7 @@ export default function TimeDifferencePairPage() {
     },
     {
       question: `Do ${city1.name} and ${city2.name} observe daylight saving time?`,
-      answer: `${city1.name} ${dst1 ? 'observes' : 'does not observe'} daylight saving time and ${city2.name} ${dst2 ? 'observes' : 'does not observe'} it. ${dst1 || dst2 ? 'When clocks change in either city, the gap between them shifts by one hour for part of the year.' : 'Because neither city changes its clocks, the difference between them is the same all year.'}`,
+      answer: `${city1.name} ${dst1 ? 'observes' : 'does not observe'} daylight saving time and ${city2.name} ${dst2 ? 'observes' : 'does not observe'} it. ${annualGapText}`,
     },
   ];
 
@@ -511,9 +514,8 @@ export default function TimeDifferencePairPage() {
             {diff !== 0 && (
               <p>
                 The current difference is <strong className="text-foreground">{fmtDiff(diffAbs)}</strong>, with{' '}
-                <strong className="text-foreground">{ahead}</strong> being ahead.
-                This difference may shift by 1 hour during daylight saving time transitions, since some cities
-                observe DST and others do not.
+                <strong className="text-foreground">{ahead}</strong> being ahead.{' '}
+                {annualGapText}
               </p>
             )}
             <p>

@@ -12,6 +12,11 @@ FileETag None
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # 1. Force the canonical HTTPS, non-www origin in one redirect
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.myzonetime\.com$ [NC]
+  RewriteRule ^ https://myzonetime.com%{REQUEST_URI} [R=301,L]
+
   # Pass these files directly — no rewrites
   RewriteRule ^sitemap\.xml$                 - [L]
   RewriteRule ^sitemap-index\.xml$           - [L]
@@ -22,14 +27,6 @@ FileETag None
   RewriteRule ^ads\.txt$                     - [L]
   RewriteRule ^llms\.txt$                    - [L]
 
-  # 1. Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-
-  # 2. Force non-www
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
-
   # 3. Remove trailing slash (except root)
   RewriteCond %{REQUEST_URI} ^/(.+)/$
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -37,14 +34,14 @@ FileETag None
 
   # 4. Redirect old-format /time-difference/city1-city2 → canonical /time-difference/city1-and-city2
   RewriteRule ^time-difference/london-mumbai$        /time-difference/london-and-mumbai        [R=301,L]
-  RewriteRule ^time-difference/amsterdam-london$     /time-difference/amsterdam-and-london     [R=301,L]
+  RewriteRule ^time-difference/amsterdam-london$     /time-difference/london-and-amsterdam     [R=301,L]
   RewriteRule ^time-difference/london-kuala-lumpur$  /time-difference/london-and-kuala-lumpur  [R=301,L]
   RewriteRule ^time-difference/los-angeles-london$   /time-difference/los-angeles-and-london   [R=301,L]
   RewriteRule ^time-difference/dubai-singapore$      /time-difference/dubai-and-singapore      [R=301,L]
-  RewriteRule ^time-difference/istanbul-dubai$       /time-difference/istanbul-and-dubai       [R=301,L]
-  RewriteRule ^time-difference/istanbul-london$      /time-difference/istanbul-and-london      [R=301,L]
-  RewriteRule ^time-difference/istanbul-new-york$    /time-difference/istanbul-and-new-york    [R=301,L]
-  RewriteRule ^time-difference/abu-dhabi-london$     /time-difference/abu-dhabi-and-london     [R=301,L]
+  RewriteRule ^time-difference/istanbul-dubai$       /time-difference/dubai-and-istanbul       [R=301,L]
+  RewriteRule ^time-difference/istanbul-london$      /time-difference/london-and-istanbul      [R=301,L]
+  RewriteRule ^time-difference/istanbul-new-york$    /time-difference/new-york-and-istanbul    [R=301,L]
+  RewriteRule ^time-difference/abu-dhabi-london$     /time-difference/london-and-abu-dhabi     [R=301,L]
 
   # 5. SPA fallback — serve index.html for all non-file, non-directory requests
   RewriteCond %{REQUEST_FILENAME} !-f

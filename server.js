@@ -92,12 +92,10 @@ app.use((req, res, next) => {
 // ─── 3. HTTPS + non-www redirect (defence-in-depth — .htaccess does this too) ─
 app.use((req, res, next) => {
   if (process.env.NODE_ENV === "production") {
-    if (req.headers["x-forwarded-proto"] === "http") {
-      return res.redirect(301, `https://${req.headers.host}${req.url}`);
-    }
-    if (req.headers.host && req.headers.host.startsWith("www.")) {
-      const nonWww = req.headers.host.replace(/^www\./, "");
-      return res.redirect(301, `https://${nonWww}${req.url}`);
+    const isHttp = req.headers["x-forwarded-proto"] === "http";
+    const isWww = req.headers.host && req.headers.host.toLowerCase().startsWith("www.");
+    if (isHttp || isWww) {
+      return res.redirect(301, `${BASE.replace(/\/+$/, "")}${req.originalUrl}`);
     }
   }
   next();
