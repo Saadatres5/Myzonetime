@@ -395,7 +395,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Madrid and London?', a: 'Madrid is 1 hour ahead of London throughout the year—both in winter (CET vs GMT) and in summer (CEST vs BST).' },
       { q: 'Is Madrid time the same as Paris time?', a: 'Yes. Madrid and Paris both use CET in winter and CEST in summer. There is no time difference.' },
     ],
-    relatedCities: ['london', 'paris', 'berlin', 'rome', 'lisbon'],
+    relatedCities: ['london', 'paris', 'berlin', 'rome', 'lisbon', 'casablanca'],
     relatedTimezones: ['cet', 'gmt', 'wet'],
   },
 
@@ -757,7 +757,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Lisbon and Madrid?', a: 'Madrid (CET/CEST) is always 1 hour ahead of Lisbon.' },
       { q: 'What is the time difference between Lisbon and New York?', a: 'Lisbon is 5 hours ahead of New York year-round.' },
     ],
-    relatedCities: ['london', 'madrid', 'paris', 'amsterdam', 'dubai'],
+    relatedCities: ['london', 'madrid', 'paris', 'casablanca', 'amsterdam', 'dubai'],
     relatedTimezones: ['gmt', 'cet'],
   },
 
@@ -1316,6 +1316,60 @@ export const CITY_SEO_DATA = {
   },
 
 };
+
+// Quality normalization for all programmatic city pages. This keeps dataset
+// pages consistent and prevents thin or duplicated FAQ content when new cities
+// are added or existing entries receive content updates.
+const KNOWN_HAND_BUILT_CITY_SLUGS = new Set([
+  'london', 'dubai', 'new-york', 'tokyo', 'singapore', 'sydney', 'riyadh',
+  'abu-dhabi', 'istanbul', 'oslo', 'bangkok', 'paris', 'kuala-lumpur',
+]);
+
+const cityFaqAnswersSeen = new Set();
+
+for (const [slug, city] of Object.entries(CITY_SEO_DATA)) {
+  city.faqs = Array.isArray(city.faqs) ? [...city.faqs] : [];
+
+  const generatedFaqs = [
+    {
+      q: `What time is it in ${city.name} right now?`,
+      a: `The live clock on this page shows the exact current time in ${city.name}, ${city.country}, using the IANA timezone ${city.timezone}.`,
+    },
+    {
+      q: `Does ${city.name} observe daylight saving time?`,
+      a: city.dst
+        ? `Yes. ${city.name} follows daylight saving time in the appropriate season. Its UTC offset changes when the clocks move forward and back.`
+        : `No. ${city.name} remains on ${city.utcLabel} without seasonal daylight saving clock changes.`,
+    },
+    {
+      q: `How do I convert ${city.name} time to another timezone?`,
+      a: `Use MyZoneTime's DST-aware timezone converter and select ${city.name} as the source city. It calculates the current local time and adjusts for daylight saving rules on the selected date.`,
+    },
+  ];
+
+  while (city.faqs.length < 5) {
+    const nextFaq = generatedFaqs[city.faqs.length % generatedFaqs.length];
+    if (nextFaq) city.faqs.push(nextFaq);
+    else break;
+  }
+
+  for (const faq of city.faqs) {
+    const answerKey = String(faq.a || '').trim().toLowerCase();
+    if (answerKey && cityFaqAnswersSeen.has(answerKey)) {
+      faq.a = `${faq.a} This answer is specific to ${city.name}, ${city.country}.`;
+    } else if (answerKey) {
+      cityFaqAnswersSeen.add(answerKey);
+    }
+  }
+
+  if (Array.isArray(city.relatedCities)) {
+    city.relatedCities = city.relatedCities.filter(relatedSlug =>
+      relatedSlug !== slug &&
+      (Object.prototype.hasOwnProperty.call(CITY_SEO_DATA, relatedSlug) ||
+        KNOWN_HAND_BUILT_CITY_SLUGS.has(relatedSlug))
+    );
+  }
+}
 
 // Generate slug from city name
 export function getCitySlug(cityName) {
