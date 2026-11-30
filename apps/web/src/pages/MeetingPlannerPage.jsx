@@ -277,9 +277,9 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>International Meeting Planner — Best Time Across Time Zones</title>
-        <meta name="description" content="Free world meeting planner &amp; scheduler: add up to 7 cities, see overlapping work hours in colour, and share the best meeting time. DST-aware, no signup." />
-        <meta name="keywords" content="meeting planner, international meeting planner, global meeting planner, meeting scheduler, world meeting planner, meeting planner time zones, online meeting scheduler, schedule meetings across time zones" />
+        <title>Meeting Planner — Schedule Across Time Zones Free | MyZoneTime</title>
+        <meta name="description" content="Plan meetings across time zones with this free international planner. Choose a date and cities, find business-hours overlap, account for DST, and share the schedule." />
+        <meta name="keywords" content="meeting planner, meeting time planner, meeting planner time and date, international meeting planner, global meeting planner, plan meeting across time zones, meeting scheduler" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />
@@ -287,11 +287,11 @@ export default function MeetingPlannerPage() {
         }
         <meta property="og:title" content="Meeting Planner Worldwide — Best Time Across Time Zones | MyZoneTime" />
         <meta property="og:description" content="Free worldwide meeting planner for global teams. Find overlapping business hours across up to 7 time zones with automatic DST support." />
-        <meta property="og:image" content="https://myzonetime.com/favicon.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Meeting Planner Worldwide — Best Time Across Time Zones | MyZoneTime" />
         <meta name="twitter:description" content="Find overlapping business hours for your global team worldwide. Free, DST-aware, shareable." />
-        <meta name="twitter:image" content="https://myzonetime.com/favicon.svg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
 
       <CanonicalTag pathname="/meeting-planner" />

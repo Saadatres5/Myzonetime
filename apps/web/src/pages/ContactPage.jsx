@@ -11,7 +11,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 //  3. Copy the access key you receive
 //  4. Replace the value below with your key
 // ─────────────────────────────────────────────────────────────────────────────
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '52357d31-3795-4f61-a7b1-819babe51589';
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '';
 
 const QUERY_TYPES = [
   { value: 'general',    label: 'General Query',   icon: HelpCircle,     color: 'text-blue-400' },
@@ -48,6 +48,10 @@ export default function ContactPage() {
     // Touch all fields to show validation
     setTouched({ name: true, email: true, subject: true, message: true });
     if (!isValid) return;
+    if (!WEB3FORMS_KEY) {
+      setStatus('error');
+      return;
+    }
 
     setStatus('loading');
     try {
@@ -124,6 +128,41 @@ export default function ContactPage() {
               Send Another Message
             </button>
           </div>
+        )}
+
+        {status !== 'success' && (
+          <section className="grid gap-4 sm:grid-cols-3" aria-label="Ways to contact MyZoneTime">
+            <div className="rounded-2xl border border-border/60 bg-card p-5">
+              <h2 className="font-semibold">General support</h2>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                Ask about world clocks, time zone conversion, meeting planning, Hijri calendar tools, or another MyZoneTime feature.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-5">
+              <h2 className="font-semibold">Suggestions and bugs</h2>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                Include the page URL and, for bugs, the city or time zone involved. Device and browser details help us reproduce the issue.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-5">
+              <h2 className="font-semibold">Privacy and partnerships</h2>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                Use the form for privacy questions, responsible disclosures, or relevant collaboration proposals. We do not accept spam or paid-link requests.
+              </p>
+            </div>
+          </section>
+        )}
+
+        {status !== 'success' && (
+          <section className="rounded-2xl border border-border/60 bg-card px-6 py-5 text-sm leading-relaxed text-muted-foreground">
+            <h2 className="mb-2 text-base font-semibold text-foreground">Before you submit a request</h2>
+            <p>
+              Please describe the tool or city page you used, include the relevant date or time zone, and explain what result you expected.
+              For a question about a live clock or converter, state whether the issue is specific to daylight saving time or a UTC offset.
+              This helps us provide a faster and more useful answer. Never include passwords, payment details, private calendar links,
+              or other sensitive information in your message.
+            </p>
+          </section>
         )}
 
         {/* Form */}

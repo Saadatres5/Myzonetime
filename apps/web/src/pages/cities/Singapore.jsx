@@ -83,8 +83,8 @@ export default function Singapore() {
   return (
     <>
       <Helmet>
-        <title>Singapore Time Now — Live Clock, SGT UTC+8 | MyZoneTime</title>
-        <meta name="description" content="Current time in Singapore. Singapore Standard Time (SGT, UTC+8), no DST. SGX hours, time differences to London, Dubai, and Sydney." />
+        <title>Singapore Time Now — Live SGT Clock & City Time</title>
+        <meta name="description" content="Check Singapore time now live. Singapore Standard Time (SGT, UTC+8) has no DST. See SGX hours and compare Singapore time with London and Dubai." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="SG" />
         <meta name="geo.placename" content="Singapore" />

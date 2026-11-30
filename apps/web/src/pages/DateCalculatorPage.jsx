@@ -79,8 +79,8 @@ export default function DateCalculatorPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Date Calculator — Calculate Days Between Dates | MyZoneTime</title>
-        <meta name="description" content="Free date calculator. Find the number of days, weeks, and months between any two dates." />
+        <title>Date Calculator — Days Between Two Dates | MyZoneTime</title>
+        <meta name="description" content="Free date and time calculator. Find the exact number of days between two dates, calculate weeks and business days, or plan a date range." />
         <meta property="og:title" content="Date Calculator — Calculate Days Between Dates | MyZoneTime" />
         <meta property="og:description" content="Free date calculator. Find the number of days, weeks, and months between any two dates." />
         <meta property="og:image" content="https://myzonetime.com/favicon.svg" />

@@ -3,7 +3,7 @@
  * SSR entry for pre-rendering. Called by prerender.mjs at build time.
  * Uses renderToString so the client can hydrate the result.
  */
-import React, { Suspense } from 'react';
+import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { HelmetProvider } from 'react-helmet-async';

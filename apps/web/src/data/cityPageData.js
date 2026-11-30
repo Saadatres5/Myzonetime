@@ -219,7 +219,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Singapore time the same as Hong Kong time?', a: 'Yes. Singapore (SGT, UTC+8) and Hong Kong (HKT, UTC+8) share the same UTC offset, so there is no time difference between the two cities.' },
       { q: 'What are business hours in Singapore?', a: 'Most businesses in Singapore operate Monday to Friday, 9:00 AM to 6:00 PM SGT. The Singapore Stock Exchange (SGX) trades from 9:00 AM to 5:00 PM SGT.' },
     ],
-    relatedCities: ['hong-kong', 'kuala-lumpur', 'tokyo', 'sydney', 'dubai', 'london'],
+    relatedCities: ['hong-kong', 'kuala-lumpur', 'tokyo', 'sydney', 'dubai', 'london', 'manila', 'dhaka', 'colombo', 'kathmandu', 'perth'],
     relatedTimezones: ['sgt', 'hkt', 'jst'],
   },
 
@@ -357,7 +357,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Berlin and New York?', a: 'Berlin is 6 hours ahead of New York in winter (CET vs EST) and 5 hours ahead in summer (CEST vs EDT).' },
       { q: 'Does Germany observe daylight saving time?', a: 'Yes. Germany switches to CEST (UTC+2) on the last Sunday in March and returns to CET (UTC+1) on the last Sunday in October, in line with EU DST rules.' },
     ],
-    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'new-york'],
+    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'prague', 'budapest', 'new-york'],
     relatedTimezones: ['cet', 'gmt', 'eet'],
   },
 
@@ -991,7 +991,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Addis Ababa time the same as Nairobi?', a: 'Yes, both cities use East Africa Time (UTC+3).' },
       { q: 'What is the time difference between Addis Ababa and London?', a: 'Addis Ababa is 3 hours ahead of London in winter (GMT) and 2 hours ahead in summer (BST).' },
     ],
-    relatedCities: ['nairobi', 'cairo', 'riyadh', 'dubai', 'london'],
+    relatedCities: ['nairobi', 'cairo', 'riyadh', 'dubai', 'london', 'accra'],
     relatedTimezones: ['ast', 'gst'],
   },
 
@@ -1009,7 +1009,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Casablanca time the same as London?', a: 'Outside of Ramadan, Casablanca (UTC+1) is 1 hour ahead of London in winter and level with London in summer.' },
       { q: 'What is the time difference between Casablanca and Dubai?', a: 'Outside Ramadan, Casablanca is 3 hours behind Dubai (UTC+4) year-round.' },
     ],
-    relatedCities: ['lisbon', 'madrid', 'london', 'paris', 'cairo'],
+    relatedCities: ['lisbon', 'madrid', 'london', 'paris', 'cairo', 'casablanca'],
     relatedTimezones: ['gmt', 'cet'],
   },
 
@@ -1045,7 +1045,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Buenos Aires and New York?', a: 'Buenos Aires is 2 hours ahead of New York in winter (EST) and 1 hour ahead in summer (EDT).' },
       { q: 'What is the time difference between Buenos Aires and London?', a: 'Buenos Aires is 3 hours behind London in winter (GMT) and 4 hours behind in summer (BST).' },
     ],
-    relatedCities: ['sao-paulo', 'new-york', 'london', 'madrid', 'mexico-city'],
+    relatedCities: ['sao-paulo', 'new-york', 'london', 'madrid', 'mexico-city', 'lima'],
     relatedTimezones: ['est'],
   },
 

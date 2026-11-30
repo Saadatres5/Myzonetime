@@ -84,8 +84,8 @@ export default function Dubai() {
   return (
     <>
       <Helmet>
-        <title>Dubai Time Now — Live Clock, GST UTC+4 | MyZoneTime</title>
-        <meta name="description" content="Current time in Dubai, UAE. Gulf Standard Time (GST, UTC+4), no DST. Business hours, time differences to London and New York." />
+        <title>Dubai Time Now — Live Dubai Time & GST Clock</title>
+        <meta name="description" content="Check Dubai time right now live. Dubai uses Gulf Standard Time (GST, UTC+4), with no DST. Compare Dubai time with London, New York and India." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="AE-DU" />
         <meta name="geo.placename" content="Dubai, United Arab Emirates" />
