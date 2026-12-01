@@ -17,20 +17,21 @@ const PUBLISHER_ID = 'ca-pub-5444446255342320';
 // IMPORTANT: Replace these with your real ad unit slot IDs from AdSense Dashboard.
 // Using distinct slot IDs for each placement type improves RPM significantly.
 export const AD_SLOTS = {
-  HOME_BANNER:         '2320643248', // Leaderboard 728x90 / Responsive  — above fold
-  CITY_RECTANGLE:      '2320643248', // Rectangle 300x250                — sidebar/mid
-  TOOL_INLINE:         '2320643248', // In-article / Responsive           — between content
-  WORLD_CLOCK_BANNER:  '2320643248', // Leaderboard                       — below clock grid
-  FOOTER_LEADERBOARD:  '2320643248', // Footer leaderboard                — high viewability
-  TIME_DIFF_INLINE:    '2320643248', // Inline on time-difference pages
-  TIMEZONE_PAGE:       '2320643248', // Timezone detail pages
-  CITY_BANNER:         '2320643248', // City page banner
-  CONVERTER_BANNER:    '2320643248', // Converter page banner
+  HOME_BANNER:         '2897255833',
+  CITY_RECTANGLE:      '2897255833',
+  TOOL_INLINE:         '2897255833',
+  WORLD_CLOCK_BANNER:  '2897255833',
+  FOOTER_LEADERBOARD:  '2897255833',
+  TIME_DIFF_INLINE:    '2897255833',
+  TIMEZONE_PAGE:       '2897255833',
+  CITY_BANNER:         '2897255833',
+  CONVERTER_BANNER:    '2897255833',
 };
 
 export default function AdSenseAd({
   slot     = AD_SLOTS.TOOL_INLINE,
-  format   = 'auto',
+  format   = 'fluid',
+  layoutKey = '-ih+e-3-4z+93',
   responsive = 'true',
   className  = '',
   minHeight  = 90,
@@ -94,6 +95,7 @@ export default function AdSenseAd({
         data-ad-client={PUBLISHER_ID}
         data-ad-slot={slot}
         data-ad-format={format}
+        {...(format === 'fluid' && layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
         data-full-width-responsive={responsive}
       />
     </div>

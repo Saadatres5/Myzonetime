@@ -39,7 +39,13 @@ export default function DynamicTimezonePage() {
 
   const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
 
-  const faqs = data.faqs.map(f => ({ question: f.q, answer: f.a }));
+  const faqs = [
+    ...data.faqs.map(f => ({ question: f.q, answer: f.a })),
+    {
+      question: `How do I convert ${data.abbr} to another timezone?`,
+      answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${data.utcLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
+    },
+  ];
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
   const title = `${data.abbr} — ${data.fullName} (${data.utcLabel}) | MyZoneTime`;
   const description = `What is ${data.abbr}? ${data.fullName} is ${data.utcLabel}. Learn which countries and cities use ${data.abbr}, current time, UTC offset, DST rules, and conversion examples.`;
@@ -50,6 +56,15 @@ export default function DynamicTimezonePage() {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'FAQPage',
+        '@id': canonicalUrl + '#faq',
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
       {
         '@type': 'DefinedTerm',
         '@id': canonicalUrl + '#timezone',

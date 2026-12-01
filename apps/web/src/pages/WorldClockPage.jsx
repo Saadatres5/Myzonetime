@@ -237,9 +237,9 @@ export default function WorldClockPage() {
   return (
     <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-6xl">
       <Helmet>
-        <title>World Clock — Live Time in 500+ Cities | MyZoneTime</title>
-        <meta name="description" content="Live world clock for 500+ cities worldwide. Search any city, compare time zones, and use a live clock for international meeting scheduling. Free, no sign-up required." />
-        <meta name="keywords" content="world clock, live time, time zone comparison, schedule meetings across time zones, city clock, global time" />
+        <title>World Clock — Live Time & Exact Time in 500+ Cities</title>
+        <meta name="description" content="Check exact live time in 500+ cities with MyZoneTime's worldwide world clock. Compare global time zones, UTC offsets and DST, and plan meetings for free." />
+        <meta name="keywords" content="world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, time zone comparison" />
         <meta property="og:title"       content="World Clock — Live Time in 500+ Cities | MyZoneTime" />
         <meta property="og:description" content="Live world clock showing current time in 500+ cities. Track time zones for Dubai, London, New York, Tokyo, Singapore, Sydney, and more." />
         <meta property="og:image"       content="https://myzonetime.com/favicon.svg" />

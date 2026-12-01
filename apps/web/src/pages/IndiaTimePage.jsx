@@ -133,8 +133,8 @@ export default function IndiaTimePage() {
     <>
       <CanonicalTag pathname="/india-time" />
       <Helmet>
-        <title>India Time Now — Current Time in India (IST, UTC+5:30)</title>
-        <meta name="description" content="Current time in India right now, live to the second. India Standard Time (IST) is UTC+5:30 all year with no daylight saving. See the gap to the US, UK, UAE and more." />
+        <title>India Time Now — Current Indian Time (IST) | MyZoneTime</title>
+        <meta name="description" content="Check India time now live to the second. Current Indian time is India Standard Time (IST, UTC+5:30) all year, with no DST. Compare India time worldwide." />
         <meta property="og:title" content="India Time Now — Current IST Time | MyZoneTime" />
         <meta property="og:description" content="Live current time in India. IST (UTC+5:30), no daylight saving. Compare Indian time to any city worldwide." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

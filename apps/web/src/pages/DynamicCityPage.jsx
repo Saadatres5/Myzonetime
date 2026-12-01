@@ -20,6 +20,15 @@ function buildSchema(city, slug, faqs) {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'FAQPage',
+        '@id': `https://myzonetime.com/${slug}#faq`,
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+      {
         '@type': 'City',
         name: city.name,
         containedInPlace: { '@type': 'Country', name: city.country },
@@ -78,7 +87,17 @@ export default function DynamicCityPage() {
     return { slug, href: `/time-difference/${canon}`, label: rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
   }).filter(Boolean);
 
-  const faqs = city.faqs.map(f => ({ question: f.q, answer: f.a }));
+  const faqs = [
+    ...city.faqs.map(f => ({ question: f.q, answer: f.a })),
+    {
+      question: `What time is it in ${city.name} right now?`,
+      answer: `The live clock above shows the current time in ${city.name}, ${city.country}. It uses the IANA timezone ${city.timezone} (${city.utcLabel}) and automatically reflects current daylight saving time rules when applicable.`,
+    },
+    {
+      question: `How do I convert ${city.name} time to another timezone?`,
+      answer: `Use MyZoneTime's DST-aware timezone converter and select ${city.name} as the source city. The converter applies the exact date and UTC offset for both locations, including daylight saving transitions.`,
+    },
+  ];
   const schema = buildSchema(city, citySlug, faqs);
 
   // Title mirrors how people actually search ("istanbul time", "time in istanbul",

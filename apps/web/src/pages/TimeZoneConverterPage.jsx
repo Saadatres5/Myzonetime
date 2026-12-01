@@ -177,15 +177,15 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = `Time Zone Converter — Free, DST-Aware, 500+ Cities`;
-  const pageDesc  = `Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.`;
+  const pageTitle = `Time Zone Converter — Time Zone Calculator with Date`;
+  const pageDesc  = `Convert city and time-zone times for any date with this free DST-aware calculator. Compare UTC offsets, calculate time differences, and share results instantly.`;
 
   return (
     <main className="flex-1 w-full" id="main-content">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <meta name="keywords" content="time zone converter, convert time zones, online time zone converter, DST-aware time conversion, city time conversion" />
+        <meta name="keywords" content="time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware time conversion" />
         {/* Noindex shared/parameterized URLs like ?from=Europe/London */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />

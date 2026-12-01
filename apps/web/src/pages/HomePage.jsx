@@ -256,9 +256,9 @@ export default function HomePage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
-        <title>World Clock & Time Zone Converter — MyZoneTime</title>
-        <meta name="description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. No signup required." />
-        <meta name="keywords" content="world clock, time zone converter, meeting planner, time difference calculator, convert time zones, international meeting planner" />
+        <title>World Clock & Time Zone Converter — Free | MyZoneTime</title>
+        <meta name="description" content="Check live time anywhere with our free world clock and DST-aware time zone converter. Schedule meetings across time zones and compare 500+ cities." />
+        <meta name="keywords" content="world clock, live world clock, time zone converter, convert time zones, meeting planner, time difference calculator, what time is it, schedule meetings across time zones" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/* hreflang — tells Google which language version to serve per user */}

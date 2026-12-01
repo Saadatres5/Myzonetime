@@ -11,7 +11,11 @@
 export const BUSINESS = {
   email: 'info@myzonetime.com',
   telephone: '',
-  address: null,
+  address: {
+    addressLocality: 'Ajman',
+    addressRegion: 'Ajman',
+    addressCountry: 'AE',
+  },
 };
 
 /** schema.org fields for whichever business details are filled in. */

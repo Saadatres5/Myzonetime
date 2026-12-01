@@ -31,6 +31,18 @@ const CALC_FAQS = [
     question: 'Can this time calculator handle negative time subtraction?',
     answer: 'Yes. Subtracting more time than is available before midnight correctly rolls back to the previous day — for example, subtracting 3 hours from 1:00 AM returns 10:00 PM the previous day.',
   },
+  {
+    question: 'How do I calculate elapsed time across midnight?',
+    answer: 'Enter the starting and ending clock times. If the end time is earlier than the start time, the calculator assumes the duration crosses midnight and adds 24 hours to the elapsed result.',
+  },
+  {
+    question: 'Can I calculate work shift hours with this tool?',
+    answer: 'Yes. Enter the shift start and end times in the duration calculator to find the total elapsed hours and minutes. Add unpaid breaks separately for an accurate paid-work total.',
+  },
+  {
+    question: 'Does this calculator account for daylight saving time?',
+    answer: 'This calculator performs clock-time arithmetic and does not convert between DST-aware calendar timestamps. For scheduling across cities or time zones, use the DST-aware timezone converter or meeting planner.',
+  },
 ];
 
 function pad(n) { return n.toString().padStart(2, '0'); }
@@ -110,8 +122,8 @@ export default function TimeCalculatorPage() {
     <>
       <CanonicalTag pathname="/time-calculator" />
       <Helmet>
-        <title>Time Calculator — Add & Subtract Hours and Minutes</title>
-        <meta name="description" content="Free time calculator: add or subtract hours, minutes and seconds, or find the exact duration between two times. Instant results, no signup." />
+        <title>Time Calculator — Add, Subtract & Work Hours Free</title>
+        <meta name="description" content="Use this free time calculator to add or subtract hours and minutes, calculate work time between two clock times, and handle overnight durations instantly." />
         <meta property="og:title" content="Time Calculator | MyZoneTime" />
         <meta property="og:description" content="Add, subtract, or find the duration between times instantly. Free online time calculator." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

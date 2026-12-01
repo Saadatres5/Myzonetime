@@ -83,8 +83,8 @@ export default function Tokyo() {
   return (
     <>
       <Helmet>
-        <title>Tokyo Time Now — Live Clock, JST UTC+9 | MyZoneTime</title>
-        <meta name="description" content="Current time in Tokyo, Japan. Japan Standard Time (JST, UTC+9), no DST. TSE hours, time differences to London and New York." />
+        <title>Tokyo Time Now — Live JST Clock & Tokyo Time Zone</title>
+        <meta name="description" content="Check Tokyo time now live. Japan Standard Time (JST, UTC+9) does not change for DST. Compare Tokyo time with London, New York and Sydney." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="JP-13" />
         <meta name="geo.placename" content="Tokyo, Japan" />

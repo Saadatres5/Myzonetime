@@ -104,8 +104,8 @@ export default function SunriseSunsetPage() {
   return (
     <>
       <Helmet>
-        <title>Sunrise & Sunset Times — Any City Worldwide | MyZoneTime</title>
-        <meta name="description" content="Find exact sunrise, sunset, solar noon, and day length for any city worldwide. Free tool with civil and nautical twilight times." />
+        <title>Sunrise & Sunset Times — Daily Solar Times by City</title>
+        <meta name="description" content="Check today's sunrise and sunset times, sunset schedule, solar noon and day length for any city. Free DST-aware sunrise sunset calculator." />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Sunrise & Sunset Times — Any City | MyZoneTime" />
         <meta property="og:description" content="Exact sunrise, sunset, solar noon and day length for 500+ cities. Free, updated daily." />

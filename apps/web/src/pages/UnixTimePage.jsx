@@ -5,7 +5,7 @@
  */
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Code, Copy, Check, RefreshCw } from 'lucide-react';
+import { Code, Copy, Check } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
@@ -72,8 +72,8 @@ export default function UnixTimePage() {
   return (
     <>
       <Helmet>
-        <title>Unix Time — Current Epoch Timestamp Converter | MyZoneTime</title>
-        <meta name="description" content="Current Unix timestamp in seconds and milliseconds. Convert any Unix epoch time to human-readable date and time instantly." />
+        <title>Unix Time — Epoch Clock & Unix Timestamp Converter</title>
+        <meta name="description" content="Check the live Unix timestamp and epoch clock in seconds or milliseconds. Convert Unix time to human-readable UTC date and time instantly." />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Unix Time & Epoch Timestamp Converter | MyZoneTime" />
         <meta property="og:description" content="Live Unix timestamp + instant epoch to date converter. Convert seconds, milliseconds to readable dates in any timezone." />

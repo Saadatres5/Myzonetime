@@ -83,8 +83,8 @@ export default function Riyadh() {
   return (
     <>
       <Helmet>
-        <title>Riyadh Time Now — Live Clock, AST UTC+3 | MyZoneTime</title>
-        <meta name="description" content="Current time in Riyadh, Saudi Arabia. AST (UTC+3), no DST. Business hours, prayer schedule, time differences to London and Dubai." />
+        <title>Riyadh Time Now — Live Saudi Arabia Clock | AST</title>
+        <meta name="description" content="Check Riyadh time now live. Arabia Standard Time (AST, UTC+3) does not change for DST. Compare Riyadh time with Dubai, London and New York." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="SA-01" />
         <meta name="geo.placename" content="Riyadh, Saudi Arabia" />

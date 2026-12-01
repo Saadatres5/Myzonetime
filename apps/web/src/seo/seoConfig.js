@@ -43,11 +43,11 @@ export const SEO = {
 
   // ─── TOOLS ─────────────────────────────────────────────────────────────────
   '/world-clock': {
-    title: 'World Clock — Live Time in 500+ Cities | MyZoneTime',
+    title: 'World Clock — Live & Exact Time in 500+ Cities | MyZoneTime',
     description:
       'Compare time zones instantly with a live world clock for 500+ cities. Search any city, see UTC offsets, DST status, and schedule global meetings. Free, no login required.',
     keywords:
-      'world clock, live time, compare time zones, global clock, city time, world time zone, current time cities',
+      'world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, compare time zones, city time',
     canonical: 'https://myzonetime.com/world-clock',
     ogType: 'website',
     structuredData: {
@@ -63,11 +63,11 @@ export const SEO = {
   },
 
   '/timezone-converter': {
-    title: 'Time Zone Converter — Convert Time Between Cities Free | MyZoneTime',
+    title: 'Time Zone Converter — Calculator with Date | MyZoneTime',
     description:
       'Convert time between any two cities or time zones instantly. Free DST-aware time zone converter for remote teams and international scheduling. Compare time zones and find overlapping hours.',
     keywords:
-      'time zone converter, convert time, convert time zones, online time zone converter, DST-aware converter, compare time zones, city time conversion, world time converter',
+      'time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
     ogType: 'website',
     structuredData: {
@@ -84,11 +84,11 @@ export const SEO = {
   },
 
   '/meeting-planner': {
-    title: 'Meeting Planner — Schedule Global Meetings Across Time Zones | MyZoneTime',
+    title: 'Meeting Planner — Plan a Meeting by Date & Time Zone',
     description:
       'Free online meeting planner and scheduler for global teams. Find the best meeting time across multiple time zones, see business hours overlap, and share meeting links instantly. Used by remote and international teams worldwide.',
     keywords:
-      'meeting planner, online meeting scheduler, international meeting planner, global meeting planner, schedule meetings across time zones, meeting time planner, world meeting planner, time zone meeting planner, meeting planner time zones, global meeting scheduler, conference planner, meeting coordinator, schedule meeting time zones, remote team scheduling, business hours overlap, world clock meeting planner, meeting planner worldwide, meeting time zone, meeting scheduler',
+      'meeting planner, meeting time planner, meeting planner time and date, plan a meeting across time zones, online meeting scheduler, international meeting planner, global meeting planner',
     canonical: 'https://myzonetime.com/meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -152,11 +152,11 @@ export const SEO = {
   },
 
   '/time-calculator': {
-    title: 'Time Calculator — Add, Subtract & Calculate Hours & Minutes | MyZoneTime',
+    title: 'Time Calculator — Add, Subtract & Work Hours | MyZoneTime',
     description:
       'Free online time calculator to add or subtract hours and minutes. Calculate time between two times, total time from multiple entries, and add hours to a time. Fast and accurate.',
     keywords:
-      'time calculator, add time, subtract time, time addition calculator, add hours and minutes, time calculator online, time between two times, add hours to time, total time calculator, time adder, calculate time, time calculator minutes',
+      'time calculator, time calculator hours, add time, subtract time, work time calculator, time between two times, add hours and minutes, total time calculator',
     canonical: 'https://myzonetime.com/time-calculator',
     ogType: 'website',
     structuredData: {
@@ -173,11 +173,11 @@ export const SEO = {
   },
 
   '/unix-time': {
-    title: 'Unix Time — Current Epoch Timestamp Converter | MyZoneTime',
+    title: 'Unix Time — Epoch Clock & Timestamp Converter | MyZoneTime',
     description:
       'View the current Unix (epoch) timestamp in seconds and milliseconds. Convert Unix time to human-readable date and time. Free online Unix timestamp converter and epoch clock.',
     keywords:
-      'unix time, unix timestamp, epoch time, unix epoch, current epoch, epoch timestamp, unix time converter, unix time now, posix time, epoch unix timestamp, unix time seconds, unix time milliseconds',
+      'unix time, unix timestamp, epoch clock, epoch time converter, unix time converter, unix time now, posix time, unix milliseconds',
     canonical: 'https://myzonetime.com/unix-time',
     ogType: 'website',
     structuredData: {
@@ -215,7 +215,7 @@ export const SEO = {
   },
 
   '/hijri-calendar': {
-    title: 'Hijri Calendar 2026–2027 — Islamic Date & Converter | MyZoneTime',
+    title: 'Hijri Date Today — Islamic Calendar & Gregorian Converter',
     description:
       'View the Hijri (Islamic) calendar for 1447–1448 AH / 2026–2027. Convert between Hijri and Gregorian dates. Includes Islamic holidays, today\'s Hijri date, and prayer month schedules.',
     keywords:
@@ -278,11 +278,11 @@ export const SEO = {
   },
 
   '/sunrise-sunset': {
-    title: 'Sunrise & Sunset Times Today at My Location | MyZoneTime',
+    title: 'Sunrise & Sunset Times Today — Daily Solar Times',
     description:
       'Check today\'s sunrise and sunset times for your location or any city worldwide. Free solar schedule with golden hour, civil twilight, and day length information.',
     keywords:
-      'sunrise sunset, sunrise time today, sunset time today, sunrise today at my location, sun schedule, golden hour, day length, solar times',
+      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times',
     canonical: 'https://myzonetime.com/sunrise-sunset',
     ogType: 'website',
     structuredData: {
@@ -352,9 +352,11 @@ export const SEO = {
   },
 
   '/date-calculator': {
-    title: 'Date Calculator — Days Between Dates | MyZoneTime',
+    title: 'Date Calculator — Days Between Two Dates | MyZoneTime',
     description:
       'Calculate the number of days, weeks, or months between any two dates. Free date difference calculator — add or subtract days from any date instantly.',
+    keywords:
+      'date calculator, date and time calculator, date calculator between two dates, calculate days between dates, date difference calculator, date duration',
     canonical: 'https://myzonetime.com/date-calculator',
     ogType: 'website',
     structuredData: {
@@ -370,11 +372,11 @@ export const SEO = {
   },
 
   '/work-hours-calculator': {
-    title: 'Work Hours Calculator — Timesheet & Hours Tracker | MyZoneTime',
+    title: 'Work Hours Calculator — Timesheet & Clock Hours | MyZoneTime',
     description:
       'Calculate total work hours, overtime, and breaks from your timesheet. Free work hours calculator for employees and freelancers. Supports multiple shifts and weekly totals.',
     keywords:
-      'work hours calculator, timesheet calculator, working hours calculator, work time calculator, hour calculator, how many hours am i working, weekly hours calculator',
+      'work hours calculator, clock hours calculator, clock in hours calculator, timesheet calculator, working hours calculator, work time calculator, weekly hours calculator',
     canonical: 'https://myzonetime.com/work-hours-calculator',
     ogType: 'website',
     structuredData: {

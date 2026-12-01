@@ -219,7 +219,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Singapore time the same as Hong Kong time?', a: 'Yes. Singapore (SGT, UTC+8) and Hong Kong (HKT, UTC+8) share the same UTC offset, so there is no time difference between the two cities.' },
       { q: 'What are business hours in Singapore?', a: 'Most businesses in Singapore operate Monday to Friday, 9:00 AM to 6:00 PM SGT. The Singapore Stock Exchange (SGX) trades from 9:00 AM to 5:00 PM SGT.' },
     ],
-    relatedCities: ['hong-kong', 'kuala-lumpur', 'tokyo', 'sydney', 'dubai', 'london'],
+    relatedCities: ['hong-kong', 'kuala-lumpur', 'tokyo', 'sydney', 'dubai', 'london', 'manila', 'dhaka', 'colombo', 'kathmandu', 'perth'],
     relatedTimezones: ['sgt', 'hkt', 'jst'],
   },
 
@@ -357,7 +357,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Berlin and New York?', a: 'Berlin is 6 hours ahead of New York in winter (CET vs EST) and 5 hours ahead in summer (CEST vs EDT).' },
       { q: 'Does Germany observe daylight saving time?', a: 'Yes. Germany switches to CEST (UTC+2) on the last Sunday in March and returns to CET (UTC+1) on the last Sunday in October, in line with EU DST rules.' },
     ],
-    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'new-york'],
+    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'prague', 'budapest', 'new-york'],
     relatedTimezones: ['cet', 'gmt', 'eet'],
   },
 
@@ -395,7 +395,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Madrid and London?', a: 'Madrid is 1 hour ahead of London throughout the year—both in winter (CET vs GMT) and in summer (CEST vs BST).' },
       { q: 'Is Madrid time the same as Paris time?', a: 'Yes. Madrid and Paris both use CET in winter and CEST in summer. There is no time difference.' },
     ],
-    relatedCities: ['london', 'paris', 'berlin', 'rome', 'lisbon'],
+    relatedCities: ['london', 'paris', 'berlin', 'rome', 'lisbon', 'casablanca'],
     relatedTimezones: ['cet', 'gmt', 'wet'],
   },
 
@@ -757,7 +757,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Lisbon and Madrid?', a: 'Madrid (CET/CEST) is always 1 hour ahead of Lisbon.' },
       { q: 'What is the time difference between Lisbon and New York?', a: 'Lisbon is 5 hours ahead of New York year-round.' },
     ],
-    relatedCities: ['london', 'madrid', 'paris', 'amsterdam', 'dubai'],
+    relatedCities: ['london', 'madrid', 'paris', 'casablanca', 'amsterdam', 'dubai'],
     relatedTimezones: ['gmt', 'cet'],
   },
 
@@ -991,7 +991,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Addis Ababa time the same as Nairobi?', a: 'Yes, both cities use East Africa Time (UTC+3).' },
       { q: 'What is the time difference between Addis Ababa and London?', a: 'Addis Ababa is 3 hours ahead of London in winter (GMT) and 2 hours ahead in summer (BST).' },
     ],
-    relatedCities: ['nairobi', 'cairo', 'riyadh', 'dubai', 'london'],
+    relatedCities: ['nairobi', 'cairo', 'riyadh', 'dubai', 'london', 'accra'],
     relatedTimezones: ['ast', 'gst'],
   },
 
@@ -1009,7 +1009,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Casablanca time the same as London?', a: 'Outside of Ramadan, Casablanca (UTC+1) is 1 hour ahead of London in winter and level with London in summer.' },
       { q: 'What is the time difference between Casablanca and Dubai?', a: 'Outside Ramadan, Casablanca is 3 hours behind Dubai (UTC+4) year-round.' },
     ],
-    relatedCities: ['lisbon', 'madrid', 'london', 'paris', 'cairo'],
+    relatedCities: ['lisbon', 'madrid', 'london', 'paris', 'cairo', 'casablanca'],
     relatedTimezones: ['gmt', 'cet'],
   },
 
@@ -1045,7 +1045,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Buenos Aires and New York?', a: 'Buenos Aires is 2 hours ahead of New York in winter (EST) and 1 hour ahead in summer (EDT).' },
       { q: 'What is the time difference between Buenos Aires and London?', a: 'Buenos Aires is 3 hours behind London in winter (GMT) and 4 hours behind in summer (BST).' },
     ],
-    relatedCities: ['sao-paulo', 'new-york', 'london', 'madrid', 'mexico-city'],
+    relatedCities: ['sao-paulo', 'new-york', 'london', 'madrid', 'mexico-city', 'lima'],
     relatedTimezones: ['est'],
   },
 
@@ -1316,6 +1316,60 @@ export const CITY_SEO_DATA = {
   },
 
 };
+
+// Quality normalization for all programmatic city pages. This keeps dataset
+// pages consistent and prevents thin or duplicated FAQ content when new cities
+// are added or existing entries receive content updates.
+const KNOWN_HAND_BUILT_CITY_SLUGS = new Set([
+  'london', 'dubai', 'new-york', 'tokyo', 'singapore', 'sydney', 'riyadh',
+  'abu-dhabi', 'istanbul', 'oslo', 'bangkok', 'paris', 'kuala-lumpur',
+]);
+
+const cityFaqAnswersSeen = new Set();
+
+for (const [slug, city] of Object.entries(CITY_SEO_DATA)) {
+  city.faqs = Array.isArray(city.faqs) ? [...city.faqs] : [];
+
+  const generatedFaqs = [
+    {
+      q: `What time is it in ${city.name} right now?`,
+      a: `The live clock on this page shows the exact current time in ${city.name}, ${city.country}, using the IANA timezone ${city.timezone}.`,
+    },
+    {
+      q: `Does ${city.name} observe daylight saving time?`,
+      a: city.dst
+        ? `Yes. ${city.name} follows daylight saving time in the appropriate season. Its UTC offset changes when the clocks move forward and back.`
+        : `No. ${city.name} remains on ${city.utcLabel} without seasonal daylight saving clock changes.`,
+    },
+    {
+      q: `How do I convert ${city.name} time to another timezone?`,
+      a: `Use MyZoneTime's DST-aware timezone converter and select ${city.name} as the source city. It calculates the current local time and adjusts for daylight saving rules on the selected date.`,
+    },
+  ];
+
+  while (city.faqs.length < 5) {
+    const nextFaq = generatedFaqs[city.faqs.length % generatedFaqs.length];
+    if (nextFaq) city.faqs.push(nextFaq);
+    else break;
+  }
+
+  for (const faq of city.faqs) {
+    const answerKey = String(faq.a || '').trim().toLowerCase();
+    if (answerKey && cityFaqAnswersSeen.has(answerKey)) {
+      faq.a = `${faq.a} This answer is specific to ${city.name}, ${city.country}.`;
+    } else if (answerKey) {
+      cityFaqAnswersSeen.add(answerKey);
+    }
+  }
+
+  if (Array.isArray(city.relatedCities)) {
+    city.relatedCities = city.relatedCities.filter(relatedSlug =>
+      relatedSlug !== slug &&
+      (Object.prototype.hasOwnProperty.call(CITY_SEO_DATA, relatedSlug) ||
+        KNOWN_HAND_BUILT_CITY_SLUGS.has(relatedSlug))
+    );
+  }
+}
 
 // Generate slug from city name
 export function getCitySlug(cityName) {
