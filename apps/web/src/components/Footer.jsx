@@ -103,6 +103,14 @@ export default function Footer() {
                 <Youtube className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
+            <a
+              href="https://www.sofarbot.com/?utm_source=badge&utm_medium=referral"
+              target="_blank"
+              rel="nofollow noopener"
+              className="mt-5 inline-flex"
+            >
+              <img src="https://www.sofarbot.com/badges/listed.svg" alt="Listed on SoFarBot" />
+            </a>
           </div>
 
           {/* ── Tools ── */}
