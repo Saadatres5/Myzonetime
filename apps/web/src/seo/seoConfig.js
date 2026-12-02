@@ -63,9 +63,9 @@ export const SEO = {
   },
 
   '/timezone-converter': {
-    title: 'Time Zone Converter — Calculator with Date | MyZoneTime',
+    title: 'Time Zone Converter — Convert Time Between Any Cities',
     description:
-      'Convert time between any two cities or time zones instantly. Free DST-aware time zone converter for remote teams and international scheduling. Compare time zones and find overlapping hours.',
+      'Pick two cities and a date to see the exact local time in both. Free DST-aware time zone converter for 500+ cities with overlapping hours and a shareable link.',
     keywords:
       'time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
@@ -152,9 +152,9 @@ export const SEO = {
   },
 
   '/time-calculator': {
-    title: 'Time Calculator — Add, Subtract & Work Hours | MyZoneTime',
+    title: 'Time Calculator — Add & Subtract Hours and Minutes | MyZoneTime',
     description:
-      'Free online time calculator to add or subtract hours and minutes. Calculate time between two times, total time from multiple entries, and add hours to a time. Fast and accurate.',
+      'Add or subtract hours, minutes and seconds in one step. Total multiple entries, find the duration between two times, and handle overnight shifts. Free, no signup.',
     keywords:
       'time calculator, time calculator hours, add time, subtract time, work time calculator, time between two times, add hours and minutes, total time calculator',
     canonical: 'https://myzonetime.com/time-calculator',

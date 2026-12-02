@@ -177,8 +177,8 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = `Time Zone Converter — Time Zone Calculator with Date`;
-  const pageDesc  = `Convert city and time-zone times for any date with this free DST-aware calculator. Compare UTC offsets, calculate time differences, and share results instantly.`;
+  const pageTitle = `Time Zone Converter — Convert Time Between Any Cities`;
+  const pageDesc  = `Pick two cities and a date to see the exact local time in both. Free DST-aware time zone converter for 500+ cities with overlapping hours and a shareable link.`;
 
   return (
     <main className="flex-1 w-full" id="main-content">

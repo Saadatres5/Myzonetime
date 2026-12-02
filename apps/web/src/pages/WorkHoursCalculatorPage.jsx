@@ -91,14 +91,14 @@ export default function WorkHoursCalculatorPage() {
         <meta name="description" content="Calculate work hours, clock-in time and breaks with this free timesheet calculator. Find daily and weekly working hours for payroll or billable time." />
         <meta property="og:title" content="Work Hours Calculator — Calculate Working Hours | MyZoneTime" />
         <meta property="og:description" content="Free work hours calculator: enter start and end times and breaks to get total hours worked, ideal for timesheets, payroll and billable hours." />
-        <meta property="og:image" content="https://myzonetime.com/favicon.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Work Hours Calculator | MyZoneTime" />
         <meta name="twitter:description" content="Calculate daily and weekly working hours." />
-        <meta name="twitter:image" content="https://myzonetime.com/favicon.svg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/work-hours-calculator" />
       <StructuredData schema={schema} breadcrumbSchema={breadcrumbSchema} />

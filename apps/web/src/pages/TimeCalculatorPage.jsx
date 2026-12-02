@@ -122,8 +122,8 @@ export default function TimeCalculatorPage() {
     <>
       <CanonicalTag pathname="/time-calculator" />
       <Helmet>
-        <title>Time Calculator — Add, Subtract & Work Hours Free</title>
-        <meta name="description" content="Use this free time calculator to add or subtract hours and minutes, calculate work time between two clock times, and handle overnight durations instantly." />
+        <title>Time Calculator — Add & Subtract Hours and Minutes</title>
+        <meta name="description" content="Add or subtract hours, minutes and seconds in one step. Total multiple entries, find the duration between two times, and handle overnight shifts. Free, no signup." />
         <meta property="og:title" content="Time Calculator | MyZoneTime" />
         <meta property="og:description" content="Add, subtract, or find the duration between times instantly. Free online time calculator." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

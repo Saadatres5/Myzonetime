@@ -69,18 +69,18 @@ export default function TimeDifferenceCalculatorPage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Time Difference Calculator Between Cities | MyZoneTime</title>
-        <meta name="description" content="Calculate the exact time difference between any two cities. DST-aware, free tool with meeting window suggestions for remote teams." />
+        <title>Time Difference Calculator — Hours Between Cities | MyZoneTime</title>
+        <meta name="description" content="Find the time difference in hours between any two cities or countries. See who is ahead or behind, DST changes included, plus the best call times. Free, no signup." />
         <meta property="og:title" content="Time Difference Calculator | MyZoneTime" />
         <meta property="og:description" content="Find the exact time difference between any two cities. Get meeting window suggestions instantly." />
-        <meta property="og:image" content="https://myzonetime.com/favicon.svg" />
+        <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Time Difference Calculator | MyZoneTime" />
         <meta name="twitter:description" content="Calculate the exact time difference between any two cities globally." />
-        <meta name="twitter:image" content="https://myzonetime.com/favicon.svg" />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/time-difference-calculator" />
       <StructuredData schema={schema} breadcrumbSchema={breadcrumbSchema} />

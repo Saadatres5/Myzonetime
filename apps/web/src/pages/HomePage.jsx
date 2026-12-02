@@ -283,7 +283,7 @@ export default function HomePage() {
         <meta name="twitter:creator" content="@myzonetime" />
         <meta name="twitter:title" content="World Clock &amp; Time Zone Converter | MyZoneTime" />
         <meta name="twitter:description" content="Free world clock, time zone converter, meeting planner, and live weather for 500+ cities." />
-         <meta name="twitter:image" content="https://myzonetime.com/favicon.svg" />
+         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
       <CanonicalTag pathname="/" />
