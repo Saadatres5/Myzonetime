@@ -24,3 +24,9 @@
 1. Run `npm install` (root), then restart the Node app.
 2. Search Console: resubmit `https://myzonetime.com/sitemap-index.xml`; use "Validate fix" on the duplicate/soft-404 reports.
 3. Give it 2-4 weeks before judging results.
+
+# Audit pass (Dec 2026)
+- **Prerender no longer breaks on re-run.** `prerender.mjs` used `dist/index.html` as its template, which after the first run is the rendered homepage, so running `npm run prerender` twice stamped the homepage title/canonical onto all 242 pages. It now prefers the clean `_shell.html`.
+- **Complete social tags on every page.** 141 pages lacked `og:url`, 14 lacked `twitter:card`, 9 lacked `og:image`, and the privacy/terms pages lacked `og:title`/`og:description`. `prerender.mjs` now fills any missing og:/twitter: tag from the page's own title, description and canonical.
+- Removed the five leftover debug scripts/logs from `scripts/` (listed as removed above but still committed).
+- Verified: build OK (242 pages, 0 failed), no duplicate titles/descriptions, one canonical and one h1 per page, all 242 sitemap URLs return 200, 0 broken internal links, 301/404/noindex rules behave as documented.

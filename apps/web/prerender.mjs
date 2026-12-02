@@ -14,7 +14,15 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir   = path.resolve(__dirname, 'dist');
-const template  = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+// Prefer the clean shell saved by a previous run: after a prerender, dist/index.html
+// is the rendered homepage, and using it as the template would stamp the homepage's
+// title/canonical onto every page. A fresh `vite build` empties dist, so a stale
+// shell can never survive a rebuild.
+const shellPath = path.join(distDir, '_shell.html');
+const template  = fs.readFileSync(
+  fs.existsSync(shellPath) ? shellPath : path.join(distDir, 'index.html'),
+  'utf-8'
+);
 // Keep the untouched Vite output: server.js uses it as the shell for routes that are not pre-rendered.
 fs.writeFileSync(path.join(distDir, '_shell.html'), template, 'utf-8');
 
@@ -96,6 +104,36 @@ const ALL_ROUTES = [
   // deduplicate
 ].filter((v, i, a) => a.indexOf(v) === i);
 
+
+// ── Social-tag safety net ────────────────────────────────────────────────────
+// Some pages' Helmet blocks omit og:* / twitter:* tags. Fill any gap from the
+// page's own title / description / canonical so every page has a full set.
+function ensureSocialTags(page) {
+  const esc = v => String(v).replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/"/g, '&quot;');
+  const title = (page.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim();
+  const descTag = page.match(/<meta[^>]+name="description"[^>]*>/i)?.[0] || '';
+  const desc = (descTag.match(/content="([^"]*)"/i) || [])[1];
+  const canonical = (page.match(/<link[^>]+rel="canonical"[^>]*href="([^"]*)"/i) || [])[1]
+    || (page.match(/<link[^>]+href="([^"]*)"[^>]*rel="canonical"/i) || [])[1];
+  const IMG = 'https://myzonetime.com/og-image.png';
+  const wanted = [
+    ['property', 'og:title', title],
+    ['property', 'og:description', desc],
+    ['property', 'og:url', canonical],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:image', IMG],
+    ['property', 'og:site_name', 'MyZoneTime'],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', desc],
+    ['name', 'twitter:image', IMG],
+  ];
+  const missing = wanted
+    .filter(([attr, key, val]) => val && !new RegExp(`<meta[^>]+${attr}="${key}"`, 'i').test(page))
+    .map(([attr, key, val]) => `<meta ${attr}="${key}" content="${esc(val)}" />`);
+  return missing.length ? page.replace('</head>', `    ${missing.join('\n    ')}\n  </head>`) : page;
+}
+
 // ── Write static HTML for each route ─────────────────────────────────────────
 async function prerender() {
   // Load the SSR build (filename is hashed by Vite)
@@ -139,6 +177,8 @@ async function prerender() {
       if (htmlAttrs) {
         page = page.replace(/<html[^>]*>/i, `<html ${htmlAttrs}>`);
       }
+
+      page = ensureSocialTags(page);
 
       // Write to dist directory
       const filePath = url === '/'
