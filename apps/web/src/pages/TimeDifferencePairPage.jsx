@@ -23,6 +23,7 @@
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { countryLabel } from '@/data/countryLabels.js';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowRightLeft, Clock, Globe, CalendarDays, Users } from 'lucide-react';
 import { citiesData } from '@/data/citiesData.js';
@@ -282,9 +283,28 @@ export default function TimeDifferencePairPage() {
     : varies
       ? `is ${num(lo)}–${num(hi)} hours ${dir} ${city1.name} depending on daylight saving`
       : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} all year`;
-  const pageDesc = diff === 0 && !varies
-    ? `${city1.name} and ${city2.name} ${gapText}. See live clocks, the best meeting hours and a handy conversion table.`
-    : `${city2.name} ${gapText}. See live clocks, the best overlapping meeting hours and a handy conversion table.`;
+  // People search "UK", "Saudi Arabia", "KSA" rather than city names, so add the country in
+  // brackets when it is unambiguous (single-time-zone countries only) and the cross-country case.
+  const c1 = city1.country !== city2.country ? countryLabel(city1.country) : null;
+  const c2 = city1.country !== city2.country ? countryLabel(city2.country) : null;
+  const withCountry = (name, c) => (c && c.plain !== name ? `${name} (${c.plain})` : name);
+  const buildDesc = (l1, l2, tail) => {
+    const gap = diff === 0 && !varies
+      ? `${l1} and ${l2} currently have the same local time — no time difference.`
+      : varies
+        ? `${l2} is ${num(lo)}–${num(hi)} hours ${dir} ${l1} depending on daylight saving.`
+        : `${l2} is ${num(lo)} ${unit(lo)} ${dir} ${l1} all year.`;
+    return `${gap} ${tail}`.trim();
+  };
+  const L1 = withCountry(city1.name, c1), L2 = withCountry(city2.name, c2);
+  const TAILS = [
+    'See live clocks, the best overlapping meeting hours and a handy conversion table.',
+    'See live clocks, meeting hours and a conversion table.',
+    '',
+  ];
+  const pageDesc = (L1 !== city1.name || L2 !== city2.name)
+    ? (TAILS.map(t => buildDesc(L1, L2, t)).find(d => d.length <= 160) || buildDesc(city1.name, city2.name, TAILS[0]))
+    : buildDesc(city1.name, city2.name, TAILS[0]);
 
   // ── FAQ data ──
   const faqs = [
@@ -294,6 +314,14 @@ export default function TimeDifferencePairPage() {
         ? `${city1.name} and ${city2.name} currently have the same local time at ${offset1}. ${annualGapText}`
         : `${city2.name} (${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset1}). ${annualGapText}`,
     },
+    ...(c1 && c2 ? [{
+      question: diff === 0 && !varies
+        ? `Is ${c2.inSentence} time the same as ${c1.inSentence} time?`
+        : `How many hours ${diff > 0 ? 'ahead' : 'behind'} is ${c2.inSentence} from ${c1.inSentence}?`,
+      answer: diff === 0
+        ? `Yes, right now. ${c2.plain} (${city2.name}) and ${c1.plain} (${city1.name}) are both at ${offset1}. ${annualGapText}`
+        : `${c2.plain} (${city2.name}, ${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${c1.plain} (${city1.name}, ${offset1}). ${annualGapText}`,
+    }] : []),
     {
       question: `What is the best time to schedule a meeting between ${city1.name} and ${city2.name}?`,
       answer: overlapHours.length > 0

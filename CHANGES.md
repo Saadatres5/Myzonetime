@@ -55,3 +55,11 @@ Based on Search Console queries for /meeting-planner, /london, /paris, /riyadh (
 - **London**: 3 FAQs for UK searches ("current time in the UK", "UK on GMT or BST right now", "what is British time called").
 - **FAQ schema was missing on 8 hand-built pages** (London, Dubai, Riyadh, Abu Dhabi, Singapore, New York, Sydney, Tokyo): FAQ text was visible but `includeSchema={false}` meant no FAQPage JSON-LD. Now emitted, no duplicates.
 - Verified: 242 pages build, no duplicate titles/descriptions, valid JSON-LD, one FAQPage block per page, live-status logic tested in a simulated browser for London, Paris, Dubai, Sydney and Delhi.
+
+# Time-difference pairs + widget pass (Dec 2026)
+Based on the Search Console export (1-30 Nov 2026) and the queries behind /time-difference/london-and-riyadh.
+- **Searchers use country names, not cities** ("how many hours ahead is Saudi Arabia from UK", "uk time to saudi time", "ksa time to london"). The 113 `/time-difference/*` pages now add the country in brackets to the meta description when the cities are in different countries and both countries have a single time zone, e.g. "Riyadh (Saudi Arabia) is 2-3 hours ahead of London (UK) depending on daylight saving." Descriptions stay <= 160 characters (a shorter tail is used if needed).
+- **Country FAQ** on those pages (69 of 113), e.g. "How many hours ahead is Saudi Arabia from the UK?", with an answer that names both the country and the city.
+- New `src/data/countryLabels.js` holds the list of single-time-zone countries. Multi-zone countries (US, Canada, Australia, Russia, Brazil, Mexico, Indonesia, China) are deliberately excluded so no inaccurate country-level claim is made.
+- **/world-clock-widget** (best CTR on the site: 16 clicks / 306 impressions in Nov) was only linked from the footer. Added contextual links from the homepage and the World Clock page. The copy states the widget's real behaviour (fixed set: New York, London, Dubai, Tokyo, Sydney).
+- Not changed: pair page titles (already answer-first, e.g. "London to Riyadh Time Difference: 2-3 Hours").

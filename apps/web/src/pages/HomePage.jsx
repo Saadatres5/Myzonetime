@@ -496,6 +496,12 @@ export default function HomePage() {
               </p>
             </div>
             <div>
+              <h3 className="text-xl font-semibold mb-3">Free World Clock Widget for Your Website</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Want a live clock on your own site or blog? Copy the code for our free <Link to="/world-clock-widget" className="text-primary hover:underline">embeddable world clock widget</Link>, which shows live time for New York, London, Dubai, Tokyo and Sydney, and paste it into any page. No account needed.
+              </p>
+            </div>
+            <div>
               <h3 className="text-xl font-semibold mb-3">Hijri Calendar &amp; Islamic Date</h3>
               <p className="text-muted-foreground leading-relaxed">
                 View today's Hijri (Islamic) date alongside the Gregorian calendar. Our Hijri calendar is updated daily and is widely used by Muslim communities worldwide for tracking prayer times, Ramadan dates, and Islamic holidays.

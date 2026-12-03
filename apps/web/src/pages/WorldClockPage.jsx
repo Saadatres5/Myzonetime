@@ -389,7 +389,7 @@ export default function WorldClockPage() {
           </p>
           <h3 className="text-xl font-semibold mt-8 mb-3">More Time Tools</h3>
           <p className="text-muted-foreground leading-relaxed">
-            Compare two places with the <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link>, see how many hours apart they are with the <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>, pick a call time that works for everyone in the <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>, or add and subtract hours with the <Link to="/time-calculator" className="text-primary hover:underline">time calculator</Link>.
+            Compare two places with the <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link>, see how many hours apart they are with the <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>, pick a call time that works for everyone in the <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>, or add and subtract hours with the <Link to="/time-calculator" className="text-primary hover:underline">time calculator</Link>, or put a live clock on your own website with the free <Link to="/world-clock-widget" className="text-primary hover:underline">embeddable world clock widget</Link>.
           </p>
         </div>
       </section>
