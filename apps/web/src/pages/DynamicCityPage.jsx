@@ -14,6 +14,7 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import CityPage from './CityPage.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 
 function buildSchema(city, slug, faqs) {
   return {
@@ -68,6 +69,12 @@ function buildSchema(city, slug, faqs) {
   };
 }
 
+// Countries that use one standard time across their main territory. For these, a
+// "what is the current time in <country>?" answer is accurate and matches how people search.
+const SINGLE_ZONE_COUNTRIES = new Set(['GB','FR','DE','IT','ES','NL','BE','AT','CH','SE','NO','PL','CZ','HU','GR','PT','TR','SA','AE','QA','OM','KW','IN','PK','BD','LK','NP','JP','KR','TH','MY','PH','EG','KE','NG','GH','ZA','MA','IR','ET','CO','PE','AR']);
+// Countries with overseas territories on other clocks: say "mainland".
+const MAINLAND_WORDING = new Set(['GB','FR','ES','PT','NO','NL']);
+
 const KNOWN_HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
 export default function DynamicCityPage() {
@@ -89,6 +96,10 @@ export default function DynamicCityPage() {
 
   const faqs = [
     ...city.faqs.map(f => ({ question: f.q, answer: f.a })),
+    ...(SINGLE_ZONE_COUNTRIES.has(city.countryCode) ? [{
+      question: `What is the current time in ${city.country}?`,
+      answer: `${MAINLAND_WORDING.has(city.countryCode) ? `Across mainland ${city.country}` : `Across ${city.country}`} the clock follows ${city.name} time: ${city.tzName || city.tzAbbr} (${city.utcLabel}). The live clock at the top of this page shows the current time in ${city.country}.`,
+    }] : []),
     {
       question: `What time is it in ${city.name} right now?`,
       answer: `The live clock above shows the current time in ${city.name}, ${city.country}. It uses the IANA timezone ${city.timezone} (${city.utcLabel}) and automatically reflects current daylight saving time rules when applicable.`,
@@ -149,6 +160,7 @@ export default function DynamicCityPage() {
           <div className="container max-w-3xl mx-auto space-y-4">
             <h2 className="text-2xl font-bold tracking-tight">About {city.name} Time Zone</h2>
             <p className="text-muted-foreground leading-relaxed">{city.overview}</p>
+            <LiveZoneStatus city={city} />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
               <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">UTC Offset</p>
@@ -257,7 +269,7 @@ export default function DynamicCityPage() {
                 Working across time zones requires knowing not just the current offset, but also whether daylight saving time applies and when transitions occur. A city might be UTC+1 in winter and UTC+2 in summer — meaning the gap between it and a non-DST city changes by an hour twice a year. This is why it's important to use a DST-aware tool like MyZoneTime rather than relying on a fixed offset.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                For international teams, the most practical approach is to identify the overlapping business hours between your locations. Our Meeting Planner does exactly this — enter up to five cities and it highlights the hours when everyone is within their standard working day, making it easy to find a time that works for all participants without anyone having to join a call at an unusual hour.
+                For international teams, the most practical approach is to identify the overlapping business hours between your locations. Our Meeting Planner does exactly this — enter up to seven cities and it highlights the hours when everyone is within their standard working day, making it easy to find a time that works for all participants without anyone having to join a call at an unusual hour.
               </p>
             </div>
             <div>

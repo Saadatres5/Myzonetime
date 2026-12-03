@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
 import { Globe2, ArrowRightLeft, MapPin } from 'lucide-react';
@@ -61,6 +62,7 @@ const faqs = [
     question: 'What is the best time to call Kuala Lumpur from London?',
     answer: 'The best time is 8–10 AM London time (4–6 PM Kuala Lumpur). During BST, 9 AM–11 AM London equals 4–6 PM KL. This keeps both sides within business hours.',
   },
+    { question: 'What is the current time in Malaysia?', answer: 'Across Malaysia the clock follows Kuala Lumpur time: Malaysia Time (MYT, UTC+8) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Malaysia.' },
 ];
 
 const BASE = 'https://myzonetime.com';
@@ -244,6 +246,9 @@ export default function KualaLumpur() {
         <AdSenseAd slot={AD_SLOTS.TOOL_INLINE} format="auto" minHeight={90} />
       </div>
 
+      <div className="container max-w-3xl mx-auto px-4 pb-6">
+        <LiveZoneStatus city={{ name: 'Kuala Lumpur', timezone: 'Asia/Kuala_Lumpur', dst: false, tzAbbr: 'MYT' }} />
+      </div>
       <FAQSection faqs={faqs} />
 
       <section className="py-12 border-t border-border/40">

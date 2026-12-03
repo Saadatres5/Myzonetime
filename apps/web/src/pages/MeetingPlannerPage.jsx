@@ -136,6 +136,18 @@ const MEETING_FAQS = [
     answer: 'Yes. Click the Share button to copy a URL to your clipboard. The link encodes your full city selection and date so anyone who opens it sees the identical worldwide meeting grid. No account or signup required.'
   },
   {
+    question: 'How do I find a meeting time across time zones?',
+    answer: 'Add the city of every participant, pick the date, and the planner highlights the hours when everyone is inside normal working hours. Choose a slot from the green overlap. If there is no full overlap, the yellow early or late windows show the least inconvenient fallback.',
+  },
+  {
+    question: 'Is there a free international meeting scheduler that needs no sign-up?',
+    answer: 'Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to 7 cities, see the overlap for your date, and copy a share link so your team opens the same grid.',
+  },
+  {
+    question: 'How do I schedule a conference call across time zones?',
+    answer: 'List every participant city in the planner, choose the call date, and pick a time inside the green overlap so nobody joins outside working hours. Copy the share link and send it with the invite so everyone can check their own local time.',
+  },
+  {
     question: 'Is the global meeting planner free?',
     answer: 'Yes, completely free. No account, registration, or payment required. The MyZoneTime global meeting planner works in any modern browser on desktop, tablet, or mobile with no limits on cities, dates, or shares.'
   },
@@ -277,8 +289,8 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>Meeting Planner — Schedule Across Time Zones Free | MyZoneTime</title>
-        <meta name="description" content="Plan meetings across time zones with this free international planner. Choose a date and cities, find business-hours overlap, account for DST, and share the schedule." />
+        <title>Meeting Planner & Scheduler Across Time Zones | MyZoneTime</title>
+        <meta name="description" content="Find a meeting time across time zones with this free international meeting scheduler. Add up to 7 cities, see business-hours overlap, handle DST and share the plan." />
         <meta name="keywords" content="meeting planner, meeting time planner, meeting planner time and date, international meeting planner, global meeting planner, plan meeting across time zones, meeting scheduler" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search

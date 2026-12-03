@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
@@ -24,6 +25,7 @@ export default function Dubai() {
     { question: 'What is the time difference between Dubai and India?', answer: 'Dubai (UTC+4) is 30 minutes behind India Standard Time (IST, UTC+5:30). For example, when it is 12:00 PM in Dubai, it is 12:30 PM in Mumbai or Delhi.' },
     { question: 'Is Dubai a good location for international business calls?', answer: 'Yes. Dubai\'s UTC+4 position overlaps with European afternoons and Asian mornings, making 9 AM–12 PM Dubai time an excellent window for calls with both London (5–8 AM GMT) and Mumbai (10:30 AM–1:30 PM IST).' },
     { question: 'How do I convert Dubai time to my local time?', answer: 'Add or subtract from UTC+4. For Los Angeles (UTC−8), subtract 12 hours. For Paris (UTC+1 in winter), subtract 3 hours. Use MyZoneTime\'s free time zone converter for an instant, DST-aware result.' },
+    { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Dubai time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
   ];
 
   const BASE = 'https://myzonetime.com';
@@ -189,7 +191,10 @@ export default function Dubai() {
           </div>
         </section>
 
-        <FAQSection faqs={faqs} includeSchema={false} />
+        <div className="container max-w-3xl mx-auto px-4 pb-6">
+          <LiveZoneStatus city={{ name: 'Dubai', timezone: 'Asia/Dubai', dst: false, tzAbbr: 'GST' }} />
+        </div>
+        <FAQSection faqs={faqs} />
         <RelatedTools city="Dubai" relatedCity="London" />
       </CityPage>
     </>

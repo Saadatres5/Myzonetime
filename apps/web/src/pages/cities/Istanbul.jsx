@@ -17,6 +17,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
 import { Clock, MapPin, Globe2, ArrowRightLeft } from 'lucide-react';
@@ -72,6 +73,7 @@ const faqs = [
     question: 'What is the best time to call Istanbul from London?',
     answer: 'The best time to call Istanbul from London is 9 AM–3 PM London time, which is 12 noon–6 PM Istanbul time. Both cities share most of the business day since Istanbul is only 2–3 hours ahead.',
   },
+    { question: 'What is the current time in Turkey?', answer: 'Across Turkey the clock follows Istanbul time: Turkey Time (TRT, UTC+3) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Turkey.' },
 ];
 
 const BASE = 'https://myzonetime.com';
@@ -315,6 +317,9 @@ export default function Istanbul() {
       </div>
 
       {/* ── FAQ ── */}
+      <div className="container max-w-3xl mx-auto px-4 pb-6">
+        <LiveZoneStatus city={{ name: 'Istanbul', timezone: 'Europe/Istanbul', dst: false, tzAbbr: 'TRT' }} />
+      </div>
       <FAQSection faqs={faqs} />
 
       {/* ── Internal links ── */}

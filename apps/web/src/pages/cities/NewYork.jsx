@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
@@ -178,7 +179,10 @@ export default function NewYork() {
           </div>
         </section>
 
-        <FAQSection faqs={faqs} includeSchema={false} />
+        <div className="container max-w-3xl mx-auto px-4 pb-6">
+          <LiveZoneStatus city={{ name: 'New York', timezone: 'America/New_York', dst: true, tzAbbr: 'EST/EDT' }} />
+        </div>
+        <FAQSection faqs={faqs} />
         <RelatedTools city="New York" relatedCity="London" />
       </CityPage>
     </>

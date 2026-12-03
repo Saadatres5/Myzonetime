@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
@@ -24,6 +25,7 @@ export default function Riyadh() {
     { question: 'What is the time difference between Riyadh and New York?', answer: 'Riyadh (AST, UTC+3) is 8 hours ahead of New York in winter (EST, UTC−5) and 7 hours ahead in summer (EDT, UTC−4). The variation is caused entirely by New York\'s daylight saving schedule.' },
     { question: 'What is the best time to call Riyadh from the UK?', answer: 'The best time to call Riyadh from London is 7:00 AM–1:00 PM GMT in winter (10:00 AM–4:00 PM Riyadh time) or 7:00 AM–12:00 PM BST in summer. Avoid calling around prayer times, especially Dhuhr (midday) and Asr (mid-afternoon).' },
     { question: 'What is Riyadh time called in English?', answer: 'Riyadh time is officially called Arabia Standard Time (AST), abbreviated as AST and running at UTC+3. It is shared by Saudi Arabia, Iraq, Kuwait, Yemen, Bahrain and Qatar (though Qatar officially uses its own Qatar Time label for the same UTC+3 offset).' },
+    { question: 'What is the current time in Saudi Arabia?', answer: 'Across Saudi Arabia the clock follows Riyadh time: Arabia Standard Time (AST, UTC+3) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Saudi Arabia.' },
   ];
 
   const BASE = 'https://myzonetime.com';
@@ -157,7 +159,10 @@ export default function Riyadh() {
             </div>
           </div>
         </section>
-        <FAQSection faqs={faqs} includeSchema={false} />
+        <div className="container max-w-3xl mx-auto px-4 pb-6">
+          <LiveZoneStatus city={{ name: 'Riyadh', timezone: 'Asia/Riyadh', dst: false, tzAbbr: 'AST' }} />
+        </div>
+        <FAQSection faqs={faqs} />
         <RelatedTools city="Riyadh" relatedCity="Dubai" />
       </CityPage>
     </>

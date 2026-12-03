@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
 import { Globe2, ArrowRightLeft, MapPin } from 'lucide-react';
@@ -63,6 +64,7 @@ const faqs = [
     question: 'What is the best time to call Oslo from London?',
     answer: 'Any time during London business hours works — Oslo is only 1 hour ahead. An 8 AM start in London equals 9 AM in Oslo; a 5 PM close in London equals 6 PM in Oslo.',
   },
+    { question: 'What is the current time in Norway?', answer: 'Across mainland Norway the clock follows Oslo time: Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) in summer. The live clock at the top of this page shows the current time in Norway.' },
 ];
 
 const BASE = 'https://myzonetime.com';
@@ -239,6 +241,9 @@ export default function Oslo() {
         <AdSenseAd slot={AD_SLOTS.TOOL_INLINE} format="auto" minHeight={90} />
       </div>
 
+      <div className="container max-w-3xl mx-auto px-4 pb-6">
+        <LiveZoneStatus city={{ name: 'Oslo', timezone: 'Europe/Oslo', dst: true, tzAbbr: 'CET/CEST' }} />
+      </div>
       <FAQSection faqs={faqs} />
 
       <section className="py-12 border-t border-border/40">

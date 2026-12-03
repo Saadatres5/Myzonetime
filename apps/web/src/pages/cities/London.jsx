@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
@@ -24,6 +25,9 @@ export default function London() {
     { question: 'What is the time difference between London and Sydney?', answer: 'Sydney is typically 10–11 hours ahead of London, depending on whether the UK and Australia are both observing summer time. The gap varies between 9 and 11 hours throughout the year.' },
     { question: 'Does London observe daylight saving time?', answer: 'Yes. The UK observes British Summer Time (BST, UTC+1) from the last Sunday of March to the last Sunday of October each year.' },
     { question: 'What is GMT?', answer: 'GMT stands for Greenwich Mean Time — the time at the Royal Observatory in Greenwich, London. It is UTC+0 and serves as the baseline from which all world time zones are measured.' },
+    { question: 'What is the current time in the UK?', answer: 'The whole of the United Kingdom follows London time: GMT (UTC+0) in winter and BST (UTC+1) in summer. The live clock at the top of this page shows the current UK time.' },
+    { question: 'Is the UK on GMT or BST right now?', answer: 'The UK is on GMT (UTC+0) from the last Sunday in October to the last Sunday in March, and on BST (UTC+1) from the last Sunday in March to the last Sunday in October. The status line on this page shows which one applies today.' },
+    { question: 'What is British time called?', answer: 'British time is Greenwich Mean Time (GMT) in winter and British Summer Time (BST) in summer. BST is simply GMT plus one hour, so it is the same as UTC+1.' },
   ];
 
   const BASE = 'https://myzonetime.com';
@@ -167,7 +171,10 @@ export default function London() {
           </div>
         </section>
 
-        <FAQSection faqs={faqs} includeSchema={false} />
+        <div className="container max-w-3xl mx-auto px-4 pb-6">
+          <LiveZoneStatus city={{ name: 'London', timezone: 'Europe/London', dst: true, tzAbbr: 'GMT/BST' }} />
+        </div>
+        <FAQSection faqs={faqs} />
         <RelatedTools city="London" relatedCity="New York" />
       </CityPage>
     </>

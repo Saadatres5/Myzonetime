@@ -114,6 +114,12 @@ function CityCard({ city, time, onRemove, index }) {
 // ─── Main page ─────────────────────────────────────────────────────────────
 
 const WORLD_CLOCK_FAQS = [
+  { question: 'Does the world clock show seconds?', answer: 'Yes. Every city card on the MyZoneTime world clock updates every second, so you can see live local time down to the second for any of the 500+ cities in the search.' },
+  { question: 'How do I read 24-hour (military) time?', answer: 'In 24-hour time the day runs from 00:00 to 23:59. Times from 00:00 to 12:59 match the 12-hour clock (00:00 is midnight, 12:00 is noon). For 13:00 and later, subtract 12 to get the PM hour: 16:00 is 4:00 PM, 20:00 is 8:00 PM and 23:00 is 11:00 PM. The world clock cards show 12-hour time with AM and PM.' },
+  { question: 'How many time zones are there in the world?', answer: 'The world is divided into 24 standard one-hour time zones, but some countries use half-hour or 45-minute offsets (such as India at UTC+5:30 and Nepal at UTC+5:45), so more than 35 different UTC offsets are in use. Add several cities to the world clock to compare them side by side.' },
+  { question: 'What is the current world time?', answer: 'There is no single world time, because local time depends on where you are. UTC (Coordinated Universal Time) is the global reference, and each city is a fixed offset from it, adjusted for daylight saving where it applies. Add UTC or any city to the world clock to see the exact current time.' },
+  { question: 'What time is it right now in another country?', answer: 'Search for a city in the world clock and its live local time appears instantly. For a specific hour, such as what 11 PM your time is in another country, use the time zone converter to convert it for any date.' },
+
   { question: 'What is a world clock?', answer: 'A world clock displays the current local time in multiple cities and time zones simultaneously. Unlike a single clock that shows one time, a world clock lets you compare times across different countries at a glance — essential for international business, remote teams, and global travel.' },
   { question: 'How do I add a city to the world clock?', answer: 'Type any city name in the search box at the top of the world clock. The search covers 500+ cities worldwide. Select your city from the dropdown and it will be added to your clock display. Your city selection is saved automatically.' },
   { question: 'What is the difference between UTC and GMT?', answer: 'UTC (Coordinated Universal Time) is the modern international time standard, while GMT (Greenwich Mean Time) is a time zone. For practical purposes they show the same time, but UTC is the technical reference used for time zone calculations. Most modern systems use UTC as the base.' },
@@ -380,6 +386,10 @@ export default function WorldClockPage() {
           <h3 className="text-xl font-semibold mb-3">DST-Aware and Always Accurate</h3>
           <p className="text-muted-foreground leading-relaxed">
             All clocks automatically adjust for daylight saving time changes. When clocks spring forward or fall back in any country, MyZoneTime updates immediately — no manual changes needed. This makes it the reliable choice for remote teams scheduling across the US, Europe, and Australia where DST rules differ.
+          </p>
+          <h3 className="text-xl font-semibold mt-8 mb-3">More Time Tools</h3>
+          <p className="text-muted-foreground leading-relaxed">
+            Compare two places with the <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link>, see how many hours apart they are with the <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>, pick a call time that works for everyone in the <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>, or add and subtract hours with the <Link to="/time-calculator" className="text-primary hover:underline">time calculator</Link>.
           </p>
         </div>
       </section>

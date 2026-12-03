@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
@@ -24,6 +25,7 @@ export default function AbuDhabi() {
     { question: 'What is the time difference between Abu Dhabi and New York?', answer: 'Abu Dhabi (GST, UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4). The variation is due entirely to New York\'s daylight saving schedule.' },
     { question: 'What is the time difference between Abu Dhabi and India?', answer: 'Abu Dhabi (GST, UTC+4) is 30 minutes behind India (IST, UTC+5:30). For example, when it is 9:00 AM in Abu Dhabi, it is 9:30 AM in Mumbai, New Delhi and Kolkata. Both countries have fixed offsets, so this 30-minute gap never changes.' },
     { question: 'What is the best time to call Abu Dhabi from the US?', answer: 'From New York, the best time to call Abu Dhabi is 8:00 PM–11:00 PM EST (which is 9:00 AM–12:00 PM the next day in Abu Dhabi). From Los Angeles (PST, UTC−8), call 5:00 PM–8:00 PM to reach Abu Dhabi at the start of its business day.' },
+    { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Abu Dhabi time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
   ];
 
   const BASE = 'https://myzonetime.com';
@@ -157,7 +159,10 @@ export default function AbuDhabi() {
             </div>
           </div>
         </section>
-        <FAQSection faqs={faqs} includeSchema={false} />
+        <div className="container max-w-3xl mx-auto px-4 pb-6">
+          <LiveZoneStatus city={{ name: 'Abu Dhabi', timezone: 'Asia/Dubai', dst: false, tzAbbr: 'GST' }} />
+        </div>
+        <FAQSection faqs={faqs} />
         <RelatedTools city="Abu Dhabi" relatedCity="Dubai" />
       </CityPage>
     </>

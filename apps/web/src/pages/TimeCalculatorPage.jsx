@@ -5,7 +5,8 @@
  */
 import React, { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Clock, Plus, Minus, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, Plus, Minus, ArrowRight, X, Divide } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
@@ -38,6 +39,22 @@ const CALC_FAQS = [
   {
     question: 'Can I calculate work shift hours with this tool?',
     answer: 'Yes. Enter the shift start and end times in the duration calculator to find the total elapsed hours and minutes. Add unpaid breaks separately for an accurate paid-work total.',
+  },
+  {
+    question: 'How do I multiply or divide a time, like 1 hour 45 minutes divided by 2?',
+    answer: 'Use the Multiply or Divide Time calculator on this page: enter the hours, minutes and seconds, choose multiply or divide, and enter the number. For example, 1 hour 45 minutes divided by 2 is 52 minutes 30 seconds, and 1 hour 40 minutes times 2 is 3 hours 20 minutes.',
+  },
+  {
+    question: 'How do I add 30 minutes to a time like 11:45?',
+    answer: 'Set the starting time to 11:45, enter 0 hours and 30 minutes, and keep Add selected. 11:45 plus 30 minutes is 12:15, and 11:45 plus 45 minutes is 12:30. If the result passes midnight, the calculator shows how many days it rolled forward.',
+  },
+  {
+    question: 'How many hours are there from 8:30 to 17:00?',
+    answer: 'From 8:30 to 17:00 is 8 hours 30 minutes, or 8.5 hours. Enter 08:30 as the start time and 17:00 as the end time in the Time Duration Calculator. Subtract any unpaid break to get paid hours.',
+  },
+  {
+    question: 'How do I convert hours and minutes to decimal hours?',
+    answer: 'Divide the minutes by 60 and add them to the hours. 1 hour 45 minutes is 1.75 hours, 10 hours 30 minutes is 10.5 hours, and 40 minutes is about 0.67 hours. The Multiply or Divide Time calculator shows the decimal-hour result for you.',
   },
   {
     question: 'Does this calculator account for daylight saving time?',
@@ -82,6 +99,27 @@ export default function TimeCalculatorPage() {
     return { hours: h, minutes: m, totalMinutes: diff };
   }, [startTime, endTime]);
 
+  // ── Multiply / divide a duration ──
+  const [mdHours, setMdHours] = useState(1);
+  const [mdMinutes, setMdMinutes] = useState(45);
+  const [mdSeconds, setMdSeconds] = useState(0);
+  const [mdOp, setMdOp] = useState('divide'); // 'multiply' | 'divide'
+  const [mdFactor, setMdFactor] = useState(2);
+
+  const mdResult = useMemo(() => {
+    const factor = Number(mdFactor);
+    const base = (Number(mdHours) || 0) * 3600 + (Number(mdMinutes) || 0) * 60 + (Number(mdSeconds) || 0);
+    if (!Number.isFinite(factor) || factor <= 0 || base < 0) return null;
+    const total = Math.round(mdOp === 'multiply' ? base * factor : base / factor);
+    return {
+      hours: Math.floor(total / 3600),
+      minutes: Math.floor((total % 3600) / 60),
+      seconds: total % 60,
+      decimalHours: Math.round((total / 3600) * 100) / 100,
+      totalMinutes: Math.round((total / 60) * 100) / 100,
+    };
+  }, [mdHours, mdMinutes, mdSeconds, mdOp, mdFactor]);
+
   const TODAY = new Date().toISOString().split('T')[0];
 
   const webAppSchema = {
@@ -123,7 +161,7 @@ export default function TimeCalculatorPage() {
       <CanonicalTag pathname="/time-calculator" />
       <Helmet>
         <title>Time Calculator — Add & Subtract Hours and Minutes</title>
-        <meta name="description" content="Add or subtract hours, minutes and seconds in one step. Total multiple entries, find the duration between two times, and handle overnight shifts. Free, no signup." />
+        <meta name="description" content="Add, subtract, multiply or divide hours, minutes and seconds. Find the duration between two times and handle overnight shifts. Free, no signup." />
         <meta property="og:title" content="Time Calculator | MyZoneTime" />
         <meta property="og:description" content="Add, subtract, or find the duration between times instantly. Free online time calculator." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -218,6 +256,59 @@ export default function TimeCalculatorPage() {
               </div>
             </div>
 
+            {/* Multiply / divide time */}
+            <div className="premium-card p-6 md:p-8">
+              <h2 className="text-lg font-bold mb-5 flex items-center gap-2">
+                <X className="w-5 h-5 text-primary" /> Multiply or Divide Time
+              </h2>
+              <div className="grid grid-cols-3 gap-4 mb-4">
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">Hours</label>
+                  <input type="number" min="0" value={mdHours} onChange={e => setMdHours(e.target.value)}
+                    className="w-full bg-muted/40 border border-border/50 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">Minutes</label>
+                  <input type="number" min="0" value={mdMinutes} onChange={e => setMdMinutes(e.target.value)}
+                    className="w-full bg-muted/40 border border-border/50 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block">Seconds</label>
+                  <input type="number" min="0" value={mdSeconds} onChange={e => setMdSeconds(e.target.value)}
+                    className="w-full bg-muted/40 border border-border/50 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div className="flex gap-2">
+                  <button onClick={() => setMdOp('multiply')}
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'multiply' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    <X className="w-4 h-4" /> Multiply
+                  </button>
+                  <button onClick={() => setMdOp('divide')}
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'divide' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    <Divide className="w-4 h-4" /> Divide
+                  </button>
+                </div>
+                <div>
+                  <label className="text-sm text-muted-foreground mb-1.5 block sr-only">{mdOp === 'multiply' ? 'Multiply by' : 'Divide by'}</label>
+                  <input type="number" min="0" step="any" value={mdFactor} onChange={e => setMdFactor(e.target.value)}
+                    aria-label={mdOp === 'multiply' ? 'Multiply by' : 'Divide by'}
+                    className="w-full bg-muted/40 border border-border/50 rounded-xl px-4 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div className="rounded-xl bg-primary/10 border border-primary/20 p-5 text-center">
+                <div className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Result</div>
+                {mdResult ? (
+                  <>
+                    <div className="text-3xl font-bold text-primary">{mdResult.hours}h {mdResult.minutes}m {mdResult.seconds}s</div>
+                    <div className="text-xs text-muted-foreground mt-1">{mdResult.decimalHours} decimal hours · {mdResult.totalMinutes} minutes</div>
+                  </>
+                ) : (
+                  <div className="text-sm text-muted-foreground">Enter a number greater than 0.</div>
+                )}
+              </div>
+            </div>
+
             <AdSenseAd slot={AD_SLOTS.TOOL_INLINE} format="auto" minHeight={90} />
           </div>
         </section>
@@ -230,6 +321,56 @@ export default function TimeCalculatorPage() {
             </p>
             <p>
               Common uses include calculating work shift lengths, figuring out what time a task will finish if started now, billing hourly work, and converting between 12-hour and 24-hour time arithmetic without manual calculation errors.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-12 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 sm:px-6 text-muted-foreground space-y-6">
+            <h2 className="text-2xl font-bold text-foreground">Common Time Calculations, Solved</h2>
+            <p>Quick answers to the time sums people look up most. Use the calculators above for your own numbers.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Adding time to a clock time</h3>
+                <ul className="space-y-1 list-disc pl-5">
+                  <li>11:45 + 30 minutes = 12:15</li>
+                  <li>11:45 + 45 minutes = 12:30</li>
+                  <li>10:30 PM + 4 hours = 2:30 AM the next day</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Hours between two times</h3>
+                <ul className="space-y-1 list-disc pl-5">
+                  <li>8:30 to 17:00 = 8 hours 30 minutes</li>
+                  <li>10:30 to 11:50 = 1 hour 20 minutes</li>
+                  <li>9:00 PM to 6:00 AM = 9 hours</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Multiplying time</h3>
+                <ul className="space-y-1 list-disc pl-5">
+                  <li>1 hour 40 minutes × 2 = 3 hours 20 minutes</li>
+                  <li>1.5 hours × 7 = 10 hours 30 minutes</li>
+                  <li>40 minutes × 10 = 6 hours 40 minutes</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">Dividing time</h3>
+                <ul className="space-y-1 list-disc pl-5">
+                  <li>1 hour 45 minutes ÷ 2 = 52 minutes 30 seconds</li>
+                  <li>2 hours ÷ 4 = 30 minutes</li>
+                  <li>10 hours ÷ 10 minutes = 60 (a ratio, not a time)</li>
+                </ul>
+              </div>
+            </div>
+            <h3 className="text-lg font-semibold text-foreground pt-2">Need to work across cities or time zones?</h3>
+            <p>
+              This calculator works on plain clock time. To find how many hours apart two places are, use the{' '}
+              <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>.
+              To convert a specific time between cities, use the{' '}
+              <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link>, to find a call time that suits everyone, try the{' '}
+              <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>, or check the{' '}
+              <Link to="/world-clock" className="text-primary hover:underline">world clock</Link> for the current time anywhere.
             </p>
           </div>
         </section>

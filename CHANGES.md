@@ -38,3 +38,20 @@ Data: Search Console `sc-domain:myzonetime.com`, 2026-11-02 to 2026-11-29 vs 202
 - **Cannibalization:** `/time-calculator` and `/time-difference-calculator` both ranked for "time difference calculator"; descriptions now separate the intents (add/subtract vs hours between cities).
 - **Share images:** 10 pages (home, world clock, timers, calendars...) used `favicon.svg` as og:image/twitter:image, which social platforms don't render. All now use `og-image.png`.
 - Not fixable in code, to watch: clicks per day fell from 7.1 to 3.4 between the first and second half of November while avg position drifted from ~10.6 to ~16.5; `/london` fell from position 36 to 49.7; `/meeting-planner` clicks -29% vs Aug-Sep; "what time is it" splits across /paris, /world-clock, /oslo (low volume).
+
+# Traffic-growth pass (Dec 2026)
+Based on the actual queries `/time-calculator` and `/world-clock` rank for in Search Console (Nov 2026).
+- **`/time-calculator`**: its impressions are mostly a long tail of arithmetic searches ("11:45 plus 30 minutes", "1 hour 45 minutes divided by 2", "1.5 hours x 7", "0830 to 1700 how many hours"). Added a new **Multiply or Divide Time** calculator (hours/minutes/seconds, decimal-hour output), a "Common Time Calculations, Solved" section with worked examples, and 4 new FAQs (FAQ schema 7 -> 11). Meta description now mentions multiply/divide.
+- **`/world-clock`**: added 5 FAQs for real queries ("world clock with seconds", "24 hour clock time", "24 time zones", "world time", "what time is it"), FAQ schema 6 -> 11, and a "More Time Tools" block. FAQ answers do not claim a 24-hour display toggle because the clock shows 12-hour time only.
+- **Internal links**: the calculator and world clock pages previously linked to none of the other tools. They now link to the time zone converter, time difference calculator, meeting planner, and each other.
+- Not done yet: `/meeting-planner` content refresh and unique content for low-traffic city pages.
+
+# Meeting planner + city pages pass (Dec 2026)
+Based on Search Console queries for /meeting-planner, /london, /paris, /riyadh (Nov 2026).
+- **Wrong city limit fixed.** The planner allows 7 cities (`selectedCities.length >= 7`), but the homepage (3 places) and the city page template said 5/"five". All now say 7.
+- **/meeting-planner**: added 3 FAQs for real searches ("international meeting scheduler", "find a meeting time", "conference call across time zones"), FAQ schema 13 -> 16. Title now "Meeting Planner & Scheduler Across Time Zones | MyZoneTime", description rewritten (<=160 chars). Not chased: "conference planner" / "corporate meeting planner" (event-planning intent, wrong audience).
+- **Live "which time are we on" line** (`components/LiveZoneStatus.jsx`): reads the visitor's clock via Intl and shows e.g. "Right now, London is on GMT (UTC+0). Daylight saving time is not in effect right now (GMT, not BST)." Added to all 69 city pages (template + the 13 hand-built pages in `pages/cities/`). Targets searches like "are we in GMT or BST". Renders client-side only, so prerendered HTML is unchanged.
+- **"What is the current time in <country>?" FAQ** on city pages for single-time-zone countries (template: 43 country codes; hand-built: France, Norway, Turkey, Saudi Arabia, UAE x2, Thailand, Malaysia, Japan).
+- **London**: 3 FAQs for UK searches ("current time in the UK", "UK on GMT or BST right now", "what is British time called").
+- **FAQ schema was missing on 8 hand-built pages** (London, Dubai, Riyadh, Abu Dhabi, Singapore, New York, Sydney, Tokyo): FAQ text was visible but `includeSchema={false}` meant no FAQPage JSON-LD. Now emitted, no duplicates.
+- Verified: 242 pages build, no duplicate titles/descriptions, valid JSON-LD, one FAQPage block per page, live-status logic tested in a simulated browser for London, Paris, Dubai, Sydney and Delhi.

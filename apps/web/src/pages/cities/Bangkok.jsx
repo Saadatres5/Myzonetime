@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
 import { Globe2, ArrowRightLeft, MapPin } from 'lucide-react';
@@ -61,6 +62,7 @@ const faqs = [
     question: 'What is the best time to call Bangkok from London?',
     answer: 'The best time to call Bangkok from London is 8 AM–11 AM London time (3 PM–6 PM Bangkok). In summer (BST), 9 AM–11 AM London equals 3 PM–5 PM Bangkok.',
   },
+    { question: 'What is the current time in Thailand?', answer: 'Across Thailand the clock follows Bangkok time: Indochina Time (ICT, UTC+7) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Thailand.' },
 ];
 
 const BASE = 'https://myzonetime.com';
@@ -234,6 +236,9 @@ export default function Bangkok() {
         <AdSenseAd slot={AD_SLOTS.TOOL_INLINE} format="auto" minHeight={90} />
       </div>
 
+      <div className="container max-w-3xl mx-auto px-4 pb-6">
+        <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok', dst: false, tzAbbr: 'ICT' }} />
+      </div>
       <FAQSection faqs={faqs} />
 
       <section className="py-12 border-t border-border/40">

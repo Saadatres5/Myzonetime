@@ -84,7 +84,7 @@ export const SEO = {
   },
 
   '/meeting-planner': {
-    title: 'Meeting Planner — Plan a Meeting by Date & Time Zone',
+    title: 'Meeting Planner & Scheduler Across Time Zones | MyZoneTime',
     description:
       'Free online meeting planner and scheduler for global teams. Find the best meeting time across multiple time zones, see business hours overlap, and share meeting links instantly. Used by remote and international teams worldwide.',
     keywords:
@@ -154,7 +154,7 @@ export const SEO = {
   '/time-calculator': {
     title: 'Time Calculator — Add & Subtract Hours and Minutes | MyZoneTime',
     description:
-      'Add or subtract hours, minutes and seconds in one step. Total multiple entries, find the duration between two times, and handle overnight shifts. Free, no signup.',
+      'Add, subtract, multiply or divide hours, minutes and seconds. Find the duration between two times and handle overnight shifts. Free, no signup.',
     keywords:
       'time calculator, time calculator hours, add time, subtract time, work time calculator, time between two times, add hours and minutes, total time calculator',
     canonical: 'https://myzonetime.com/time-calculator',
