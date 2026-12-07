@@ -66,7 +66,7 @@ export default function Footer() {
 
           <div>
             <Link to="/" className="flex items-center gap-3 mb-5 group w-fit" aria-label="MyZoneTime home">
-              <img src="/logo-mark.svg" alt="" title="MyZoneTime" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
+              <img src="/logo-mark.svg" alt="MyZoneTime logo" title="MyZoneTime" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
               <div>
                 <p className="text-lg font-semibold tracking-tight text-foreground">MyZoneTime</p>
                 <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Global time intelligence</p>

@@ -85,16 +85,10 @@ export default function WorldClockWidgetPage() {
       {/* Hero Section */}
       <section className="relative w-full h-[40vh] min-h-[350px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&h=600&auto=format&q=40&fit=crop&fm=webp"
-            alt=""
+          <div
             aria-hidden="true"
-            title="World clock widget preview"
-            className="w-full h-full object-cover opacity-20"
-            loading="lazy"
-            decoding="async"
-            width="1400"
-            height="600"
+            className="absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&h=600&auto=format&q=40&fit=crop&fm=webp")' }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>

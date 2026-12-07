@@ -58,7 +58,7 @@ export default function Header({ settings, updateSetting }) {
 
         {/* ── Logo ── */}
         <Link to="/" className="flex items-center gap-3 group shrink-0" aria-label="MyZoneTime — World Clock home">
-          <img src="/logo-mark.svg" alt="" title="MyZoneTime" width="44" height="44" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20 transition-all duration-300 group-hover:scale-[1.04]" />
+          <img src="/logo-mark.svg" alt="MyZoneTime logo" title="MyZoneTime" width="44" height="44" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20 transition-all duration-300 group-hover:scale-[1.04]" />
           <div className="space-y-0.5">
             <p className="font-semibold tracking-tight text-lg text-foreground">MyZoneTime</p>
             <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground hidden sm:block">Global time tools</p>
