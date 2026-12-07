@@ -95,3 +95,9 @@ Every one of the 29 files in the Ahrefs export was reviewed (the second upload w
 
 ## Verified
 242 pages build; 0 titles > 60, 0 descriptions > 160, no duplicate titles/descriptions or FAQ questions; converter feature tested in a simulated browser (NY 12:00 -> London 5pm in December, 4pm on 20 March, 2:30am for 21:30 in July).
+
+## 7 Dec 2026 audit follow-up
+- Removed the LinkedIn profile URL after it returned 404; removed it from footer links and organization `sameAs` data.
+- Made city-pair H1s distinct from their page titles and renamed a repeated time-zone comparison H2.
+- Reduced the Hijri hero image to an 800px WebP variant (under 100 kB); added a page check for duplicate H2 text.
+- Multiple H2s remain where they introduce distinct sections in a logical hierarchy, as allowed by the audit guidance.

@@ -99,12 +99,12 @@ export default function HijriCalendarPage() {
       <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=1600&h=900&auto=format&q=40&fit=crop&fm=webp"
+            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=800&h=450&auto=format&q=30&fit=crop&fm=webp"
             alt="Islamic architecture" 
             title="Islamic architecture"
             className="w-full h-full object-cover opacity-30" 
-            width="1600"
-            height="900"
+            width="800"
+            height="450"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>

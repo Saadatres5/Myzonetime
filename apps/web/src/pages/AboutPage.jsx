@@ -43,9 +43,6 @@ export default function AboutPage() {
     foundingLocation: { '@type': 'Place', name: 'United Arab Emirates' },
     ...businessSchemaFields(),
     areaServed: { '@type': 'Place', name: 'Worldwide' },
-    sameAs: [
-      'https://www.linkedin.com/company/myzonetime',
-    ],
   };
 
   const webPageSchema = {

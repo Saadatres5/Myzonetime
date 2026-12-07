@@ -162,7 +162,7 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
       {/* ── Editorial intro ── */}
       <section className="prose prose-sm max-w-none space-y-4">
         <h2 className="text-2xl font-bold tracking-tight mb-4">
-          About the {c1}–{c2} Time Difference
+          Comparing the Time Zones in {c1} and {c2}
         </h2>
         <p className="text-muted-foreground leading-relaxed">
           The time difference between {c1}{city1Country ? ` (${city1Country})` : ''} and{' '}

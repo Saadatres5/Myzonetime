@@ -136,7 +136,6 @@ export default function HomePage() {
     ],
     sameAs: [
       'https://www.facebook.com/myzonetime',
-      'https://www.linkedin.com/company/myzonetime',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

@@ -1,7 +1,7 @@
 import PrivacySettingsButton from './PrivacySettingsButton.jsx';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Facebook, Linkedin, Instagram } from 'lucide-react';
+import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Facebook, Instagram } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -89,9 +89,6 @@ export default function Footer() {
             <div className="mt-5 flex items-center gap-4">
               <a href="https://www.facebook.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a href="https://www.linkedin.com/company/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
               <a href="https://www.instagram.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Instagram" className="text-muted-foreground hover:text-primary transition-colors">
                 <Instagram className="w-4 h-4" aria-hidden="true" />

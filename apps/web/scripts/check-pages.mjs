@@ -102,6 +102,10 @@ for (const p of pages) {
   }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) err(`${p}: ${h1} <h1> tags`);
+  const h2s = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)]
+    .map(([, heading]) => heading.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase())
+    .filter(Boolean);
+  if (new Set(h2s).size !== h2s.length) err(`${p}: duplicate <h2> text`);
   const body = (html.match(/<body[\s\S]*<\/body>/) || [''])[0].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   const wc = words(body);
   if (wc < 250) err(`${p}: only ${wc} words of body text (thin)`); else if (wc < 400) warn(`${p}: ${wc} words — consider adding more unique content`);

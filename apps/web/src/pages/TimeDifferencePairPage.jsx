@@ -444,7 +444,7 @@ export default function TimeDifferencePairPage() {
           {/* ── Hero ── */}
           <div className="text-center space-y-3">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Time Difference: {city1.name} vs {city2.name}
+              Time Difference Between {city1.name} and {city2.name}
             </h1>
             {/* TL;DR — the direct answer for AI extraction */}
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
