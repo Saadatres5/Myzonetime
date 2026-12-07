@@ -5,8 +5,8 @@
  * Exits 1 on any ERROR. WARNs are advisory.
  *
  * Checks (per page, on the pre-rendered HTML in dist/):
- *   one canonical = its own URL · indexable robots · unique <title> (30-65 chars) ·
- *   unique meta description (70-165 chars) · exactly one <h1> · >= 250 words of body text ·
+ *   one canonical = its own URL · indexable robots · unique <title> (30-60 chars) ·
+ *   unique meta description (70-155 chars) · keywords · image dimensions · exactly one <h1> · >= 250 words of body text ·
  *   JSON-LD present · >= 3 internal links out
  * Dataset checks (cities + time zones):
  *   required fields · overview >= 60 words · >= 5 FAQs · FAQ answers not duplicated across
@@ -84,11 +84,22 @@ for (const p of pages) {
   const robots = tag(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/);
   if (robots && /noindex/i.test(robots)) warn(`${p}: noindex (ok only if intentional)`);
   const title = tag(/<title[^>]*>([^<]*)<\/title>/) || '';
-  if (title.length < 25 || title.length > 70) warn(`${p}: title length ${title.length}`);
+  if (title.length < 30 || title.length > 60) warn(`${p}: title length ${title.length}`);
   if (titles.has(title)) err(`${p}: duplicate title with ${titles.get(title)}`); else titles.set(title, p);
   const desc = tag(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || '';
-  if (desc.length < 70 || desc.length > 170) warn(`${p}: description length ${desc.length}`);
+  if (desc.length < 70 || desc.length > 155) warn(`${p}: description length ${desc.length}`);
   if (descs.has(desc)) err(`${p}: duplicate description with ${descs.get(desc)}`); else descs.set(desc, p);
+  const keywords = [...html.matchAll(/<meta[^>]*name="keywords"[^>]*content="([^"]*)"/g)];
+  const keywordTerms = keywords[0]?.[1].split(',').map(term => term.trim()).filter(Boolean) || [];
+  const hasShortTail = keywordTerms.some(term => term.split(/\s+/).length <= 3);
+  const hasLongTail = keywordTerms.some(term => term.split(/\s+/).length >= 4);
+  if (keywords.length !== 1 || !keywordTerms.length || !hasShortTail || !hasLongTail) {
+    err(`${p}: keywords must include short-tail and long-tail terms`);
+  }
+  for (const image of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) warn(`${p}: image is missing width or height`);
+    if (!/\btitle="[^"]+"/i.test(image[0])) warn(`${p}: image is missing a title`);
+  }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) err(`${p}: ${h1} <h1> tags`);
   const body = (html.match(/<body[\s\S]*<\/body>/) || [''])[0].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');

@@ -114,8 +114,7 @@ export default function DynamicCityPage() {
   // Title mirrors how people actually search ("istanbul time", "time in istanbul",
   // "current time istanbul") and reads as a direct answer in the results list.
   // Keep titles ≲60 chars: dual-offset labels like "UTC+1 / UTC+2 (CEST)" get cut off in Google.
-  const shortUtc = String(city.utcLabel || '').split('/')[0].trim();
-  const title = `${city.name} Time Now — Live Clock (${city.tzAbbr}, ${shortUtc})`;
+  const title = `${city.name} Time Now — Live Clock | MyZoneTime`;
   const description = `What time is it in ${city.name} right now? Live local clock, ${city.tzAbbr} (${city.utcLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
@@ -255,7 +254,7 @@ export default function DynamicCityPage() {
         <section className="py-10 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 space-y-8">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">About the {city.name} Time Zone</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">Time Zone and Daylight Saving in {city.name}</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 {city.name} is in the <strong className="text-foreground">{city.timezone}</strong> time zone. The current UTC offset is displayed at the top of this page and updates automatically to reflect any daylight saving time changes. All times shown are sourced from the IANA Time Zone Database — the same standard used by operating systems, browsers, and programming languages worldwide — ensuring accuracy for every city, every day of the year.
               </p>

@@ -89,9 +89,12 @@ export default function TimeDifferenceCalculatorPage() {
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1600&auto=format&q=60&fit=crop" 
+            src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1600&h=600&auto=format&q=40&fit=crop&fm=webp"
             alt="Clocks on wall" 
+            title="World clocks on a wall"
             className="w-full h-full object-cover opacity-20" 
+            width="1600"
+            height="600"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>
@@ -169,7 +172,7 @@ export default function TimeDifferenceCalculatorPage() {
           <div className="premium-card p-8 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-4">
               <Clock className="w-6 h-6 text-primary" />
-              <h3 className="text-xl font-semibold">Time Difference</h3>
+              <h2 className="text-xl font-semibold">Time Difference</h2>
             </div>
             <p className="text-2xl font-bold text-foreground leading-snug">
               {diffText}
@@ -179,7 +182,7 @@ export default function TimeDifferenceCalculatorPage() {
           <div className="premium-card p-8 flex flex-col justify-center bg-secondary/5 border-secondary/20">
             <div className="flex items-center gap-3 mb-4">
               <Lightbulb className="w-6 h-6 text-secondary" />
-              <h3 className="text-xl font-semibold">Meeting Tip</h3>
+              <h2 className="text-xl font-semibold">Meeting Tip</h2>
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
               {getMeetingTip()}

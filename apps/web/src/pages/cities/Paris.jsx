@@ -136,8 +136,8 @@ export default function Paris() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Paris Time Now — What Time Is It in Paris? | MyZoneTime</title>
-        <meta name="description" content="Check Paris time now with a live clock. Paris uses CET (UTC+1) in winter and CEST (UTC+2) in summer; see DST dates, business hours, and time differences." />
+        <title>Paris Time Now — Live Clock | MyZoneTime</title>
+        <meta name="description" content="Live Paris time with CET in winter and CEST in summer. Check daylight saving, business hours, and time differences with other cities." />
         <meta property="og:title" content="Current Time in Paris, France — CET/CEST | MyZoneTime" />
         <meta property="og:description" content="Live clock for Paris. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

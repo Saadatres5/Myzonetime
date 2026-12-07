@@ -116,7 +116,7 @@ export const SEO = {
     description:
       'AI-powered meeting planner that finds the best meeting time across time zones automatically. Smart global team scheduler with business hours detection. Free to use.',
     keywords:
-      'AI meeting planner, smart meeting scheduler, automatic meeting planner, global team meeting, AI scheduler, best meeting time',
+      'AI meeting planner, smart meeting scheduler, automatic meeting planner, global team meeting, AI scheduler, best meeting time, AI meeting planner for global teams, find the best meeting time across time zones automatically',
     canonical: 'https://myzonetime.com/ai-meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -177,7 +177,7 @@ export const SEO = {
     description:
       'View the current Unix (epoch) timestamp in seconds and milliseconds. Convert Unix time to human-readable date and time. Free online Unix timestamp converter and epoch clock.',
     keywords:
-      'unix time, unix timestamp, epoch clock, epoch time converter, unix time converter, unix time now, posix time, unix milliseconds',
+      'unix time, unix timestamp, epoch clock, epoch time converter, unix time converter, unix time now, posix time, unix milliseconds, current Unix timestamp in seconds and milliseconds, convert Unix epoch time to a date',
     canonical: 'https://myzonetime.com/unix-time',
     ogType: 'website',
     structuredData: {
@@ -219,7 +219,7 @@ export const SEO = {
     description:
       'View the Hijri (Islamic) calendar for 1447–1448 AH / 2026–2027. Convert between Hijri and Gregorian dates. Includes Islamic holidays, today\'s Hijri date, and prayer month schedules.',
     keywords:
-      'hijri calendar, hijri date today, islamic calendar, islamic date today, hijri to gregorian, today hijri date, current hijri date, hijri calendar today, islamic date now, arabic date today',
+      'hijri calendar, hijri date today, islamic calendar, islamic date today, hijri to gregorian, today hijri date, current hijri date, hijri calendar today, islamic date now, arabic date today, Hijri to Gregorian date converter, see today\'s Hijri date in the Islamic calendar',
     canonical: 'https://myzonetime.com/hijri-calendar',
     ogType: 'website',
     structuredData: {
@@ -282,7 +282,7 @@ export const SEO = {
     description:
       'Check today\'s sunrise and sunset times for major cities worldwide. Free solar schedule with day length and solar noon.',
     keywords:
-      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times',
+      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times, sunrise and sunset times by city today, local daylight length and solar noon',
     canonical: 'https://myzonetime.com/sunrise-sunset',
     ogType: 'website',
     structuredData: {
@@ -493,7 +493,7 @@ export const SEO = {
     description:
       'Gulf Standard Time (GST) is UTC+4. Used year-round by the UAE (Dubai, Abu Dhabi), Oman, and other Gulf countries. No daylight saving time. See current GST time.',
     keywords:
-      'GST time zone, Gulf Standard Time, GST UTC+4, Dubai time zone, UAE time zone, Gulf time, GST time now, GST timing',
+      'GST time zone, Gulf Standard Time, GST UTC+4, Dubai time zone, UAE time zone, Gulf time, GST time now, GST timing, current Gulf Standard Time in Dubai and Abu Dhabi',
     canonical: 'https://myzonetime.com/timezone/gst',
     ogType: 'website',
     structuredData: {
@@ -524,7 +524,7 @@ export const SEO = {
     description:
       'Singapore Standard Time (SGT) is UTC+8. Used year-round in Singapore and Brunei. No daylight saving time. See current SGT time and convert SGT to UTC or any other time zone.',
     keywords:
-      'SGT time zone, Singapore Standard Time, SGT UTC+8, SGT to UTC, UTC to SGT, sgt timezone, Singapore time zone',
+      'SGT time zone, Singapore Standard Time, SGT UTC+8, SGT to UTC, UTC to SGT, sgt timezone, Singapore time zone, Singapore time now and UTC offset, convert Singapore time to other zones',
     canonical: 'https://myzonetime.com/timezone/sgt',
     ogType: 'website',
     structuredData: {
@@ -541,7 +541,7 @@ export const SEO = {
     description:
       'Greenwich Mean Time (GMT) is UTC+0 — the world\'s time reference. Used by UK in winter, Ireland, Iceland, Ghana, and more. See current GMT time and how it compares globally.',
     keywords:
-      'GMT time zone, Greenwich Mean Time, GMT UTC+0, GMT time now, gmt time london, what is GMT, london time GMT, UK time GMT',
+      'GMT time zone, Greenwich Mean Time, GMT UTC+0, GMT time now, gmt time london, what is GMT, london time GMT, UK time GMT, current Greenwich Mean Time in London, compare GMT with other time zones',
     canonical: 'https://myzonetime.com/timezone/gmt',
     ogType: 'website',
     structuredData: {
@@ -957,6 +957,23 @@ const CITY_NAME_MAP = {
   'sao-paulo': 'São Paulo',
 };
 
+const ROUTE_KEYWORD_SEEDS = {
+  '/timer': 'timer, online timer, free countdown timer, set a timer online with sound alert',
+  '/countdown': 'countdown, event countdown timer, days until a date, free online countdown to an event',
+  '/stopwatch': 'stopwatch, online stopwatch, free stopwatch with lap timer and millisecond precision',
+  '/world-clock-widget': 'world clock widget, embeddable clock, add a live world clock to a website',
+  '/week-number': 'week number, ISO week number, what week of the year is it today',
+  '/time-management-tips': 'time management, productivity tips, practical time management strategies for work',
+  '/about': 'MyZoneTime, about MyZoneTime, free world clock and time zone tools',
+  '/contact-us': 'contact MyZoneTime, MyZoneTime support, how to contact the MyZoneTime team',
+  '/privacy-policy': 'privacy policy, MyZoneTime privacy policy, how MyZoneTime handles personal data',
+  '/terms-of-service': 'terms of service, MyZoneTime terms, terms for using MyZoneTime tools',
+  '/timezone': 'time zones, time zone list, current UTC offsets and cities in each time zone',
+  '/ar': 'world clock, time zone converter, world clock in Arabic, time zone converter in Arabic, current time in cities in Arabic',
+  '/hi': 'world clock, time zone converter, world clock in Hindi, time zone converter in Hindi, current time in cities in Hindi',
+  '/es': 'world clock, time zone converter, world clock in Spanish, time zone converter in Spanish, current time in cities in Spanish',
+};
+
 function formatCitySlug(slug) {
   return CITY_NAME_MAP[slug] || toTitleCase(slug);
 }
@@ -974,7 +991,7 @@ function getDynamicSEO(pathname) {
       return {
         title: `Time Difference: ${city1} and ${city2} — Live Clocks | MyZoneTime`,
         description: `See the current time difference between ${city1} and ${city2}. Live local clocks, best meeting windows, UTC offsets, and DST-aware conversion.`,
-        keywords: `time difference ${city1} ${city2}, ${city1} ${city2} time difference, ${city1.toLowerCase()} and ${city2.toLowerCase()} time`,
+        keywords: `time difference, ${city1.toLowerCase()} time, time difference between ${city1.toLowerCase()} and ${city2.toLowerCase()} today, ${city1.toLowerCase()} and ${city2.toLowerCase()} time`,
         canonical: `https://myzonetime.com/time-difference/${parts[0]}-and-${parts[1]}`,
         ogType: 'website',
         structuredData: {
@@ -1016,7 +1033,7 @@ function getDynamicSEO(pathname) {
     return {
       title: `${prettyName} Time Zone — UTC Offset, Countries & Current Time | MyZoneTime`,
       description: `Learn about the ${prettyName} time zone. See current ${prettyName} time, UTC offset, countries that use ${prettyName}, and daylight saving rules.`,
-      keywords: `${prettyName} time zone, ${prettyName} time, ${prettyName} UTC offset, ${tzSlug} timezone`,
+      keywords: `${prettyName} time, ${prettyName} time zone, ${prettyName} UTC offset, what time is it in ${prettyName} now, convert ${prettyName} to UTC`,
       canonical: `https://myzonetime.com/timezone/${tzSlug}`,
       ogType: 'website',
     };
@@ -1029,13 +1046,34 @@ function getDynamicSEO(pathname) {
     return {
       title: `Current Time in ${cityName} — Live Local Clock | MyZoneTime`,
       description: `Check the current local time in ${cityName}. Live city clock, time zone details, UTC offset, and DST-aware time conversion for international scheduling.`,
-      keywords: `current time in ${cityName.toLowerCase()}, ${cityName.toLowerCase()} time, ${cityName.toLowerCase()} time zone, what time is it in ${cityName.toLowerCase()}`,
+      keywords: `${cityName.toLowerCase()} time, ${cityName.toLowerCase()} clock, current time in ${cityName.toLowerCase()} right now, what time is it in ${cityName.toLowerCase()} today`,
       canonical: `https://myzonetime.com${cleanPath}`,
       ogType: 'website',
     };
   }
 
   return null;
+}
+
+export function getSEOKeywords(pathname) {
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  if (ROUTE_KEYWORD_SEEDS[cleanPath]) return ROUTE_KEYWORD_SEEDS[cleanPath];
+
+  const config = SEO[cleanPath] || getDynamicSEO(cleanPath);
+  if (config?.keywords) return config.keywords;
+  if (config) {
+    const shortTail = (config.title || '').split(/[—–|:]/)[0].trim().toLowerCase();
+    const longTail = (config.description || '').split(/[.!?]/)[0].trim().toLowerCase();
+    if (shortTail && longTail) return `${shortTail}, ${longTail}`;
+  }
+
+  const topic = cleanPath
+    .split('/')
+    .filter(Boolean)
+    .join(' ')
+    .replace(/-/g, ' ')
+    .toLowerCase();
+  return `${topic}, ${topic} online, free ${topic} tool`;
 }
 
 export function getSEO(pathname) {

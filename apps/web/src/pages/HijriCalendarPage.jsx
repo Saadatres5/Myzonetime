@@ -80,7 +80,7 @@ export default function HijriCalendarPage() {
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
         <title>Islamic Date Today & Hijri Date — Hijri Calendar</title>
-        <meta name="description" content="See today's Islamic date and Hijri date, the current Hijri month and year, and convert Hijri to Gregorian. Free Hijri calendar with upcoming Islamic dates." />
+        <meta name="description" content="See today's Hijri date, current month and year, and convert between Hijri and Gregorian calendars. Free Islamic calendar with upcoming dates." />
         <meta property="og:title" content="Islamic / Hijri Date Today | MyZoneTime" />
         <meta property="og:description" content="Today's Hijri date with Islamic calendar explanation and Gregorian comparison table." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -99,9 +99,12 @@ export default function HijriCalendarPage() {
       <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=1600&auto=format&q=60&fit=crop" 
+            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=1600&h=900&auto=format&q=40&fit=crop&fm=webp"
             alt="Islamic architecture" 
+            title="Islamic architecture"
             className="w-full h-full object-cover opacity-30" 
+            width="1600"
+            height="900"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>
@@ -133,17 +136,17 @@ export default function HijriCalendarPage() {
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Calendar className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Islamic Year</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Islamic Year</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.year || '--'} AH</p>
           </div>
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Moon className="w-8 h-8 text-secondary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Month</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Month</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.monthName || '--'}</p>
           </div>
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Info className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Day</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Day</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.day || '--'}</p>
           </div>
         </section>

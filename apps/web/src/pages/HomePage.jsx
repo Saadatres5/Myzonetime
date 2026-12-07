@@ -135,7 +135,6 @@ export default function HomePage() {
       { '@type': 'Thing', name: 'International meeting scheduling' },
     ],
     sameAs: [
-      'https://twitter.com/myzonetime',
       'https://www.facebook.com/myzonetime',
       'https://www.linkedin.com/company/myzonetime',
     ],
@@ -406,8 +405,8 @@ export default function HomePage() {
                   src={unsplashUrl(city.img, 400, index === 0 ? 50 : 30)}
                   srcSet={`${unsplashUrl(city.img, 200, 30)} 200w, ${unsplashUrl(city.img, 400, index === 0 ? 50 : 30)} 400w`}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  alt=""
-                  aria-hidden="true"
+                  alt={city.name}
+                  title={`${city.name} city`}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchpriority={index === 0 ? 'high' : 'low'}
                   decoding="async"

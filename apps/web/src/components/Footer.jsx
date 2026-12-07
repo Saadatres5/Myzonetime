@@ -1,7 +1,7 @@
 import PrivacySettingsButton from './PrivacySettingsButton.jsx';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Twitter, Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
+import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Facebook, Linkedin, Instagram } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -66,7 +66,7 @@ export default function Footer() {
 
           <div>
             <Link to="/" className="flex items-center gap-3 mb-5 group w-fit" aria-label="MyZoneTime home">
-              <img src="/logo-mark.svg" alt="" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
+              <img src="/logo-mark.svg" alt="" title="MyZoneTime" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
               <div>
                 <p className="text-lg font-semibold tracking-tight text-foreground">MyZoneTime</p>
                 <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Global time intelligence</p>
@@ -87,9 +87,6 @@ export default function Footer() {
             </div>
             {/* Social media links */}
             <div className="mt-5 flex items-center gap-4">
-              <a href="https://twitter.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on X (Twitter)" className="text-muted-foreground hover:text-primary transition-colors">
-                <Twitter className="w-4 h-4" aria-hidden="true" />
-              </a>
               <a href="https://www.facebook.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -99,9 +96,6 @@ export default function Footer() {
               <a href="https://www.instagram.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Instagram" className="text-muted-foreground hover:text-primary transition-colors">
                 <Instagram className="w-4 h-4" aria-hidden="true" />
               </a>
-              <a href="https://www.youtube.com/@myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on YouTube" className="text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="w-4 h-4" aria-hidden="true" />
-              </a>
             </div>
             <a
               href="https://www.sofarbot.com/?utm_source=badge&utm_medium=referral"
@@ -109,7 +103,7 @@ export default function Footer() {
               rel="nofollow noopener"
               className="mt-5 inline-flex"
             >
-              <img src="https://www.sofarbot.com/badges/listed.svg" alt="Listed on SoFarBot" />
+              <img src="https://www.sofarbot.com/badges/listed.svg" alt="Listed on SoFarBot" title="Listed on SoFarBot" width="144" height="36" loading="lazy" decoding="async" />
             </a>
           </div>
 

@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
     <main className="flex-1 bg-background py-12 md:py-20" id="main-content">
       {/* Helmet — only real HTML tags allowed as children */}
       <Helmet>
-        <title>Privacy Policy | MyZoneTime</title>
+        <title>Privacy Policy &amp; Data Practices | MyZoneTime</title>
         <meta name="description" content="Learn how MyZoneTime collects, uses, and protects your data. Read our comprehensive privacy policy." />
         <meta name="robots" content="index, follow" />
       </Helmet>

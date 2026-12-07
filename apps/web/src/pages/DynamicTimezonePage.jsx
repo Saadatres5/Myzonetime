@@ -82,24 +82,21 @@ export default function DynamicTimezonePage() {
     return true;
   });
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
-  // Titles/descriptions use the way these pages are searched ("<abbr> time now", "what does <abbr> stand for",
-  // "<abbr> to UTC"). Pick the richest variant that still fits Google's ~60 / ~160 character display limits.
+  // Keep the timezone and offset visible while leaving room for the snippet to display.
   const { abbr, fullName, utcLabel } = data;
   const titleOptions = [
-    `${abbr} Time Now — ${fullName} (${utcLabel}) | MyZoneTime`,
-    `${abbr} Time Now — ${fullName} (${utcLabel})`,
-    `${abbr} Time Now — ${fullName}`,
-    `${abbr} — ${fullName} (${utcLabel})`,
+    `${abbr} Time Now — ${utcLabel} | MyZoneTime`,
+    `${abbr} Time Zone — ${utcLabel} | MyZoneTime`,
+    `${abbr} Time Now | MyZoneTime`,
   ];
-  const title = titleOptions.find(t => t.length <= 60) || titleOptions[titleOptions.length - 1];
+  const title = titleOptions[0];
   const descOptions = abbr === 'UTC' ? [
-    `What does UTC stand for? UTC is ${fullName} (${utcLabel}). See UTC time now, countries that use it and how to convert other time zones to UTC.`,
+    `UTC is ${fullName} (${utcLabel}). Check the live UTC clock, countries using UTC, and conversions to other time zones.`,
   ] : [
-    `What does ${abbr} stand for? ${abbr} is ${fullName} (${utcLabel}). See ${abbr} time now, countries that use it, DST rules and ${abbr} to UTC conversion.`,
-    `${abbr} stands for ${fullName} (${utcLabel}). See ${abbr} time now, who uses it, DST rules and ${abbr} to UTC conversion.`,
-    `${abbr} is ${fullName} (${utcLabel}). See ${abbr} time now, DST rules and ${abbr} to UTC conversion.`,
+    `${abbr} is ${fullName} (${utcLabel}). Check the current time, DST rules, and conversion to UTC.`,
+    `${fullName} (${abbr}, ${utcLabel}): see the current time, DST rules, and UTC conversion.`,
   ];
-  const description = descOptions.find(d => d.length <= 160) || descOptions[descOptions.length - 1];
+  const description = descOptions[0];
 
   const BASE = 'https://myzonetime.com';
   const TODAY = new Date().toISOString().split('T')[0];

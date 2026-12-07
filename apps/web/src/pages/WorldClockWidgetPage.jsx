@@ -67,7 +67,7 @@ export default function WorldClockWidgetPage() {
         Title here MUST match server.js routeMeta['/world-clock-widget'].title exactly.
       */}
       <Helmet>
-        <title>Free World Clock Widget — Embed on Any Website | MyZoneTime</title>
+        <title>Embed a World Clock Widget | MyZoneTime</title>
         <meta name="description" content="Free embeddable world clock for your site. Show live time for multiple cities with a simple copy-paste snippet. No coding needed." />
         <meta property="og:title" content="Free World Clock Widget — Embed on Any Website | MyZoneTime" />
         <meta property="og:description" content="Free embeddable world clock widget. Add live time display for multiple cities to your website with easy copy-paste HTML code." />
@@ -86,9 +86,10 @@ export default function WorldClockWidgetPage() {
       <section className="relative w-full h-[40vh] min-h-[350px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&auto=format&q=75&fit=crop"
+            src="https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&h=600&auto=format&q=40&fit=crop&fm=webp"
             alt=""
             aria-hidden="true"
+            title="World clock widget preview"
             className="w-full h-full object-cover opacity-20"
             loading="lazy"
             decoding="async"

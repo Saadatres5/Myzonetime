@@ -289,7 +289,7 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>Meeting Planner & Scheduler Across Time Zones | MyZoneTime</title>
+        <title>Meeting Planner Across Time Zones | MyZoneTime</title>
         <meta name="description" content="Find a meeting time across time zones with this free international meeting scheduler. Add up to 7 cities, see working-hours overlap and share the plan." />
         <meta name="keywords" content="meeting planner, meeting time planner, meeting planner time and date, international meeting planner, global meeting planner, plan meeting across time zones, meeting scheduler" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}

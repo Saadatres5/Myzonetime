@@ -268,8 +268,6 @@ export default function TimeDifferencePairPage() {
   const canonicalUrl = `https://myzonetime.com/time-difference/${canonicalSlug}`;
 
   // ── Meta strings ──
-  // Title leads with the answer (hours ahead/behind) since that's what searchers
-  // scan the results page for, while keeping "Time Difference" for query match.
   const gapInfo = weeklyGapInfo(city1.timezone, city2.timezone);
   const absGaps = gapInfo.values.map(Math.abs);
   // "briefly": one gap holds for >= 80% of the year and the rest are short windows around clock changes
@@ -287,12 +285,7 @@ export default function TimeDifferencePairPage() {
       : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
   const yearWord = briefly ? 'for most of the year' : 'all year';
   const dir = diff > 0 ? 'ahead of' : 'behind';
-  const titleCore = diff === 0 && !varies
-    ? `${city1.name} to ${city2.name} Time Difference: Same Time`
-    : varies
-      ? `${city1.name} to ${city2.name} Time Difference: ${num(lo)}–${num(hi)} Hours`
-      : `${city1.name} to ${city2.name} Time Difference: ${num(lo)} ${unit(lo)} ${diff > 0 ? 'Ahead' : 'Behind'}`;
-  const pageTitle = titleCore.length <= 46 ? `${titleCore} | MyZoneTime` : titleCore;
+  const pageTitle = `Time Difference: ${city1.name} vs ${city2.name}`;
   const gapText = diff === 0 && !varies
     ? 'currently have the same local time — no time difference'
     : varies
@@ -312,14 +305,7 @@ export default function TimeDifferencePairPage() {
     return `${gap} ${tail}`.trim();
   };
   const L1 = withCountry(city1.name, c1), L2 = withCountry(city2.name, c2);
-  const TAILS = [
-    'See live clocks, the best overlapping meeting hours and a handy conversion table.',
-    'See live clocks, meeting hours and a conversion table.',
-    '',
-  ];
-  const pageDesc = (L1 !== city1.name || L2 !== city2.name)
-    ? (TAILS.map(t => buildDesc(L1, L2, t)).find(d => d.length <= 160) || buildDesc(city1.name, city2.name, TAILS[0]))
-    : buildDesc(city1.name, city2.name, TAILS[0]);
+  const pageDesc = buildDesc(L1, L2, 'See live clocks and meeting hours.');
 
   // ── FAQ data ──
   const faqs = [

@@ -38,7 +38,7 @@ const DailyInfoCards = () => {
             <div className="flex items-start gap-3">
               <Calendar className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Today's Observance</h3>
+                <h2 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Today's Observance</h2>
                 <p className="text-lg text-foreground font-medium">
                   {holiday || 'No major observance today.'}
                 </p>

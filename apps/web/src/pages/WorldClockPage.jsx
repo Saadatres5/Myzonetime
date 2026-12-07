@@ -244,7 +244,7 @@ export default function WorldClockPage() {
     <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-6xl">
       <Helmet>
         <title>World Clock Live — World Time Now in 350+ Cities</title>
-        <meta name="description" content="World clock with live time and seconds for 350+ cities. See what time it is worldwide, compare time zones, UTC offsets and DST, and plan meetings. Free." />
+        <meta name="description" content="Live world clock for 350+ cities. Check local time, UTC offsets and daylight saving, then compare cities or plan meetings." />
         <meta name="keywords" content="world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, time zone comparison" />
         <meta property="og:title"       content="World Clock — Live Time in 350+ Cities | MyZoneTime" />
         <meta property="og:description" content="Live world clock showing current time in 350+ cities. Track time zones for Dubai, London, New York, Tokyo, Singapore, Sydney, and more." />
@@ -353,6 +353,7 @@ export default function WorldClockPage() {
         </div>
 
         {/* 8-city grid */}
+        <h2 className="text-2xl font-bold tracking-tight text-center">Current City Times</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayedCities.map((city, i) => (
             <CityCard

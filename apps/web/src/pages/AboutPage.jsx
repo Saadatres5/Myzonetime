@@ -44,7 +44,6 @@ export default function AboutPage() {
     ...businessSchemaFields(),
     areaServed: { '@type': 'Place', name: 'Worldwide' },
     sameAs: [
-      'https://twitter.com/myzonetime',
       'https://www.linkedin.com/company/myzonetime',
     ],
   };

@@ -24,7 +24,7 @@ export default function TermsOfServicePage() {
     <main className="flex-1 bg-background py-12 md:py-20" id="main-content">
       {/* Helmet — only real HTML tags allowed as children */}
       <Helmet>
-        <title>Terms of Service | MyZoneTime</title>
+        <title>Terms of Service &amp; Use | MyZoneTime</title>
         <meta name="description" content="Read the terms and conditions for using MyZoneTime. Understand your rights and responsibilities as a user." />
         <meta name="robots" content="index, follow" />
       </Helmet>

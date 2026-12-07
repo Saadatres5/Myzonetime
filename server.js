@@ -3,7 +3,7 @@
  *
  * SEO fixes applied:
  *  1. SSR meta tag injection per route (title, description, canonical, OG, JSON-LD)
- *  2. Canonical header on every HTML response
+ *  2. A single canonical link in each HTML document
  *  3. Dynamic sitemap.xml with all 21 routes (replaces static file)
  *  4. Corrected robots.txt with Sitemap declaration
  *  5. X-Robots-Tag header removed from normal pages (was accidentally blocking indexing)
@@ -994,7 +994,6 @@ app.get("*", (req, res) => {
   res.vary("Accept");
   res.set("Content-Type", "text/html; charset=utf-8");
   res.set("Cache-Control", isKnown ? "public, s-maxage=300, stale-while-revalidate=86400" : "no-store");
-  if (isKnown) res.set("Link", `<${BASE}${routePath}>; rel="canonical"`);
   if (!isKnown || noindex || routePath === "/embed/world-clock") res.set("X-Robots-Tag", "noindex, follow");
 
   // Pre-rendered HTML (known routes only)
