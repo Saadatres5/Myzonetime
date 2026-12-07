@@ -63,7 +63,6 @@ app.use(
         frameSrc:    ["https://googleads.g.doubleclick.net", "https://tpc.googlesyndication.com",
                       "https://*.googlesyndication.com", "https://*.doubleclick.net",
                       "https://fundingchoices.google.com", "https://www.google.com",
-                      "https://www.googletagmanager.com",
                       "https://*.adtrafficquality.google"],
         frameAncestors: ["'self'"],          // prevents clickjacking
         objectSrc:   ["'none'"],

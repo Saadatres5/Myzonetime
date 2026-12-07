@@ -257,7 +257,7 @@ These pages already existed and remain dynamically calculated; no fixed time-gap
 ## Shared technical changes and validation
 
 - Centralized the supported city count as **363** and added a dataset assertion.
-- Installed Google Tag Manager container `GTM-N637W5GD` in both HTML entry points, including the standard asynchronous loader, the supplied `dataLayer`/`gtag` initialization, and a no-JavaScript iframe fallback. The server CSP allows the loader and fallback.
+- Installed the supplied Google tag snippet for container `GTM-N637W5GD` once immediately after `<head>` in both HTML entry points. The existing server CSP allows the loader.
 - Added date validation and IANA-zone conversion for meeting planner grid hours; checks cover New York’s 2026 spring-forward skipped hour and fall-back repeated hour.
 - Added required sitemap/prerender assertions for the four requested time-difference pairs.
 - `npm run build --prefix apps/web`: **passed**, 242 pages prerendered, no failures.

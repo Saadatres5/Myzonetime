@@ -113,7 +113,7 @@ for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
   if (p.startsWith('/embed')) continue;
   const gtmIdOccurrences = (html.match(/GTM-N637W5GD/g) || []).length;
-  if (gtmIdOccurrences !== 2) err(`${p}: expected one GTM loader and one no-script fallback`);
+  if (gtmIdOccurrences !== 1) err(`${p}: expected exactly one GTM container tag`);
   const tag = (re) => (html.match(re) || [])[1];
   const canon = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/g)].map(m => m[1]);
   const want = p === '/' ? BASE : BASE + p;
