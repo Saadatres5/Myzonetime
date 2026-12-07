@@ -104,17 +104,17 @@ export default function CountdownPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Countdown Timer — Days Until Event | MyZoneTime</title>
-        <meta name="description" content="Create custom countdown timers for events, holidays, and important dates. Track days, hours, and minutes remaining." />
+        <title>Countdown Timer to a Date — Days Until Any Event</title>
+        <meta name="description" content="Free countdown timer to a date. Set an event, holiday or deadline and see the days, hours and minutes left until it. Track how many days are left." />
         <meta property="og:title" content="Countdown Timer — Days Until Event | MyZoneTime" />
-        <meta property="og:description" content="Create custom countdown timers for events, holidays, and important dates. Track days, hours, and minutes remaining." />
+        <meta property="og:description" content="Free countdown timer to a date. Set an event, holiday or deadline and see the days, hours and minutes left until it. Track how many days are left." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Countdown Timer | MyZoneTime" />
-        <meta name="twitter:description" content="Create custom countdown timers for events, holidays, and important dates. Track days, hours, and minutes remaining." />
+        <meta name="twitter:description" content="Free countdown timer to a date. Set an event, holiday or deadline and see the days, hours and minutes left until it. Track how many days are left." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/countdown" />

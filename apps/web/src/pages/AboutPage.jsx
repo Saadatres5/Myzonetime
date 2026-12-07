@@ -13,7 +13,7 @@ import StructuredData from '@/components/StructuredData.jsx';
 const BASE = 'https://myzonetime.com';
 
 const TOOLS = [
-  { name: 'World Clock', path: '/world-clock', desc: 'Live time in 500+ cities' },
+  { name: 'World Clock', path: '/world-clock', desc: 'Live time in 350+ cities' },
   { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Best meeting time across 7 cities' },
   { name: 'AI Meeting Planner', path: '/ai-meeting-planner', desc: 'Natural language scheduling' },
   { name: 'Time Zone Converter', path: '/timezone-converter', desc: 'DST-aware conversion' },
@@ -38,7 +38,7 @@ export default function AboutPage() {
     '@id': `${BASE}/#organization`,
     name: 'MyZoneTime',
     url: BASE,
-    description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, international meeting planners, Hijri calendar, and AI-powered scheduling tools for 500+ cities worldwide. Built for global remote teams, international businesses, and the Muslim world.',
+    description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, international meeting planners, Hijri calendar, and AI-powered scheduling tools for 350+ cities worldwide. Built for global remote teams, international businesses, and the Muslim world.',
     logo: { '@type': 'ImageObject', url: `${BASE}/favicon.svg`, width: 512, height: 512 },
     foundingLocation: { '@type': 'Place', name: 'United Arab Emirates' },
     ...businessSchemaFields(),
@@ -54,7 +54,7 @@ export default function AboutPage() {
     '@id': `${BASE}/about#webpage`,
     url: `${BASE}/about`,
     name: 'About MyZoneTime — Free Global Time Intelligence Platform',
-    description: 'MyZoneTime provides free world clocks, time zone tools, meeting planners, and Hijri calendar for 500+ cities worldwide. Learn about our mission and tools.',
+    description: 'MyZoneTime provides free world clocks, time zone tools, meeting planners, and Hijri calendar for 350+ cities worldwide. Learn about our mission and tools.',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
     about: { '@id': `${BASE}/#organization` },
@@ -73,10 +73,10 @@ export default function AboutPage() {
     <>
       <CanonicalTag pathname="/about" />
       <Helmet>
-        <title>About MyZoneTime — Free Time Tools for 500+ Cities</title>
-        <meta name="description" content="MyZoneTime offers free world clocks, time zone converters, meeting planners, and Hijri calendar for 500+ cities globally." />
+        <title>About MyZoneTime — Free Time Tools for 350+ Cities</title>
+        <meta name="description" content="MyZoneTime offers free world clocks, time zone converters, meeting planners, and Hijri calendar for 350+ cities globally." />
         <meta property="og:title" content="About MyZoneTime — Free Global Time Intelligence Platform" />
-        <meta property="og:description" content="Free world clocks, time zone tools, meeting planners, and Hijri calendar for 500+ cities worldwide." />
+        <meta property="og:description" content="Free world clocks, time zone tools, meeting planners, and Hijri calendar for 350+ cities worldwide." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <StructuredData schemas={[webPageSchema, orgSchema]} />
@@ -164,7 +164,7 @@ export default function AboutPage() {
           <div className="container max-w-4xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
               {[
-                { value: '500+', label: 'Cities covered' },
+                { value: '350+', label: 'Cities covered' },
                 { value: '14', label: 'Time zone pages' },
                 { value: '528+', label: 'City pair comparisons' },
                 { value: '100%', label: 'Free, always' },

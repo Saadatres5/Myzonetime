@@ -13,6 +13,22 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
+// "<abbr> to UTC": built from the stored offset (format "+H:MM" / "-H:MM") so it is always consistent with the page.
+function utcConversionAnswer(data) {
+  const m = String(data.offset || '').match(/^([+-])(\d{1,2}):(\d{2})$/);
+  if (!m) return `Add or subtract ${data.abbr}'s UTC offset (${data.utcLabel}) to get the UTC time.`;
+  const sign = m[1] === '+' ? 1 : -1;
+  const mins = parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+  if (mins === 0) return `${data.abbr} has the same time as UTC (${data.utcLabel}), so no conversion is needed.`;
+  const h = parseInt(m[2], 10), mm = parseInt(m[3], 10);
+  const amount = `${h} hour${h === 1 ? '' : 's'}${mm ? ` ${mm} minutes` : ''}`;
+  const utc = (((12 * 60 - sign * mins) % 1440) + 1440) % 1440;
+  const fmt = `${String(Math.floor(utc / 60)).padStart(2, '0')}:${String(utc % 60).padStart(2, '0')}`;
+  return sign > 0
+    ? `${data.abbr} is ${amount} ahead of UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
+    : `${data.abbr} is ${amount} behind UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
+}
+
 function LiveClock({ ianaTz }) {
   const [time, setTime] = useState('');
   useEffect(() => {
@@ -39,16 +55,51 @@ export default function DynamicTimezonePage() {
 
   const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
 
-  const faqs = [
+  const faqsRaw = [
     ...data.faqs.map(f => ({ question: f.q, answer: f.a })),
+    {
+      question: `What does ${data.abbr} stand for?`,
+      answer: `${data.abbr} stands for ${data.fullName}. It is ${data.utcLabel}.`,
+    },
+    {
+      question: `What time is it in ${data.abbr} now?`,
+      answer: `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}). ${data.abbr} is ${data.utcLabel}.`,
+    },
+    ...(data.abbr === 'UTC' ? [] : [{
+      question: `How do I convert ${data.abbr} to UTC?`,
+      answer: utcConversionAnswer(data),
+    }]),
     {
       question: `How do I convert ${data.abbr} to another timezone?`,
       answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${data.utcLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
     },
   ];
+  const seenQuestions = new Set();
+  const faqs = faqsRaw.filter(f => {
+    const key = f.question.trim().toLowerCase();
+    if (seenQuestions.has(key)) return false;
+    seenQuestions.add(key);
+    return true;
+  });
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
-  const title = `${data.abbr} — ${data.fullName} (${data.utcLabel}) | MyZoneTime`;
-  const description = `What is ${data.abbr}? ${data.fullName} is ${data.utcLabel}. Learn which countries and cities use ${data.abbr}, current time, UTC offset, DST rules, and conversion examples.`;
+  // Titles/descriptions use the way these pages are searched ("<abbr> time now", "what does <abbr> stand for",
+  // "<abbr> to UTC"). Pick the richest variant that still fits Google's ~60 / ~160 character display limits.
+  const { abbr, fullName, utcLabel } = data;
+  const titleOptions = [
+    `${abbr} Time Now — ${fullName} (${utcLabel}) | MyZoneTime`,
+    `${abbr} Time Now — ${fullName} (${utcLabel})`,
+    `${abbr} Time Now — ${fullName}`,
+    `${abbr} — ${fullName} (${utcLabel})`,
+  ];
+  const title = titleOptions.find(t => t.length <= 60) || titleOptions[titleOptions.length - 1];
+  const descOptions = abbr === 'UTC' ? [
+    `What does UTC stand for? UTC is ${fullName} (${utcLabel}). See UTC time now, countries that use it and how to convert other time zones to UTC.`,
+  ] : [
+    `What does ${abbr} stand for? ${abbr} is ${fullName} (${utcLabel}). See ${abbr} time now, countries that use it, DST rules and ${abbr} to UTC conversion.`,
+    `${abbr} stands for ${fullName} (${utcLabel}). See ${abbr} time now, who uses it, DST rules and ${abbr} to UTC conversion.`,
+    `${abbr} is ${fullName} (${utcLabel}). See ${abbr} time now, DST rules and ${abbr} to UTC conversion.`,
+  ];
+  const description = descOptions.find(d => d.length <= 160) || descOptions[descOptions.length - 1];
 
   const BASE = 'https://myzonetime.com';
   const TODAY = new Date().toISOString().split('T')[0];

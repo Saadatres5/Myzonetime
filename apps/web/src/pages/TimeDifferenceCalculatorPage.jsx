@@ -69,8 +69,8 @@ export default function TimeDifferenceCalculatorPage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Time Difference Calculator — Hours Between Cities | MyZoneTime</title>
-        <meta name="description" content="Find the time difference in hours between any two cities or countries. See who is ahead or behind, DST changes included, plus the best call times. Free, no signup." />
+        <title>Time Difference Calculator — Hours Between Cities</title>
+        <meta name="description" content="Find the time difference in hours between any two cities or countries. See who is ahead or behind, DST included, plus the best call times. Free." />
         <meta property="og:title" content="Time Difference Calculator | MyZoneTime" />
         <meta property="og:description" content="Find the exact time difference between any two cities. Get meeting window suggestions instantly." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -89,7 +89,7 @@ export default function TimeDifferenceCalculatorPage() {
       <section className="relative w-full h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d" 
+            src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1600&auto=format&q=60&fit=crop" 
             alt="Clocks on wall" 
             className="w-full h-full object-cover opacity-20" 
           />

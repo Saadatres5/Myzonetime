@@ -127,7 +127,7 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
             { to: '/meeting-planner', icon: Users, label: 'Meeting Planner', desc: `Find the best meeting window between ${name} and your team` },
             { to: '/timezone-converter', icon: Globe, label: 'Time Zone Converter', desc: `Convert ${name} time to any city in the world` },
             { to: '/time-difference-calculator', icon: Clock, label: 'Time Difference Calculator', desc: `See the exact hours difference between ${name} and another city` },
-            { to: '/world-clock', icon: MapPin, label: 'World Clock', desc: `Track ${name} alongside 500+ other cities simultaneously` },
+            { to: '/world-clock', icon: MapPin, label: 'World Clock', desc: `Track ${name} alongside 350+ other cities simultaneously` },
           ].map(({ to, icon: Icon, label, desc }) => (
             <Link
               key={to}

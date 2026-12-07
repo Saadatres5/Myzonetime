@@ -121,7 +121,7 @@ export default function TimeManagementTipsPage() {
     <>
       <CanonicalTag pathname="/time-management-tips" />
       <Helmet>
-        <title>Effective Time Management Tips — 8 Proven Strategies | MyZoneTime</title>
+        <title>Time Management Tips: 8 Proven Strategies | MyZoneTime</title>
         <meta name="description" content="8 research-backed time management tips: prioritization, time blocking, energy management, and practical strategies for today." />
         <meta property="og:title" content="Effective Time Management Tips | MyZoneTime" />
         <meta property="og:description" content="8 proven time management strategies — Eisenhower Matrix, time blocking, the two-minute rule, and more." />

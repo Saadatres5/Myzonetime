@@ -125,7 +125,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'How many cities can I add to the international meeting planner?',
-    answer: 'The MyZoneTime global meeting planner supports up to 7 cities at once, searchable from 500+ cities worldwide. Adding more cities narrows the overlap window since all locations must simultaneously be within business hours. For large worldwide teams with no perfect overlap, the planner shows early/late windows (yellow) as a fallback option.'
+    answer: 'The MyZoneTime global meeting planner supports up to 7 cities at once, searchable from 350+ cities worldwide. Adding more cities narrows the overlap window since all locations must simultaneously be within business hours. For large worldwide teams with no perfect overlap, the planner shows early/late windows (yellow) as a fallback option.'
   },
   {
     question: 'Does the international meeting planner handle daylight saving time?',
@@ -290,7 +290,7 @@ export default function MeetingPlannerPage() {
     <>
       <Helmet>
         <title>Meeting Planner & Scheduler Across Time Zones | MyZoneTime</title>
-        <meta name="description" content="Find a meeting time across time zones with this free international meeting scheduler. Add up to 7 cities, see business-hours overlap, handle DST and share the plan." />
+        <meta name="description" content="Find a meeting time across time zones with this free international meeting scheduler. Add up to 7 cities, see working-hours overlap and share the plan." />
         <meta name="keywords" content="meeting planner, meeting time planner, meeting planner time and date, international meeting planner, global meeting planner, plan meeting across time zones, meeting scheduler" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search

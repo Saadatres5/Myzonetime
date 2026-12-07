@@ -7,6 +7,7 @@ import { citiesData } from '@/data/citiesData.js';
 import StructuredData from '@/components/StructuredData.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import { wallToInstant, todayInZone } from '@/lib/wallTime.js';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
 /* ─── helpers ───────────────────────────────────────────────────────────────── */
@@ -31,18 +32,18 @@ function formatDate(tz, date) {
   } catch { return ''; }
 }
 
-function getUTCOffsetLabel(tz) {
+function getUTCOffsetLabel(tz, at = new Date()) {
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: tz, timeZoneName: 'shortOffset',
-    }).formatToParts(new Date());
+    }).formatToParts(at);
     return parts.find(p => p.type === 'timeZoneName')?.value || '';
   } catch { return ''; }
 }
 
-function getHoursDiff(tz1, tz2) {
+function getHoursDiff(tz1, tz2, at = new Date()) {
   try {
-    const now = new Date();
+    const now = at;
     const t1 = new Date(now.toLocaleString('en-US', { timeZone: tz1 }));
     const t2 = new Date(now.toLocaleString('en-US', { timeZone: tz2 }));
     return (t2 - t1) / 3_600_000;
@@ -122,7 +123,10 @@ function ConversionTable({ tz1, tz2, city1Name, city2Name }) {
 /* ─── Page ───────────────────────────────────────────────────────────────────── */
 
 const TZ_CONVERTER_FAQS = [
-  { question: 'How do I convert time between two time zones?', answer: 'Enter your source city and destination city in the converter, then select the time you want to convert. The converter shows the exact equivalent time in the destination city, automatically accounting for UTC offsets and daylight saving time rules.' },
+  { question: 'What is a time zone converter?', answer: 'A time zone converter, also called a time converter, shows the equivalent local time in another city or time zone. It applies each place\'s UTC offset and daylight saving rules automatically.' },
+  { question: 'How do I convert a specific time between two time zones?', answer: 'Choose your two cities, then enter the date and time in the From city under "Convert a specific time". The converter shows the exact time in the To city for that date, including any daylight saving difference. Leave it empty to compare the current time.' },
+  { question: 'Does this converter account for daylight saving time?', answer: 'Yes. It uses the IANA time zone database built into your browser, so each city\'s daylight saving rules are applied for the date you choose.' },
+  { question: 'How many cities can I convert between?', answer: 'More than 350 cities across all continents. Use the dropdowns to find any city.' },
   { question: 'Why does the time conversion differ in summer vs winter?', answer: 'Many countries observe daylight saving time (DST), advancing their clocks by one hour in summer and returning to standard time in winter. When two cities have different DST schedules — or one observes DST and the other does not — the time difference between them changes seasonally. For example, the gap between London and Dubai is 4 hours in winter and 3 hours in summer.' },
   { question: 'What does UTC+0 mean?', answer: 'UTC+0 means a time zone that is exactly aligned with Coordinated Universal Time — zero hours ahead or behind. London in winter (GMT) and Reykjavik (year-round) use UTC+0. It serves as the reference point from which all other time zones are calculated.' },
   { question: 'What is the time difference between IST and EST?', answer: 'India Standard Time (IST, UTC+5:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC-5) in winter, and 9 hours 30 minutes ahead during Eastern Daylight Time (EDT, UTC-4) in summer. Since India does not observe DST, any change in the offset is caused entirely by the US clock change.' },
@@ -138,17 +142,26 @@ export default function TimeZoneConverterPage() {
     return () => clearInterval(t);
   }, []);
 
+  // Optional: convert a specific date/time entered in the From city instead of showing the live clock.
+  const [customDate, setCustomDate] = useState('');
+  const [customTime, setCustomTime] = useState('');
+
   const fromCity = getCityById(fromId);
   const toCity   = getCityById(toId);
-  const diff     = getHoursDiff(fromCity.timezone, toCity.timezone);
+  const customInstant = useMemo(() => {
+    if (!customTime) return null;
+    return wallToInstant(fromCity.timezone, customDate || todayInZone(fromCity.timezone), customTime);
+  }, [customDate, customTime, fromCity.timezone]);
+  const shown    = customInstant || now;
+  const diff     = getHoursDiff(fromCity.timezone, toCity.timezone, shown);
   const absD     = Math.abs(diff);
   const h        = Math.floor(absD);
   const m        = Math.round((absD - h) * 60);
   const diffStr  = diff === 0 ? 'Same time'
     : `${h}${m > 0 ? `h ${m}m` : 'h'} ${diff > 0 ? 'ahead' : 'behind'}`;
 
-  const fromOffset = getUTCOffsetLabel(fromCity.timezone);
-  const toOffset   = getUTCOffsetLabel(toCity.timezone);
+  const fromOffset = getUTCOffsetLabel(fromCity.timezone, shown);
+  const toOffset   = getUTCOffsetLabel(toCity.timezone, shown);
 
   const handleShare = async () => {
     try {
@@ -163,7 +176,7 @@ export default function TimeZoneConverterPage() {
     '@type': 'WebApplication',
     name: 'Time Zone Converter — MyZoneTime',
     url: 'https://myzonetime.com/timezone-converter',
-    description: 'Convert time between any two cities instantly. DST-aware. 500+ cities.',
+    description: 'Convert time between any two cities, now or for a specific date and time. DST-aware. 350+ cities.',
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -177,8 +190,8 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = `Time Zone Converter — Convert Time Between Any Cities`;
-  const pageDesc  = `Pick two cities and a date to see the exact local time in both. Free DST-aware time zone converter for 500+ cities with overlapping hours and a shareable link.`;
+  const pageTitle = `Time Zone Converter — Free Time Converter for Any City`;
+  const pageDesc  = `Free time zone converter: enter a date and time in one city to see the exact time in another, DST-aware, or compare current times. 350+ cities.`;
 
   return (
     <main className="flex-1 w-full" id="main-content">
@@ -208,11 +221,11 @@ export default function TimeZoneConverterPage() {
         {/* Header */}
         <div className="text-center space-y-2 mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-2">
-            <Clock className="w-3.5 h-3.5" /> Live · DST-Aware · 500+ Cities
+            <Clock className="w-3.5 h-3.5" /> Live · DST-Aware · 350+ Cities
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Time Zone Converter</h1>
           <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            Compare live times between any two cities. Updates every second.
+            Compare live times between any two cities, or convert a specific date and time.
           </p>
         </div>
 
@@ -226,9 +239,9 @@ export default function TimeZoneConverterPage() {
               <CitySelect value={fromId} onChange={setFromId} excludeId={toId} label="Select source city" />
               <div className="text-center rounded-xl bg-background border border-border/40 p-6">
                 <div className="text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-primary font-mono-time">
-                  {formatTime(fromCity.timezone, now)}
+                  {formatTime(fromCity.timezone, shown)}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">{formatDate(fromCity.timezone, now)}</div>
+                <div className="text-sm text-muted-foreground mt-1">{formatDate(fromCity.timezone, shown)}</div>
                 <div className="text-xs text-muted-foreground mt-1 font-mono">{fromOffset}</div>
               </div>
             </div>
@@ -253,12 +266,42 @@ export default function TimeZoneConverterPage() {
               <CitySelect value={toId} onChange={setToId} excludeId={fromId} label="Select target city" />
               <div className="text-center rounded-xl bg-background border border-border/40 p-6">
                 <div className="text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-secondary font-mono-time">
-                  {formatTime(toCity.timezone, now)}
+                  {formatTime(toCity.timezone, shown)}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">{formatDate(toCity.timezone, now)}</div>
+                <div className="text-sm text-muted-foreground mt-1">{formatDate(toCity.timezone, shown)}</div>
                 <div className="text-xs text-muted-foreground mt-1 font-mono">{toOffset}</div>
               </div>
             </div>
+          </div>
+
+          {/* Convert a specific time */}
+          <div className="mt-6 rounded-xl border border-border/40 bg-background p-4 md:p-5">
+            <h2 className="text-sm font-semibold">
+              Convert a specific time{' '}
+              <span className="font-normal text-muted-foreground">(enter the date and time in {fromCity.name})</span>
+            </h2>
+            <div className="mt-3 flex flex-col sm:flex-row gap-3 sm:items-end">
+              <label className="flex-1 text-xs text-muted-foreground">
+                Date
+                <input type="date" value={customDate} onChange={e => setCustomDate(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-border/50 bg-muted/40 px-3 py-2 text-sm text-foreground" />
+              </label>
+              <label className="flex-1 text-xs text-muted-foreground">
+                Time
+                <input type="time" value={customTime} onChange={e => setCustomTime(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-border/50 bg-muted/40 px-3 py-2 text-sm text-foreground" />
+              </label>
+              <Button variant="outline" size="sm" className="rounded-full px-5"
+                disabled={!customDate && !customTime}
+                onClick={() => { setCustomDate(''); setCustomTime(''); }}>
+                Use current time
+              </Button>
+            </div>
+            {customInstant && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Showing the time you entered, converted for the chosen date, instead of the live clock.
+              </p>
+            )}
           </div>
 
           <div className="flex justify-center mt-6">
@@ -297,37 +340,7 @@ export default function TimeZoneConverterPage() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-10 space-y-3">
-          <h2 className="text-lg font-semibold">About Time Zone Conversion</h2>
-          <div className="space-y-3 text-sm text-muted-foreground">
-            {[
-              {
-                q: 'What is a time zone converter?',
-                a: 'A time zone converter shows you the equivalent local time in any other city. It automatically accounts for UTC offsets and Daylight Saving Time (DST) transitions.',
-              },
-              {
-                q: 'Does this converter account for daylight saving time?',
-                a: 'Yes. MyZoneTime uses the IANA timezone database which updates automatically for all DST changes worldwide — the same database used by your operating system.',
-              },
-              {
-                q: 'How many cities are available?',
-                a: 'Over 500 major cities across all continents. Use the dropdown to find any city or country.',
-              },
-              {
-                q: `What is the time difference between ${fromCity.name} and ${toCity.name}?`,
-                a: `Currently, ${toCity.name} is ${diffStr} ${fromCity.name}. This reflects the live DST-adjusted difference right now.`,
-              },
-            ].map((item, i) => (
-              <details key={i} className="rounded-xl border border-border/40 p-4 group">
-                <summary className="font-medium text-foreground cursor-pointer list-none flex justify-between items-center">
-                  {item.q}
-                  <span className="ml-2 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-                </summary>
-                <p className="mt-2">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
+        <FAQSection faqs={TZ_CONVERTER_FAQS} title="About Time Zone Conversion" />
       </div>
     </main>
   );

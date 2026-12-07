@@ -88,9 +88,11 @@ function getHoursDiff(tz1, tz2) {
 }
 
 
-// Gap in hours (city2 minus city1) sampled on the 1st of every month, so meta tags stay
-// correct all year instead of freezing whatever the gap was on the day the site was built.
-function monthlyGapHours(tz1, tz2) {
+// Gap in hours (city2 minus city1) sampled every week of the year, so meta tags stay correct
+// all year instead of freezing whatever the gap was on the day the site was built.
+// Weekly (not monthly) sampling matters for pairs such as New York-London, whose clocks change
+// on different dates: the gap is 5h for most of the year but 4h for a few weeks.
+function weeklyGapInfo(tz1, tz2) {
   const off = (tz, date) => {
     try {
       const v = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' })
@@ -100,12 +102,18 @@ function monthlyGapHours(tz1, tz2) {
     } catch { return 0; }
   };
   const y = new Date().getUTCFullYear();
-  const set = new Set();
-  for (let mth = 0; mth < 12; mth++) {
-    const d = new Date(Date.UTC(y, mth, 1, 12));
-    set.add((off(tz2, d) - off(tz1, d)) / 60);
+  const counts = new Map();
+  let total = 0;
+  for (let day = 0; day < 364; day += 7) {
+    const d = new Date(Date.UTC(y, 0, 1 + day, 12));
+    const g = (off(tz2, d) - off(tz1, d)) / 60;
+    counts.set(g, (counts.get(g) || 0) + 1);
+    total++;
   }
-  return [...set].sort((a, b) => a - b);
+  const values = [...counts.keys()].sort((a, b) => a - b);
+  let mode = values[0];
+  for (const v of values) if (counts.get(v) > counts.get(mode)) mode = v;
+  return { values, mode, share: counts.get(mode) / total };
 }
 
 function fmtDiff(diff) {
@@ -262,15 +270,22 @@ export default function TimeDifferencePairPage() {
   // ── Meta strings ──
   // Title leads with the answer (hours ahead/behind) since that's what searchers
   // scan the results page for, while keeping "Time Difference" for query match.
-  const gaps = monthlyGapHours(city1.timezone, city2.timezone);
-  const absGaps = gaps.map(Math.abs);
-  const lo = Math.min(...absGaps), hi = Math.max(...absGaps);
+  const gapInfo = weeklyGapInfo(city1.timezone, city2.timezone);
+  const absGaps = gapInfo.values.map(Math.abs);
+  // "briefly": one gap holds for >= 80% of the year and the rest are short windows around clock changes
+  const briefly = gapInfo.values.length > 1 && gapInfo.share >= 0.8;
+  const lo = briefly ? Math.abs(gapInfo.mode) : Math.min(...absGaps);
+  const hi = briefly ? Math.abs(gapInfo.mode) : Math.max(...absGaps);
   const varies = lo !== hi;
+  const otherGaps = [...new Set(absGaps.filter(g => g !== Math.abs(gapInfo.mode)))];
   const num = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
   const unit = (n) => (n === 1 ? 'hour' : 'hours');
   const annualGapText = varies
     ? `The time difference ranges from ${num(lo)} to ${num(hi)} hours during the year as the cities' UTC offsets change.`
-    : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
+    : briefly
+      ? `The time difference is ${num(lo)} ${unit(lo)} for most of the year, and ${otherGaps.map(num).join(' or ')} hours for a few weeks when the two places change their clocks on different dates.`
+      : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
+  const yearWord = briefly ? 'for most of the year' : 'all year';
   const dir = diff > 0 ? 'ahead of' : 'behind';
   const titleCore = diff === 0 && !varies
     ? `${city1.name} to ${city2.name} Time Difference: Same Time`
@@ -282,7 +297,7 @@ export default function TimeDifferencePairPage() {
     ? 'currently have the same local time — no time difference'
     : varies
       ? `is ${num(lo)}–${num(hi)} hours ${dir} ${city1.name} depending on daylight saving`
-      : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} all year`;
+      : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} ${yearWord}`;
   // People search "UK", "Saudi Arabia", "KSA" rather than city names, so add the country in
   // brackets when it is unambiguous (single-time-zone countries only) and the cross-country case.
   const c1 = city1.country !== city2.country ? countryLabel(city1.country) : null;
@@ -293,7 +308,7 @@ export default function TimeDifferencePairPage() {
       ? `${l1} and ${l2} currently have the same local time — no time difference.`
       : varies
         ? `${l2} is ${num(lo)}–${num(hi)} hours ${dir} ${l1} depending on daylight saving.`
-        : `${l2} is ${num(lo)} ${unit(lo)} ${dir} ${l1} all year.`;
+        : `${l2} is ${num(lo)} ${unit(lo)} ${dir} ${l1} ${yearWord}.`;
     return `${gap} ${tail}`.trim();
   };
   const L1 = withCountry(city1.name, c1), L2 = withCountry(city2.name, c2);

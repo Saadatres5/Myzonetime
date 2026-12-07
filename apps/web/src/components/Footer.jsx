@@ -74,7 +74,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground max-w-sm">
               Free world clock and time zone tools for global teams. Convert time zones, plan
-              meetings, check the Hijri calendar, and explore 500+ city clocks — all at no cost.
+              meetings, check the Hijri calendar, and explore 350+ city clocks — all at no cost.
             </p>
             <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
               <Link to="/contact-us" className="flex items-center gap-1.5 hover:text-primary transition-colors">

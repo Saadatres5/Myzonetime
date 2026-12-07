@@ -346,10 +346,10 @@ app.get("/llms.txt", (req, res) => {
   res.send(
 `# MyZoneTime
 
-> Free world clock and time zone tools: live time in 500+ cities, time zone converter, meeting planner and time difference calculator.
+> Free world clock and time zone tools: live time in 350+ cities, time zone converter, meeting planner and time difference calculator.
 
 ## Tools
-- [World Clock](${BASE}/world-clock): live clocks for 500+ cities
+- [World Clock](${BASE}/world-clock): live clocks for 350+ cities
 - [Time Zone Converter](${BASE}/timezone-converter): convert a time between places
 - [Meeting Planner](${BASE}/meeting-planner): find the best meeting time across time zones
 `
@@ -626,8 +626,8 @@ const SITE_NAME = "MyZoneTime";
 
 const META = {
   "/": {
-    title: "World Clock & Time Zone Converter — Live Time in 500+ Cities | MyZoneTime",
-    description: "See the current time in over 500 cities worldwide. Convert time zones, plan meetings across time zones, and check the Hijri calendar — free and instant.",
+    title: "World Clock & Time Zone Converter — Live Time in 350+ Cities | MyZoneTime",
+    description: "See the current time in over 350 cities worldwide. Convert time zones, plan meetings across time zones, and check the Hijri calendar — free and instant.",
     canonical: `${BASE}/`,
     schema: JSON.stringify({
       "@context": "https://schema.org",
@@ -642,13 +642,13 @@ const META = {
     }),
   },
   "/world-clock": {
-    title: "World Clock — Live Time in 500+ Cities | MyZoneTime",
-    description: "Live world clock showing the current local time in over 500 cities across all time zones. Updated in real-time.",
+    title: "World Clock — Live Time in 350+ Cities | MyZoneTime",
+    description: "Live world clock showing the current local time in over 350 cities across all time zones. Updated in real-time.",
     canonical: `${BASE}/world-clock`,
     h1: "World Clock",
   },
   "/timezone-converter": {
-    title: "Time Zone Converter — Free, DST-Aware, 500+ Cities",
+    title: "Time Zone Converter — Free, DST-Aware, 350+ Cities",
     description: "Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",

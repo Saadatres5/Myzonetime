@@ -51,6 +51,14 @@ export default function HijriCalendarPage() {
       answer: `Today's Hijri date is displayed at the top of the page. The Hijri calendar is a lunar calendar used in Islamic tradition. Today's date in the Islamic calendar is ${formattedHijri || 'loading...'}. You can use the converter tool to check any Gregorian date's corresponding Hijri date.`
     },
     {
+      question: "How do I find the Islamic date today?",
+      answer: "The Hijri date card at the top of this page shows the Islamic date today, including the current Hijri month and year. You can also convert any Gregorian date to Hijri with the converter below. The start of a month can differ by a day depending on local moon sighting.",
+    },
+    {
+      question: "What is the Hijri era?",
+      answer: "The Hijri era is the dating system of the Islamic calendar. It counts years from the Hijra, the Prophet Muhammad's migration from Mecca to Medina in 622 CE, which is year 1 AH (Anno Hegirae). A Hijri year has 12 lunar months and is about 354 or 355 days, roughly 11 days shorter than a Gregorian year, so Islamic dates move earlier through the seasons each year.",
+    },
+    {
       question: "What year is it in the Islamic calendar?",
       answer: `The current Islamic year is ${hijriDate?.year || 'loading...'}. The Islamic calendar started in 622 CE (Common Era) with the Hijra (migration of Prophet Muhammad from Mecca to Medina). Each Islamic year is approximately 354-355 days long, making it about 11 days shorter than the Gregorian year.`
     },
@@ -71,8 +79,8 @@ export default function HijriCalendarPage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Hijri Date Today — Islamic Calendar & Gregorian Converter</title>
-        <meta name="description" content="Check today's Hijri date and Islamic calendar date. Convert between Hijri and Gregorian dates, including upcoming Islamic dates and holidays." />
+        <title>Islamic Date Today & Hijri Date — Hijri Calendar</title>
+        <meta name="description" content="See today's Islamic date and Hijri date, the current Hijri month and year, and convert Hijri to Gregorian. Free Hijri calendar with upcoming Islamic dates." />
         <meta property="og:title" content="Islamic / Hijri Date Today | MyZoneTime" />
         <meta property="og:description" content="Today's Hijri date with Islamic calendar explanation and Gregorian comparison table." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -91,7 +99,7 @@ export default function HijriCalendarPage() {
       <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd" 
+            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=1600&auto=format&q=60&fit=crop" 
             alt="Islamic architecture" 
             className="w-full h-full object-cover opacity-30" 
           />

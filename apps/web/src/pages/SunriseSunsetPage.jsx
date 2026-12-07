@@ -1,6 +1,6 @@
 /**
  * SunriseSunsetPage.jsx
- * Sunrise, sunset, day length, solar noon, and twilight times for any city.
+ * Sunrise, sunset, day length, solar noon, and twilight times for 12 major cities.
  * time.is shows this on every city page — we offer it as a dedicated tool.
  */
 import React, { useState, useEffect, useCallback } from 'react';
@@ -105,10 +105,10 @@ export default function SunriseSunsetPage() {
     <>
       <Helmet>
         <title>Sunrise & Sunset Times — Daily Solar Times by City</title>
-        <meta name="description" content="Check today's sunrise and sunset times, sunset schedule, solar noon and day length for any city. Free DST-aware sunrise sunset calculator." />
+        <meta name="description" content="Check today's sunrise and sunset times, solar noon and day length for major cities including Dubai, London and New York. Free solar schedule." />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Sunrise & Sunset Times — Any City | MyZoneTime" />
-        <meta property="og:description" content="Exact sunrise, sunset, solar noon and day length for 500+ cities. Free, updated daily." />
+        <meta property="og:title" content="Sunrise & Sunset Times — Major Cities | MyZoneTime" />
+        <meta property="og:description" content="Exact sunrise, sunset, solar noon and day length for major cities. Free, updated daily." />
         <meta property="og:type" content="website" />
       </Helmet>
       <CanonicalTag pathname="/sunrise-sunset" />
@@ -122,7 +122,7 @@ export default function SunriseSunsetPage() {
               <Sun className="w-4 h-4" aria-hidden="true" /> Solar Times Calculator
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Sunrise &amp; Sunset Times</h1>
-            <p className="text-lg text-muted-foreground">Exact solar times for any city worldwide — updated daily, DST-aware.</p>
+            <p className="text-lg text-muted-foreground">Exact solar times for major cities worldwide — updated daily, DST-aware.</p>
           </div>
         </section>
 

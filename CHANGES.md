@@ -63,3 +63,35 @@ Based on the Search Console export (1-30 Nov 2026) and the queries behind /time-
 - New `src/data/countryLabels.js` holds the list of single-time-zone countries. Multi-zone countries (US, Canada, Australia, Russia, Brazil, Mexico, Indonesia, China) are deliberately excluded so no inaccurate country-level claim is made.
 - **/world-clock-widget** (best CTR on the site: 16 clicks / 306 impressions in Nov) was only linked from the footer. Added contextual links from the homepage and the World Clock page. The copy states the widget's real behaviour (fixed set: New York, London, Dubai, Tokyo, Sydney).
 - Not changed: pair page titles (already answer-first, e.g. "London to Riyadh Time Difference: 2-3 Hours").
+
+# Ahrefs Free crawl pass (4 Dec 2026)
+Based on the Ahrefs Free site-audit export of the live site (121 internal URLs crawled).
+- **Meta descriptions over 160 chars (4 flagged):** /meeting-planner (164, my earlier edit left it too long), /time-difference-calculator (163), /timezone/aedt and /timezone/aest (162). Fixed, and the timezone page template now uses a shorter wording so all timezone pages stay <= 160. Site-wide check after build: 0 descriptions > 160.
+- **Titles over 60 chars (4 flagged):** /time-difference-calculator, /time-management-tips, /timezone/aedt, /timezone/aest. Timezone titles now drop the " | MyZoneTime" suffix when they would exceed 60 chars. Site-wide check: 0 titles > 60.
+- **7 orphan city pages** (jakarta, kathmandu, colombo, perth, moscow, dhaka, manila had zero internal inlinks): each now appears in the "related cities" of a nearby city (e.g. delhi -> kathmandu/dhaka, mumbai -> colombo, melbourne + auckland -> perth, berlin + warsaw -> moscow, hong-kong -> manila, manila + perth -> jakarta).
+- **Oversized images:** two Unsplash hero images were the originals (6.2 MB and 2.0 MB) on /time-difference-calculator and /hijri-calendar; both now request a 1600px, quality-60 version.
+- **Privacy policy external links:** pointed to URLs that 301-redirect; now link the final addresses (youradchoices.com, youronlinechoices.eu). adssettings.google.com is a Google 302 and was left as is.
+- **hreflang:** React wrote the attribute as `hrefLang`; prerender now writes lowercase `hreflang` so strict crawlers (Ahrefs reported none) can read the /en /ar /hi /es alternates.
+- Left alone on purpose: `alt=""` on the logo and decorative homepage city photos (correct for decorative images; Ahrefs counts them as "missing alt"); Instagram/LinkedIn links "blocked by robots.txt" (external profile links); the one slow page (/time-difference/singapore-and-seoul, 1.06 s TTFB, a single cold-load sample).
+- Not fixable in code: http://www.myzonetime.com/ -> https://www... -> https://myzonetime.com/ is a 2-hop chain because Hostinger forces HTTPS before the request reaches server.js, which already redirects www/http to the apex in one hop. Only affects URLs nobody links to.
+- **Context for the traffic decline:** Ahrefs-tracked organic keywords fell from 46 (4 Nov) to 18 (4 Dec), top-3 keywords from 19 to 5. Google's "November 2026 core update" rolled out 10-24 Nov, overlapping the start of the decline (impressions/day fell ~44% from 15 Nov in Search Console), and a "December 2026 core update" has been announced. The decline began before the changes in this changelog.
+
+# Seed-keyword + accuracy pass (5 Dec 2026)
+Every one of the 29 files in the Ahrefs export was reviewed (the second upload was byte-identical to the first). Keywords below come from Search Console queries each page already ranks for (6 Oct - 3 Dec 2026); wording targets how people search, without keyword stuffing.
+
+## Keywords added (title / description / FAQ), all titles <= 60 and descriptions <= 160 chars
+- /hijri-calendar: "islamic date today" (pos 5.8), "hijri date", "hijri era" (203 impressions, pos 6.2, no clicks). New FAQs: "How do I find the Islamic date today?", "What is the Hijri era?".
+- /world-clock: "world clock live", "world time now", "world clock with seconds".
+- /timezone-converter: "time converter", "time zone converter".
+- /unix-time: "epoch time now". /india-time: "time in India". /countdown: "countdown timer to a date". /date-calculator: "date to date calculator".
+- /ai-meeting-planner: "global meeting planning", "international conference call scheduler"; 2 new FAQs.
+- /timezone/* (31 pages): "<abbr> time now", "what does <abbr> stand for", "<abbr> to UTC". New FAQs: stand for / time now / convert to UTC (offset computed from stored data), de-duplicated against existing FAQs; UTC page special-cased.
+
+## Corrections to claims that were not true (found while verifying against the code)
+- **Time Zone Converter had no date/time input** (it only showed the current time), yet its description said "pick two cities and a date" (earlier wording, repeated by an earlier pass of mine) and its FAQ said "select the time you want to convert". Added a real "Convert a specific time" panel (date + time in the From city, "Use current time" reset) using the new DST-safe `src/lib/wallTime.js` (10 test cases pass incl. DST change days). Copy now matches the page. Its FAQs (previously rendered without any FAQPage schema, with a dead duplicate list) now use FAQSection and emit FAQPage schema (8 questions).
+- **"500+ cities" appeared 63 times in 16 files** (pages, translations, manifest, llms.txt, index.html, server.js). The tools use a 363-city list (`citiesData.js`); the 50k-city file is unused. All changed to "350+".
+- **Prayer Times and Sunrise/Sunset claimed "any city"** but each offers 12 preset cities. Titles, descriptions and headings now say "major cities".
+- **Time-difference pages said "all year"** for pairs whose clocks change on different dates (e.g. New York-London is 5h except ~4 weeks at 4h). Gap is now sampled weekly instead of monthly; such pairs say "for most of the year" and the FAQ explains the exception (4 pages); seasonal pairs keep their range.
+
+## Verified
+242 pages build; 0 titles > 60, 0 descriptions > 160, no duplicate titles/descriptions or FAQ questions; converter feature tested in a simulated browser (NY 12:00 -> London 5pm in December, 4pm on 20 March, 2:30am for 21:30 in July).

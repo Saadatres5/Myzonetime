@@ -1,6 +1,6 @@
 /**
  * PrayerTimesPage.jsx
- * Islamic prayer times (Salah) for any city worldwide.
+ * Islamic prayer times (Salah) for 12 major cities.
  * time.is does NOT have this — a clean win for Gulf/South Asian/global Muslim traffic.
  * Uses the standard astronomical calculation method (sun angle based).
  */
@@ -133,8 +133,8 @@ export default function PrayerTimesPage() {
   return (
     <>
       <Helmet>
-        <title>Prayer Times Today — Salah Times for Any City | MyZoneTime</title>
-        <meta name="description" content="Accurate Islamic prayer times (Salah) for any city. Fajr, Dhuhr, Asr, Maghrib, and Isha times updated daily. Free, no signup." />
+        <title>Prayer Times Today — Salah Times for Major Cities</title>
+        <meta name="description" content="Islamic prayer times (Salah) for major cities including Mecca, Medina, Dubai and Riyadh. Fajr, Dhuhr, Asr, Maghrib and Isha, updated daily. Free." />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Prayer Times Today — Salah Times | MyZoneTime" />
         <meta property="og:description" content="Free daily prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for Dubai, Mecca, Riyadh, Cairo, and more." />
@@ -151,7 +151,7 @@ export default function PrayerTimesPage() {
               <Moon className="w-4 h-4" aria-hidden="true" /> Islamic Prayer Times
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Prayer Times Today</h1>
-            <p className="text-lg text-muted-foreground">Accurate Salah times for any city — Fajr, Dhuhr, Asr, Maghrib, Isha</p>
+            <p className="text-lg text-muted-foreground">Accurate Salah times for major cities — Fajr, Dhuhr, Asr, Maghrib, Isha</p>
           </div>
         </section>
 

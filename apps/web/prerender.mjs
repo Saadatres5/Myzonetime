@@ -179,6 +179,9 @@ async function prerender() {
       }
 
       page = ensureSocialTags(page);
+      // React serialises hreflang as `hrefLang`. HTML attribute names are case-insensitive, but
+      // stricter crawlers (e.g. Ahrefs) only recognise the lowercase form, so normalise it.
+      page = page.replace(/(<link\b[^>]*?\s)hrefLang=/g, '$1hreflang=');
 
       // Write to dist directory
       const filePath = url === '/'

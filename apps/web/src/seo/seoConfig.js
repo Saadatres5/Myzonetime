@@ -21,7 +21,7 @@ export const SEO = {
   '/': {
     title: 'World Clock & Time Zone Converter — Free | MyZoneTime',
     description:
-      'Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Check current time anywhere, schedule across time zones. No signup.',
+      'Free world clock, time zone converter, meeting planner, and time difference calculator for 350+ cities worldwide. Check current time anywhere, schedule across time zones. No signup.',
     keywords:
       'world clock, time zone converter, meeting planner, time difference calculator, current time, schedule meetings across time zones, global clock, live city time',
     canonical: 'https://myzonetime.com/',
@@ -43,9 +43,9 @@ export const SEO = {
 
   // ─── TOOLS ─────────────────────────────────────────────────────────────────
   '/world-clock': {
-    title: 'World Clock — Live & Exact Time in 500+ Cities | MyZoneTime',
+    title: 'World Clock — Live & Exact Time in 350+ Cities | MyZoneTime',
     description:
-      'Compare time zones instantly with a live world clock for 500+ cities. Search any city, see UTC offsets, DST status, and schedule global meetings. Free, no login required.',
+      'Compare time zones instantly with a live world clock for 350+ cities. Search any city, see UTC offsets, DST status, and schedule global meetings. Free, no login required.',
     keywords:
       'world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, compare time zones, city time',
     canonical: 'https://myzonetime.com/world-clock',
@@ -58,14 +58,14 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Live world clock showing current time in 500+ cities with UTC offsets and DST.',
+      description: 'Live world clock showing current time in 350+ cities with UTC offsets and DST.',
     },
   },
 
   '/timezone-converter': {
-    title: 'Time Zone Converter — Convert Time Between Any Cities',
+    title: 'Time Zone Converter — Free Time Converter for Any City',
     description:
-      'Pick two cities and a date to see the exact local time in both. Free DST-aware time zone converter for 500+ cities with overlapping hours and a shareable link.',
+      'Free time zone converter: enter a date and time in one city to see the exact time in another, DST-aware, or compare current times. 350+ cities.',
     keywords:
       'time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
@@ -79,7 +79,7 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description: 'Free time zone converter for any two cities, DST-aware and always accurate.',
-      featureList: ['DST-aware conversion', '500+ city database', 'UTC offset display'],
+      featureList: ['DST-aware conversion', '350+ city database', 'UTC offset display'],
     },
   },
 
@@ -260,7 +260,7 @@ export const SEO = {
   '/prayer-times': {
     title: 'Prayer Times Today — Fajr, Dhuhr, Asr, Maghrib, Isha | MyZoneTime',
     description:
-      'Accurate daily prayer times for your location — Fajr, Dhuhr, Asr, Maghrib, and Isha. Free Islamic prayer timetable based on your city and calculation method.',
+      'Daily prayer times for major cities — Fajr, Dhuhr, Asr, Maghrib, and Isha. Free Islamic prayer timetable.',
     keywords:
       'prayer times, prayer times today, dhuhr prayer time today, asr prayer time today, fajr time, namaz time, salah time, islamic prayer schedule, zohor time',
     canonical: 'https://myzonetime.com/prayer-times',
@@ -280,7 +280,7 @@ export const SEO = {
   '/sunrise-sunset': {
     title: 'Sunrise & Sunset Times Today — Daily Solar Times',
     description:
-      'Check today\'s sunrise and sunset times for your location or any city worldwide. Free solar schedule with golden hour, civil twilight, and day length information.',
+      'Check today\'s sunrise and sunset times for major cities worldwide. Free solar schedule with day length and solar noon.',
     keywords:
       'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times',
     canonical: 'https://myzonetime.com/sunrise-sunset',

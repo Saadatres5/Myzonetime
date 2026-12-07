@@ -125,7 +125,7 @@ export default function HomePage() {
       caption: 'MyZoneTime — World Clock & Time Zone Tools',
     },
     image: { '@type': 'ImageObject', url: `${BASE}/og-image.png`, width: 1200, height: 630 },
-    description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, meeting planners, Hijri calendar, and AI-powered scheduling tools for 500+ cities worldwide.',
+    description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, meeting planners, Hijri calendar, and AI-powered scheduling tools for 350+ cities worldwide.',
     knowsAbout: [
       { '@type': 'Thing', name: 'Time zones', sameAs: 'https://en.wikipedia.org/wiki/Time_zone' },
       { '@type': 'Thing', name: 'Coordinated Universal Time', sameAs: 'https://en.wikipedia.org/wiki/Coordinated_Universal_Time' },
@@ -182,8 +182,8 @@ export default function HomePage() {
     '@type': 'WebPage',
     '@id': `${BASE}/#webpage`,
     url: BASE,
-    name: 'World Clock & Time Zone Converter — Live Time in 500+ Cities | MyZoneTime',
-    description: 'Free world clock for 500+ cities. Time zone converter, meeting planner, Hijri calendar, and AI-powered scheduling tools for global teams.',
+    name: 'World Clock & Time Zone Converter — Live Time in 350+ Cities | MyZoneTime',
+    description: 'Free world clock for 350+ cities. Time zone converter, meeting planner, Hijri calendar, and AI-powered scheduling tools for global teams.',
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
@@ -207,7 +207,7 @@ export default function HomePage() {
     '@id': `${BASE}/#webapp`,
     name: 'MyZoneTime — Global Time Intelligence Platform',
     url: BASE,
-    description: 'AI-powered world clock and time zone tools for global teams. World clock, converter, meeting planner, Hijri calendar, and AI scheduling for 500+ cities.',
+    description: 'AI-powered world clock and time zone tools for global teams. World clock, converter, meeting planner, Hijri calendar, and AI scheduling for 350+ cities.',
     applicationCategory: 'UtilitiesApplication',
     applicationSubCategory: 'Time & Clock Tools',
     operatingSystem: 'Any',
@@ -216,7 +216,7 @@ export default function HomePage() {
     provider: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
     featureList: [
-      'Live world clock for 500+ cities',
+      'Live world clock for 350+ cities',
       'DST-aware time zone converter',
       'International meeting planner with business hours grid',
       'AI meeting planner with natural language scheduling',
@@ -249,7 +249,7 @@ export default function HomePage() {
     { question: 'What is the time difference between Dubai and London?', answer: 'Dubai (GST, UTC+4) is typically 4 hours ahead of London (GMT, UTC+0) in winter, and 3 hours ahead when the UK observes British Summer Time (BST). Dubai does not observe daylight saving time.' },
     { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add all participant cities and it highlights overlapping business hours (9 AM – 6 PM) in green automatically. You can plan meetings for up to 7 cities simultaneously.' },
     { question: 'What is UTC and why does it matter?', answer: 'UTC (Coordinated Universal Time) is the global time standard based on atomic clocks. It never observes daylight saving time, making it the universal baseline for aviation, finance, and international business.' },
-    { question: 'Does daylight saving time affect time zone conversions?', answer: 'Yes. When a region shifts clocks for daylight saving time, its UTC offset changes. MyZoneTime accounts for all DST transitions automatically across 500+ cities in real-time.' },
+    { question: 'Does daylight saving time affect time zone conversions?', answer: 'Yes. When a region shifts clocks for daylight saving time, its UTC offset changes. MyZoneTime accounts for all DST transitions automatically across 350+ cities in real-time.' },
     { question: 'What is the current Hijri date?', answer: 'The current Islamic (Hijri) date is shown on our dedicated Hijri Calendar page. The Hijri calendar is a lunar calendar that shifts approximately 11 days earlier each Gregorian year.' },
   ];
 
@@ -257,7 +257,7 @@ export default function HomePage() {
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
         <title>World Clock & Time Zone Converter — Free | MyZoneTime</title>
-        <meta name="description" content="Check live time anywhere with our free world clock and DST-aware time zone converter. Schedule meetings across time zones and compare 500+ cities." />
+        <meta name="description" content="Check live time anywhere with our free world clock and DST-aware time zone converter. Schedule meetings across time zones and compare 350+ cities." />
         <meta name="keywords" content="world clock, live world clock, time zone converter, convert time zones, meeting planner, time difference calculator, what time is it, schedule meetings across time zones" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -272,7 +272,7 @@ export default function HomePage() {
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content="https://myzonetime.com/" />
         <meta property="og:title" content="MyZoneTime — World Clock, Time Zone Converter & Meeting Planner" />
-        <meta property="og:description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Trusted by global teams." />
+        <meta property="og:description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 350+ cities worldwide. Trusted by global teams." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -282,7 +282,7 @@ export default function HomePage() {
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:creator" content="@myzonetime" />
         <meta name="twitter:title" content="World Clock &amp; Time Zone Converter | MyZoneTime" />
-        <meta name="twitter:description" content="Free world clock, time zone converter, meeting planner, and live weather for 500+ cities." />
+        <meta name="twitter:description" content="Free world clock, time zone converter, meeting planner, and live weather for 350+ cities." />
          <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
@@ -303,7 +303,7 @@ export default function HomePage() {
         <div className="container relative z-10 flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/20 border border-secondary/30 text-sm font-medium mb-4">
             <Globe2 className="w-4 h-4 text-primary" aria-hidden="true" />
-            AI-powered global time intelligence — 500+ Cities
+            AI-powered global time intelligence — 350+ Cities
           </div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl" style={{ textWrap: 'balance' }}>
             World Clock &amp; Time Zone Converter
@@ -427,7 +427,7 @@ export default function HomePage() {
           </div>
           <div className="text-center">
             <Button asChild variant="outline" className="rounded-full px-8 py-5 border-border/50 hover:bg-primary/10 hover:text-primary">
-              <Link to="/world-clock"><Globe2 className="w-4 h-4 mr-2" aria-hidden="true" />View All 500+ Cities</Link>
+              <Link to="/world-clock"><Globe2 className="w-4 h-4 mr-2" aria-hidden="true" />View All 350+ Cities</Link>
             </Button>
           </div>
         </div>
@@ -442,7 +442,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Globe2, title: 'World Clock', desc: 'Live time in 500+ cities with instant AI search and favourites.', path: '/world-clock' },
+              { icon: Globe2, title: 'World Clock', desc: 'Live time in 350+ cities with instant AI search and favourites.', path: '/world-clock' },
               { icon: ArrowRightLeft, title: 'Time Zone Converter', desc: 'Compare any two cities side-by-side with exact hour differences and share links.', path: '/timezone-converter' },
               { icon: Calendar, title: 'Meeting Planner', desc: 'Find overlapping business hours for distributed teams across up to 7 cities.', path: '/meeting-planner' },
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },
@@ -473,12 +473,12 @@ export default function HomePage() {
             Free World Clock &amp; Time Zone Tools for Global Teams
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            MyZoneTime is a free, no-signup platform that gives individuals and teams instant access to live time data for 500+ cities worldwide. Whether you need to schedule an international meeting, check prayer times, convert between time zones, or simply see what time it is right now in Tokyo or New York — we have a tool for that.
+            MyZoneTime is a free, no-signup platform that gives individuals and teams instant access to live time data for 350+ cities worldwide. Whether you need to schedule an international meeting, check prayer times, convert between time zones, or simply see what time it is right now in Tokyo or New York — we have a tool for that.
           </p>
 
           <div className="grid gap-10 md:grid-cols-2 mb-12">
             <div>
-              <h3 className="text-xl font-semibold mb-3">World Clock for 500+ Cities</h3>
+              <h3 className="text-xl font-semibold mb-3">World Clock for 350+ Cities</h3>
               <p className="text-muted-foreground leading-relaxed">
                 Our world clock displays live local times across hundreds of cities simultaneously. From Dubai and London to Sydney and Singapore, you can track multiple time zones at a glance. Each city page includes current time, UTC offset, daylight saving status, and local weather.
               </p>
@@ -545,7 +545,7 @@ export default function HomePage() {
           </p>
           <ul className="list-disc list-inside text-muted-foreground space-y-2 text-sm leading-relaxed">
             <li>Live time updates every second — always accurate</li>
-            <li>500+ cities across every continent and time zone</li>
+            <li>350+ cities across every continent and time zone</li>
             <li>DST-aware conversions — no manual adjustments needed</li>
             <li>Hijri Islamic calendar built in</li>
             <li>Sunrise and sunset times for every city</li>

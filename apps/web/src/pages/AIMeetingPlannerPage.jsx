@@ -49,6 +49,14 @@ const AI_FAQS = [
     answer: 'You type a plain-language request such as "Schedule a 1-hour meeting between Dubai, London, and New York next Tuesday". The AI parses the cities, date, and constraints, calculates overlapping business hours across all time zones with automatic DST adjustment, and returns a structured plan with the best slot, what time it is in each city, warnings about difficult overlaps, and alternative options.'
   },
   {
+    question: 'How can AI find the best meeting time across time zones?',
+    answer: 'You describe the meeting in plain language, for example the cities, the date and the length. The planner works out the overlapping business hours for every city, adjusts for daylight saving, and suggests the best slot together with the local time for each participant.',
+  },
+  {
+    question: 'Can I use it as an international conference call scheduler?',
+    answer: 'Yes. Add the cities of everyone joining the call and the planner suggests times that fall inside working hours for as many participants as possible. It works for global meeting planning with any mix of time zones.',
+  },
+  {
     question: 'Can the AI meeting planner handle Abu Dhabi and Gulf time zones?',
     answer: 'Yes. The AI meeting planner fully supports Abu Dhabi, Dubai, Riyadh, and all Gulf Standard Time (GST, UTC+4) cities. It correctly notes that Gulf cities do not observe daylight saving time, which means their offset relative to London and New York shifts seasonally even though Abu Dhabi and Dubai stay fixed. The AI explains these nuances in its response.'
   },
@@ -277,8 +285,8 @@ Rules:
     <>
       <CanonicalTag path="/ai-meeting-planner" />
       <Helmet>
-        <title>AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime</title>
-        <meta name="description" content="AI meeting planner for global teams. Get instant best time slots across any city — DST-aware, free, no signup required." />
+        <title>AI Meeting Planner — Global Time Zone Scheduler</title>
+        <meta name="description" content="AI meeting planner for global meeting planning: find the best time across any time zones for calls and conferences. DST-aware, free, no signup required." />
         <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
         <meta property="og:description" content="Tell the AI your cities and date. Get the best meeting time worldwide with local times, DST notes, alternatives, and tips — instantly." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -308,7 +316,7 @@ Rules:
               Describe your meeting in plain language. The AI finds the best time worldwide — with local times for every city, DST warnings, alternatives, and scheduling tips.
             </p>
             <div className="flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-              {['500+ cities', 'DST-aware', 'Multi-turn chat', 'Free forever'].map(f => (
+              {['350+ cities', 'DST-aware', 'Multi-turn chat', 'Free forever'].map(f => (
                 <span key={f} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/40 border border-border/40">
                   <Check className="w-3.5 h-3.5 text-green-400" />{f}
                 </span>

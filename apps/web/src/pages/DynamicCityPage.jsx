@@ -246,7 +246,7 @@ export default function DynamicCityPage() {
               <Link to="/world-clock" className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
                 <Info className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-sm">World Clock</span>
-                <span className="text-xs text-muted-foreground">Compare {city.name} with 500+ cities</span>
+                <span className="text-xs text-muted-foreground">Compare {city.name} with 350+ cities</span>
               </Link>
             </div>
           </div>
