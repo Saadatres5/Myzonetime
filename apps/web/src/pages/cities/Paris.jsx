@@ -90,7 +90,7 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/paris#webpage',
       url: BASE + '/paris',
-      name: 'Paris Time — Live Clock, CET/CEST | MyZoneTime',
+      name: 'Paris Time Now — France Clock (CET/CEST) | MyZoneTime',
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/paris#city' },
@@ -109,7 +109,7 @@ const schema = {
       '@id': BASE + '/paris#webapp',
       name: 'Paris World Clock',
       url: BASE + '/paris',
-      description: 'Live current time in Paris, France. CET/CEST (UTC+1/UTC+2). Accurate world clock with DST-aware time zone tools.',
+      description: 'Current time in Paris and mainland France. Europe/Paris uses CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.',
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -136,10 +136,10 @@ export default function Paris() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Paris Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Live Paris time with CET in winter and CEST in summer. Check daylight saving, business hours, and time differences with other cities." />
-        <meta property="og:title" content="Current Time in Paris, France — CET/CEST | MyZoneTime" />
-        <meta property="og:description" content="Live clock for Paris. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
+        <title>Paris Time Now — France Clock (CET/CEST) | MyZoneTime</title>
+        <meta name="description" content="Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ." />
+        <meta property="og:title" content="Paris Time Now — France Clock | MyZoneTime" />
+        <meta property="og:description" content="Current Paris and mainland France time. Europe/Paris uses CET/CEST (UTC+1/UTC+2); overseas territories differ." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="geo.region" content="FR-75" />
@@ -162,7 +162,7 @@ export default function Paris() {
           </h1>
           <div className="premium-card inline-flex flex-col items-center gap-2 px-10 py-6 rounded-3xl mx-auto" aria-live="polite" aria-label="Current time in Paris">
             <time dateTime={time?.toISOString()} className="font-mono-time text-6xl md:text-8xl font-bold text-primary tabular-nums tracking-tight">
-              {formatTime(time, TIMEZONE, false, false)}
+              {formatTime(time, TIMEZONE, false, true)}
             </time>
             <p className="text-muted-foreground text-lg font-medium">
               {time ? time.toLocaleDateString('en-US', { timeZone: TIMEZONE, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}

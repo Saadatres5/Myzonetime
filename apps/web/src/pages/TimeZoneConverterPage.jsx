@@ -4,6 +4,7 @@ import { ArrowRightLeft, Share2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { citiesData } from '@/data/citiesData.js';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import StructuredData from '@/components/StructuredData.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -176,7 +177,7 @@ export default function TimeZoneConverterPage() {
     '@type': 'WebApplication',
     name: 'Time Zone Converter — MyZoneTime',
     url: 'https://myzonetime.com/timezone-converter',
-    description: 'Convert time between any two cities, now or for a specific date and time. DST-aware. 350+ cities.',
+    description: `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -190,15 +191,15 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = `Time Zone Converter — Free Time Converter for Any City`;
-  const pageDesc  = `Free time zone converter: enter a date and time in one city to see the exact time in another, DST-aware, or compare current times. 350+ cities.`;
+  const pageTitle = 'World Time Zone Converter | MyZoneTime';
+  const pageDesc = `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`;
 
   return (
     <main className="flex-1 w-full" id="main-content">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <meta name="keywords" content="time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware time conversion" />
+        <meta name="keywords" content="time zone converter, world time zone converter, time difference calculator, timezone calculator, convert time zones, date-specific time zone conversion, DST-aware time conversion" />
         {/* Noindex shared/parameterized URLs like ?from=Europe/London */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />
@@ -221,11 +222,11 @@ export default function TimeZoneConverterPage() {
         {/* Header */}
         <div className="text-center space-y-2 mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-2">
-            <Clock className="w-3.5 h-3.5" /> Live · DST-Aware · 350+ Cities
+            <Clock className="w-3.5 h-3.5" /> Live · DST-Aware · {SUPPORTED_CITY_COUNT} Cities
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Time Zone Converter</h1>
           <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            Compare live times between any two cities, or convert a specific date and time.
+            Convert a specific date and time between cities, compare current local times, or calculate a date-specific time difference.
           </p>
         </div>
 

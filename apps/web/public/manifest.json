@@ -2,7 +2,7 @@
   "id": "https://myzonetime.com/",
   "name": "MyZoneTime — World Clock & Time Zone Converter",
   "short_name": "MyZoneTime",
-  "description": "Free world clock for 350+ cities. Time zone converter, meeting planner, Hijri calendar, work hours calculator, stopwatch, and timer. No signup needed.",
+  "description": "Free world clock for 363 cities. Time zone converter, meeting planner, Hijri calendar, work hours calculator, stopwatch, and timer. No signup needed.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -50,7 +50,7 @@
     {
       "name": "World Clock",
       "short_name": "Clock",
-      "description": "View live time in 350+ cities",
+      "description": "View live time in 363 cities",
       "url": "/world-clock?source=shortcut",
       "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
     },

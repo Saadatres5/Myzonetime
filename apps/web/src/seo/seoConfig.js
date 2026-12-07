@@ -14,16 +14,17 @@
  *  5. Added dynamic SEO for /time-difference/:pair with better city name formatting
  *  6. Fixed www/http indexing: sitemap uses canonical https non-www only
  */
+import { SUPPORTED_CITY_COUNT } from '../data/cityCount.js';
 
 export const SEO = {
 
   // ─── HOME ──────────────────────────────────────────────────────────────────
   '/': {
-    title: 'World Clock & Time Zone Converter — Free | MyZoneTime',
+    title: 'World Clock Online — Current Time | MyZoneTime',
     description:
-      'Free world clock, time zone converter, meeting planner, and time difference calculator for 350+ cities worldwide. Check current time anywhere, schedule across time zones. No signup.',
+      `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     keywords:
-      'world clock, time zone converter, meeting planner, time difference calculator, current time, schedule meetings across time zones, global clock, live city time',
+      'world clock, world clock online, current world time, live world clock, international time, current time around the world',
     canonical: 'https://myzonetime.com/',
     ogType: 'website',
     structuredData: {
@@ -43,11 +44,11 @@ export const SEO = {
 
   // ─── TOOLS ─────────────────────────────────────────────────────────────────
   '/world-clock': {
-    title: 'World Clock — Live & Exact Time in 350+ Cities | MyZoneTime',
+    title: 'World Clock with Seconds — Live Time Now | MyZoneTime',
     description:
-      'Compare time zones instantly with a live world clock for 350+ cities. Search any city, see UTC offsets, DST status, and schedule global meetings. Free, no login required.',
+      `Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`,
     keywords:
-      'world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, compare time zones, city time',
+      'world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, current world time, compare time zones, city time',
     canonical: 'https://myzonetime.com/world-clock',
     ogType: 'website',
     structuredData: {
@@ -58,16 +59,16 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Live world clock showing current time in 350+ cities with UTC offsets and DST.',
+      description: `Live world clock with seconds for ${SUPPORTED_CITY_COUNT} supported cities; compare up to eight clocks at once.`,
     },
   },
 
   '/timezone-converter': {
-    title: 'Time Zone Converter — Free Time Converter for Any City',
+    title: 'World Time Zone Converter | MyZoneTime',
     description:
-      'Free time zone converter: enter a date and time in one city to see the exact time in another, DST-aware, or compare current times. 350+ cities.',
+      `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`,
     keywords:
-      'time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware converter',
+      'time zone converter, world time zone converter, time difference calculator, timezone calculator, convert time zones, date-specific time zone conversion, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
     ogType: 'website',
     structuredData: {
@@ -78,17 +79,17 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Free time zone converter for any two cities, DST-aware and always accurate.',
-      featureList: ['DST-aware conversion', '350+ city database', 'UTC offset display'],
+      description: `Free time zone converter for any two supported cities with date-specific IANA time-zone rules.`,
+      featureList: ['DST-aware conversion', `${SUPPORTED_CITY_COUNT} supported cities`, 'UTC offset display'],
     },
   },
 
   '/meeting-planner': {
-    title: 'Meeting Planner & Scheduler Across Time Zones | MyZoneTime',
+    title: 'International Meeting Planner | MyZoneTime',
     description:
-      'Free online meeting planner and scheduler for global teams. Find the best meeting time across multiple time zones, see business hours overlap, and share meeting links instantly. Used by remote and international teams worldwide.',
+      'Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan.',
     keywords:
-      'meeting planner, meeting time planner, meeting planner time and date, plan a meeting across time zones, online meeting scheduler, international meeting planner, global meeting planner',
+      'international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones',
     canonical: 'https://myzonetime.com/meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -100,7 +101,7 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
-        'Free meeting planner to find the best call time for distributed and remote teams across time zones.',
+        'Meeting planner with a 24-hour UTC grid, date-specific city times, and up to 7 locations.',
       featureList: [
         'Multi-timezone overlap finder',
         'Business hours highlighting',
@@ -112,11 +113,11 @@ export const SEO = {
   },
 
   '/ai-meeting-planner': {
-    title: 'AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime',
+    title: 'AI Meeting Planner for Global Teams | MyZoneTime',
     description:
-      'AI-powered meeting planner that finds the best meeting time across time zones automatically. Smart global team scheduler with business hours detection. Free to use.',
+      'Describe a global meeting in plain English and get AI-generated time suggestions. Verify exact local times and DST with the free time zone converter.',
     keywords:
-      'AI meeting planner, smart meeting scheduler, automatic meeting planner, global team meeting, AI scheduler, best meeting time, AI meeting planner for global teams, find the best meeting time across time zones automatically',
+      'AI meeting planner, AI meeting suggestions, global team meeting planner, international meeting scheduling, time-zone scheduling assistant',
     canonical: 'https://myzonetime.com/ai-meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -127,7 +128,7 @@ export const SEO = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'AI-powered meeting scheduler that finds optimal times for global teams.',
+      description: 'AI-generated meeting suggestions for global teams; verify exact local times with a time zone converter.',
     },
   },
 
@@ -152,11 +153,11 @@ export const SEO = {
   },
 
   '/time-calculator': {
-    title: 'Time Calculator — Add & Subtract Hours and Minutes | MyZoneTime',
+    title: 'Time Calculator — Time Duration Tool | MyZoneTime',
     description:
-      'Add, subtract, multiply or divide hours, minutes and seconds. Find the duration between two times and handle overnight shifts. Free, no signup.',
+      'Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator.',
     keywords:
-      'time calculator, time calculator hours, add time, subtract time, work time calculator, time between two times, add hours and minutes, total time calculator',
+      'time calculator, time duration calculator, duration calculator, add time, subtract time, duration between two times, overnight shift calculator',
     canonical: 'https://myzonetime.com/time-calculator',
     ogType: 'website',
     structuredData: {
@@ -169,6 +170,24 @@ export const SEO = {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description: 'Add, subtract, and calculate hours, minutes, and seconds online for free.',
       featureList: ['Add time', 'Subtract time', 'Time between two times', 'Multiple time addition'],
+    },
+  },
+
+  '/india-time': {
+    title: 'India Time Now — Current Indian Time (IST) | MyZoneTime',
+    description: 'Check India time now with a live IST clock. Indian Standard Time is UTC+5:30 year-round, with no daylight saving time.',
+    keywords: 'India time now, Indian time now, current time in India, India Standard Time, IST clock',
+    canonical: 'https://myzonetime.com/india-time',
+    ogType: 'website',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'India Time Now — MyZoneTime',
+      url: 'https://myzonetime.com/india-time',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'All',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Live India Standard Time (UTC+5:30), with no daylight saving.',
     },
   },
 
@@ -215,11 +234,11 @@ export const SEO = {
   },
 
   '/hijri-calendar': {
-    title: 'Hijri Date Today — Islamic Calendar & Gregorian Converter',
+    title: 'Hijri Date Today — Islamic Calendar | MyZoneTime',
     description:
-      'View the Hijri (Islamic) calendar for 1447–1448 AH / 2026–2027. Convert between Hijri and Gregorian dates. Includes Islamic holidays, today\'s Hijri date, and prayer month schedules.',
+      'Check today\'s Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months.',
     keywords:
-      'hijri calendar, hijri date today, islamic calendar, islamic date today, hijri to gregorian, today hijri date, current hijri date, hijri calendar today, islamic date now, arabic date today, Hijri to Gregorian date converter, see today\'s Hijri date in the Islamic calendar',
+      'hijri date today, muslim date today, islamic date today, current hijri date, hijri calendar today, hijri era, islamic lunar calendar, Hijri date today in Islamic calendar',
     canonical: 'https://myzonetime.com/hijri-calendar',
     ogType: 'website',
     structuredData: {
@@ -231,7 +250,7 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
-        'Free Hijri / Islamic calendar for 2026–2027 with Gregorian date converter and Islamic holiday dates.',
+        'Current Hijri date, Islamic calendar month sequence, and explanation of the Hijri era.',
       mainEntity: {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -246,10 +265,10 @@ export const SEO = {
           },
           {
             '@type': 'Question',
-            name: 'How do I convert a Gregorian date to Hijri?',
+            name: 'What is the Hijri era?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Use the Hijri date converter at myzonetime.com/hijri-calendar. Enter any Gregorian date and instantly see the corresponding Islamic calendar date.',
+              text: 'The Hijri era counts years from the Hijra in 622 CE and uses the designation AH.',
             },
           },
         ],
@@ -690,9 +709,9 @@ export const SEO = {
   },
 
   '/tokyo': {
-    title: 'Current Time in Tokyo — Japan (JST, UTC+9) | MyZoneTime',
+    title: 'Tokyo Time Now — Live JST Clock | MyZoneTime',
     description:
-      'Live current time in Tokyo, Japan. Tokyo uses Japan Standard Time (JST, UTC+9) year-round with no daylight saving time. Convert Tokyo time to any city.',
+      'Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving.',
     keywords: 'current time in tokyo, tokyo time, japan time, JST, japan standard time, what time is it in tokyo',
     canonical: 'https://myzonetime.com/tokyo',
     ogType: 'website',
@@ -716,9 +735,9 @@ export const SEO = {
   },
 
   '/singapore': {
-    title: 'Current Time in Singapore — SGT (UTC+8) | MyZoneTime',
+    title: 'Singapore Time Now — Live SGT Clock | MyZoneTime',
     description:
-      'Live current time in Singapore. Singapore uses SGT (UTC+8) all year with no daylight saving time. Free Singapore time converter and time zone information.',
+      'Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.',
     keywords: 'current time in singapore, singapore time, SGT, singapore standard time, singapore time zone UTC+8',
     canonical: 'https://myzonetime.com/singapore',
     ogType: 'website',
@@ -857,9 +876,9 @@ export const SEO = {
   },
 
   '/bangkok': {
-    title: 'Current Time in Bangkok — Thailand (ICT, UTC+7) | MyZoneTime',
+    title: 'Bangkok Time Now — Live ICT Clock | MyZoneTime',
     description:
-      'Live current time in Bangkok, Thailand. Bangkok uses Indochina Time (ICT, UTC+7) year-round with no daylight saving time. Free Bangkok time converter.',
+      'Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving.',
     keywords:
       'current time in bangkok, bangkok time, thailand time, ICT UTC+7, indochina time, what time is it in bangkok, bangkok time zone',
     canonical: 'https://myzonetime.com/bangkok',
@@ -872,6 +891,57 @@ export const SEO = {
       url: 'https://myzonetime.com/bangkok',
       description: 'Live clock and time zone info for Bangkok, Thailand (ICT, UTC+7).',
       about: { '@type': 'City', name: 'Bangkok', containedInPlace: { '@type': 'Country', name: 'Thailand' } },
+    },
+  },
+
+  '/paris': {
+    title: 'Paris Time Now — France Clock (CET/CEST) | MyZoneTime',
+    description: 'Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.',
+    keywords: 'current time in Paris, Paris time now, France time, France time zone, Europe/Paris, CET, CEST',
+    canonical: 'https://myzonetime.com/paris',
+    ogType: 'website',
+    cityData: { city: 'Paris', country: 'France', timezone: 'Europe/Paris', utcOffset: '+1:00 / +2:00', dst: true, currency: 'EUR', callingCode: '+33' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Paris Time Now — France Clock',
+      url: 'https://myzonetime.com/paris',
+      description: 'Current time in Paris and mainland France. Europe/Paris uses CET/CEST (UTC+1/UTC+2); overseas territories differ.',
+      about: { '@type': 'City', name: 'Paris', containedInPlace: { '@type': 'Country', name: 'France' } },
+    },
+  },
+
+  '/kuala-lumpur': {
+    title: 'Kuala Lumpur Time Now — Malaysia Time | MyZoneTime',
+    description: 'Check current time in Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8) is used nationwide, with no daylight saving time.',
+    keywords: 'Kuala Lumpur time now, Malaysia time now, current time in Malaysia, MYT, Asia/Kuala_Lumpur',
+    canonical: 'https://myzonetime.com/kuala-lumpur',
+    ogType: 'website',
+    cityData: { city: 'Kuala Lumpur', country: 'Malaysia', timezone: 'Asia/Kuala_Lumpur', utcOffset: '+8:00', dst: false, currency: 'MYR', callingCode: '+60' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Kuala Lumpur Time Now — Malaysia Time',
+      url: 'https://myzonetime.com/kuala-lumpur',
+      description: 'Current time in Kuala Lumpur and Malaysia: Malaysia Time (MYT, UTC+8), with no daylight saving.',
+      about: { '@type': 'City', name: 'Kuala Lumpur', containedInPlace: { '@type': 'Country', name: 'Malaysia' } },
+    },
+  },
+
+  '/chicago': {
+    title: 'Chicago Time Now — Live Clock | MyZoneTime',
+    description: 'What time is it in Chicago right now? Live CST/CDT clock (UTC−6 / UTC−5), daylight saving dates and time differences to major cities.',
+    keywords: 'Chicago time now, current time in Chicago, Chicago time zone, America/Chicago, CST, CDT',
+    canonical: 'https://myzonetime.com/chicago',
+    ogType: 'website',
+    cityData: { city: 'Chicago', country: 'United States', timezone: 'America/Chicago', utcOffset: '-6:00 / -5:00', dst: true, currency: 'USD', callingCode: '+1' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Chicago Time Now — Live Clock',
+      url: 'https://myzonetime.com/chicago',
+      description: 'Live local clock in Chicago, using America/Chicago with CST/CDT seasonal offsets.',
+      about: { '@type': 'City', name: 'Chicago', containedInPlace: { '@type': 'Country', name: 'United States' } },
     },
   },
 

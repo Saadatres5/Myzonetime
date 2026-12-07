@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
@@ -8,14 +8,6 @@ import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
 export default function Singapore() {
-  const [timeStr, setTimeStr] = useState('');
-  useEffect(() => {
-    const update = () => setTimeStr(new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Singapore', hour12: true, hour: 'numeric', minute: '2-digit' }));
-    update();
-    const t = setInterval(update, 60000);
-    return () => clearInterval(t);
-  }, []);
-
   const faqs = [
     { question: 'What time zone is Singapore in?', answer: 'Singapore is in the Singapore Standard Time (SGT) zone, which is UTC+8. Singapore uses a single national timezone and has no regional variations.' },
     { question: 'Does Singapore observe daylight saving time?', answer: 'No. Singapore does not observe daylight saving time. It has remained on SGT (UTC+8) without change since 1982, making it one of the most predictable clocks in Asia for international scheduling.' },
@@ -84,8 +76,8 @@ export default function Singapore() {
   return (
     <>
       <Helmet>
-        <title>Singapore Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Live Singapore time in SGT (UTC+8), with no DST. Check the current clock, SGX hours, and time differences to London or Dubai." />
+        <title>Singapore Time Now — Live SGT Clock | MyZoneTime</title>
+        <meta name="description" content="Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="SG" />
         <meta name="geo.placename" content="Singapore" />

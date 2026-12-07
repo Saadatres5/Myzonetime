@@ -15,6 +15,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import CityPage from './CityPage.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 function buildSchema(city, slug, faqs) {
   return {
@@ -115,7 +116,8 @@ export default function DynamicCityPage() {
   // "current time istanbul") and reads as a direct answer in the results list.
   // Keep titles ≲60 chars: dual-offset labels like "UTC+1 / UTC+2 (CEST)" get cut off in Google.
   const title = `${city.name} Time Now — Live Clock | MyZoneTime`;
-  const description = `What time is it in ${city.name} right now? Live local clock, ${city.tzAbbr} (${city.utcLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
+  const offsetLabel = city.utcLabel.replace(/\s*\([^)]*\)$/, '');
+  const description = `What time is it in ${city.name} right now? Live ${city.tzAbbr} clock (${offsetLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
   return (
@@ -245,7 +247,7 @@ export default function DynamicCityPage() {
               <Link to="/world-clock" className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
                 <Info className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-sm">World Clock</span>
-                <span className="text-xs text-muted-foreground">Compare {city.name} with 350+ cities</span>
+                <span className="text-xs text-muted-foreground">Compare {city.name} with {SUPPORTED_CITY_COUNT} supported cities</span>
               </Link>
             </div>
           </div>

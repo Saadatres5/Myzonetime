@@ -27,7 +27,25 @@ const words = (t) => (t.match(/\S+/g) || []).length;
 // ── Dataset checks ───────────────────────────────────────────────────────────
 const { CITY_SEO_DATA: C } = await import(pathToFileURL(path.join(root, 'src/data/cityPageData.js')).href);
 const { TIMEZONE_DATA: T } = await import(pathToFileURL(path.join(root, 'src/data/timezoneData.js')).href);
+const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citiesData.js')).href);
+const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
+const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
+const { canonicalPairSlug, isIndexablePair } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
+
+console.log('Dataset: supported cities and meeting planner date handling');
+if (citiesData.length !== SUPPORTED_CITY_COUNT) {
+  err(`supported city count is ${citiesData.length}, but public copy is set to ${SUPPORTED_CITY_COUNT}`);
+}
+for (const [date, hour, expected] of [
+  ['2026-03-08', 6, 1],
+  ['2026-03-08', 7, 3],
+  ['2026-11-01', 5, 1],
+  ['2026-11-01', 6, 1],
+]) {
+  const actual = getLocalHourForUtcDate(hour, 'America/New_York', date);
+  if (actual !== expected) err(`${date} ${hour}:00 UTC mapped to ${actual}:00 in New York; expected ${expected}:00`);
+}
 
 console.log('Dataset: cities');
 const inbound = {}; const faqSeen = new Map();
@@ -72,10 +90,30 @@ const pages = [];
     else if (e.name === 'index.html') pages.push(rel || '/');
   }
 })(dist, '');
+const requiredPairs = [
+  'riyadh-and-london',
+  'london-and-kuala-lumpur',
+  'nairobi-and-dubai',
+  'amsterdam-and-sydney',
+];
+const sitemapPath = path.join(dist, 'sitemap.xml');
+const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+for (const pair of requiredPairs) {
+  const slug = canonicalPairSlug(pair);
+  if (!slug || !isIndexablePair(slug)) {
+    err(`time difference pair "${pair}" is not indexable`);
+    continue;
+  }
+  const route = `/time-difference/${slug}`;
+  if (!pages.includes(route)) err(`${route}: required comparison page was not prerendered`);
+  if (!sitemap.includes(`${BASE}${route}`)) err(`${route}: required comparison page is missing from sitemap.xml`);
+}
 const titles = new Map(), descs = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
   if (p.startsWith('/embed')) continue;
+  const gtmIdOccurrences = (html.match(/GTM-N637W5GD/g) || []).length;
+  if (gtmIdOccurrences !== 2) err(`${p}: expected one GTM loader and one no-script fallback`);
   const tag = (re) => (html.match(re) || [])[1];
   const canon = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/g)].map(m => m[1]);
   const want = p === '/' ? BASE : BASE + p;

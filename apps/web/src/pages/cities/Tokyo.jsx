@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
@@ -8,14 +8,6 @@ import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 
 export default function Tokyo() {
-  const [timeStr, setTimeStr] = useState('');
-  useEffect(() => {
-    const update = () => setTimeStr(new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Tokyo', hour12: true, hour: 'numeric', minute: '2-digit' }));
-    update();
-    const t = setInterval(update, 60000);
-    return () => clearInterval(t);
-  }, []);
-
   const faqs = [
     { question: 'What time zone is Tokyo in?', answer: 'Tokyo is in the Japan Standard Time (JST) zone, which is UTC+9. Japan is one of the few major economies that uses a single nationwide timezone with no regional variations.' },
     { question: 'Does Tokyo observe daylight saving time?', answer: 'No. Japan abolished daylight saving time in 1952 and has never reintroduced it. Tokyo stays on JST (UTC+9) every day of the year, making it very predictable for international scheduling.' },
@@ -85,8 +77,8 @@ export default function Tokyo() {
   return (
     <>
       <Helmet>
-        <title>Tokyo Time Now — Live JST Clock & Tokyo Time Zone</title>
-        <meta name="description" content="Check Tokyo time now live. Japan Standard Time (JST, UTC+9) does not change for DST. Compare Tokyo time with London, New York and Sydney." />
+        <title>Tokyo Time Now — Live JST Clock | MyZoneTime</title>
+        <meta name="description" content="Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="JP-13" />
         <meta name="geo.placename" content="Tokyo, Japan" />

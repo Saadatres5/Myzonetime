@@ -1,31 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Users, Globe, X, Search, Share2, Check, Calendar, ChevronLeft, ChevronRight, Clock, Zap, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { citiesData } from '@/data/citiesData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
-import RelatedTools from '@/components/RelatedTools.jsx';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { getLocalHourForUtcDate, isISODate } from '@/utils/timeZoneHour.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
-
-function getLocalHour(utcHour, timezone) {
-  try {
-    const now = new Date();
-    now.setUTCHours(utcHour, 0, 0, 0);
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: timezone,
-      hour: 'numeric',
-      hour12: false,
-    }).formatToParts(now);
-    const h = parts.find(p => p.type === 'hour');
-    return h ? parseInt(h.value, 10) % 24 : utcHour;
-  } catch {
-    return utcHour;
-  }
-}
 
 function getLocalTime(timezone) {
   try {
@@ -62,9 +47,9 @@ function getCellClass(localHour) {
   return 'bg-red-500/50 hover:bg-red-500/70';
 }
 
-function isOverlapHour(utcHour, cities) {
+function isOverlapHour(utcHour, cities, date) {
   return cities.every(city => {
-    const h = getLocalHour(utcHour, city.timezone);
+    const h = getLocalHourForUtcDate(utcHour, city.timezone, date);
     return h >= 9 && h < 17;
   });
 }
@@ -125,7 +110,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'How many cities can I add to the international meeting planner?',
-    answer: 'The MyZoneTime global meeting planner supports up to 7 cities at once, searchable from 350+ cities worldwide. Adding more cities narrows the overlap window since all locations must simultaneously be within business hours. For large worldwide teams with no perfect overlap, the planner shows early/late windows (yellow) as a fallback option.'
+    answer: `The MyZoneTime global meeting planner supports up to 7 cities at once, searchable from ${SUPPORTED_CITY_COUNT} supported cities. Adding more cities narrows the overlap window since all locations must simultaneously be within business hours. For large worldwide teams with no perfect overlap, the planner shows early/late windows (yellow) as a fallback option.`
   },
   {
     question: 'Does the international meeting planner handle daylight saving time?',
@@ -149,7 +134,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'Is the global meeting planner free?',
-    answer: 'Yes, completely free. No account, registration, or payment required. The MyZoneTime global meeting planner works in any modern browser on desktop, tablet, or mobile with no limits on cities, dates, or shares.'
+    answer: 'Yes, completely free. No account, registration, or payment required. The planner works in any modern browser on desktop, tablet, or mobile. Each plan supports up to 7 cities, and you can create and share as many plans as you need.'
   },
 ];
 
@@ -159,10 +144,7 @@ export default function MeetingPlannerPage() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [hoveredHour, setHoveredHour] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(() => {
-    const d = new Date();
-    return d.toISOString().slice(0, 10);
-  });
+  const [selectedDate, setSelectedDate] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
   const searchRef = useRef(null);
   const dropdownRef = useRef(null);
@@ -170,11 +152,13 @@ export default function MeetingPlannerPage() {
   // ── init from URL or defaults ──
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const sharedDate = params.get('date');
     const cityIds = decodeCities(params.get('cities'));
     const initial = cityIds.length
       ? cityIds.map(id => citiesData.find(c => c.id === id)).filter(Boolean)
       : DEFAULT_CITIES.map(id => citiesData.find(c => c.id === id)).filter(Boolean);
     setSelectedCities(initial);
+    setSelectedDate(isISODate(sharedDate) ? sharedDate : new Date().toISOString().slice(0, 10));
   }, []);
 
   // ── tick every minute ──
@@ -189,8 +173,9 @@ export default function MeetingPlannerPage() {
     const ids = selectedCities.map(c => c.id).join(',');
     const url = new URL(window.location.href);
     url.searchParams.set('cities', ids);
+    url.searchParams.set('date', selectedDate);
     window.history.replaceState({}, '', url.toString());
-  }, [selectedCities]);
+  }, [selectedCities, selectedDate]);
 
   // ── close dropdown on outside click ──
   useEffect(() => {
@@ -251,7 +236,7 @@ export default function MeetingPlannerPage() {
   };
 
   const overlapHours = selectedCities.length >= 2
-    ? Array.from({ length: 24 }, (_, i) => i).filter(h => isOverlapHour(h, selectedCities))
+    ? Array.from({ length: 24 }, (_, i) => i).filter(h => isOverlapHour(h, selectedCities, selectedDate))
     : [];
 
   // ── Structured data (client-side supplement to server-side SSR) ──
@@ -259,7 +244,7 @@ export default function MeetingPlannerPage() {
     '@type': 'WebApplication',
     name: 'Global Meeting Planner — International & Worldwide Time Zone Scheduler',
     url: 'https://myzonetime.com/meeting-planner',
-    description: 'Free global meeting planner for international teams. Find overlapping business hours across worldwide time zones including Abu Dhabi, Dubai, London, New York, Singapore. DST-aware.',
+    description: `Free international meeting planner for calls across time zones. Compare working-hour overlap for up to 7 cities on a selected UTC date.`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -289,20 +274,20 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>Meeting Planner Across Time Zones | MyZoneTime</title>
-        <meta name="description" content="Find a meeting time across time zones with this free international meeting scheduler. Add up to 7 cities, see working-hours overlap and share the plan." />
-        <meta name="keywords" content="meeting planner, meeting time planner, meeting planner time and date, international meeting planner, global meeting planner, plan meeting across time zones, meeting scheduler" />
+        <title>International Meeting Planner | MyZoneTime</title>
+        <meta name="description" content="Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan." />
+        <meta name="keywords" content="international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />
           : <meta name="robots" content="index, follow" />
         }
-        <meta property="og:title" content="Meeting Planner Worldwide — Best Time Across Time Zones | MyZoneTime" />
-        <meta property="og:description" content="Free worldwide meeting planner for global teams. Find overlapping business hours across up to 7 time zones with automatic DST support." />
+        <meta property="og:title" content="International Meeting Planner | MyZoneTime" />
+        <meta property="og:description" content="Schedule calls across time zones. Compare working-hour overlap for up to 7 cities on your selected date." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Meeting Planner Worldwide — Best Time Across Time Zones | MyZoneTime" />
-        <meta name="twitter:description" content="Find overlapping business hours for your global team worldwide. Free, DST-aware, shareable." />
+        <meta name="twitter:title" content="International Meeting Planner | MyZoneTime" />
+        <meta name="twitter:description" content="Compare working-hour overlap for up to 7 cities and share a global meeting plan." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
 
@@ -349,6 +334,7 @@ export default function MeetingPlannerPage() {
                   className="h-10 rounded-xl border border-border/50 bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   aria-label="Select meeting date"
                 />
+                <span className="text-xs text-muted-foreground">UTC date · the grid converts each UTC hour to local city time</span>
               </div>
 
               {/* City search */}
@@ -527,7 +513,7 @@ export default function MeetingPlannerPage() {
                           aria-label={`${city.name} 24-hour business hours grid`}
                         >
                           {Array.from({ length: 24 }, (_, utcH) => {
-                            const localH = getLocalHour(utcH, city.timezone);
+                            const localH = getLocalHourForUtcDate(utcH, city.timezone, selectedDate);
                             const isOverlap = overlapHours.includes(utcH) && selectedCities.length >= 2;
                             const cellClass = getCellClass(localH);
                             return (
@@ -587,7 +573,7 @@ export default function MeetingPlannerPage() {
                         <span className="text-xs text-muted-foreground mb-0.5">UTC {h}:00</span>
                         {selectedCities.map(city => (
                           <span key={city.id} className="text-xs text-foreground/80">
-                            {city.name}: {formatHour(getLocalHour(h, city.timezone))}
+                            {city.name}: {formatHour(getLocalHourForUtcDate(h, city.timezone, selectedDate))}
                           </span>
                         ))}
                       </div>
@@ -732,8 +718,15 @@ export default function MeetingPlannerPage() {
             </Link>
           </div>
 
-          {/* ── Related tools ── */}
-          <RelatedTools current="/meeting-planner" />
+          <section className="premium-card p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex-1">
+              <h2 className="font-semibold text-foreground">Need to convert one exact time?</h2>
+              <p className="text-sm text-muted-foreground mt-1">Use the time zone converter for a date-specific conversion between two cities.</p>
+            </div>
+            <Link to="/timezone-converter" className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+              Open Time Zone Converter →
+            </Link>
+          </section>
 
         </div>
       </main>

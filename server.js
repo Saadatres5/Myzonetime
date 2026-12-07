@@ -63,6 +63,7 @@ app.use(
         frameSrc:    ["https://googleads.g.doubleclick.net", "https://tpc.googlesyndication.com",
                       "https://*.googlesyndication.com", "https://*.doubleclick.net",
                       "https://fundingchoices.google.com", "https://www.google.com",
+                      "https://www.googletagmanager.com",
                       "https://*.adtrafficquality.google"],
         frameAncestors: ["'self'"],          // prevents clickjacking
         objectSrc:   ["'none'"],
@@ -346,10 +347,10 @@ app.get("/llms.txt", (req, res) => {
   res.send(
 `# MyZoneTime
 
-> Free world clock and time zone tools: live time in 350+ cities, time zone converter, meeting planner and time difference calculator.
+> Free world clock and time zone tools: live time in 363 supported cities, time zone converter, meeting planner and time difference calculator.
 
 ## Tools
-- [World Clock](${BASE}/world-clock): live clocks for 350+ cities
+- [World Clock](${BASE}/world-clock): live clocks for 363 supported cities
 - [Time Zone Converter](${BASE}/timezone-converter): convert a time between places
 - [Meeting Planner](${BASE}/meeting-planner): find the best meeting time across time zones
 `
@@ -626,9 +627,10 @@ const SITE_NAME = "MyZoneTime";
 
 const META = {
   "/": {
-    title: "World Clock & Time Zone Converter — Live Time in 350+ Cities | MyZoneTime",
-    description: "See the current time in over 350 cities worldwide. Convert time zones, plan meetings across time zones, and check the Hijri calendar — free and instant.",
+    title: "World Clock Online — Current Time | MyZoneTime",
+    description: "Check current world time with a live world clock online. Search 363 cities for local time, UTC offsets and daylight-saving status.",
     canonical: `${BASE}/`,
+    h1: "World Clock",
     schema: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -642,26 +644,26 @@ const META = {
     }),
   },
   "/world-clock": {
-    title: "World Clock — Live Time in 350+ Cities | MyZoneTime",
-    description: "Live world clock showing the current local time in over 350 cities across all time zones. Updated in real-time.",
+    title: "World Clock with Seconds — Live Time Now | MyZoneTime",
+    description: "Check current world time with a live world clock showing seconds. Search 363 cities, see UTC offsets and DST, and compare up to eight clocks.",
     canonical: `${BASE}/world-clock`,
-    h1: "World Clock",
+    h1: "World Clock with Seconds — Live Time",
   },
   "/timezone-converter": {
-    title: "Time Zone Converter — Free, DST-Aware, 350+ Cities",
-    description: "Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.",
+    title: "World Time Zone Converter | MyZoneTime",
+    description: "Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across 363 supported cities.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",
   },
   "/meeting-planner": {
-    title: "International Meeting Planner — Best Time Across Time Zones",
-    description: "Free world meeting planner & scheduler: add up to 7 cities, see overlapping work hours in colour, and share the best meeting time. DST-aware, no signup.",
+    title: "International Meeting Planner | MyZoneTime",
+    description: "Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan.",
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
   "/ai-meeting-planner": {
-    title: "AI Meeting Planner Worldwide — Smart Global Time Zone Scheduler | MyZoneTime",
-    description: "AI-powered worldwide meeting planner. Describe your meeting in plain English and get instant best time slots, local times for every city, DST warnings, and global scheduling scenarios. Free.",
+    title: "AI Meeting Planner for Global Teams | MyZoneTime",
+    description: "Describe a global meeting in plain English and get AI-generated time suggestions. Verify exact local times and DST with the free time zone converter.",
     canonical: `${BASE}/ai-meeting-planner`,
     h1: "AI Meeting Planner Worldwide",
   },
@@ -672,10 +674,28 @@ const META = {
     h1: "Time Difference Calculator",
   },
   "/hijri-calendar": {
-    title: "Hijri Calendar 2025 — Islamic Date Converter | MyZoneTime",
-    description: "View today's Hijri (Islamic) date and convert between Hijri and Gregorian calendars. Accurate Islamic calendar for 2025.",
+    title: "Hijri Date Today — Islamic Calendar | MyZoneTime",
+    description: "Check today's Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months.",
     canonical: `${BASE}/hijri-calendar`,
     h1: "Hijri Calendar",
+  },
+  "/india-time": {
+    title: "India Time Now — Current Indian Time (IST) | MyZoneTime",
+    description: "Check India time now with a live IST clock. Indian Standard Time is UTC+5:30 year-round, with no daylight saving time.",
+    canonical: `${BASE}/india-time`,
+    h1: "Current Time in India",
+  },
+  "/time-calculator": {
+    title: "Time Calculator — Time Duration Tool | MyZoneTime",
+    description: "Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator.",
+    canonical: `${BASE}/time-calculator`,
+    h1: "Time Calculator",
+  },
+  "/about": {
+    title: "About MyZoneTime — Free World Clock Tools",
+    description: "Learn about MyZoneTime's free world clock and time-zone tools for 363 supported cities worldwide.",
+    canonical: `${BASE}/about`,
+    h1: "About MyZoneTime",
   },
   "/stopwatch": {
     title: "Online Stopwatch — Precision Timer with Lap Recording | MyZoneTime",
@@ -730,15 +750,15 @@ const META = {
     schema: citySchema("New York", "New York, USA", "America/New_York", "USA"),
   },
   "/tokyo": {
-    title: "Current Time in Tokyo — Tokyo Clock, JST UTC+9 | MyZoneTime",
-    description: "What time is it in Tokyo right now? Live clock for Tokyo, Japan (JST, UTC+9). Convert Tokyo time to any city.",
+    title: "Tokyo Time Now — Live JST Clock | MyZoneTime",
+    description: "Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving.",
     canonical: `${BASE}/tokyo`,
     h1: "Current Time in Tokyo",
     schema: citySchema("Tokyo", "Tokyo, Japan", "Asia/Tokyo", "Japan"),
   },
   "/singapore": {
-    title: "Current Time in Singapore — Singapore Clock, SGT UTC+8 | MyZoneTime",
-    description: "What time is it in Singapore right now? Live clock for Singapore (SGT, UTC+8). Convert Singapore time instantly.",
+    title: "Singapore Time Now — Live SGT Clock | MyZoneTime",
+    description: "Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.",
     canonical: `${BASE}/singapore`,
     h1: "Current Time in Singapore",
     schema: citySchema("Singapore", "Singapore", "Asia/Singapore", "Singapore"),
@@ -763,6 +783,34 @@ const META = {
     canonical: `${BASE}/abu-dhabi`,
     h1: "Current Time in Abu Dhabi",
     schema: citySchema("Abu Dhabi", "Abu Dhabi, UAE", "Asia/Dubai", "UAE"),
+  },
+  "/bangkok": {
+    title: "Bangkok Time Now — Live ICT Clock | MyZoneTime",
+    description: "Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving.",
+    canonical: `${BASE}/bangkok`,
+    h1: "Current Time in Bangkok",
+    schema: citySchema("Bangkok", "Bangkok, Thailand", "Asia/Bangkok", "Thailand"),
+  },
+  "/paris": {
+    title: "Paris Time Now — France Clock (CET/CEST) | MyZoneTime",
+    description: "Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.",
+    canonical: `${BASE}/paris`,
+    h1: "Current Time in Paris",
+    schema: citySchema("Paris", "Paris, France", "Europe/Paris", "France"),
+  },
+  "/kuala-lumpur": {
+    title: "Kuala Lumpur Time Now — Malaysia Time | MyZoneTime",
+    description: "Check current time in Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8) is used nationwide, with no daylight saving time.",
+    canonical: `${BASE}/kuala-lumpur`,
+    h1: "Current Time in Kuala Lumpur",
+    schema: citySchema("Kuala Lumpur", "Kuala Lumpur, Malaysia", "Asia/Kuala_Lumpur", "Malaysia"),
+  },
+  "/chicago": {
+    title: "Chicago Time Now — Live Clock | MyZoneTime",
+    description: "What time is it in Chicago right now? Live CST/CDT clock (UTC−6 / UTC−5), daylight saving dates and time differences to major cities.",
+    canonical: `${BASE}/chicago`,
+    h1: "Current Time in Chicago",
+    schema: citySchema("Chicago", "Chicago, USA", "America/Chicago", "USA"),
   },
   "/privacy-policy": {
     title: "Privacy Policy | MyZoneTime",
@@ -948,6 +996,7 @@ KNOWN_ROUTES.add("/embed/world-clock");
 // Old URLs → permanent (server-side) redirects, not client-side <Navigate> on a 200.
 const REDIRECTS = {
   "/converter":   "/timezone-converter",
+  "/time-difference": "/time-difference-calculator",
   "/newyork":     "/new-york",
   "/abudhabi":    "/abu-dhabi",
   "/world_clock": "/world-clock",

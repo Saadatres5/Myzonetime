@@ -22,7 +22,7 @@ function WidgetCityRow({ name, timezone }) {
     <div className="flex items-center justify-between py-3 border-b border-border/40 last:border-0">
       <span className="font-medium text-foreground">{name}</span>
       <span className="font-mono-time font-bold text-primary">
-        {formatTime(time, timezone, false, false)}
+        {formatTime(time, timezone, false, true)}
       </span>
     </div>
   );
@@ -142,7 +142,7 @@ export default function WorldClockWidgetPage() {
                   'Automatic daylight saving time adjustments',
                   'Fully responsive — works on mobile and desktop',
                   '100% free — no API key or account required',
-                  'Generates backlinks when you embed it (SEO benefit)',
+                  'Shows five fixed city clocks in the default embed',
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
@@ -188,11 +188,10 @@ export default function WorldClockWidgetPage() {
               </div>
             </div>
 
-            {/* Backlink note */}
             <p className="text-sm text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Good for your SEO too:</strong> Each embed includes a
-              "Powered by MyZoneTime" attribution link, but this is a soft link and won't affect your site's
-              performance. The widget itself is fast, loading via a single lightweight iframe.
+              The iframe includes a “Powered by MyZoneTime” attribution link. Search engines decide how
+              to treat links in embedded content, so use the widget for its clock rather than as an SEO
+              backlink strategy.
             </p>
           </div>
 
@@ -213,7 +212,7 @@ export default function WorldClockWidgetPage() {
               },
               {
                 q: 'Can I customise the cities shown?',
-                a: 'The default widget shows New York, London, Dubai, Tokyo, and Sydney. If you need a custom set of cities, contact us and we can discuss a custom embed configuration.',
+                a: 'The current embed shows New York, London, Dubai, Tokyo, and Sydney. It does not provide a control for choosing a custom city set.',
               },
               {
                 q: 'Does the widget handle daylight saving time?',

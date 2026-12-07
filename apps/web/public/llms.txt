@@ -1,11 +1,11 @@
 # MyZoneTime
 
-> MyZoneTime is a free world clock and time zone toolkit: live time in 350+ cities, a time zone converter, a meeting planner, a time difference calculator, a Hijri calendar and other time tools. No sign-up required.
+> MyZoneTime is a free world clock and time zone toolkit: live time in 363 supported cities, a time zone converter, a meeting planner, a time difference calculator, a Hijri calendar and other time tools. No sign-up required.
 
 Time zone data follows the IANA time zone database and is daylight-saving aware. Pages are free to read and cite; please link to the page you used.
 
 ## Core tools
-- [World Clock](https://myzonetime.com/world-clock): live clocks for 350+ cities
+- [World Clock](https://myzonetime.com/world-clock): live clocks for 363 supported cities
 - [Time Zone Converter](https://myzonetime.com/timezone-converter): convert a time between any two places
 - [Meeting Planner](https://myzonetime.com/meeting-planner): find the best meeting time across time zones
 - [AI Meeting Planner](https://myzonetime.com/ai-meeting-planner): describe a meeting in plain language and get suggested times

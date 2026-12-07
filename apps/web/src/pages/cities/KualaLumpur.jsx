@@ -89,7 +89,7 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/kuala-lumpur#webpage',
       url: BASE + '/kuala-lumpur',
-      name: 'Kuala Lumpur Time — Live Clock, MYT UTC+8 | MyZoneTime',
+      name: 'Kuala Lumpur Time Now — Malaysia Time | MyZoneTime',
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/kuala-lumpur#city' },
@@ -108,7 +108,7 @@ const schema = {
       '@id': BASE + '/kuala-lumpur#webapp',
       name: 'Kuala Lumpur World Clock',
       url: BASE + '/kuala-lumpur',
-      description: 'Live current time in Kuala Lumpur, Malaysia. MYT (UTC+8). Accurate world clock with DST-aware time zone tools.',
+      description: 'Current time in Kuala Lumpur and Malaysia. Asia/Kuala_Lumpur uses Malaysia Time (MYT, UTC+8) nationwide, with no daylight saving time.',
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -135,10 +135,10 @@ export default function KualaLumpur() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Kuala Lumpur Time Now | MyZoneTime</title>
-        <meta name="description" content="Live clock for Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8), no DST. Business hours, weather, and best time to call KL." />
-        <meta property="og:title" content="Current Time in Kuala Lumpur, Malaysia — UTC+8 | MyZoneTime" />
-        <meta property="og:description" content="Live clock for Kuala Lumpur. Malaysia Time (MYT), UTC+8. No DST." />
+        <title>Kuala Lumpur Time Now — Malaysia Time | MyZoneTime</title>
+        <meta name="description" content="Check current time in Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8) is used nationwide, with no daylight saving time." />
+        <meta property="og:title" content="Kuala Lumpur Time Now — Malaysia Time | MyZoneTime" />
+        <meta property="og:description" content="Current Kuala Lumpur and Malaysia time: MYT (UTC+8), with no daylight saving." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="geo.region" content="MY-14" />
@@ -161,7 +161,7 @@ export default function KualaLumpur() {
           </h1>
           <div className="premium-card inline-flex flex-col items-center gap-2 px-10 py-6 rounded-3xl mx-auto" aria-live="polite" aria-label="Current time in Kuala Lumpur">
             <time dateTime={time?.toISOString()} className="font-mono-time text-6xl md:text-8xl font-bold text-primary tabular-nums tracking-tight">
-              {formatTime(time, TIMEZONE, false, false)}
+              {formatTime(time, TIMEZONE, false, true)}
             </time>
             <p className="text-muted-foreground text-lg font-medium">
               {time ? time.toLocaleDateString('en-US', { timeZone: TIMEZONE, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}

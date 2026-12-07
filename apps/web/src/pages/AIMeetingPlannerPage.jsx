@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { Bot, Send, Clock, Globe2, AlertTriangle, Lightbulb, Calendar, Users, ChevronRight, RotateCcw, Copy, Check } from 'lucide-react';
 
 // ─── Structured data ─────────────────────────────────────────────────────────
@@ -12,7 +13,7 @@ const webAppSchema = {
   '@type': 'WebApplication',
   name: 'AI Meeting Planner Worldwide',
   url: 'https://myzonetime.com/ai-meeting-planner',
-  description: 'AI-powered worldwide meeting planner. Describe your meeting in plain language and get instant best time slots, time zones, DST warnings, and global scheduling advice.',
+  description: 'AI-generated meeting suggestions for global teams. Verify exact local times and daylight-saving changes with the time zone converter.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -42,31 +43,31 @@ const EXAMPLE_PROMPTS = [
 const AI_FAQS = [
   {
     question: 'What is an AI meeting planner worldwide?',
-    answer: 'An AI meeting planner worldwide is a tool that uses artificial intelligence to understand natural language scheduling requests and automatically calculate the best meeting times across multiple global time zones. Instead of manually checking time zone converters, you simply describe your meeting — cities, date, duration, preferences — and the AI returns the optimal slots, local times for every participant, DST warnings, and alternative scenarios.'
+    answer: 'An AI meeting planner interprets a plain-language request and suggests possible meeting slots, time-zone notes, and alternatives. Generated times are suggestions, not authoritative calculations; verify the date and local times with the time zone converter or regular meeting planner.'
   },
   {
     question: 'How does the AI worldwide meeting planner work?',
-    answer: 'You type a plain-language request such as "Schedule a 1-hour meeting between Dubai, London, and New York next Tuesday". The AI parses the cities, date, and constraints, calculates overlapping business hours across all time zones with automatic DST adjustment, and returns a structured plan with the best slot, what time it is in each city, warnings about difficult overlaps, and alternative options.'
+    answer: 'Describe the cities, date, duration, and preferences in plain language. The AI returns a draft plan with suggested slots and time-zone notes, but it does not perform authoritative time-zone calculations. Verify exact local times and daylight-saving changes with the deterministic time zone converter or meeting planner.'
   },
   {
     question: 'How can AI find the best meeting time across time zones?',
-    answer: 'You describe the meeting in plain language, for example the cities, the date and the length. The planner works out the overlapping business hours for every city, adjusts for daylight saving, and suggests the best slot together with the local time for each participant.',
+    answer: 'Describe the cities, date, and meeting length. The AI can suggest a slot and explain possible trade-offs, but generated times may be inaccurate. Confirm the result with the time zone converter or meeting planner before scheduling.',
   },
   {
     question: 'Can I use it as an international conference call scheduler?',
-    answer: 'Yes. Add the cities of everyone joining the call and the planner suggests times that fall inside working hours for as many participants as possible. It works for global meeting planning with any mix of time zones.',
+    answer: 'It can suggest candidate times for an international call based on the cities and preferences you describe. Check the suggested local times in the time zone converter before sending an invitation.',
   },
   {
     question: 'Can the AI meeting planner handle Abu Dhabi and Gulf time zones?',
-    answer: 'Yes. The AI meeting planner fully supports Abu Dhabi, Dubai, Riyadh, and all Gulf Standard Time (GST, UTC+4) cities. It correctly notes that Gulf cities do not observe daylight saving time, which means their offset relative to London and New York shifts seasonally even though Abu Dhabi and Dubai stay fixed. The AI explains these nuances in its response.'
+    answer: 'You can include Abu Dhabi, Dubai, and Riyadh in a prompt. The AI may mention that these locations use fixed offsets, but its generated time-zone notes are not guaranteed to be correct. Verify the exact date and times with the time zone converter.'
   },
   {
     question: 'What makes this different from a regular meeting planner?',
-    answer: 'A regular meeting planner shows you a grid and you interpret it yourself. The AI meeting planner understands intent — you can say "avoid early mornings for the London team" or "we need at least a 45-minute window" and it factors those constraints in. It also explains its reasoning, warns you about problematic overlaps, and suggests async alternatives when no good slot exists.'
+    answer: 'The AI planner accepts plain-language requests and returns a conversational draft. The regular meeting planner uses city time zones and the selected date to calculate and display local hours in a grid, making it the better choice when you need deterministic time conversions.'
   },
   {
     question: 'Does the AI planner account for daylight saving time?',
-    answer: 'Yes. The AI is aware of DST transitions for all major time zones. If you schedule a meeting near a DST transition date (March or November for most regions), it flags the change and shows you the corrected times. It also notes which cities in your selection do not observe DST — such as Abu Dhabi, Dubai, Riyadh, and most of the Middle East.'
+    answer: 'The AI may mention daylight-saving transitions, but generated times and DST notes can be wrong. Use the date-specific time zone converter or meeting planner to verify every local time, especially around a clock change.'
   },
   {
     question: 'Can I ask follow-up questions to refine the meeting plan?',
@@ -109,7 +110,7 @@ function AIMessageCard({ content }) {
         {parsed.bestSlot && (
           <div className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
             <div className="flex items-center gap-2 mb-3 text-green-400 font-semibold text-sm uppercase tracking-wide">
-              <Clock className="w-4 h-4" /> Best Meeting Slot
+              <Clock className="w-4 h-4" /> Suggested Meeting Slot
             </div>
             <div className="text-xl font-bold text-foreground mb-1">{parsed.bestSlot.utc}</div>
             <div className="text-sm text-muted-foreground mb-3">{parsed.bestSlot.description}</div>
@@ -203,7 +204,7 @@ export default function AIMeetingPlannerPage() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
-  const SYSTEM_PROMPT = `You are an expert worldwide meeting planner AI assistant. Your job is to help users find the best meeting times across global time zones.
+  const SYSTEM_PROMPT = `You are an AI assistant that helps users draft meeting plans across global time zones. Your suggestions are not authoritative time-zone calculations and may be inaccurate.
 
 When the user describes a meeting scheduling request, respond with a JSON block (inside \`\`\`json ... \`\`\`) containing:
 {
@@ -225,7 +226,9 @@ When the user describes a meeting scheduling request, respond with a JSON block 
 }
 
 Rules:
-- Always account for DST correctly. Abu Dhabi and Dubai are UTC+4 year-round (no DST). London is UTC+0 (GMT) in winter and UTC+1 (BST) in summer. New York is UTC-5 (EST) in winter and UTC-4 (EDT) in summer.
+- Do not claim that your time-zone or daylight-saving calculations are guaranteed correct. If a date or offset is uncertain, say so and ask the user to verify exact local times with a dedicated time zone converter.
+- Treat all proposed meeting slots and local times as suggestions. Do not present them as authoritative or guaranteed.
+- You may describe common DST rules, but do not assume they apply to a specific date without verification.
 - Business hours are 9 AM–6 PM local. Flag any slot outside this range.
 - If no overlap exists, recommend the least painful slot and suggest async alternatives.
 - For follow-up questions, maintain context from the full conversation history.
@@ -285,14 +288,14 @@ Rules:
     <>
       <CanonicalTag path="/ai-meeting-planner" />
       <Helmet>
-        <title>AI Meeting Planner — Global Time Zone Scheduler</title>
-        <meta name="description" content="AI meeting planner for global meeting planning: find the best time across any time zones for calls and conferences. DST-aware, free, no signup required." />
+        <title>AI Meeting Planner for Global Teams | MyZoneTime</title>
+        <meta name="description" content="Describe a global meeting in plain English and get AI-generated time suggestions. Verify exact local times and DST with the free time zone converter." />
         <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
-        <meta property="og:description" content="Tell the AI your cities and date. Get the best meeting time worldwide with local times, DST notes, alternatives, and tips — instantly." />
+        <meta property="og:description" content="Get AI-generated meeting suggestions, then verify exact local times and daylight-saving changes with the time zone converter." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
-        <meta name="twitter:description" content="AI-powered global meeting scheduler. Describe your meeting, get optimal times across worldwide time zones." />
+        <meta name="twitter:description" content="Describe your meeting to get AI-generated suggestions. Verify exact local times before scheduling." />
       </Helmet>
       <StructuredData schemas={[webAppSchema]} breadcrumbSchema={breadcrumbSchema} />
 
@@ -306,17 +309,17 @@ Rules:
           <div className="container max-w-4xl mx-auto px-4 sm:px-6 text-center relative">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-sm font-medium text-primary mb-6">
               <Bot className="w-4 h-4" />
-              AI-Powered · Worldwide · Free
+              AI Suggestions · Worldwide · Free
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
               AI Meeting Planner<br />
               <span className="text-primary">Worldwide</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-              Describe your meeting in plain language. The AI finds the best time worldwide — with local times for every city, DST warnings, alternatives, and scheduling tips.
+              Describe your meeting in plain language to get draft time suggestions, alternatives, and scheduling notes. Verify exact local times before sending an invitation.
             </p>
             <div className="flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-              {['350+ cities', 'DST-aware', 'Multi-turn chat', 'Free forever'].map(f => (
+              {[`${SUPPORTED_CITY_COUNT} cities`, 'Time suggestions', 'Multi-turn chat', 'Free'].map(f => (
                 <span key={f} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/40 border border-border/40">
                   <Check className="w-3.5 h-3.5 text-green-400" />{f}
                 </span>
@@ -324,6 +327,15 @@ Rules:
             </div>
           </div>
         </section>
+
+        <div className="container max-w-3xl mx-auto px-4 sm:px-6 pt-6">
+          <div role="note" className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-muted-foreground">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+            <p>
+              AI-generated times are suggestions and may be inaccurate. Confirm the selected date, local times, and DST with the <Link to="/timezone-converter" className="text-primary underline">time zone converter</Link> or the <Link to="/meeting-planner" className="text-primary underline">meeting planner</Link>.
+            </p>
+          </div>
+        </div>
 
         {/* ── Chat UI ── */}
         <section className="py-10 md:py-14" aria-label="AI meeting planner chat">
@@ -340,7 +352,7 @@ Rules:
                   </div>
                   <div>
                     <div className="text-sm font-semibold">AI Meeting Planner</div>
-                    <div className="text-xs text-muted-foreground">Worldwide · DST-aware</div>
+                    <div className="text-xs text-muted-foreground">Worldwide · AI-generated suggestions</div>
                   </div>
                 </div>
                 {!isEmpty && (
@@ -461,15 +473,15 @@ Rules:
           <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
 
             <div className="prose prose-sm max-w-none text-muted-foreground space-y-4">
-              <h2 className="text-2xl font-bold text-foreground">AI-powered worldwide meeting planner</h2>
+              <h2 className="text-2xl font-bold text-foreground">AI-assisted worldwide meeting planner</h2>
               <p>
-                Traditional meeting planners show you a grid — you still have to interpret it. This AI worldwide meeting planner understands natural language. Tell it what you need: the cities, the date, the duration, any preferences ("avoid Mondays", "no early morning for London") and it returns a complete, reasoned meeting plan in seconds.
+                Describe the cities, date, duration, and preferences in plain language. The AI returns a draft plan with possible slots and scheduling notes; generated times should be verified before use.
               </p>
               <p>
-                The AI accounts for <strong className="text-foreground">daylight saving time</strong> automatically for every city worldwide. It knows that Abu Dhabi and Dubai stay on Gulf Standard Time (UTC+4) year-round, while London alternates between GMT and BST, and New York between EST and EDT. It flags these transitions when they affect your meeting window and adjusts all times accordingly.
+                The AI may mention <strong className="text-foreground">daylight saving time</strong>, but generated offsets and local times are not guaranteed to be correct. Check the selected date in the time zone converter or regular meeting planner for reliable conversions.
               </p>
               <p>
-                For teams with attendees across very different time zones — like a global company with staff in San Francisco, London, Abu Dhabi, and Singapore — the AI doesn't just find the "best" time, it also explains the trade-offs, identifies who is inconvenienced by each slot, and suggests async workflows for situations where no good overlap exists.
+                For teams across different time zones, the AI can draft possible trade-offs and async alternatives. Treat these as suggestions and verify the actual city times in the meeting planner before scheduling.
               </p>
             </div>
 
@@ -479,8 +491,8 @@ Rules:
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 {[
                   { step: '1', title: 'Describe your meeting', desc: 'Type your request in plain English — cities, date, duration, and any constraints. No forms, no dropdowns.' },
-                  { step: '2', title: 'AI calculates globally', desc: 'The AI parses your request, looks up time zones, applies DST rules, and finds overlapping business hours worldwide.' },
-                  { step: '3', title: 'Get a complete plan', desc: 'Receive best slot, local times per city, alternative options, DST warnings, and scheduling tips — all in one structured response.' },
+                  { step: '2', title: 'AI drafts suggestions', desc: 'The AI interprets your request and proposes possible slots, time-zone notes, and trade-offs.' },
+                  { step: '3', title: 'Verify before scheduling', desc: 'Check the proposed date and local times in the time zone converter or regular meeting planner.' },
                 ].map(s => (
                   <div key={s.step} className="flex gap-4">
                     <div className="w-9 h-9 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-sm flex-shrink-0">{s.step}</div>

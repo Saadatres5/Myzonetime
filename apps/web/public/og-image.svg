@@ -28,7 +28,7 @@
   <text x="600" y="388" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="400" fill="#94a3c0" text-anchor="middle" letter-spacing="0.5">World Clock &amp; Time Zone Tools</text>
   <!-- Pills -->
   <rect x="250" y="430" width="180" height="40" rx="20" fill="#38bdf820" stroke="#38bdf840"/>
-  <text x="340" y="456" font-family="system-ui,-apple-system,sans-serif" font-size="16" fill="#38bdf8" text-anchor="middle">500+ Cities</text>
+  <text x="340" y="456" font-family="system-ui,-apple-system,sans-serif" font-size="16" fill="#38bdf8" text-anchor="middle">363 Cities</text>
   <rect x="460" y="430" width="180" height="40" rx="20" fill="#38bdf820" stroke="#38bdf840"/>
   <text x="550" y="456" font-family="system-ui,-apple-system,sans-serif" font-size="16" fill="#38bdf8" text-anchor="middle">Free Tools</text>
   <rect x="670" y="430" width="200" height="40" rx="20" fill="#38bdf820" stroke="#38bdf840"/>

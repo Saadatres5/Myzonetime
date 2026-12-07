@@ -6,6 +6,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { citiesData } from '@/data/citiesData.js';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 // ─── Default 8 cities (matching screenshot order) ─────────────────────────
 const DEFAULT_CITY_IDS = ['dxb', 'auh', 'shj', 'ruh', 'jed', 'dmm', 'mcc', 'med'];
@@ -67,6 +68,7 @@ function CityCard({ city, time, onRemove, index }) {
     hour12: true,
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
   });
 
   const path = getCityPath(city.name);
@@ -114,14 +116,14 @@ function CityCard({ city, time, onRemove, index }) {
 // ─── Main page ─────────────────────────────────────────────────────────────
 
 const WORLD_CLOCK_FAQS = [
-  { question: 'Does the world clock show seconds?', answer: 'Yes. Every city card on the MyZoneTime world clock updates every second, so you can see live local time down to the second for any of the 350+ cities in the search.' },
+  { question: 'Does the world clock show seconds?', answer: `Yes. Each displayed city card shows seconds and refreshes every second. Search all ${SUPPORTED_CITY_COUNT} supported cities and compare up to eight clocks at once.` },
   { question: 'How do I read 24-hour (military) time?', answer: 'In 24-hour time the day runs from 00:00 to 23:59. Times from 00:00 to 12:59 match the 12-hour clock (00:00 is midnight, 12:00 is noon). For 13:00 and later, subtract 12 to get the PM hour: 16:00 is 4:00 PM, 20:00 is 8:00 PM and 23:00 is 11:00 PM. The world clock cards show 12-hour time with AM and PM.' },
   { question: 'How many time zones are there in the world?', answer: 'The world is divided into 24 standard one-hour time zones, but some countries use half-hour or 45-minute offsets (such as India at UTC+5:30 and Nepal at UTC+5:45), so more than 35 different UTC offsets are in use. Add several cities to the world clock to compare them side by side.' },
   { question: 'What is the current world time?', answer: 'There is no single world time, because local time depends on where you are. UTC (Coordinated Universal Time) is the global reference, and each city is a fixed offset from it, adjusted for daylight saving where it applies. Add UTC or any city to the world clock to see the exact current time.' },
   { question: 'What time is it right now in another country?', answer: 'Search for a city in the world clock and its live local time appears instantly. For a specific hour, such as what 11 PM your time is in another country, use the time zone converter to convert it for any date.' },
 
   { question: 'What is a world clock?', answer: 'A world clock displays the current local time in multiple cities and time zones simultaneously. Unlike a single clock that shows one time, a world clock lets you compare times across different countries at a glance — essential for international business, remote teams, and global travel.' },
-  { question: 'How do I add a city to the world clock?', answer: 'Type any city name in the search box at the top of the world clock. The search covers 350+ cities worldwide. Select your city from the dropdown and it will be added to your clock display. Your city selection is saved automatically.' },
+  { question: 'How do I add a city to the world clock?', answer: `Type a city or country in the search box. The search covers ${SUPPORTED_CITY_COUNT} supported cities. Select a result to replace a clock card; your selection is saved automatically.` },
   { question: 'What is the difference between UTC and GMT?', answer: 'UTC (Coordinated Universal Time) is the modern international time standard, while GMT (Greenwich Mean Time) is a time zone. For practical purposes they show the same time, but UTC is the technical reference used for time zone calculations. Most modern systems use UTC as the base.' },
   { question: 'Why do some cities have a half-hour time difference?', answer: 'Some countries chose time zones that are offset by 30 or 45 minutes from UTC instead of full hours. India (UTC+5:30), Afghanistan (UTC+4:30), Iran (UTC+3:30), and Nepal (UTC+5:45) are the most common examples. These offsets were adopted as compromises between geographic position and political preference for a single national time zone.' },
   { question: 'What is daylight saving time and which countries observe it?', answer: 'Daylight saving time (DST) is the practice of advancing clocks by one hour in summer to extend daylight into the evening. Most of North America, Europe, and parts of Australia and South America observe DST. The Middle East (including UAE, Saudi Arabia), most of Asia, Africa, and Japan do not. This means the time difference between UAE and UK is 4 hours in winter and 3 hours in summer.' },
@@ -226,7 +228,7 @@ export default function WorldClockPage() {
     '@type': 'WebApplication',
     name: 'World Clock',
     applicationCategory: 'UtilityApplication',
-    description: 'Live world clock showing current time in 350+ cities. Search any city worldwide.',
+    description: `Live world clock with seconds for ${SUPPORTED_CITY_COUNT} cities. Search any city and compare up to eight clocks at once.`,
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
@@ -243,16 +245,16 @@ export default function WorldClockPage() {
   return (
     <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-6xl">
       <Helmet>
-        <title>World Clock Live — World Time Now in 350+ Cities</title>
-        <meta name="description" content="Live world clock for 350+ cities. Check local time, UTC offsets and daylight saving, then compare cities or plan meetings." />
-        <meta name="keywords" content="world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, time zone comparison" />
-        <meta property="og:title"       content="World Clock — Live Time in 350+ Cities | MyZoneTime" />
-        <meta property="og:description" content="Live world clock showing current time in 350+ cities. Track time zones for Dubai, London, New York, Tokyo, Singapore, Sydney, and more." />
+        <title>World Clock with Seconds — Live Time Now | MyZoneTime</title>
+        <meta name="description" content={`Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`} />
+        <meta name="keywords" content="world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, current world time, live time, time zone comparison" />
+        <meta property="og:title"       content="World Clock with Seconds — Live Time | MyZoneTime" />
+        <meta property="og:description" content={`See live local time with seconds in up to eight clocks. Search ${SUPPORTED_CITY_COUNT} cities and check UTC offsets and daylight saving status.`} />
         <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card"       content="summary_large_image" />
         <meta name="twitter:site"       content="@myzonetime" />
         <meta name="twitter:title"      content="World Clock | MyZoneTime" />
-        <meta name="twitter:description" content="Check the current time in any city worldwide. Search 350+ cities instantly." />
+        <meta name="twitter:description" content={`Check live local time with seconds. Search ${SUPPORTED_CITY_COUNT} cities and compare up to eight clocks.`} />
         <meta name="twitter:image"      content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/world-clock" />
@@ -263,10 +265,10 @@ export default function WorldClockPage() {
         {/* Heading */}
         <div className="space-y-4 text-center max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-balance">
-            World Clock – Real-Time Global Time Zones
+            World Clock with Seconds — Live Time
           </h1>
           <p className="text-lg text-muted-foreground">
-            Current local time in major cities worldwide — compare time zones and schedule meetings across time zones with a live, DST-aware city clock.
+            See current local time in cities worldwide, including seconds, UTC offsets, and daylight-saving status.
           </p>
         </div>
 
@@ -378,7 +380,7 @@ export default function WorldClockPage() {
         <div className="container max-w-4xl mx-auto px-4">
           <h2 id="worldclock-about" className="text-2xl font-bold tracking-tight mb-4">About the MyZoneTime World Clock</h2>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            The MyZoneTime world clock displays live, second-by-second local times for 350+ cities across every continent. Add any city using the search bar above, and remove cities you don't need. Your selection is saved automatically so your dashboard is ready each time you return.
+            The MyZoneTime world clock shows live local time with seconds. Search all {SUPPORTED_CITY_COUNT} supported cities and compare up to eight clock cards at once. Your selection is saved automatically so your dashboard is ready each time you return.
           </p>
           <h2 className="text-2xl font-bold tracking-tight mb-4">How to Use the World Clock</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
