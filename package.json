@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node server.js",
+    "check:robots": "node scripts/check-robots.cjs",
+    "check:indexation": "npm run check:robots && npm run check:pages --prefix apps/web",
     "build": "npm install --prefix apps/web && npm run build --prefix apps/web",
     "build:prod": "cross-env NODE_ENV=production npm run build",
     "dev": "npm run dev --prefix apps/web",

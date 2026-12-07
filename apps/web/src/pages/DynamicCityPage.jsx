@@ -52,7 +52,7 @@ function buildSchema(city, slug, faqs) {
         publisher: { '@id': 'https://myzonetime.com/#organization' },
         about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'Country', name: city.country } },
         inLanguage: 'en',
-        dateModified: new Date().toISOString().split('T')[0],
+        dateModified: '2026-12-07',
       },
       {
         '@type': 'WebApplication',

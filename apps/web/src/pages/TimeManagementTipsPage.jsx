@@ -84,7 +84,8 @@ const TM_FAQS = [
 ];
 
 export default function TimeManagementTipsPage() {
-  const TODAY = new Date().toISOString().split('T')[0];
+  const PUBLISHED_DATE = '2026-12-07';
+  const MODIFIED_DATE = '2026-12-07';
 
   const articleSchema = {
     '@type': 'Article',
@@ -93,8 +94,8 @@ export default function TimeManagementTipsPage() {
     description: 'Practical, evidence-based time management tips including prioritization frameworks, time blocking, and energy management for better productivity.',
     author: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
-    datePublished: TODAY,
-    dateModified: TODAY,
+    datePublished: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
     mainEntityOfPage: { '@id': `${BASE}/time-management-tips#webpage` },
     image: `${BASE}/og-image.png`,
   };
@@ -106,7 +107,7 @@ export default function TimeManagementTipsPage() {
     name: 'Time Management Tips — 8 Proven Strategies | MyZoneTime',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
+    dateModified: MODIFIED_DATE,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',
@@ -141,6 +142,9 @@ export default function TimeManagementTipsPage() {
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
               8 practical, research-backed strategies to take control of your day — not just theory, but tactics you can apply today.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Published December 7, 2026 · Updated December 7, 2026
             </p>
           </div>
         </section>

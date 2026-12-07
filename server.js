@@ -138,6 +138,13 @@ app.use((req, res, next) => {
   }
   next();
 });
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api/") || req.path === "/api" ||
+      req.path.startsWith("/embed/") || req.path === "/health") {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  next();
+});
 app.use(express.json({ limit: '16kb' }));
 
 // ─── 5b. Anthropic API proxy (/api/ai-meeting) ─────────────────────────────
@@ -197,24 +204,19 @@ app.use("/assets", express.static(path.join(DIST, "assets"), {
 app.get("/robots.txt", (req, res) => {
   res.set("Content-Type", "text/plain");
   res.set("Cache-Control", "public, max-age=86400"); // cache 24h
-  res.send(
-`User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-
-# Block all query parameter URLs — these are shared tool states, not indexable pages
-# e.g. /meeting-planner?cities=dxb,lon or /timezone-converter?from=Europe/London
-Disallow: /*?*
-
-# Block internal paths
-Disallow: /health
-Disallow: /api/
-Disallow: /embed/
-
-Sitemap: ${BASE}/sitemap-index.xml
-Sitemap: ${BASE}/sitemap.xml
-`
-  );
+  const publicRobots = path.join(__dirname, "apps/web/public/robots.txt");
+  const distRobots = path.join(DIST, "robots.txt");
+  const robotsPath = fs.existsSync(publicRobots) ? publicRobots : distRobots;
+  if (!fs.existsSync(robotsPath)) {
+    return res.status(404).send("robots.txt not found");
+  }
+  res.send(fs.readFileSync(robotsPath, "utf8").replace(
+    /Sitemap: https:\/\/myzonetime\.com\/sitemap-index\.xml/g,
+    `Sitemap: ${BASE}/sitemap-index.xml`,
+  ).replace(
+    /Sitemap: https:\/\/myzonetime\.com\/sitemap\.xml/g,
+    `Sitemap: ${BASE}/sitemap.xml`,
+  ));
 });
 
 // ─── Sitemap cache (1 hour) — prevents slow generation causing 403 timeouts ─

@@ -30,7 +30,7 @@ const { TIMEZONE_DATA: T } = await import(pathToFileURL(path.join(root, 'src/dat
 const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citiesData.js')).href);
 const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
-const { canonicalPairSlug, isIndexablePair } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
+const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
 console.log('Dataset: supported cities and meeting planner date handling');
@@ -109,8 +109,17 @@ for (const pair of requiredPairs) {
   if (!sitemap.includes(`${BASE}${route}`)) err(`${route}: required comparison page is missing from sitemap.xml`);
 }
 const titles = new Map(), descs = new Map();
+const pairInbound = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
+  if (/https?:\/\/www\.google\.com\/settings\/ads/i.test(html)) {
+    err(`${p}: redirecting or legacy Google Ads Settings URL is present`);
+  }
+  for (const pair of INDEXABLE_PAIRS) {
+    if (html.includes(`/time-difference/${pair}`) || html.includes(`https://myzonetime.com/time-difference/${pair}`)) {
+      pairInbound.set(pair, (pairInbound.get(pair) || 0) + 1);
+    }
+  }
   if (p.startsWith('/embed')) continue;
   const gtmIdOccurrences = (html.match(/GTM-N637W5GD/g) || []).length;
   if (gtmIdOccurrences !== 1) err(`${p}: expected exactly one GTM container tag`);
@@ -151,5 +160,12 @@ for (const p of pages) {
   const links = new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)].map(m => m[1]));
   if (links.size < 3) warn(`${p}: only ${links.size} internal links`);
 }
+
+for (const pair of INDEXABLE_PAIRS) {
+  const route = `/time-difference/${pair}`;
+  if (!pages.includes(route)) err(`${route}: indexable pair was not prerendered`);
+  if ((pairInbound.get(pair) || 0) < 1) warn(`${route}: indexable pair has no inbound page reference`);
+}
+
 console.log(`\n${pages.length} pages checked — ${errors} error(s), ${warns} warning(s)`);
 process.exit(errors ? 1 : 0);
