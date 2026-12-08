@@ -12,8 +12,8 @@ import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
 const BASE = 'https://myzonetime.com';
-const INDIA_TITLE = 'India Time Now — Current Indian Time (IST) | MyZoneTime';
-const INDIA_DESCRIPTION = 'Check India time now with a live IST clock. Indian Standard Time is UTC+5:30 year-round, with no daylight saving time.';
+const INDIA_TITLE = 'India Time Now – Current Time in India (IST) | MyZoneTime';
+const INDIA_DESCRIPTION = 'Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.';
 const IST_CITIES = ['Mumbai', 'New Delhi', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata', 'Pune', 'Ahmedabad'];
 
 const COMPARE_CITIES = [
@@ -137,9 +137,9 @@ export default function IndiaTimePage() {
       <Helmet>
         <title>{INDIA_TITLE}</title>
         <meta name="description" content={INDIA_DESCRIPTION} />
-        <meta name="keywords" content="India time now, Indian time now, current time in India, India Standard Time, IST clock" />
+        <meta name="keywords" content="India time now, Indian time now, current India time, India time right now, India Standard Time, IST time now" />
         <meta property="og:title" content={INDIA_TITLE} />
-        <meta property="og:description" content="Current Indian time, live IST clock, UTC+5:30, and no daylight saving." />
+        <meta property="og:description" content="Current India time, live IST clock, UTC+5:30, and no daylight saving." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
@@ -157,7 +157,7 @@ export default function IndiaTimePage() {
               <MapPin className="w-4 h-4" /> India · IST · UTC+5:30
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
-              Current Time in India
+              India Time Now – Current Time in India
             </h1>
             <div className="text-6xl md:text-7xl font-mono font-bold tabular-nums text-primary mb-3">
               {time || '--:--:--'}
@@ -244,6 +244,8 @@ export default function IndiaTimePage() {
           <div className="flex flex-wrap gap-4 text-sm">
             <Link to="/world-clock" className="text-primary hover:underline">Compare India with the World Clock</Link>
             <Link to="/timezone-converter" className="text-primary hover:underline">Convert India time to another city</Link>
+            <Link to="/time-difference-calculator" className="text-primary hover:underline">Calculate an India time difference</Link>
+            <Link to="/meeting-planner" className="text-primary hover:underline">Schedule a meeting with India</Link>
           </div>
         </section>
 

@@ -681,10 +681,10 @@ const META = {
     h1: "Hijri Calendar",
   },
   "/india-time": {
-    title: "India Time Now — Current Indian Time (IST) | MyZoneTime",
-    description: "Check India time now with a live IST clock. Indian Standard Time is UTC+5:30 year-round, with no daylight saving time.",
+    title: "India Time Now – Current Time in India (IST) | MyZoneTime",
+    description: "Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.",
     canonical: `${BASE}/india-time`,
-    h1: "Current Time in India",
+    h1: "India Time Now – Current Time in India",
   },
   "/time-calculator": {
     title: "Time Calculator — Time Duration Tool | MyZoneTime",

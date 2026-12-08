@@ -174,9 +174,9 @@ export const SEO = {
   },
 
   '/india-time': {
-    title: 'India Time Now — Current Indian Time (IST) | MyZoneTime',
-    description: 'Check India time now with a live IST clock. Indian Standard Time is UTC+5:30 year-round, with no daylight saving time.',
-    keywords: 'India time now, Indian time now, current time in India, India Standard Time, IST clock',
+    title: 'India Time Now – Current Time in India (IST) | MyZoneTime',
+    description: 'Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.',
+    keywords: 'India time now, Indian time now, current India time, India time right now, India Standard Time, IST time now',
     canonical: 'https://myzonetime.com/india-time',
     ogType: 'website',
     structuredData: {
