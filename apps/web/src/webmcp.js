@@ -5,20 +5,36 @@
  */
 import { TOOL_DEFS, runTool } from '@/lib/timeTools.js';
 
+const registeredTools = new WeakMap();
+
 export function registerWebMcpTools() {
-  try {
-    const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
-    if (!mc || typeof mc.registerTool !== 'function') return;
-    for (const def of TOOL_DEFS) {
-      try {
-        mc.registerTool({
-          name: def.name,
-          description: def.description,
-          inputSchema: def.inputSchema,
-          annotations: def.annotations,
-          execute: async (input) => runTool(def.name, input),
+  const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+  if (!mc || typeof mc.registerTool !== 'function') return;
+
+  let registered = registeredTools.get(mc);
+  if (!registered) {
+    registered = new Set();
+    registeredTools.set(mc, registered);
+  }
+
+  for (const def of TOOL_DEFS) {
+    if (registered.has(def.name)) continue;
+    try {
+      const registration = mc.registerTool({
+        name: def.name,
+        description: def.description,
+        inputSchema: def.inputSchema,
+        execute: async (input) => runTool(def.name, input),
+      });
+      registered.add(def.name);
+      if (registration && typeof registration.then === 'function') {
+        Promise.resolve(registration).catch((error) => {
+          registered.delete(def.name);
+          console.error(`WebMCP registration failed for "${def.name}".`, error);
         });
-      } catch { /* already registered or rejected — ignore */ }
+      }
+    } catch (error) {
+      console.error(`WebMCP registration failed for "${def.name}".`, error);
     }
-  } catch { /* never break the page for an agent feature */ }
+  }
 }

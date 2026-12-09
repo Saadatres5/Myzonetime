@@ -6,6 +6,9 @@ import { registerWebMcpTools } from '@/webmcp.js';
 
 // Expose time tools to in-browser agents (WebMCP). No-op where unsupported.
 registerWebMcpTools();
+if (typeof window !== 'undefined') {
+  window.addEventListener('load', registerWebMcpTools, { once: true });
+}
 
 const rootEl = document.getElementById('root');
 

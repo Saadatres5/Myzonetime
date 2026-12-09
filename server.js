@@ -994,7 +994,11 @@ app.get("*", (req, res) => {
   res.vary("Accept");
   res.set("Content-Type", "text/html; charset=utf-8");
   res.set("Cache-Control", isKnown ? "public, s-maxage=300, stale-while-revalidate=86400" : "no-store");
-  if (isKnown) res.set("Link", `<${BASE}${routePath}>; rel="canonical"`);
+  if (isKnown) {
+    const links = [`<${BASE}${routePath}>; rel="canonical"`];
+    if (routePath === "/") links.push(`<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
+    res.set("Link", links.join(", "));
+  }
   if (!isKnown || noindex || routePath === "/embed/world-clock") res.set("X-Robots-Tag", "noindex, follow");
 
   // Pre-rendered HTML (known routes only)
