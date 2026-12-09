@@ -107,6 +107,24 @@ export default function HomePage() {
     setCityQuery('');
   };
 
+  const handleSearchSubmit = async (event) => {
+    event.preventDefault();
+    const query = cityQuery.trim().toLowerCase();
+    if (!query) return;
+
+    const { citiesData: allCities } = await import('@/data/citiesData.js');
+    const city = allCities.find(item => item.name.toLowerCase() === query) ||
+      allCities.find(item =>
+        item.name.toLowerCase().includes(query) || item.country.toLowerCase().includes(query)
+      );
+    if (city) {
+      handleCitySelect(city);
+    } else {
+      setCitiesData(allCities);
+      setShowDropdown(true);
+    }
+  };
+
 
   // ── Entity-first schema system ──────────────────────────────────────────────
   const BASE = 'https://myzonetime.com';
@@ -310,11 +328,20 @@ export default function HomePage() {
           </p>
 
           {/* Accessible Search Combobox */}
-          <div ref={searchRef} className="relative w-full max-w-2xl mx-auto mt-8 z-50" role="search">
+          <form
+            ref={searchRef}
+            className="relative w-full max-w-2xl mx-auto mt-8 z-50"
+            role="search"
+            toolname="find_city_time"
+            tooldescription="Find the current local time for a supported city. Enter a city or country and submit."
+            onSubmit={handleSearchSubmit}
+          >
             <div className="relative flex items-center">
               <Search className="absolute left-4 w-5 h-5 text-muted-foreground pointer-events-none" aria-hidden="true" />
               <input
                 type="search"
+                name="city"
+                required
                 value={cityQuery}
                 onChange={handleSearchInput}
                 onFocus={() => { loadCitiesData(); setShowDropdown(true); }}
@@ -326,11 +353,12 @@ export default function HomePage() {
                 role="combobox"
                 className="w-full h-14 pl-12 pr-4 rounded-2xl bg-card/60 backdrop-blur-md border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/50 text-lg shadow-sm transition-all"
               />
+              <button type="submit" className="sr-only">Find current city time</button>
             </div>
             {showDropdown && filteredCities.length > 0 && (
               <div id={dropdownId} role="listbox" aria-label="City suggestions" className="absolute top-full left-0 right-0 mt-2 py-2 bg-card border border-border rounded-xl shadow-xl overflow-hidden z-50">
                 {filteredCities.map(city => (
-                  <button key={city.id} role="option" aria-selected="false"
+                  <button key={city.id} type="button" role="option" aria-selected="false"
                     onClick={() => handleCitySelect(city)}
                     className="w-full px-4 py-3 flex items-center justify-between hover:bg-muted/50 transition-colors text-left">
                     <div>
@@ -344,7 +372,12 @@ export default function HomePage() {
                 ))}
               </div>
             )}
-          </div>
+            {showDropdown && cityQuery.trim() && citiesData.length > 0 && filteredCities.length === 0 && (
+              <div role="status" className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground shadow-xl">
+                No cities found for "{cityQuery}"
+              </div>
+            )}
+          </form>
 
           {/* Local time / weather strip */}
           <div className="w-full flex flex-col items-center justify-center">
