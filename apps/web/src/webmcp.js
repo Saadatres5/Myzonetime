@@ -11,9 +11,9 @@ export function registerWebMcpTools() {
     mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
   } catch (error) {
     console.error('Could not access WebMCP modelContext:', error);
-    return;
+    return false;
   }
-  if (!mc || typeof mc.registerTool !== 'function') return;
+  if (!mc || typeof mc.registerTool !== 'function') return false;
   for (const def of TOOL_DEFS) {
     try {
       const registration = mc.registerTool({
@@ -30,4 +30,5 @@ export function registerWebMcpTools() {
       console.error(`Could not register WebMCP tool "${def.name}":`, error);
     }
   }
+  return true;
 }
