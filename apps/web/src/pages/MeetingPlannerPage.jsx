@@ -9,6 +9,7 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { getLocalHourForUtcDate, isISODate } from '@/utils/timeZoneHour.js';
+import { DEFAULT_MEETING_WORK_HOURS as DEFAULT_WORK_HOURS, MAX_MEETING_CITIES as MAX_CITIES } from '@/utils/meetingSlots.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -40,17 +41,21 @@ function getUTCOffsetLabel(timezone) {
   }
 }
 
-function getCellClass(localHour) {
-  if (localHour >= 9 && localHour < 17) return 'bg-green-500/80 hover:bg-green-500';
-  if ((localHour >= 7 && localHour < 9) || (localHour >= 17 && localHour < 20))
+function getCellClass(localHour, startHour, endHour) {
+  if (endHour <= startHour) return 'bg-muted/50';
+  if (localHour >= startHour && localHour < endHour) return 'bg-green-500/80 hover:bg-green-500';
+  const hoursBeforeStart = (startHour - localHour + 24) % 24;
+  const hoursAfterEnd = (localHour - endHour + 24) % 24;
+  if ((hoursBeforeStart > 0 && hoursBeforeStart <= 2) || hoursAfterEnd < 3)
     return 'bg-yellow-400/70 hover:bg-yellow-400';
   return 'bg-red-500/50 hover:bg-red-500/70';
 }
 
-function isOverlapHour(utcHour, cities, date) {
+function isOverlapHour(utcHour, cities, date, workHours) {
   return cities.every(city => {
     const h = getLocalHourForUtcDate(utcHour, city.timezone, date);
-    return h >= 9 && h < 17;
+    const hours = workHours[city.id] || DEFAULT_WORK_HOURS;
+    return hours.end > hours.start && h >= hours.start && h < hours.end;
   });
 }
 
@@ -63,6 +68,23 @@ function formatHour(h) {
 function decodeCities(param) {
   if (!param) return [];
   return param.split(',').filter(Boolean);
+}
+
+function decodeWorkHours(param, cities) {
+  const result = Object.fromEntries(cities.map(city => [city.id, { ...DEFAULT_WORK_HOURS }]));
+  for (const entry of (param || '').split(',')) {
+    const [cityId, startValue, endValue] = entry.split(':');
+    const start = Number(startValue);
+    const end = Number(endValue);
+    if (
+      cityId in result &&
+      Number.isInteger(start) && start >= 0 && start < 24 &&
+      Number.isInteger(end) && end > start && end <= 24
+    ) {
+      result[cityId] = { start, end };
+    }
+  }
+  return result;
 }
 
 // ─── component ──────────────────────────────────────────────────────────────
@@ -78,7 +100,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'What is an international meeting planner?',
-    answer: 'An international meeting planner (also called a world meeting planner or global time zone scheduler) helps you coordinate meeting times for participants in different countries. Unlike simple time zone converters, it handles up to 7 cities at once, automatically applies daylight saving time rules for every location, and highlights overlapping business hours in real time.'
+    answer: `An international meeting planner (also called a world meeting planner or global time zone scheduler) helps you coordinate meeting times for participants in different countries. Unlike simple time zone converters, it handles up to ${MAX_CITIES} cities at once, automatically applies daylight saving time rules for every location, and highlights overlapping work hours in real time. The default work hours are 9 AM–5 PM and can be customized for each city.`
   },
   {
     question: 'What is a meeting time planner?',
@@ -110,7 +132,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'How many cities can I add to the international meeting planner?',
-    answer: `The MyZoneTime global meeting planner supports up to 7 cities at once, searchable from ${SUPPORTED_CITY_COUNT} supported cities. Adding more cities narrows the overlap window since all locations must simultaneously be within business hours. For large worldwide teams with no perfect overlap, the planner shows early/late windows (yellow) as a fallback option.`
+    answer: `The MyZoneTime global meeting planner supports up to ${MAX_CITIES} cities at once, searchable from ${SUPPORTED_CITY_COUNT} supported cities. Add each participant city and customize its work hours; the planner highlights UTC slots that fit everyone's hours.`
   },
   {
     question: 'Does the international meeting planner handle daylight saving time?',
@@ -122,11 +144,11 @@ const MEETING_FAQS = [
   },
   {
     question: 'How do I find a meeting time across time zones?',
-    answer: 'Add the city of every participant, pick the date, and the planner highlights the hours when everyone is inside normal working hours. Choose a slot from the green overlap. If there is no full overlap, the yellow early or late windows show the least inconvenient fallback.',
+    answer: 'Add the city of every participant, pick the date, and the planner highlights the hours when everyone is inside their configured work hours. Choose a slot from the green overlap. If there is no full overlap, the yellow early or late windows show nearby options.',
   },
   {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
-    answer: 'Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to 7 cities, see the overlap for your date, and copy a share link so your team opens the same grid.',
+    answer: `Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to ${MAX_CITIES} cities, configure each city's work hours, see the overlap for your date, and copy a share link so your team opens the same grid.`,
   },
   {
     question: 'How do I schedule a conference call across time zones?',
@@ -134,7 +156,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'Is the global meeting planner free?',
-    answer: 'Yes, completely free. No account, registration, or payment required. The planner works in any modern browser on desktop, tablet, or mobile. Each plan supports up to 7 cities, and you can create and share as many plans as you need.'
+    answer: `Yes, completely free. No account, registration, or payment required. The planner works in any modern browser on desktop, tablet, or mobile. Each plan supports up to ${MAX_CITIES} cities, and you can create and share as many plans as you need.`
   },
 ];
 
@@ -145,6 +167,7 @@ export default function MeetingPlannerPage() {
   const [hoveredHour, setHoveredHour] = useState(null);
   const [copied, setCopied] = useState(false);
   const [selectedDate, setSelectedDate] = useState('');
+  const [cityWorkHours, setCityWorkHours] = useState({});
   const [currentTime, setCurrentTime] = useState(new Date());
   const searchRef = useRef(null);
   const dropdownRef = useRef(null);
@@ -155,9 +178,10 @@ export default function MeetingPlannerPage() {
     const sharedDate = params.get('date');
     const cityIds = decodeCities(params.get('cities'));
     const initial = cityIds.length
-      ? cityIds.map(id => citiesData.find(c => c.id === id)).filter(Boolean)
+      ? [...new Set(cityIds)].map(id => citiesData.find(c => c.id === id)).filter(Boolean).slice(0, MAX_CITIES)
       : DEFAULT_CITIES.map(id => citiesData.find(c => c.id === id)).filter(Boolean);
     setSelectedCities(initial);
+    setCityWorkHours(decodeWorkHours(params.get('hours'), initial));
     setSelectedDate(isISODate(sharedDate) ? sharedDate : new Date().toISOString().slice(0, 10));
   }, []);
 
@@ -174,8 +198,12 @@ export default function MeetingPlannerPage() {
     const url = new URL(window.location.href);
     url.searchParams.set('cities', ids);
     url.searchParams.set('date', selectedDate);
+    url.searchParams.set('hours', selectedCities.map(city => {
+      const hours = cityWorkHours[city.id] || DEFAULT_WORK_HOURS;
+      return `${city.id}:${hours.start}:${hours.end}`;
+    }).join(','));
     window.history.replaceState({}, '', url.toString());
-  }, [selectedCities, selectedDate]);
+  }, [selectedCities, selectedDate, cityWorkHours]);
 
   // ── close dropdown on outside click ──
   useEffect(() => {
@@ -206,15 +234,28 @@ export default function MeetingPlannerPage() {
     : [];
 
   const addCity = useCallback((city) => {
-    if (selectedCities.length >= 7 || selectedIds.has(city.id)) return;
+    if (selectedCities.length >= MAX_CITIES || selectedIds.has(city.id)) return;
     setSelectedCities(prev => [...prev, city]);
+    setCityWorkHours(prev => ({ ...prev, [city.id]: { ...DEFAULT_WORK_HOURS } }));
     setSearchQuery('');
     setShowDropdown(false);
   }, [selectedCities, selectedIds]);
 
   const removeCity = useCallback((id) => {
     setSelectedCities(prev => prev.filter(c => c.id !== id));
+    setCityWorkHours(prev => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
   }, []);
+
+  const updateWorkHour = (cityId, field, value) => {
+    setCityWorkHours(prev => ({
+      ...prev,
+      [cityId]: { ...(prev[cityId] || DEFAULT_WORK_HOURS), [field]: Number(value) },
+    }));
+  };
 
   const moveCity = useCallback((id, dir) => {
     setSelectedCities(prev => {
@@ -236,7 +277,7 @@ export default function MeetingPlannerPage() {
   };
 
   const overlapHours = selectedCities.length >= 2
-    ? Array.from({ length: 24 }, (_, i) => i).filter(h => isOverlapHour(h, selectedCities, selectedDate))
+    ? Array.from({ length: 24 }, (_, i) => i).filter(h => isOverlapHour(h, selectedCities, selectedDate, cityWorkHours))
     : [];
 
   // ── Structured data (client-side supplement to server-side SSR) ──
@@ -244,7 +285,7 @@ export default function MeetingPlannerPage() {
     '@type': 'WebApplication',
     name: 'Global Meeting Planner — International & Worldwide Time Zone Scheduler',
     url: 'https://myzonetime.com/meeting-planner',
-    description: `Free international meeting planner for calls across time zones. Compare working-hour overlap for up to 7 cities on a selected UTC date.`,
+    description: `Free international meeting planner for calls across time zones. Compare working-hour overlap for up to ${MAX_CITIES} cities on a selected UTC date, with per-city work-hour settings.`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -255,10 +296,10 @@ export default function MeetingPlannerPage() {
     description: 'Step-by-step guide to finding the best meeting time for a global team.',
     totalTime: 'PT2M',
     step: [
-      { '@type': 'HowToStep', position: 1, name: 'Add your cities', text: 'Search for each city your team members are in and click to add them. You can add up to 7 cities.' },
+      { '@type': 'HowToStep', position: 1, name: 'Add your cities', text: `Search for each city your team members are in and click to add them. You can add up to ${MAX_CITIES} cities and set work hours for each city.` },
       { '@type': 'HowToStep', position: 2, name: 'Pick your meeting date', text: 'Select the date of the planned meeting. The grid automatically adjusts for daylight saving time.' },
       { '@type': 'HowToStep', position: 3, name: 'Read the colour grid', text: 'Green = business hours. Yellow = early/late. Red = off hours. Look for columns where all rows are green.' },
-      { '@type': 'HowToStep', position: 4, name: 'Use the overlap summary', text: 'The Best Times to Meet section lists every hour where all cities are within 9 AM–5 PM simultaneously.' },
+      { '@type': 'HowToStep', position: 4, name: 'Use the overlap summary', text: 'The Best Times to Meet section lists every hour where all cities are within their configured work hours.' },
       { '@type': 'HowToStep', position: 5, name: 'Share with your team', text: 'Click Share to copy a URL pre-loaded with your city selection.' },
     ]
   };
@@ -275,7 +316,7 @@ export default function MeetingPlannerPage() {
     <>
       <Helmet>
         <title>International Meeting Planner | MyZoneTime</title>
-        <meta name="description" content="Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan." />
+        <meta name="description" content={`Plan meetings across time zones with up to ${MAX_CITIES} cities. Set work hours per city, find date-specific overlap, and share your plan.`} />
         <meta name="keywords" content="international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search
@@ -283,11 +324,11 @@ export default function MeetingPlannerPage() {
           : <meta name="robots" content="index, follow" />
         }
         <meta property="og:title" content="International Meeting Planner | MyZoneTime" />
-        <meta property="og:description" content="Schedule calls across time zones. Compare working-hour overlap for up to 7 cities on your selected date." />
+        <meta property="og:description" content={`Schedule calls across time zones. Compare working-hour overlap for up to ${MAX_CITIES} cities on your selected date.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="International Meeting Planner | MyZoneTime" />
-        <meta name="twitter:description" content="Compare working-hour overlap for up to 7 cities and share a global meeting plan." />
+        <meta name="twitter:description" content={`Compare working-hour overlap for up to ${MAX_CITIES} cities, customize hours per city, and share a global meeting plan.`} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
 
@@ -303,13 +344,13 @@ export default function MeetingPlannerPage() {
               International Meeting Planner
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A free global meeting planner and scheduler for worldwide teams. Find the best meeting time across time zones — add up to 7 cities, get colour-coded business hours, automatic DST, and shareable links.
+              A free global meeting planner and scheduler for worldwide teams. Compare up to {MAX_CITIES} cities with DST-aware local times, per-city work hours, and shareable links.
             </p>
             {/* Feature pills */}
             <div className="flex flex-wrap justify-center gap-2 pt-1">
               {[
                 { icon: <Zap className="w-3.5 h-3.5" />, label: 'DST-aware' },
-                { icon: <Users className="w-3.5 h-3.5" />, label: 'Up to 7 cities' },
+                { icon: <Users className="w-3.5 h-3.5" />, label: `Up to ${MAX_CITIES} cities` },
                 { icon: <Share2 className="w-3.5 h-3.5" />, label: 'Shareable links' },
                 { icon: <Shield className="w-3.5 h-3.5" />, label: 'Free, no signup' },
               ].map(f => (
@@ -343,9 +384,9 @@ export default function MeetingPlannerPage() {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" aria-hidden="true" />
                   <input
                     type="text"
-                    placeholder={selectedCities.length >= 7 ? 'Max 7 cities reached' : 'Search city or country…'}
+                    placeholder={selectedCities.length >= MAX_CITIES ? `Max ${MAX_CITIES} cities reached` : 'Search city or country…'}
                     value={searchQuery}
-                    disabled={selectedCities.length >= 7}
+                    disabled={selectedCities.length >= MAX_CITIES}
                     onChange={e => { setSearchQuery(e.target.value); setShowDropdown(true); }}
                     onFocus={() => setShowDropdown(true)}
                     className="w-full h-10 pl-9 pr-4 rounded-xl border border-border/50 bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50"
@@ -401,38 +442,72 @@ export default function MeetingPlannerPage() {
             </div>
 
             {/* Selected city pills */}
-            <div className="flex flex-wrap gap-2" role="list" aria-label="Selected cities">
+            <div className="grid gap-3 sm:grid-cols-2" role="list" aria-label="Selected cities">
               {selectedCities.map((city, idx) => (
                 <div
                   key={city.id}
                   role="listitem"
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-muted rounded-full text-sm border border-border/40 group"
+                  className="rounded-xl border border-border/40 bg-muted/40 p-3 space-y-2"
                 >
-                  <button
-                    onClick={() => moveCity(city.id, -1)}
-                    disabled={idx === 0}
-                    className="text-muted-foreground hover:text-foreground disabled:opacity-20 transition-colors"
-                    aria-label={`Move ${city.name} left`}
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="font-medium">{city.name}</span>
-                  <span className="text-muted-foreground text-xs hidden sm:inline">{city.country}</span>
-                  <button
-                    onClick={() => moveCity(city.id, 1)}
-                    disabled={idx === selectedCities.length - 1}
-                    className="text-muted-foreground hover:text-foreground disabled:opacity-20 transition-colors"
-                    aria-label={`Move ${city.name} right`}
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => removeCity(city.id)}
-                    className="text-muted-foreground hover:text-destructive transition-colors ml-0.5"
-                    aria-label={`Remove ${city.name}`}
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1.5 text-sm">
+                    <button
+                      onClick={() => moveCity(city.id, -1)}
+                      disabled={idx === 0}
+                      className="text-muted-foreground hover:text-foreground disabled:opacity-20 transition-colors"
+                      aria-label={`Move ${city.name} left`}
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="font-medium">{city.name}</span>
+                    <span className="text-muted-foreground text-xs hidden sm:inline">{city.country}</span>
+                    <button
+                      onClick={() => moveCity(city.id, 1)}
+                      disabled={idx === selectedCities.length - 1}
+                      className="text-muted-foreground hover:text-foreground disabled:opacity-20 transition-colors"
+                      aria-label={`Move ${city.name} right`}
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => removeCity(city.id)}
+                      className="text-muted-foreground hover:text-destructive transition-colors ml-auto"
+                      aria-label={`Remove ${city.name}`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <details className="text-xs">
+                    <summary className="cursor-pointer text-muted-foreground">
+                      Work hours: {formatHour((cityWorkHours[city.id] || DEFAULT_WORK_HOURS).start)}–{formatHour((cityWorkHours[city.id] || DEFAULT_WORK_HOURS).end)}
+                    </summary>
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                      <label htmlFor={`work-start-${city.id}`}>Start</label>
+                      <select
+                        id={`work-start-${city.id}`}
+                        value={(cityWorkHours[city.id] || DEFAULT_WORK_HOURS).start}
+                        onChange={event => updateWorkHour(city.id, 'start', event.target.value)}
+                        className="rounded-md border border-border/50 bg-background px-2 py-1"
+                      >
+                        {Array.from({ length: 24 }, (_, hour) => (
+                          <option key={hour} value={hour}>{String(hour).padStart(2, '0')}:00</option>
+                        ))}
+                      </select>
+                      <label htmlFor={`work-end-${city.id}`}>End</label>
+                      <select
+                        id={`work-end-${city.id}`}
+                        value={(cityWorkHours[city.id] || DEFAULT_WORK_HOURS).end}
+                        onChange={event => updateWorkHour(city.id, 'end', event.target.value)}
+                        className="rounded-md border border-border/50 bg-background px-2 py-1"
+                      >
+                        {Array.from({ length: 25 }, (_, hour) => (
+                          <option key={hour} value={hour}>{String(hour).padStart(2, '0')}:00</option>
+                        ))}
+                      </select>
+                      {(cityWorkHours[city.id] || DEFAULT_WORK_HOURS).end <= (cityWorkHours[city.id] || DEFAULT_WORK_HOURS).start && (
+                        <span className="basis-full text-destructive">End time must be later than start time.</span>
+                      )}
+                    </div>
+                  </details>
                 </div>
               ))}
               {selectedCities.length === 0 && (
@@ -445,11 +520,11 @@ export default function MeetingPlannerPage() {
           <div className="flex flex-wrap items-center gap-4 text-sm" aria-label="Colour legend">
             <div className="flex items-center gap-1.5">
               <div className="w-4 h-4 rounded bg-green-500/80" aria-hidden="true" />
-              <span className="text-muted-foreground">Business hours (9 AM–5 PM)</span>
+              <span className="text-muted-foreground">Configured work hours (default 9 AM–5 PM)</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="w-4 h-4 rounded bg-yellow-400/70" aria-hidden="true" />
-              <span className="text-muted-foreground">Early / late (7–9 AM, 5–8 PM)</span>
+              <span className="text-muted-foreground">Near work hours (2 hours before / 3 hours after)</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="w-4 h-4 rounded bg-red-500/50" aria-hidden="true" />
@@ -515,7 +590,8 @@ export default function MeetingPlannerPage() {
                           {Array.from({ length: 24 }, (_, utcH) => {
                             const localH = getLocalHourForUtcDate(utcH, city.timezone, selectedDate);
                             const isOverlap = overlapHours.includes(utcH) && selectedCities.length >= 2;
-                            const cellClass = getCellClass(localH);
+                            const hours = cityWorkHours[city.id] || DEFAULT_WORK_HOURS;
+                            const cellClass = getCellClass(localH, hours.start, hours.end);
                             return (
                               <div
                                 key={utcH}
@@ -562,7 +638,7 @@ export default function MeetingPlannerPage() {
               {overlapHours.length > 0 ? (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
-                    These UTC hours fall within business hours (9 AM–5 PM) for all {selectedCities.length} selected cities:
+                    These UTC hours fall within each selected city's configured work hours:
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {overlapHours.map(h => (
@@ -621,9 +697,9 @@ export default function MeetingPlannerPage() {
             <h2 id="howto-heading" className="text-lg font-semibold">How to use this meeting planner</h2>
             <ol className="space-y-3 text-sm text-muted-foreground list-none">
               {[
-                { n: 1, t: 'Add your cities', d: 'Type any city or country name in the search box and click to add it. You can add up to 7 cities. Try common combinations like London + New York + Dubai for cross-regional teams.' },
+                { n: 1, t: 'Add your cities', d: `Type any city or country name in the search box and click to add it. You can add up to ${MAX_CITIES} cities. Try common combinations like London + New York + Dubai for cross-regional teams.` },
                 { n: 2, t: 'Pick a date', d: 'Use the date picker to select your planned meeting date. The grid recalculates immediately, applying the correct daylight saving time rules for every city on that exact date.' },
-                { n: 3, t: 'Read the colour grid', d: 'Green = business hours (9 AM–5 PM local). Yellow = early or late. Red = night. Hover any cell to see the exact local time for that hour. Look for a column where all rows are green — that is your ideal slot.' },
+                { n: 3, t: 'Read the colour grid', d: 'Green = configured work hours (default 9 AM–5 PM local). Yellow = near work hours. Red = off hours. Hover any cell to see the exact local time for that hour. Look for a column where all rows are green — that is your ideal slot.' },
                 { n: 4, t: 'Use the overlap summary', d: 'The "Best Times to Meet" section below the grid lists every hour where all your cities are within standard business hours simultaneously. Each card shows the local time in every city for that slot.' },
                 { n: 5, t: 'Share with your team', d: 'Click the Share button to copy a URL to your clipboard. The link is pre-loaded with your city selection and date, so your colleagues see the exact same grid when they open it.' },
               ].map(step => (
@@ -644,7 +720,7 @@ export default function MeetingPlannerPage() {
               Scheduling an international meeting is one of the biggest friction points for remote and distributed teams. The MyZoneTime global meeting planner solves this by displaying the 24-hour day as a colour-coded grid for every city in your team — so you can see at a glance which hours fall within business hours for everyone worldwide, without doing manual time zone arithmetic.
             </p>
             <p>
-              Unlike simple time zone converters, this international meeting planner handles up to 7 simultaneous cities. It is built for teams that span multiple continents: a company with offices in New York, London, Dubai, Abu Dhabi, and Singapore, for example. The planner identifies the hours where all cities are in green (9 AM–5 PM local), and clearly shows early/late yellow windows when no perfect overlap exists.
+              Unlike simple time zone converters, this international meeting planner handles up to {MAX_CITIES} simultaneous cities. It is built for teams that span multiple continents: a company with offices in New York, London, Dubai, Abu Dhabi, and Singapore, for example. Each city's work hours can be customized; green highlights the shared overlap, while yellow marks nearby hours.
             </p>
             <p>
               The tool automatically accounts for <strong className="text-foreground">daylight saving time (DST)</strong> based on the exact date you select. US cities switch between EST and EDT, UK cities between GMT and BST, and European cities between CET and CEST — often on different weekends. Abu Dhabi and Dubai stay on GST (UTC+4) year-round with no DST, making them a stable anchor for international meeting schedules.

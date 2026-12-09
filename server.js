@@ -395,6 +395,7 @@ function prefersMarkdown(accept) {
 app.use((req, res, next) => {
   if ((req.method === "GET" || req.method === "HEAD") && req.path === "/") {
     res.append("Link", `<${BASE.replace(/\/+$/, "")}/>; rel="alternate"; type="text/markdown"`);
+    res.append("Link", `<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
   }
   next();
 });
@@ -665,13 +666,13 @@ const META = {
   },
   "/meeting-planner": {
     title: "International Meeting Planner | MyZoneTime",
-    description: "Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan.",
+    description: "Plan meetings across time zones with up to 10 cities. Set work hours per city, find date-specific overlap, and share your plan.",
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
   "/ai-meeting-planner": {
     title: "AI Meeting Planner for Global Teams | MyZoneTime",
-    description: "Describe a global meeting in plain English and get AI-generated time suggestions. Verify exact local times and DST with the free time zone converter.",
+    description: "Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots.",
     canonical: `${BASE}/ai-meeting-planner`,
     h1: "AI Meeting Planner Worldwide",
   },
@@ -725,7 +726,7 @@ const META = {
   },
   "/date-calculator": {
     title: "Date Calculator — Days Between Dates | MyZoneTime",
-    description: "Calculate the number of days, weeks, or months between any two dates. Add or subtract days from a date instantly.",
+    description: "Count inclusive calendar days, weeks, and weekdays between two dates, with business-day totals.",
     canonical: `${BASE}/date-calculator`,
     h1: "Date Calculator",
   },

@@ -244,7 +244,7 @@ export default function HomePage() {
 
   const homeFaqs = [
     { question: 'What is the time difference between Dubai and London?', answer: 'Dubai (GST, UTC+4) is typically 4 hours ahead of London (GMT, UTC+0) in winter, and 3 hours ahead when the UK observes British Summer Time (BST). Dubai does not observe daylight saving time.' },
-    { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add all participant cities and it highlights overlapping business hours (9 AM – 6 PM) in green automatically. You can plan meetings for up to 7 cities simultaneously.' },
+    { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add participant cities and it highlights overlapping work hours (default 9 AM–5 PM) in green. You can customize work hours per city and plan with up to 10 cities.' },
     { question: 'What is UTC and why does it matter?', answer: 'UTC (Coordinated Universal Time) is the global time standard based on atomic clocks. It never observes daylight saving time, making it the universal baseline for aviation, finance, and international business.' },
     { question: 'Does daylight saving time affect time zone conversions?', answer: `Yes. When a region shifts clocks for daylight saving time, its UTC offset changes. MyZoneTime uses IANA time-zone data for its ${SUPPORTED_CITY_COUNT} supported cities, so local clocks reflect the applicable current rules.` },
     { question: 'What is the current Hijri date?', answer: 'The current Islamic (Hijri) date is shown on our dedicated Hijri Calendar page. The Hijri calendar is a lunar calendar that shifts approximately 11 days earlier each Gregorian year.' },
@@ -441,7 +441,7 @@ export default function HomePage() {
             {[
               { icon: Globe2, title: 'World Clock', desc: `Search ${SUPPORTED_CITY_COUNT} supported cities and compare up to eight live clocks with seconds.`, path: '/world-clock' },
               { icon: ArrowRightLeft, title: 'Time Zone Converter', desc: 'Compare any two cities side-by-side with exact hour differences and share links.', path: '/timezone-converter' },
-              { icon: Calendar, title: 'Meeting Planner', desc: 'Find overlapping business hours for distributed teams across up to 7 cities.', path: '/meeting-planner' },
+              { icon: Calendar, title: 'Meeting Planner', desc: 'Compare up to 10 cities with date-specific overlap and configurable work hours per city.', path: '/meeting-planner' },
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },
               { icon: Timer, title: 'Time Difference', desc: 'Calculate exact hours between any two cities, DST-aware and always accurate.', path: '/time-difference-calculator' },
               { icon: MapPin, title: 'City Pages', desc: 'Check live local time, IANA time zone, UTC offset, daylight-saving status, weather where available, and city comparisons.', path: '/world-clock' },
@@ -489,7 +489,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Global Meeting Planner</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Planning a meeting across multiple continents? Our meeting planner highlights overlapping business hours for up to 7 cities at once. Stop guessing and avoid scheduling calls at 3am for someone on your team. Find the best time that works for everyone.
+                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location. Stop guessing and find the best time that works for everyone.
               </p>
             </div>
             <div>

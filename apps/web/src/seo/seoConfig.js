@@ -87,7 +87,7 @@ export const SEO = {
   '/meeting-planner': {
     title: 'International Meeting Planner | MyZoneTime',
     description:
-      'Schedule calls across time zones with a free international meeting planner. Compare overlap for up to 7 cities, choose a UTC date, and share the plan.',
+      'Plan meetings across time zones with up to 10 cities. Set work hours per city, find date-specific overlap, and share your plan.',
     keywords:
       'international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones',
     canonical: 'https://myzonetime.com/meeting-planner',
@@ -101,10 +101,10 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
-        'Meeting planner with a 24-hour UTC grid, date-specific city times, and up to 7 locations.',
+        'Meeting planner with a 24-hour UTC grid, date-specific city times, up to 10 locations, and configurable work hours per city.',
       featureList: [
         'Multi-timezone overlap finder',
-        'Business hours highlighting',
+        'Configurable work-hour highlighting',
         'Shareable meeting links',
         'International meeting scheduling',
         'Conference call planner',
@@ -115,7 +115,7 @@ export const SEO = {
   '/ai-meeting-planner': {
     title: 'AI Meeting Planner for Global Teams | MyZoneTime',
     description:
-      'Describe a global meeting in plain English and get AI-generated time suggestions. Verify exact local times and DST with the free time zone converter.',
+      'Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots.',
     keywords:
       'AI meeting planner, AI meeting suggestions, global team meeting planner, international meeting scheduling, time-zone scheduling assistant',
     canonical: 'https://myzonetime.com/ai-meeting-planner',
@@ -128,7 +128,7 @@ export const SEO = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'AI-generated meeting suggestions for global teams; verify exact local times with a time zone converter.',
+      description: 'AI interprets meeting requests and ranks candidate slots whose local times are calculated with IANA time-zone rules.',
     },
   },
 
@@ -373,7 +373,7 @@ export const SEO = {
   '/date-calculator': {
     title: 'Date Calculator — Days Between Two Dates | MyZoneTime',
     description:
-      'Calculate the number of days, weeks, or months between any two dates. Free date difference calculator — add or subtract days from any date instantly.',
+      'Count inclusive calendar days, weeks, and weekdays between two dates. Free date difference calculator with business-day totals.',
     keywords:
       'date calculator, date and time calculator, date calculator between two dates, calculate days between dates, date difference calculator, date duration',
     canonical: 'https://myzonetime.com/date-calculator',
@@ -386,7 +386,7 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Calculate days between dates or add/subtract days from a starting date.',
+      description: 'Calculate inclusive calendar days, weeks, and weekdays between two dates.',
     },
   },
 

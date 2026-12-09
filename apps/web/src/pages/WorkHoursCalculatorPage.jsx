@@ -18,6 +18,7 @@ export default function WorkHoursCalculatorPage() {
   });
 
   const [results, setResults] = useState({ daily: 0, weekly: 0 });
+  const activeDaysCount = Object.values(workDays).filter(Boolean).length;
 
   const daysList = [
     { id: 'mon', label: 'Monday' },
@@ -47,15 +48,13 @@ export default function WorkHoursCalculatorPage() {
     
     if (dailyMinutes < 0) dailyMinutes = 0;
 
-    const activeDaysCount = Object.values(workDays).filter(Boolean).length;
     const weeklyMinutes = dailyMinutes * activeDaysCount;
 
     setResults({
       daily: dailyMinutes / 60,
-      weekly: weeklyMinutes / 60,
-      activeDays: activeDaysCount
+      weekly: weeklyMinutes / 60
     });
-  }, [startTime, endTime, breakMinutes, workDays]);
+  }, [startTime, endTime, breakMinutes, activeDaysCount]);
 
   const handleDayToggle = (dayId) => {
     setWorkDays(prev => ({ ...prev, [dayId]: !prev[dayId] }));
@@ -179,7 +178,7 @@ export default function WorkHoursCalculatorPage() {
               <div className="text-4xl font-bold tabular-nums">{formatHours(results.daily)}</div>
             </div>
             <div className="space-y-2">
-              <h3 className="text-sm font-medium uppercase tracking-wider opacity-80">Weekly Hours ({results.activeDays} days)</h3>
+              <h3 className="text-sm font-medium uppercase tracking-wider opacity-80">Weekly Hours ({activeDaysCount} {activeDaysCount === 1 ? 'day' : 'days'})</h3>
               <div className="text-4xl font-bold tabular-nums">{formatHours(results.weekly)}</div>
             </div>
           </div>

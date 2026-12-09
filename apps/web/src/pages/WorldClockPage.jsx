@@ -10,6 +10,7 @@ import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 // ─── Default 8 cities (matching screenshot order) ─────────────────────────
 const DEFAULT_CITY_IDS = ['dxb', 'auh', 'shj', 'ruh', 'jed', 'dmm', 'mcc', 'med'];
+const DEFAULT_CITIES = DEFAULT_CITY_IDS.map(id => citiesData.find(city => city.id === id)).filter(Boolean);
 
 const STORAGE_KEY = 'mzt_displayed_cities';
 
@@ -24,7 +25,7 @@ function loadDisplayedCities() {
       }
     }
   } catch (_) {}
-  return DEFAULT_CITY_IDS.map(id => citiesData.find(c => c.id === id)).filter(Boolean);
+  return DEFAULT_CITIES;
 }
 
 function saveDisplayedCities(cities) {
@@ -33,9 +34,10 @@ function saveDisplayedCities(cities) {
   } catch (_) {}
 }
 
-function getUTCOffset(timezone) {
+function getUTCOffset(timezone, instant) {
+  if (!instant) return '—';
   try {
-    const date = new Date();
+    const date = instant;
     const utc = new Date(date.toLocaleString('en-US', { timeZone: 'UTC' }));
     const tz  = new Date(date.toLocaleString('en-US', { timeZone: timezone }));
     const diff = (tz - utc) / (1000 * 60 * 60);
@@ -63,16 +65,18 @@ function getCityPath(cityName) {
 
 // ─── Single city card ──────────────────────────────────────────────────────
 function CityCard({ city, time, onRemove, index }) {
-  const timeStr = time.toLocaleTimeString('en-US', {
-    timeZone: city.timezone,
-    hour12: true,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  });
+  const timeStr = time
+    ? time.toLocaleTimeString('en-US', {
+        timeZone: city.timezone,
+        hour12: true,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      })
+    : '--:--:--';
 
   const path = getCityPath(city.name);
-  const offset = getUTCOffset(city.timezone);
+  const offset = getUTCOffset(city.timezone, time);
 
   const CardContent = (
     <div className="bg-card border border-border rounded-2xl p-6 h-full flex flex-col justify-between
@@ -130,8 +134,9 @@ const WORLD_CLOCK_FAQS = [
   { question: 'Which cities are in the same time zone as Dubai?', answer: 'Dubai uses Gulf Standard Time (GST, UTC+4). Other cities sharing this time zone include Abu Dhabi, Muscat, Baku, Tbilisi, and Yerevan. No major European or US city shares this exact offset. GST has no daylight saving adjustment, so the offset from UTC stays fixed year-round.' },
 ];
 export default function WorldClockPage() {
-  const [displayedCities, setDisplayedCities] = useState(loadDisplayedCities);
-  const [time, setTime]                       = useState(new Date());
+  const [displayedCities, setDisplayedCities] = useState(DEFAULT_CITIES);
+  const [citiesLoaded, setCitiesLoaded]       = useState(false);
+  const [time, setTime]                       = useState(null);
   const [search, setSearch]                   = useState('');
   const [dropdownOpen, setDropdownOpen]       = useState(false);
   const [activeIdx, setActiveIdx]             = useState(-1);
@@ -140,14 +145,21 @@ export default function WorldClockPage() {
 
   // Tick every second
   useEffect(() => {
+    setTime(new Date());
     const t = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
 
+  // Load saved cities after hydration so server and client start with the same cards.
+  useEffect(() => {
+    setDisplayedCities(loadDisplayedCities());
+    setCitiesLoaded(true);
+  }, []);
+
   // Persist displayed cities
   useEffect(() => {
-    saveDisplayedCities(displayedCities);
-  }, [displayedCities]);
+    if (citiesLoaded) saveDisplayedCities(displayedCities);
+  }, [displayedCities, citiesLoaded]);
 
   // Close dropdown on outside click
   useEffect(() => {

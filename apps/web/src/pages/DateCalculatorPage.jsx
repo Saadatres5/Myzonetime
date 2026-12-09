@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { calculateDateRange, toDateInputValue } from '@/utils/dateCalculator.js';
 
 export default function DateCalculatorPage() {
   const [startDate, setStartDate] = useState('');
@@ -17,46 +18,13 @@ export default function DateCalculatorPage() {
     const nextWeek = new Date(today);
     nextWeek.setDate(today.getDate() + 7);
     
-    setStartDate(today.toISOString().split('T')[0]);
-    setEndDate(nextWeek.toISOString().split('T')[0]);
+    setStartDate(toDateInputValue(today));
+    setEndDate(toDateInputValue(nextWeek));
   }, []);
 
   useEffect(() => {
     if (!startDate || !endDate) return;
-
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    
-    start.setHours(0, 0, 0, 0);
-    end.setHours(0, 0, 0, 0);
-
-    const diffTime = end - start;
-    const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    
-    if (totalDays < 0) {
-      setResults({ error: 'End date must be after start date' });
-      return;
-    }
-
-    const weeks = Math.floor(totalDays / 7);
-    const remainingDays = totalDays % 7;
-
-    let businessDays = 0;
-    const current = new Date(start);
-    while (current < end) {
-      const dayOfWeek = current.getDay();
-      if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-        businessDays++;
-      }
-      current.setDate(current.getDate() + 1);
-    }
-
-    setResults({
-      totalDays,
-      weeks,
-      remainingDays,
-      businessDays
-    });
+    setResults(calculateDateRange(startDate, endDate));
   }, [startDate, endDate]);
 
   const schema = {
@@ -80,16 +48,16 @@ export default function DateCalculatorPage() {
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Date to Date Calculator — Days Between Two Dates</title>
-        <meta name="description" content="Free date to date calculator. Find the exact number of days between two dates, plus weeks and business days, or plan a date range." />
+        <meta name="description" content="Free date calculator. Count calendar days and weekdays inclusively between two dates, with weeks and business days." />
         <meta property="og:title" content="Date Calculator — Calculate Days Between Dates | MyZoneTime" />
-        <meta property="og:description" content="Free date calculator. Find the number of days, weeks, and months between any two dates." />
+        <meta property="og:description" content="Count inclusive calendar days, weeks, and weekdays between any two dates." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Date Calculator | MyZoneTime" />
-        <meta name="twitter:description" content="Free date calculator. Find the number of days, weeks, and months between any two dates." />
+        <meta name="twitter:description" content="Count inclusive calendar days, weeks, and weekdays between any two dates." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/date-calculator" />
@@ -164,10 +132,10 @@ export default function DateCalculatorPage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight mb-4">How to Use the Date Calculator</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Select a start date and end date to instantly calculate the exact number of days between them. The calculator counts every calendar day inclusive of the start date, giving you accurate results for deadlines, project timelines, contract durations, and countdowns to events. You can also add or subtract a specific number of days from a date to find a future or past date — useful for computing payment due dates, subscription renewals, or legal notice periods.
+              Select a start date and end date to count every calendar day in the range, including both selected dates. The same date counts as one day. The calculator also shows the number of weekdays from Monday to Friday, without subtracting public holidays.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              The result also shows the breakdown in weeks and months where applicable, so you can quickly communicate durations in the most natural unit for your context.
+              Use the inclusive count to compare date ranges for project planning, travel, deadlines, and event planning.
             </p>
           </div>
           <div>
@@ -184,7 +152,7 @@ export default function DateCalculatorPage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight mb-4">How Days Between Dates Are Calculated</h2>
             <p className="text-muted-foreground leading-relaxed">
-              The number of days between two dates is calculated by subtracting the start date from the end date — counting every calendar day in between. This tool accounts for leap years automatically, so February 29 is correctly counted when it falls within your selected range. All calculations are done client-side in your browser, meaning no data is sent to any server and results are instant regardless of your internet connection.
+              This calculator counts both the start and end dates: the elapsed date difference plus one day. Weekdays are counted over that same inclusive range; Saturdays and Sundays are excluded, but public holidays are not. Leap years are handled, and calendar-date arithmetic is independent of daylight-saving changes. Calculations run in your browser; no dates are sent to a server.
             </p>
           </div>
         </div>

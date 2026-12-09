@@ -66,7 +66,7 @@
   <link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />
   <link rel="dns-prefetch" href="//adservice.google.com" />
 
-  <!-- Non-blocking font load (avoids render-blocking) -->
+  <!-- Preload the font stylesheet before applying it -->
   <link
     rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
@@ -74,8 +74,6 @@
   <link
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
-    media="print"
-    onload="this.media='all'"
   />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
@@ -100,6 +98,11 @@
     "name": "MyZoneTime",
     "url": "https://myzonetime.com",
     "telephone": "+971561500773",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    },
     "logo": {
       "@type": "ImageObject",
       "url": "https://myzonetime.com/logo.png",
@@ -140,9 +143,7 @@
   <!-- Skip to content — WCAG 2.1 AA -->
   <a
     href="#main-content"
-    style="position:absolute;left:-9999px;top:4px;z-index:9999;background:#0EA5E9;color:white;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;"
-    onfocus="this.style.left='16px'"
-    onblur="this.style.left='-9999px'"
+    class="skip-link"
   >Skip to main content</a>
 
   <div id="root"><!--app-html--></div>

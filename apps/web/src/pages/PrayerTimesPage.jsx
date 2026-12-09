@@ -10,6 +10,7 @@ import { Moon, Sun, Sunrise, Sunset, MapPin } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
+import { zoneOffsetMinutes } from '@/lib/wallTime.js';
 
 // ── Prayer time calculation (Muslim World League method, standard angles) ───
 function toRad(d) { return d * Math.PI / 180; }
@@ -84,18 +85,18 @@ function fmtHour(h) {
 }
 
 const CITIES = [
-  { name: 'Dubai',      lat: 25.2048, lon: 55.2708,  tzOffset: 4,  tz: 'Asia/Dubai' },
-  { name: 'Mecca',      lat: 21.3891, lon: 39.8579,  tzOffset: 3,  tz: 'Asia/Riyadh' },
-  { name: 'Medina',     lat: 24.5247, lon: 39.5692,  tzOffset: 3,  tz: 'Asia/Riyadh' },
-  { name: 'Riyadh',     lat: 24.7136, lon: 46.6753,  tzOffset: 3,  tz: 'Asia/Riyadh' },
-  { name: 'Istanbul',   lat: 41.0082, lon: 28.9784,  tzOffset: 3,  tz: 'Europe/Istanbul' },
-  { name: 'Cairo',      lat: 30.0444, lon: 31.2357,  tzOffset: 2,  tz: 'Africa/Cairo' },
-  { name: 'Karachi',    lat: 24.8607, lon: 67.0011,  tzOffset: 5,  tz: 'Asia/Karachi' },
-  { name: 'Lahore',     lat: 31.5497, lon: 74.3436,  tzOffset: 5,  tz: 'Asia/Karachi' },
-  { name: 'Jakarta',    lat: -6.2088, lon: 106.8456, tzOffset: 7,  tz: 'Asia/Jakarta' },
-  { name: 'Kuala Lumpur', lat: 3.1390, lon: 101.6869, tzOffset: 8, tz: 'Asia/Kuala_Lumpur' },
-  { name: 'London',     lat: 51.5074, lon: -0.1278,  tzOffset: 0,  tz: 'Europe/London' },
-  { name: 'New York',   lat: 40.7128, lon: -74.006,  tzOffset: -5, tz: 'America/New_York' },
+  { name: 'Dubai',      lat: 25.2048, lon: 55.2708,  tz: 'Asia/Dubai' },
+  { name: 'Mecca',      lat: 21.3891, lon: 39.8579,  tz: 'Asia/Riyadh' },
+  { name: 'Medina',     lat: 24.5247, lon: 39.5692,  tz: 'Asia/Riyadh' },
+  { name: 'Riyadh',     lat: 24.7136, lon: 46.6753,  tz: 'Asia/Riyadh' },
+  { name: 'Istanbul',   lat: 41.0082, lon: 28.9784,  tz: 'Europe/Istanbul' },
+  { name: 'Cairo',      lat: 30.0444, lon: 31.2357,  tz: 'Africa/Cairo' },
+  { name: 'Karachi',    lat: 24.8607, lon: 67.0011, tz: 'Asia/Karachi' },
+  { name: 'Lahore',     lat: 31.5497, lon: 74.3436, tz: 'Asia/Karachi' },
+  { name: 'Jakarta',    lat: -6.2088, lon: 106.8456, tz: 'Asia/Jakarta' },
+  { name: 'Kuala Lumpur', lat: 3.1390, lon: 101.6869, tz: 'Asia/Kuala_Lumpur' },
+  { name: 'London',     lat: 51.5074, lon: -0.1278, tz: 'Europe/London' },
+  { name: 'New York',   lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
 ];
 
 const FAQS = [
@@ -113,7 +114,8 @@ export default function PrayerTimesPage() {
   const [times, setTimes] = useState(null);
 
   useEffect(() => {
-    const result = calcPrayerTimes(selected.lat, selected.lon, now, selected.tzOffset);
+    const tzOffset = zoneOffsetMinutes(selected.tz, now.getTime()) / 60;
+    const result = calcPrayerTimes(selected.lat, selected.lon, now, tzOffset);
     setTimes(result);
   }, [selected, now]);
 

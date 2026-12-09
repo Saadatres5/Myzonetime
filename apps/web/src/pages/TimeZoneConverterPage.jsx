@@ -83,19 +83,19 @@ function CitySelect({ value, onChange, excludeId, label }) {
 }
 
 /* ─── ConversionTable ─────────────────────────────────────────────────────────── */
-function ConversionTable({ tz1, tz2, city1Name, city2Name }) {
+function ConversionTable({ tz1, tz2, city1Name, city2Name, utcDate }) {
   const rows = useMemo(() => {
     const result = [];
     for (let h = 0; h < 24; h += 3) {
-      const d = new Date();
-      d.setUTCHours(h, 0, 0, 0);
+      const [year, month, day] = utcDate.split('-').map(Number);
+      const d = new Date(Date.UTC(year, month - 1, day, h));
       const fmt = (tz) => new Intl.DateTimeFormat('en-US', {
         timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true,
       }).format(d);
       result.push({ utc: `${String(h).padStart(2,'0')}:00`, t1: fmt(tz1), t2: fmt(tz2) });
     }
     return result;
-  }, [tz1, tz2]);
+  }, [tz1, tz2, utcDate]);
 
   return (
     <div className="overflow-x-auto rounded-xl border border-border/40">
@@ -127,7 +127,7 @@ const TZ_CONVERTER_FAQS = [
   { question: 'What is a time zone converter?', answer: 'A time zone converter, also called a time converter, shows the equivalent local time in another city or time zone. It applies each place\'s UTC offset and daylight saving rules automatically.' },
   { question: 'How do I convert a specific time between two time zones?', answer: 'Choose your two cities, then enter the date and time in the From city under "Convert a specific time". The converter shows the exact time in the To city for that date, including any daylight saving difference. Leave it empty to compare the current time.' },
   { question: 'Does this converter account for daylight saving time?', answer: 'Yes. It uses the IANA time zone database built into your browser, so each city\'s daylight saving rules are applied for the date you choose.' },
-  { question: 'How many cities can I convert between?', answer: 'More than 350 cities across all continents. Use the dropdowns to find any city.' },
+  { question: 'How many cities can I convert between?', answer: `Choose from ${SUPPORTED_CITY_COUNT} supported cities across all continents.` },
   { question: 'Why does the time conversion differ in summer vs winter?', answer: 'Many countries observe daylight saving time (DST), advancing their clocks by one hour in summer and returning to standard time in winter. When two cities have different DST schedules — or one observes DST and the other does not — the time difference between them changes seasonally. For example, the gap between London and Dubai is 4 hours in winter and 3 hours in summer.' },
   { question: 'What does UTC+0 mean?', answer: 'UTC+0 means a time zone that is exactly aligned with Coordinated Universal Time — zero hours ahead or behind. London in winter (GMT) and Reykjavik (year-round) use UTC+0. It serves as the reference point from which all other time zones are calculated.' },
   { question: 'What is the time difference between IST and EST?', answer: 'India Standard Time (IST, UTC+5:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC-5) in winter, and 9 hours 30 minutes ahead during Eastern Daylight Time (EDT, UTC-4) in summer. Since India does not observe DST, any change in the offset is caused entirely by the US clock change.' },
@@ -136,9 +136,10 @@ const TZ_CONVERTER_FAQS = [
 export default function TimeZoneConverterPage() {
   const [fromId, setFromId] = useState('nyc');
   const [toId, setToId]     = useState('lon');
-  const [now, setNow]       = useState(new Date());
+  const [now, setNow]       = useState(null);
 
   useEffect(() => {
+    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
@@ -154,15 +155,15 @@ export default function TimeZoneConverterPage() {
     return wallToInstant(fromCity.timezone, customDate || todayInZone(fromCity.timezone), customTime);
   }, [customDate, customTime, fromCity.timezone]);
   const shown    = customInstant || now;
-  const diff     = getHoursDiff(fromCity.timezone, toCity.timezone, shown);
+  const diff     = shown ? getHoursDiff(fromCity.timezone, toCity.timezone, shown) : null;
   const absD     = Math.abs(diff);
   const h        = Math.floor(absD);
   const m        = Math.round((absD - h) * 60);
-  const diffStr  = diff === 0 ? 'Same time'
+  const diffStr  = diff === null ? '—' : diff === 0 ? 'Same time'
     : `${h}${m > 0 ? `h ${m}m` : 'h'} ${diff > 0 ? 'ahead' : 'behind'}`;
 
-  const fromOffset = getUTCOffsetLabel(fromCity.timezone, shown);
-  const toOffset   = getUTCOffsetLabel(toCity.timezone, shown);
+  const fromOffset = shown ? getUTCOffsetLabel(fromCity.timezone, shown) : '—';
+  const toOffset   = shown ? getUTCOffsetLabel(toCity.timezone, shown) : '—';
 
   const handleShare = async () => {
     try {
@@ -240,9 +241,9 @@ export default function TimeZoneConverterPage() {
               <CitySelect value={fromId} onChange={setFromId} excludeId={toId} label="Select source city" />
               <div className="text-center rounded-xl bg-background border border-border/40 p-6">
                 <div className="text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-primary font-mono-time">
-                  {formatTime(fromCity.timezone, shown)}
+                  {shown ? formatTime(fromCity.timezone, shown) : '--:--:--'}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">{formatDate(fromCity.timezone, shown)}</div>
+                <div className="text-sm text-muted-foreground mt-1">{shown ? formatDate(fromCity.timezone, shown) : '—'}</div>
                 <div className="text-xs text-muted-foreground mt-1 font-mono">{fromOffset}</div>
               </div>
             </div>
@@ -267,9 +268,9 @@ export default function TimeZoneConverterPage() {
               <CitySelect value={toId} onChange={setToId} excludeId={fromId} label="Select target city" />
               <div className="text-center rounded-xl bg-background border border-border/40 p-6">
                 <div className="text-3xl md:text-4xl font-bold tabular-nums tracking-tight text-secondary font-mono-time">
-                  {formatTime(toCity.timezone, shown)}
+                  {shown ? formatTime(toCity.timezone, shown) : '--:--:--'}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">{formatDate(toCity.timezone, shown)}</div>
+                <div className="text-sm text-muted-foreground mt-1">{shown ? formatDate(toCity.timezone, shown) : '—'}</div>
                 <div className="text-xs text-muted-foreground mt-1 font-mono">{toOffset}</div>
               </div>
             </div>
@@ -323,7 +324,15 @@ export default function TimeZoneConverterPage() {
           <h2 className="text-lg font-semibold mb-3">
             {fromCity.name} ↔ {toCity.name} — 24-Hour Conversion Table
           </h2>
-          <ConversionTable tz1={fromCity.timezone} tz2={toCity.timezone} city1Name={fromCity.name} city2Name={toCity.name} />
+          {shown && (
+            <ConversionTable
+              tz1={fromCity.timezone}
+              tz2={toCity.timezone}
+              city1Name={fromCity.name}
+              city2Name={toCity.name}
+              utcDate={shown.toISOString().slice(0, 10)}
+            />
+          )}
         </div>
 
         {/* Info cards */}

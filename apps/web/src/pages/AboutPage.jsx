@@ -15,7 +15,7 @@ const BASE = 'https://myzonetime.com';
 
 const TOOLS = [
   { name: 'World Clock', path: '/world-clock', desc: `Live time in ${SUPPORTED_CITY_COUNT} cities` },
-  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Best meeting time across 7 cities' },
+  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Compare up to 10 cities with per-city work hours' },
   { name: 'AI Meeting Planner', path: '/ai-meeting-planner', desc: 'Natural language scheduling' },
   { name: 'Time Zone Converter', path: '/timezone-converter', desc: 'DST-aware conversion' },
   { name: 'Hijri Calendar', path: '/hijri-calendar', desc: 'Today’s Islamic date and Hijri era' },
