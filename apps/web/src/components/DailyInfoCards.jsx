@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getHolidayForDate } from '@/data/holidaysData.js';
 import { Quote, Calendar } from 'lucide-react';
 
@@ -14,8 +14,14 @@ const QUOTES = [
 ];
 
 const DailyInfoCards = () => {
-  const randomQuote = useMemo(() => QUOTES[Math.floor(Math.random() * QUOTES.length)], []);
-  const holiday = useMemo(() => getHolidayForDate(new Date()), []);
+  const [randomQuote, setRandomQuote] = useState(QUOTES[0]);
+  const [holiday, setHoliday] = useState(null);
+
+  useEffect(() => {
+    const now = new Date();
+    setRandomQuote(QUOTES[now.getUTCDate() % QUOTES.length]);
+    setHoliday(getHolidayForDate(now));
+  }, []);
   
   
   return (

@@ -45,7 +45,7 @@ export default function HomePage() {
   const navigate = useNavigate();
   const { latitude, longitude, loading: geoLoading } = useGeolocation();
   const weather = useWeather(latitude, longitude);
-  const [localTime, setLocalTime] = useState(new Date());
+  const [localTime, setLocalTime] = useState(null);
   const [cityQuery, setCityQuery] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [citiesData, setCitiesData] = useState([]);
@@ -62,6 +62,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const tick = () => { if (!document.hidden) setLocalTime(new Date()); };
+    tick();
     const timer = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
@@ -109,7 +110,6 @@ export default function HomePage() {
 
   // ── Entity-first schema system ──────────────────────────────────────────────
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
 
   const organizationSchema = {
     '@type': 'Organization',
@@ -186,7 +186,6 @@ export default function HomePage() {
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',
@@ -224,7 +223,6 @@ export default function HomePage() {
       'Work hours calculator for remote teams',
       'Stopwatch, timer, and countdown tools',
     ],
-    dateModified: TODAY,
   };
 
   const siteNavSchema = {
@@ -340,7 +338,7 @@ export default function HomePage() {
                       <span className="text-sm text-muted-foreground ml-2">{city.country}</span>
                     </div>
                     <span className="font-mono text-sm bg-secondary/20 px-2 py-1 rounded">
-                      {new Date().toLocaleTimeString('en-US', { timeZone: city.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                      {localTime ? localTime.toLocaleTimeString('en-US', { timeZone: city.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
                     </span>
                   </button>
                 ))}
@@ -350,7 +348,7 @@ export default function HomePage() {
 
           {/* Local time / weather strip */}
           <div className="w-full flex flex-col items-center justify-center">
-            {!geoLoading && latitude && (
+            {!geoLoading && latitude && localTime && (
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 px-6 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm text-sm w-full max-w-lg mx-auto">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -418,7 +416,7 @@ export default function HomePage() {
                 <div className="absolute bottom-0 left-0 p-5 w-full">
                   <h3 className="text-xl font-bold text-white drop-shadow-md">{city.name}</h3>
                   <p className="text-primary font-mono text-sm mt-1 font-semibold">
-                    {new Date().toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                    {localTime ? localTime.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
                   </p>
                 </div>
               </Link>

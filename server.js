@@ -393,6 +393,13 @@ function prefersMarkdown(accept) {
 }
 
 app.use((req, res, next) => {
+  if ((req.method === "GET" || req.method === "HEAD") && req.path === "/") {
+    res.append("Link", `<${BASE.replace(/\/+$/, "")}/>; rel="alternate"; type="text/markdown"`);
+  }
+  next();
+});
+
+app.use((req, res, next) => {
   if ((req.method !== "GET" && req.method !== "HEAD") || !prefersMarkdown(req.headers.accept)) return next();
   const p = req.path.replace(/\/+$/, "") || "/";
   if (p !== p.toLowerCase() || p.includes("..") || /\.[a-z0-9]+$/i.test(p) ||

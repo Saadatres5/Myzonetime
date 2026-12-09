@@ -6,19 +6,28 @@
 import { TOOL_DEFS, runTool } from '@/lib/timeTools.js';
 
 export function registerWebMcpTools() {
+  let mc;
   try {
-    const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
-    if (!mc || typeof mc.registerTool !== 'function') return;
-    for (const def of TOOL_DEFS) {
-      try {
-        mc.registerTool({
-          name: def.name,
-          description: def.description,
-          inputSchema: def.inputSchema,
-          annotations: def.annotations,
-          execute: async (input) => runTool(def.name, input),
-        });
-      } catch { /* already registered or rejected — ignore */ }
+    mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+  } catch (error) {
+    console.error('Could not access WebMCP modelContext:', error);
+    return;
+  }
+  if (!mc || typeof mc.registerTool !== 'function') return;
+  for (const def of TOOL_DEFS) {
+    try {
+      const registration = mc.registerTool({
+        name: def.name,
+        description: def.description,
+        inputSchema: def.inputSchema,
+        annotations: def.annotations,
+        execute: async (input) => runTool(def.name, input),
+      });
+      if (registration && typeof registration.catch === 'function') {
+        registration.catch((error) => console.error(`Could not register WebMCP tool "${def.name}":`, error));
+      }
+    } catch (error) {
+      console.error(`Could not register WebMCP tool "${def.name}":`, error);
     }
-  } catch { /* never break the page for an agent feature */ }
+  }
 }
