@@ -93,7 +93,7 @@ export default function AboutPage() {
               About MyZoneTime
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              We build free, fast, accurate time zone tools for global teams, travellers, and businesses worldwide — with special focus on the Gulf, South Asia, and Muslim communities.
+              MyZoneTime has been operating since 2025, building free, fast, accurate time zone tools for global teams, travellers, and businesses worldwide — with special focus on the Gulf, South Asia, and Muslim communities.
             </p>
           </div>
         </section>

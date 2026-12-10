@@ -294,8 +294,6 @@ export default function HomePage() {
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:alt" content="MyZoneTime — World Clock and Time Zone Tools" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@myzonetime" />
-        <meta name="twitter:creator" content="@myzonetime" />
         <meta name="twitter:title" content="World Clock Online | MyZoneTime" />
         <meta name="twitter:description" content={`See live local time in ${SUPPORTED_CITY_COUNT} cities, with UTC offsets and daylight-saving status.`} />
          <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
@@ -324,7 +322,7 @@ export default function HomePage() {
             World Clock
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Check current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
+            MyZoneTime shows current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
           </p>
 
           {/* Accessible Search Combobox */}
@@ -522,7 +520,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Global Meeting Planner</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location. Stop guessing and find the best time that works for everyone.
+                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location, so you can identify a suitable time for everyone.
               </p>
             </div>
             <div>
@@ -604,8 +602,8 @@ export default function HomePage() {
               <p className="text-muted-foreground leading-relaxed">Use MyZoneTime’s time zone converter to compare any two cities, see the exact hour difference, and avoid scheduling mistakes caused by daylight saving time.</p>
             </article>
             <article className="rounded-2xl border border-border/60 bg-card/60 p-6 shadow-sm">
-              <h3 className="text-xl font-semibold mb-3">How do I find the best meeting time?</h3>
-              <p className="text-muted-foreground leading-relaxed">Add each participant’s city to the meeting planner to view overlapping business hours, find the best time for everyone, and share the result instantly.</p>
+              <h3 className="text-xl font-semibold mb-3">How do I find overlapping work hours for a meeting?</h3>
+              <p className="text-muted-foreground leading-relaxed">Add each participant’s city to the meeting planner to compare work hours, identify when they overlap, and share the result.</p>
             </article>
             <article className="rounded-2xl border border-border/60 bg-card/60 p-6 shadow-sm">
               <h3 className="text-xl font-semibold mb-3">What is a time difference calculator?</h3>
@@ -615,7 +613,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <FAQSection faqs={homeFaqs} />
+      <FAQSection faqs={homeFaqs} alwaysVisible />
     </main>
   );
 }
