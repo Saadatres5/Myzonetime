@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N637W5GD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Default SEO (overridden per-page by react-helmet-async) -->
-  <title>World Clock &amp; Time Zone Converter — Free | MyZoneTime</title>
-  <meta name="description" content="Free world clock for 500+ cities. Convert time zones, plan meetings, check Hijri dates — no signup needed." />
+  <title>World Clock Online — Current Time | MyZoneTime</title>
+  <meta name="description" content="Check current world time with a live world clock online. Search 363 cities for local time, UTC offsets and daylight-saving status." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
   <!-- Canonical (overridden per-page) -->
@@ -17,8 +24,8 @@
   <meta property="og:locale"      content="en_US" />
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://myzonetime.com/" />
-  <meta property="og:title"       content="World Clock &amp; Time Zone Converter — Free | MyZoneTime" />
-  <meta property="og:description" content="Free world clock for 500+ cities. Time zone converter, meeting planner, Hijri calendar. No signup." />
+  <meta property="og:title"       content="World Clock Online — MyZoneTime" />
+  <meta property="og:description" content="Check current world time with live local clocks in 363 supported cities. See UTC offsets and daylight-saving status." />
   <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
   <meta property="og:image:width"  content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,8 +35,8 @@
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:site"        content="@myzonetime" />
   <meta name="twitter:creator"     content="@myzonetime" />
-  <meta name="twitter:title"       content="World Clock &amp; Time Zone Converter | MyZoneTime" />
-  <meta name="twitter:description" content="Free world clock for 500+ cities. Time zone converter, meeting planner, Hijri calendar." />
+  <meta name="twitter:title"       content="World Clock Online | MyZoneTime" />
+  <meta name="twitter:description" content="See live local time in 363 cities, with UTC offsets and daylight-saving status." />
   <meta name="twitter:image"       content="https://myzonetime.com/og-image.png" />
 
   <!-- Theme / PWA -->
@@ -59,7 +66,7 @@
   <link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />
   <link rel="dns-prefetch" href="//adservice.google.com" />
 
-  <!-- Non-blocking font load (avoids render-blocking) -->
+  <!-- Preload the font stylesheet before applying it -->
   <link
     rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
@@ -67,8 +74,6 @@
   <link
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
-    media="print"
-    onload="this.media='all'"
   />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
@@ -92,6 +97,12 @@
     "@type": "Organization",
     "name": "MyZoneTime",
     "url": "https://myzonetime.com",
+    "telephone": "+971561500773",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    },
     "logo": {
       "@type": "ImageObject",
       "url": "https://myzonetime.com/logo.png",
@@ -99,15 +110,6 @@
       "height": 512
     },
     "description": "Free world clock and time zone tools for global teams — converter, meeting planner, Hijri calendar, and more.",
-    "email": "info@myzonetime.com",
-    "telephone": "+971 56 150 0773",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Al Mutena",
-      "addressLocality": "Dubai",
-      "addressRegion": "Dubai",
-      "addressCountry": "AE"
-    },
     "sameAs": [
       "https://twitter.com/myzonetime",
       "https://www.facebook.com/myzonetime",
@@ -141,9 +143,7 @@
   <!-- Skip to content — WCAG 2.1 AA -->
   <a
     href="#main-content"
-    style="position:absolute;left:-9999px;top:4px;z-index:9999;background:#0EA5E9;color:white;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;"
-    onfocus="this.style.left='16px'"
-    onblur="this.style.left='-9999px'"
+    class="skip-link"
   >Skip to main content</a>
 
   <div id="root"><!--app-html--></div>

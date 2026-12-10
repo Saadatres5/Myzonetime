@@ -92,6 +92,7 @@ function AppContent({ settings, updateSetting }) {
             <Route path="/time-management-tips"         element={<TimeManagementTipsPage />} />
             <Route path="/windows-time-settings"        element={<WindowsTimeSettingsPage />} />
             <Route path="/time-difference-calculator"   element={<TimeDifferenceCalculatorPage />} />
+            <Route path="/time-difference"              element={<Navigate to="/time-difference-calculator" replace />} />
             <Route path="/world-clock-widget"           element={<WorldClockWidgetPage />} />
             <Route path="/embed/world-clock"            element={<EmbedPage />} />
             <Route path="/about"                        element={<AboutPage />} />

@@ -15,6 +15,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import CityPage from './CityPage.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 function buildSchema(city, slug, faqs) {
   return {
@@ -51,7 +52,7 @@ function buildSchema(city, slug, faqs) {
         publisher: { '@id': 'https://myzonetime.com/#organization' },
         about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'Country', name: city.country } },
         inLanguage: 'en',
-        dateModified: new Date().toISOString().split('T')[0],
+        dateModified: '2026-12-07',
       },
       {
         '@type': 'WebApplication',
@@ -114,9 +115,9 @@ export default function DynamicCityPage() {
   // Title mirrors how people actually search ("istanbul time", "time in istanbul",
   // "current time istanbul") and reads as a direct answer in the results list.
   // Keep titles ≲60 chars: dual-offset labels like "UTC+1 / UTC+2 (CEST)" get cut off in Google.
-  const shortUtc = String(city.utcLabel || '').split('/')[0].trim();
-  const title = `${city.name} Time Now — Live Clock (${city.tzAbbr}, ${shortUtc})`;
-  const description = `What time is it in ${city.name} right now? Live local clock, ${city.tzAbbr} (${city.utcLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
+  const title = `${city.name} Time Now — Live Clock | MyZoneTime`;
+  const offsetLabel = city.utcLabel.replace(/\s*\([^)]*\)$/, '');
+  const description = `What time is it in ${city.name} right now? Live ${city.tzAbbr} clock (${offsetLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
   return (
@@ -246,7 +247,7 @@ export default function DynamicCityPage() {
               <Link to="/world-clock" className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
                 <Info className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-sm">World Clock</span>
-                <span className="text-xs text-muted-foreground">Compare {city.name} with 500+ cities</span>
+                <span className="text-xs text-muted-foreground">Compare {city.name} with {SUPPORTED_CITY_COUNT} supported cities</span>
               </Link>
             </div>
           </div>
@@ -255,7 +256,7 @@ export default function DynamicCityPage() {
         <section className="py-10 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 space-y-8">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">About the {city.name} Time Zone</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">Time Zone and Daylight Saving in {city.name}</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 {city.name} is in the <strong className="text-foreground">{city.timezone}</strong> time zone. The current UTC offset is displayed at the top of this page and updates automatically to reflect any daylight saving time changes. All times shown are sourced from the IANA Time Zone Database — the same standard used by operating systems, browsers, and programming languages worldwide — ensuring accuracy for every city, every day of the year.
               </p>

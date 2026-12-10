@@ -31,10 +31,17 @@ function safeWrite(value) {
 }
 
 export function useSettings() {
-  const [settings, setSettings] = useState(safeRead);
+  const [settings, setSettings] = useState({});
+  const [initialized, setInitialized] = useState(false);
   const { favorites, toggleFavorite, isFavorite } = useFavorites();
 
   useEffect(() => {
+    setSettings(safeRead());
+    setInitialized(true);
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
     safeWrite(settings);
     const root = document.documentElement;
     root.classList.remove('theme-light', 'theme-ocean', 'dark');
@@ -45,7 +52,7 @@ export function useSettings() {
     } else if (settings.theme === 'ocean') {
       root.classList.add('theme-ocean');
     }
-  }, [settings]);
+  }, [settings, initialized]);
 
   const updateSetting = (key, value) => {
     setSettings(prev => ({ ...prev, [key]: value }));

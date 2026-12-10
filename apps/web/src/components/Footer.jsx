@@ -1,7 +1,7 @@
 import PrivacySettingsButton from './PrivacySettingsButton.jsx';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Twitter, Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
+import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Facebook, Instagram } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -66,7 +66,7 @@ export default function Footer() {
 
           <div>
             <Link to="/" className="flex items-center gap-3 mb-5 group w-fit" aria-label="MyZoneTime home">
-              <img src="/logo-mark.svg" alt="" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
+              <img src="/logo-mark.svg" alt="MyZoneTime logo" title="MyZoneTime" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-2xl shadow-lg shadow-primary/20" />
               <div>
                 <p className="text-lg font-semibold tracking-tight text-foreground">MyZoneTime</p>
                 <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Global time intelligence</p>
@@ -74,7 +74,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground max-w-sm">
               Free world clock and time zone tools for global teams. Convert time zones, plan
-              meetings, check the Hijri calendar, and explore 500+ city clocks — all at no cost.
+              meetings, check the Hijri calendar, and explore live clocks for cities worldwide — all at no cost.
             </p>
             <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
               <Link to="/contact-us" className="flex items-center gap-1.5 hover:text-primary transition-colors">
@@ -87,30 +87,13 @@ export default function Footer() {
             </div>
             {/* Social media links */}
             <div className="mt-5 flex items-center gap-4">
-              <a href="https://twitter.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on X (Twitter)" className="text-muted-foreground hover:text-primary transition-colors">
-                <Twitter className="w-4 h-4" aria-hidden="true" />
-              </a>
               <a href="https://www.facebook.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a href="https://www.linkedin.com/company/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
               <a href="https://www.instagram.com/myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on Instagram" className="text-muted-foreground hover:text-primary transition-colors">
                 <Instagram className="w-4 h-4" aria-hidden="true" />
               </a>
-              <a href="https://www.youtube.com/@myzonetime" target="_blank" rel="noopener noreferrer" aria-label="MyZoneTime on YouTube" className="text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="w-4 h-4" aria-hidden="true" />
-              </a>
             </div>
-            <a
-              href="https://www.sofarbot.com/?utm_source=badge&utm_medium=referral"
-              target="_blank"
-              rel="nofollow noopener"
-              className="mt-5 inline-flex"
-            >
-              <img src="https://www.sofarbot.com/badges/listed.svg" alt="Listed on SoFarBot" />
-            </a>
           </div>
 
           {/* ── Tools ── */}

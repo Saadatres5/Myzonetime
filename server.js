@@ -3,7 +3,7 @@
  *
  * SEO fixes applied:
  *  1. SSR meta tag injection per route (title, description, canonical, OG, JSON-LD)
- *  2. Canonical header on every HTML response
+ *  2. A single canonical link in each HTML document
  *  3. Dynamic sitemap.xml with all 21 routes (replaces static file)
  *  4. Corrected robots.txt with Sitemap declaration
  *  5. X-Robots-Tag header removed from normal pages (was accidentally blocking indexing)
@@ -138,6 +138,13 @@ app.use((req, res, next) => {
   }
   next();
 });
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api/") || req.path === "/api" ||
+      req.path.startsWith("/embed/") || req.path === "/health") {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  next();
+});
 app.use(express.json({ limit: '16kb' }));
 
 // ─── 5b. Anthropic API proxy (/api/ai-meeting) ─────────────────────────────
@@ -197,24 +204,19 @@ app.use("/assets", express.static(path.join(DIST, "assets"), {
 app.get("/robots.txt", (req, res) => {
   res.set("Content-Type", "text/plain");
   res.set("Cache-Control", "public, max-age=86400"); // cache 24h
-  res.send(
-`User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-
-# Block all query parameter URLs — these are shared tool states, not indexable pages
-# e.g. /meeting-planner?cities=dxb,lon or /timezone-converter?from=Europe/London
-Disallow: /*?*
-
-# Block internal paths
-Disallow: /health
-Disallow: /api/
-Disallow: /embed/
-
-Sitemap: ${BASE}/sitemap-index.xml
-Sitemap: ${BASE}/sitemap.xml
-`
-  );
+  const publicRobots = path.join(__dirname, "apps/web/public/robots.txt");
+  const distRobots = path.join(DIST, "robots.txt");
+  const robotsPath = fs.existsSync(publicRobots) ? publicRobots : distRobots;
+  if (!fs.existsSync(robotsPath)) {
+    return res.status(404).send("robots.txt not found");
+  }
+  res.send(fs.readFileSync(robotsPath, "utf8").replace(
+    /Sitemap: https:\/\/myzonetime\.com\/sitemap-index\.xml/g,
+    `Sitemap: ${BASE}/sitemap-index.xml`,
+  ).replace(
+    /Sitemap: https:\/\/myzonetime\.com\/sitemap\.xml/g,
+    `Sitemap: ${BASE}/sitemap.xml`,
+  ));
 });
 
 // ─── Sitemap cache (1 hour) — prevents slow generation causing 403 timeouts ─
@@ -346,10 +348,10 @@ app.get("/llms.txt", (req, res) => {
   res.send(
 `# MyZoneTime
 
-> Free world clock and time zone tools: live time in 500+ cities, time zone converter, meeting planner and time difference calculator.
+> Free world clock and time zone tools: live time in 363 supported cities, time zone converter, meeting planner and time difference calculator.
 
 ## Tools
-- [World Clock](${BASE}/world-clock): live clocks for 500+ cities
+- [World Clock](${BASE}/world-clock): live clocks for 363 supported cities
 - [Time Zone Converter](${BASE}/timezone-converter): convert a time between places
 - [Meeting Planner](${BASE}/meeting-planner): find the best meeting time across time zones
 `
@@ -389,6 +391,14 @@ function prefersMarkdown(accept) {
   });
   return md > 0 && md >= html;
 }
+
+app.use((req, res, next) => {
+  if ((req.method === "GET" || req.method === "HEAD") && req.path === "/") {
+    res.append("Link", `<${BASE.replace(/\/+$/, "")}/>; rel="alternate"; type="text/markdown"`);
+    res.append("Link", `<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
+  }
+  next();
+});
 
 app.use((req, res, next) => {
   if ((req.method !== "GET" && req.method !== "HEAD") || !prefersMarkdown(req.headers.accept)) return next();
@@ -626,9 +636,10 @@ const SITE_NAME = "MyZoneTime";
 
 const META = {
   "/": {
-    title: "World Clock & Time Zone Converter — Live Time in 500+ Cities | MyZoneTime",
-    description: "See the current time in over 500 cities worldwide. Convert time zones, plan meetings across time zones, and check the Hijri calendar — free and instant.",
+    title: "World Clock Online — Current Time | MyZoneTime",
+    description: "Check current world time with a live world clock online. Search 363 cities for local time, UTC offsets and daylight-saving status.",
     canonical: `${BASE}/`,
+    h1: "World Clock",
     schema: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -642,26 +653,26 @@ const META = {
     }),
   },
   "/world-clock": {
-    title: "World Clock — Live Time in 500+ Cities | MyZoneTime",
-    description: "Live world clock showing the current local time in over 500 cities across all time zones. Updated in real-time.",
+    title: "World Clock with Seconds — Live Time Now | MyZoneTime",
+    description: "Check current world time with a live world clock showing seconds. Search 363 cities, see UTC offsets and DST, and compare up to eight clocks.",
     canonical: `${BASE}/world-clock`,
-    h1: "World Clock",
+    h1: "World Clock with Seconds — Live Time",
   },
   "/timezone-converter": {
-    title: "Time Zone Converter — Free, DST-Aware, 500+ Cities",
-    description: "Convert time between any two cities or time zones instantly. Free time zone converter with automatic daylight saving, time difference and a shareable link. No signup.",
+    title: "World Time Zone Converter | MyZoneTime",
+    description: "Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across 363 supported cities.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",
   },
   "/meeting-planner": {
-    title: "International Meeting Planner — Best Time Across Time Zones",
-    description: "Free world meeting planner & scheduler: add up to 7 cities, see overlapping work hours in colour, and share the best meeting time. DST-aware, no signup.",
+    title: "International Meeting Planner | MyZoneTime",
+    description: "Plan meetings across time zones with up to 10 cities. Set work hours per city, find date-specific overlap, and share your plan.",
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
   "/ai-meeting-planner": {
-    title: "AI Meeting Planner Worldwide — Smart Global Time Zone Scheduler | MyZoneTime",
-    description: "AI-powered worldwide meeting planner. Describe your meeting in plain English and get instant best time slots, local times for every city, DST warnings, and global scheduling scenarios. Free.",
+    title: "AI Meeting Planner for Global Teams | MyZoneTime",
+    description: "Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots.",
     canonical: `${BASE}/ai-meeting-planner`,
     h1: "AI Meeting Planner Worldwide",
   },
@@ -672,10 +683,28 @@ const META = {
     h1: "Time Difference Calculator",
   },
   "/hijri-calendar": {
-    title: "Hijri Calendar 2025 — Islamic Date Converter | MyZoneTime",
-    description: "View today's Hijri (Islamic) date and convert between Hijri and Gregorian calendars. Accurate Islamic calendar for 2025.",
+    title: "Hijri Date Today — Islamic Calendar | MyZoneTime",
+    description: "Check today's Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months.",
     canonical: `${BASE}/hijri-calendar`,
     h1: "Hijri Calendar",
+  },
+  "/india-time": {
+    title: "India Time Now – Current Time in India (IST) | MyZoneTime",
+    description: "Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.",
+    canonical: `${BASE}/india-time`,
+    h1: "India Time Now – Current Time in India",
+  },
+  "/time-calculator": {
+    title: "Time Calculator — Time Duration Tool | MyZoneTime",
+    description: "Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator.",
+    canonical: `${BASE}/time-calculator`,
+    h1: "Time Calculator",
+  },
+  "/about": {
+    title: "About MyZoneTime — Free World Clock Tools",
+    description: "Learn about MyZoneTime's free world clock and time-zone tools for 363 supported cities worldwide.",
+    canonical: `${BASE}/about`,
+    h1: "About MyZoneTime",
   },
   "/stopwatch": {
     title: "Online Stopwatch — Precision Timer with Lap Recording | MyZoneTime",
@@ -697,7 +726,7 @@ const META = {
   },
   "/date-calculator": {
     title: "Date Calculator — Days Between Dates | MyZoneTime",
-    description: "Calculate the number of days, weeks, or months between any two dates. Add or subtract days from a date instantly.",
+    description: "Count inclusive calendar days, weeks, and weekdays between two dates, with business-day totals.",
     canonical: `${BASE}/date-calculator`,
     h1: "Date Calculator",
   },
@@ -730,15 +759,15 @@ const META = {
     schema: citySchema("New York", "New York, USA", "America/New_York", "USA"),
   },
   "/tokyo": {
-    title: "Current Time in Tokyo — Tokyo Clock, JST UTC+9 | MyZoneTime",
-    description: "What time is it in Tokyo right now? Live clock for Tokyo, Japan (JST, UTC+9). Convert Tokyo time to any city.",
+    title: "Tokyo Time Now — Live JST Clock | MyZoneTime",
+    description: "Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving.",
     canonical: `${BASE}/tokyo`,
     h1: "Current Time in Tokyo",
     schema: citySchema("Tokyo", "Tokyo, Japan", "Asia/Tokyo", "Japan"),
   },
   "/singapore": {
-    title: "Current Time in Singapore — Singapore Clock, SGT UTC+8 | MyZoneTime",
-    description: "What time is it in Singapore right now? Live clock for Singapore (SGT, UTC+8). Convert Singapore time instantly.",
+    title: "Singapore Time Now — Live SGT Clock | MyZoneTime",
+    description: "Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.",
     canonical: `${BASE}/singapore`,
     h1: "Current Time in Singapore",
     schema: citySchema("Singapore", "Singapore", "Asia/Singapore", "Singapore"),
@@ -763,6 +792,34 @@ const META = {
     canonical: `${BASE}/abu-dhabi`,
     h1: "Current Time in Abu Dhabi",
     schema: citySchema("Abu Dhabi", "Abu Dhabi, UAE", "Asia/Dubai", "UAE"),
+  },
+  "/bangkok": {
+    title: "Bangkok Time Now — Live ICT Clock | MyZoneTime",
+    description: "Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving.",
+    canonical: `${BASE}/bangkok`,
+    h1: "Current Time in Bangkok",
+    schema: citySchema("Bangkok", "Bangkok, Thailand", "Asia/Bangkok", "Thailand"),
+  },
+  "/paris": {
+    title: "Paris Time Now — France Clock (CET/CEST) | MyZoneTime",
+    description: "Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.",
+    canonical: `${BASE}/paris`,
+    h1: "Current Time in Paris",
+    schema: citySchema("Paris", "Paris, France", "Europe/Paris", "France"),
+  },
+  "/kuala-lumpur": {
+    title: "Kuala Lumpur Time Now — Malaysia Time | MyZoneTime",
+    description: "Check current time in Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8) is used nationwide, with no daylight saving time.",
+    canonical: `${BASE}/kuala-lumpur`,
+    h1: "Current Time in Kuala Lumpur",
+    schema: citySchema("Kuala Lumpur", "Kuala Lumpur, Malaysia", "Asia/Kuala_Lumpur", "Malaysia"),
+  },
+  "/chicago": {
+    title: "Chicago Time Now — Live Clock | MyZoneTime",
+    description: "What time is it in Chicago right now? Live CST/CDT clock (UTC−6 / UTC−5), daylight saving dates and time differences to major cities.",
+    canonical: `${BASE}/chicago`,
+    h1: "Current Time in Chicago",
+    schema: citySchema("Chicago", "Chicago, USA", "America/Chicago", "USA"),
   },
   "/privacy-policy": {
     title: "Privacy Policy | MyZoneTime",
@@ -948,6 +1005,7 @@ KNOWN_ROUTES.add("/embed/world-clock");
 // Old URLs → permanent (server-side) redirects, not client-side <Navigate> on a 200.
 const REDIRECTS = {
   "/converter":   "/timezone-converter",
+  "/time-difference": "/time-difference-calculator",
   "/newyork":     "/new-york",
   "/abudhabi":    "/abu-dhabi",
   "/world_clock": "/world-clock",
@@ -982,7 +1040,7 @@ app.get("*", (req, res) => {
         return res.redirect(301, `/time-difference/${canon}${qs}`);  // legacy / reversed order
       } else {
         isKnown = true;
-        noindex = !PAIRS.isIndexablePair(canon);  // usable, but not a page we want indexed
+        noindex = false;  // valid canonical pair pages are indexable
       }
     }
   } else {
@@ -994,11 +1052,6 @@ app.get("*", (req, res) => {
   res.vary("Accept");
   res.set("Content-Type", "text/html; charset=utf-8");
   res.set("Cache-Control", isKnown ? "public, s-maxage=300, stale-while-revalidate=86400" : "no-store");
-  if (isKnown) {
-    const links = [`<${BASE}${routePath}>; rel="canonical"`];
-    if (routePath === "/") links.push(`<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
-    res.set("Link", links.join(", "));
-  }
   if (!isKnown || noindex || routePath === "/embed/world-clock") res.set("X-Robots-Tag", "noindex, follow");
 
   // Pre-rendered HTML (known routes only)

@@ -52,9 +52,9 @@ export default function WeatherCard({ lat, lon }) {
 
   return (
     <div className="premium-card p-6 flex flex-col justify-center h-full min-h-[160px]">
-      <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+      <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
         <Cloud className="w-5 h-5 text-primary" /> Current Weather
-      </h3>
+      </h2>
       
       {loading ? (
         <div className="flex items-center justify-center flex-1">

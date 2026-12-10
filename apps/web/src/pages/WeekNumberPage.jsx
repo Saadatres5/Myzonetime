@@ -83,7 +83,7 @@ export default function WeekNumberPage() {
   return (
     <>
       <Helmet>
-        <title>{`What Week Number Is It? ISO Calendar ${new Date().getFullYear()} | MyZoneTime`}</title>
+        <title>{`ISO Week Number Today | MyZoneTime`}</title>
         <meta name="description" content={`Current ISO week number is Week ${currentWeek} of ${currentYear}. Full ${viewYear} week number calendar with dates. ISO 8601 standard.`} />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={`Week Number ${currentWeek} — ${currentYear} | MyZoneTime`} />

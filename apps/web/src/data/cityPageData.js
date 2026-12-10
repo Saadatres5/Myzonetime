@@ -143,7 +143,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Mumbai and New York?', a: 'Mumbai (UTC+5:30) is 10 hours 30 minutes ahead of New York in winter (EST) and 9 hours 30 minutes ahead in summer (EDT).' },
       { q: 'What are business hours in Mumbai?', a: 'Most businesses in Mumbai operate Monday to Friday, 9:00 AM to 6:00 PM IST. Stock markets (BSE/NSE) trade from 9:15 AM to 3:30 PM IST.' },
     ],
-    relatedCities: ['delhi', 'dubai', 'singapore', 'london', 'new-york'],
+    relatedCities: ['delhi', 'dubai', 'singapore', 'london', 'new-york', 'colombo'],
     relatedTimezones: ['ist', 'gst', 'sgt'],
   },
 
@@ -162,7 +162,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Delhi and Singapore?', a: 'Singapore (UTC+8) is 2 hours 30 minutes ahead of New Delhi (UTC+5:30).' },
       { q: 'What are business hours in New Delhi?', a: 'Government offices in Delhi typically operate Monday to Saturday, 9:00 AM to 5:30 PM IST. Private sector businesses usually follow a 9:00 AM to 6:00 PM schedule, Monday to Friday.' },
     ],
-    relatedCities: ['mumbai', 'karachi', 'dubai', 'singapore', 'london'],
+    relatedCities: ['mumbai', 'karachi', 'dubai', 'singapore', 'london', 'kathmandu', 'dhaka'],
     relatedTimezones: ['ist', 'gst', 'pkt'],
   },
 
@@ -257,7 +257,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Hong Kong and London?', a: 'Hong Kong (UTC+8) is 8 hours ahead of London in winter (GMT) and 7 hours ahead in summer (BST).' },
       { q: 'What are HKEX trading hours?', a: 'The Hong Kong Stock Exchange trades Monday to Friday: 9:30 AM to 12:00 PM and 1:00 PM to 4:00 PM HKT.' },
     ],
-    relatedCities: ['singapore', 'tokyo', 'beijing', 'sydney', 'london'],
+    relatedCities: ['singapore', 'tokyo', 'beijing', 'sydney', 'london', 'manila'],
     relatedTimezones: ['hkt', 'sgt', 'cst'],
   },
 
@@ -360,7 +360,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Berlin and New York?', a: 'Berlin is 6 hours ahead of New York in winter (CET vs EST) and 5 hours ahead in summer (CEST vs EDT).' },
       { q: 'Does Germany observe daylight saving time?', a: 'Yes. Germany switches to CEST (UTC+2) on the last Sunday in March and returns to CET (UTC+1) on the last Sunday in October, in line with EU DST rules.' },
     ],
-    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'prague', 'budapest', 'new-york'],
+    relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'prague', 'budapest', 'new-york', 'moscow'],
     relatedTimezones: ['cet', 'gmt', 'eet'],
   },
 
@@ -796,7 +796,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Warsaw time the same as Berlin?', a: 'Yes, both cities use CET/CEST year-round.' },
       { q: 'What is the time difference between Warsaw and Moscow?', a: 'Moscow (UTC+3, no DST) is 2 hours ahead of Warsaw in winter and 1 hour ahead in summer.' },
     ],
-    relatedCities: ['berlin', 'london', 'vienna', 'amsterdam', 'istanbul'],
+    relatedCities: ['berlin', 'london', 'vienna', 'amsterdam', 'istanbul', 'moscow'],
     relatedTimezones: ['cet', 'eet', 'gmt'],
   },
 
@@ -886,7 +886,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Manila and New York?', a: 'Manila is 13 hours ahead of New York in winter (EST) and 12 hours ahead in summer (EDT).' },
       { q: 'Why do many Manila call centers work overnight?', a: 'The Philippines\' large outsourcing industry often schedules shifts to overlap with U.S. business hours, which fall overnight in Manila.' },
     ],
-    relatedCities: ['singapore', 'hong-kong', 'tokyo', 'sydney', 'bangkok'],
+    relatedCities: ['singapore', 'hong-kong', 'tokyo', 'sydney', 'bangkok', 'jakarta'],
     relatedTimezones: ['sgt', 'jst'],
   },
 
@@ -1156,7 +1156,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Auckland and Los Angeles?', a: 'Auckland is 20 hours ahead of Los Angeles in winter and 19 hours ahead in summer — often easier to think of as roughly 4-5 hours behind on the previous calendar day.' },
       { q: 'Is Auckland time the same as Sydney?', a: 'No. Auckland is 2 hours ahead of Sydney for most of the year, though the gap can shift briefly when the two countries\' daylight saving transitions don\'t align.' },
     ],
-    relatedCities: ['sydney', 'singapore', 'tokyo', 'los-angeles'],
+    relatedCities: ['sydney', 'singapore', 'tokyo', 'los-angeles', 'perth'],
     relatedTimezones: ['jst'],
   },
 
@@ -1174,7 +1174,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Melbourne and London?', a: 'Melbourne is 11 hours ahead of London when the UK is on GMT, narrowing to 9 hours when both regions have daylight saving active at different times of year.' },
       { q: 'Does Melbourne observe daylight saving time?', a: 'Yes. Melbourne moves clocks forward in October and back in April, opposite to the Northern Hemisphere\'s schedule.' },
     ],
-    relatedCities: ['sydney', 'auckland', 'singapore', 'tokyo', 'dubai'],
+    relatedCities: ['sydney', 'auckland', 'singapore', 'tokyo', 'dubai', 'perth'],
     relatedTimezones: ['jst', 'sgt'],
   },
 
@@ -1192,7 +1192,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between Perth and Sydney?', a: 'Sydney is 2 hours ahead of Perth in winter (AEST) and 3 hours ahead in summer (AEDT), since Perth does not observe daylight saving.' },
       { q: 'What is the time difference between Perth and London?', a: 'Perth is 8 hours ahead of London in winter (GMT) and 7 hours ahead in summer (BST).' },
     ],
-    relatedCities: ['sydney', 'singapore', 'melbourne', 'dubai'],
+    relatedCities: ['sydney', 'singapore', 'melbourne', 'dubai', 'jakarta'],
     relatedTimezones: ['sgt'],
   },
 

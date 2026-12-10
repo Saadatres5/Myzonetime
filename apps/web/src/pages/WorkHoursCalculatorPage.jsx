@@ -18,6 +18,7 @@ export default function WorkHoursCalculatorPage() {
   });
 
   const [results, setResults] = useState({ daily: 0, weekly: 0 });
+  const activeDaysCount = Object.values(workDays).filter(Boolean).length;
 
   const daysList = [
     { id: 'mon', label: 'Monday' },
@@ -47,15 +48,13 @@ export default function WorkHoursCalculatorPage() {
     
     if (dailyMinutes < 0) dailyMinutes = 0;
 
-    const activeDaysCount = Object.values(workDays).filter(Boolean).length;
     const weeklyMinutes = dailyMinutes * activeDaysCount;
 
     setResults({
       daily: dailyMinutes / 60,
-      weekly: weeklyMinutes / 60,
-      activeDays: activeDaysCount
+      weekly: weeklyMinutes / 60
     });
-  }, [startTime, endTime, breakMinutes, workDays]);
+  }, [startTime, endTime, breakMinutes, activeDaysCount]);
 
   const handleDayToggle = (dayId) => {
     setWorkDays(prev => ({ ...prev, [dayId]: !prev[dayId] }));
@@ -87,7 +86,7 @@ export default function WorkHoursCalculatorPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Work Hours Calculator — Timesheet & Clock Hours | MyZoneTime</title>
+        <title>Work Hours Calculator &amp; Timesheet | MyZoneTime</title>
         <meta name="description" content="Calculate work hours, clock-in time and breaks with this free timesheet calculator. Find daily and weekly working hours for payroll or billable time." />
         <meta property="og:title" content="Work Hours Calculator — Calculate Working Hours | MyZoneTime" />
         <meta property="og:description" content="Free work hours calculator: enter start and end times and breaks to get total hours worked, ideal for timesheets, payroll and billable hours." />
@@ -179,7 +178,7 @@ export default function WorkHoursCalculatorPage() {
               <div className="text-4xl font-bold tabular-nums">{formatHours(results.daily)}</div>
             </div>
             <div className="space-y-2">
-              <h3 className="text-sm font-medium uppercase tracking-wider opacity-80">Weekly Hours ({results.activeDays} days)</h3>
+              <h3 className="text-sm font-medium uppercase tracking-wider opacity-80">Weekly Hours ({activeDaysCount} {activeDaysCount === 1 ? 'day' : 'days'})</h3>
               <div className="text-4xl font-bold tabular-nums">{formatHours(results.weekly)}</div>
             </div>
           </div>

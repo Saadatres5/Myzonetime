@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { Calendar, Moon, Info } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
@@ -17,8 +18,8 @@ export default function HijriCalendarPage() {
 
   const schema = {
     "@type": "WebPage",
-    "name": "Hijri Calendar - Islamic Date Converter",
-    "description": "View today's Hijri date, understand the Islamic calendar system, and compare Gregorian and Hijri months."
+    "name": "Hijri Date Today — Islamic Calendar",
+    "description": "Check today's Hijri and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era."
   };
 
   const breadcrumbSchema = {
@@ -31,32 +32,40 @@ export default function HijriCalendarPage() {
   };
 
   const monthsComparison = [
-    { greg: "January", hijri: "Muharram", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "February", hijri: "Safar", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "March", hijri: "Rabi' al-Awwal", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "April", hijri: "Rabi' al-Thani", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "May", hijri: "Jumada al-Awwal", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "June", hijri: "Jumada al-Thani", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "July", hijri: "Rajab", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "August", hijri: "Sha'ban", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "September", hijri: "Ramadan", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "October", hijri: "Shawwal", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "November", hijri: "Dhu al-Qi'dah", days: "29 or 30", approx: "Varies yearly" },
-    { greg: "December", hijri: "Dhu al-Hijjah", days: "29 or 30", approx: "Varies yearly" }
+    { number: 1, hijri: "Muharram", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 2, hijri: "Safar", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 3, hijri: "Rabi' al-Awwal", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 4, hijri: "Rabi' al-Thani", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 5, hijri: "Jumada al-Awwal", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 6, hijri: "Jumada al-Thani", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 7, hijri: "Rajab", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 8, hijri: "Sha'ban", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 9, hijri: "Ramadan", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 10, hijri: "Shawwal", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 11, hijri: "Dhu al-Qi'dah", days: "29 or 30", greg: "Moves earlier each year" },
+    { number: 12, hijri: "Dhu al-Hijjah", days: "29 or 30", greg: "Moves earlier each year" }
   ];
 
   const hijriFaqs = [
     {
       question: "What is today's Hijri date?",
-      answer: `Today's Hijri date is displayed at the top of the page. The Hijri calendar is a lunar calendar used in Islamic tradition. Today's date in the Islamic calendar is ${formattedHijri || 'loading...'}. You can use the converter tool to check any Gregorian date's corresponding Hijri date.`
+      answer: `Today's Hijri date is displayed at the top of the page. The Hijri calendar is a lunar calendar used in Islamic tradition. Today's date in the Islamic calendar is ${formattedHijri || 'loading...'}. The Gregorian date is shown alongside it.`
+    },
+    {
+      question: "How do I find the Islamic date today?",
+      answer: "The Hijri date card at the top of this page shows today's Islamic date, including the current Hijri month and year, alongside the Gregorian date. The start of a month can differ by a day depending on local moon sighting.",
+    },
+    {
+      question: "What is the Hijri era?",
+      answer: "The Hijri era is the dating system of the Islamic calendar. It counts years from the Hijra, the Prophet Muhammad's migration from Mecca to Medina in 622 CE, which is year 1 AH (Anno Hegirae). A Hijri year has 12 lunar months and is about 354 or 355 days, roughly 11 days shorter than a Gregorian year, so Islamic dates move earlier through the seasons each year.",
     },
     {
       question: "What year is it in the Islamic calendar?",
       answer: `The current Islamic year is ${hijriDate?.year || 'loading...'}. The Islamic calendar started in 622 CE (Common Era) with the Hijra (migration of Prophet Muhammad from Mecca to Medina). Each Islamic year is approximately 354-355 days long, making it about 11 days shorter than the Gregorian year.`
     },
     {
-      question: "When does Ramadan start in 2026?",
-      answer: "Ramadan dates vary each year because the Islamic calendar is lunar-based. In 2026, Ramadan is expected to begin around late August or early September (Gregorian calendar). The exact date depends on the sighting of the new moon. Use our Hijri calendar converter to check the precise dates for any year."
+      question: "When does Ramadan start?",
+      answer: "Ramadan is the ninth month of the Hijri calendar. Its Gregorian start date changes each year because the Hijri year is lunar-based, and the observed first day can vary by location and moon-sighting practice. Check the current Hijri date and follow local religious authorities for observance dates."
     },
     {
       question: "How does the Hijri calendar work?",
@@ -71,17 +80,17 @@ export default function HijriCalendarPage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Hijri Date Today — Islamic Calendar & Gregorian Converter</title>
-        <meta name="description" content="Check today's Hijri date and Islamic calendar date. Convert between Hijri and Gregorian dates, including upcoming Islamic dates and holidays." />
-        <meta property="og:title" content="Islamic / Hijri Date Today | MyZoneTime" />
-        <meta property="og:description" content="Today's Hijri date with Islamic calendar explanation and Gregorian comparison table." />
+        <title>Hijri Date Today — Islamic Calendar | MyZoneTime</title>
+        <meta name="description" content="Check today's Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months." />
+        <meta property="og:title" content="Hijri Date Today — Islamic Calendar | MyZoneTime" />
+        <meta property="og:description" content="Today's Islamic date, Hijri year, Gregorian comparison, and an explanation of the Hijri era." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Hijri Calendar | MyZoneTime" />
-        <meta name="twitter:description" content="View today's Hijri date, understand the Islamic calendar system, and compare Gregorian and Hijri months." />
+        <meta name="twitter:title" content="Hijri Date Today | MyZoneTime" />
+        <meta name="twitter:description" content="Check today's Muslim date and Hijri date alongside the Gregorian calendar." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag />
@@ -91,9 +100,12 @@ export default function HijriCalendarPage() {
       <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd" 
+            src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=800&h=450&auto=format&q=30&fit=crop&fm=webp"
             alt="Islamic architecture" 
+            title="Islamic architecture"
             className="w-full h-full object-cover opacity-30" 
+            width="800"
+            height="450"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>
@@ -125,17 +137,17 @@ export default function HijriCalendarPage() {
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Calendar className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Islamic Year</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Islamic Year</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.year || '--'} AH</p>
           </div>
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Moon className="w-8 h-8 text-secondary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Month</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Month</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.monthName || '--'}</p>
           </div>
           <div className="premium-card p-6 flex flex-col items-center text-center">
             <Info className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Day</h3>
+            <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">Current Day</p>
             <p className="text-3xl font-bold mt-2">{hijriDate?.day || '--'}</p>
           </div>
         </section>
@@ -158,22 +170,22 @@ export default function HijriCalendarPage() {
 
         {/* Comparison Table */}
         <section className="premium-card p-8 overflow-hidden">
-          <h2 className="text-2xl font-bold mb-6">Months Comparison</h2>
+          <h2 className="text-2xl font-bold mb-6">The 12 Hijri Months</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-border/50">
-                  <th className="py-4 px-4 font-semibold text-muted-foreground">Gregorian Month</th>
                   <th className="py-4 px-4 font-semibold text-muted-foreground">Hijri Month</th>
-                  <th className="py-4 px-4 font-semibold text-muted-foreground">Days</th>
-                  <th className="py-4 px-4 font-semibold text-muted-foreground">Approx. Dates</th>
+                  <th className="py-4 px-4 font-semibold text-muted-foreground">Month Number</th>
+                  <th className="py-4 px-4 font-semibold text-muted-foreground">Typical Length</th>
+                  <th className="py-4 px-4 font-semibold text-muted-foreground">Gregorian Timing</th>
                 </tr>
               </thead>
               <tbody>
                 {monthsComparison.map((row, idx) => (
                   <tr key={idx} className="border-b border-border/20 hover:bg-muted/30 transition-colors">
-                    <td className="py-4 px-4 font-medium">{row.greg}</td>
                     <td className="py-4 px-4 text-primary font-medium">{row.hijri}</td>
+                    <td className="py-4 px-4 font-medium">{row.number}</td>
                     <td className="py-4 px-4 text-muted-foreground">{row.days}</td>
                     <td className="py-4 px-4 text-muted-foreground">{row.approx}</td>
                   </tr>
@@ -184,6 +196,12 @@ export default function HijriCalendarPage() {
         </section>
 
       </div>
+
+      <section className="container mx-auto max-w-5xl px-4 pb-12">
+        <p className="text-sm text-muted-foreground">
+          Need to count days between Gregorian dates? Use the <Link to="/date-calculator" className="text-primary hover:underline">Date Calculator</Link>.
+        </p>
+      </section>
 
       {/* Hijri Calendar FAQs */}
       <FAQSection 

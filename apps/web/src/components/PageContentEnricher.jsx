@@ -95,7 +95,7 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
             {
               icon: CalendarCheck,
               title: 'Anchor to business hours',
-              body: `Standard business hours in most countries are 9 AM–6 PM local time. When scheduling with ${name}, identify the hours that fall within this window in both locations and aim for the centre of the overlap.`
+              body: `Work hours vary by employer and country. MyZoneTime uses 9 AM–5 PM as the default; set each location's actual hours in the Meeting Planner and aim for the centre of the overlap with ${name}.`
             },
             {
               icon: Lightbulb,
@@ -127,7 +127,7 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
             { to: '/meeting-planner', icon: Users, label: 'Meeting Planner', desc: `Find the best meeting window between ${name} and your team` },
             { to: '/timezone-converter', icon: Globe, label: 'Time Zone Converter', desc: `Convert ${name} time to any city in the world` },
             { to: '/time-difference-calculator', icon: Clock, label: 'Time Difference Calculator', desc: `See the exact hours difference between ${name} and another city` },
-            { to: '/world-clock', icon: MapPin, label: 'World Clock', desc: `Track ${name} alongside 500+ other cities simultaneously` },
+            { to: '/world-clock', icon: MapPin, label: 'World Clock', desc: `Compare ${name} with other city clocks on the live world clock` },
           ].map(({ to, icon: Icon, label, desc }) => (
             <Link
               key={to}
@@ -162,7 +162,7 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
       {/* ── Editorial intro ── */}
       <section className="prose prose-sm max-w-none space-y-4">
         <h2 className="text-2xl font-bold tracking-tight mb-4">
-          About the {c1}–{c2} Time Difference
+          Comparing the Time Zones in {c1} and {c2}
         </h2>
         <p className="text-muted-foreground leading-relaxed">
           The time difference between {c1}{city1Country ? ` (${city1Country})` : ''} and{' '}

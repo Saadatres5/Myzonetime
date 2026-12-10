@@ -14,16 +14,17 @@
  *  5. Added dynamic SEO for /time-difference/:pair with better city name formatting
  *  6. Fixed www/http indexing: sitemap uses canonical https non-www only
  */
+import { SUPPORTED_CITY_COUNT } from '../data/cityCount.js';
 
 export const SEO = {
 
   // ─── HOME ──────────────────────────────────────────────────────────────────
   '/': {
-    title: 'World Clock & Time Zone Converter — Free | MyZoneTime',
+    title: 'World Clock Online — Current Time | MyZoneTime',
     description:
-      'Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Check current time anywhere, schedule across time zones. No signup.',
+      `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     keywords:
-      'world clock, time zone converter, meeting planner, time difference calculator, current time, schedule meetings across time zones, global clock, live city time',
+      'world clock, world clock online, current world time, live world clock, international time, current time around the world',
     canonical: 'https://myzonetime.com/',
     ogType: 'website',
     structuredData: {
@@ -43,11 +44,11 @@ export const SEO = {
 
   // ─── TOOLS ─────────────────────────────────────────────────────────────────
   '/world-clock': {
-    title: 'World Clock — Live & Exact Time in 500+ Cities | MyZoneTime',
+    title: 'World Clock with Seconds — Live Time Now | MyZoneTime',
     description:
-      'Compare time zones instantly with a live world clock for 500+ cities. Search any city, see UTC offsets, DST status, and schedule global meetings. Free, no login required.',
+      `Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`,
     keywords:
-      'world clock, live world clock, worldwide clock, global clock, exact time, world clock with seconds, live time, compare time zones, city time',
+      'world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, current world time, compare time zones, city time',
     canonical: 'https://myzonetime.com/world-clock',
     ogType: 'website',
     structuredData: {
@@ -58,16 +59,16 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Live world clock showing current time in 500+ cities with UTC offsets and DST.',
+      description: `Live world clock with seconds for ${SUPPORTED_CITY_COUNT} supported cities; compare up to eight clocks at once.`,
     },
   },
 
   '/timezone-converter': {
-    title: 'Time Zone Converter — Convert Time Between Any Cities',
+    title: 'World Time Zone Converter | MyZoneTime',
     description:
-      'Pick two cities and a date to see the exact local time in both. Free DST-aware time zone converter for 500+ cities with overlapping hours and a shareable link.',
+      `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`,
     keywords:
-      'time zone converter, timezone calculator, time zone converter with date, date time zone converter, convert time zones, change timezone, DST-aware converter',
+      'time zone converter, world time zone converter, time difference calculator, timezone calculator, convert time zones, date-specific time zone conversion, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
     ogType: 'website',
     structuredData: {
@@ -78,17 +79,17 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Free time zone converter for any two cities, DST-aware and always accurate.',
-      featureList: ['DST-aware conversion', '500+ city database', 'UTC offset display'],
+      description: `Free time zone converter for any two supported cities with date-specific IANA time-zone rules.`,
+      featureList: ['DST-aware conversion', `${SUPPORTED_CITY_COUNT} supported cities`, 'UTC offset display'],
     },
   },
 
   '/meeting-planner': {
-    title: 'Meeting Planner & Scheduler Across Time Zones | MyZoneTime',
+    title: 'International Meeting Planner | MyZoneTime',
     description:
-      'Free online meeting planner and scheduler for global teams. Find the best meeting time across multiple time zones, see business hours overlap, and share meeting links instantly. Used by remote and international teams worldwide.',
+      'Plan meetings across time zones with up to 10 cities. Set work hours per city, find date-specific overlap, and share your plan.',
     keywords:
-      'meeting planner, meeting time planner, meeting planner time and date, plan a meeting across time zones, online meeting scheduler, international meeting planner, global meeting planner',
+      'international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones',
     canonical: 'https://myzonetime.com/meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -100,10 +101,10 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
-        'Free meeting planner to find the best call time for distributed and remote teams across time zones.',
+        'Meeting planner with a 24-hour UTC grid, date-specific city times, up to 10 locations, and configurable work hours per city.',
       featureList: [
         'Multi-timezone overlap finder',
-        'Business hours highlighting',
+        'Configurable work-hour highlighting',
         'Shareable meeting links',
         'International meeting scheduling',
         'Conference call planner',
@@ -112,11 +113,11 @@ export const SEO = {
   },
 
   '/ai-meeting-planner': {
-    title: 'AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime',
+    title: 'AI Meeting Planner for Global Teams | MyZoneTime',
     description:
-      'AI-powered meeting planner that finds the best meeting time across time zones automatically. Smart global team scheduler with business hours detection. Free to use.',
+      'Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots.',
     keywords:
-      'AI meeting planner, smart meeting scheduler, automatic meeting planner, global team meeting, AI scheduler, best meeting time',
+      'AI meeting planner, AI meeting suggestions, global team meeting planner, international meeting scheduling, time-zone scheduling assistant',
     canonical: 'https://myzonetime.com/ai-meeting-planner',
     ogType: 'website',
     structuredData: {
@@ -127,7 +128,7 @@ export const SEO = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'AI-powered meeting scheduler that finds optimal times for global teams.',
+      description: 'AI interprets meeting requests and ranks candidate slots whose local times are calculated with IANA time-zone rules.',
     },
   },
 
@@ -152,11 +153,11 @@ export const SEO = {
   },
 
   '/time-calculator': {
-    title: 'Time Calculator — Add & Subtract Hours and Minutes | MyZoneTime',
+    title: 'Time Calculator — Time Duration Tool | MyZoneTime',
     description:
-      'Add, subtract, multiply or divide hours, minutes and seconds. Find the duration between two times and handle overnight shifts. Free, no signup.',
+      'Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator.',
     keywords:
-      'time calculator, time calculator hours, add time, subtract time, work time calculator, time between two times, add hours and minutes, total time calculator',
+      'time calculator, time duration calculator, duration calculator, add time, subtract time, duration between two times, overnight shift calculator',
     canonical: 'https://myzonetime.com/time-calculator',
     ogType: 'website',
     structuredData: {
@@ -172,12 +173,30 @@ export const SEO = {
     },
   },
 
+  '/india-time': {
+    title: 'India Time Now – Current Time in India (IST) | MyZoneTime',
+    description: 'Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.',
+    keywords: 'India time now, Indian time now, current India time, India time right now, India Standard Time, IST time now',
+    canonical: 'https://myzonetime.com/india-time',
+    ogType: 'website',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'India Time Now — MyZoneTime',
+      url: 'https://myzonetime.com/india-time',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'All',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: 'Live India Standard Time (UTC+5:30), with no daylight saving.',
+    },
+  },
+
   '/unix-time': {
     title: 'Unix Time — Epoch Clock & Timestamp Converter | MyZoneTime',
     description:
       'View the current Unix (epoch) timestamp in seconds and milliseconds. Convert Unix time to human-readable date and time. Free online Unix timestamp converter and epoch clock.',
     keywords:
-      'unix time, unix timestamp, epoch clock, epoch time converter, unix time converter, unix time now, posix time, unix milliseconds',
+      'unix time, unix timestamp, epoch clock, epoch time converter, unix time converter, unix time now, posix time, unix milliseconds, current Unix timestamp in seconds and milliseconds, convert Unix epoch time to a date',
     canonical: 'https://myzonetime.com/unix-time',
     ogType: 'website',
     structuredData: {
@@ -215,11 +234,11 @@ export const SEO = {
   },
 
   '/hijri-calendar': {
-    title: 'Hijri Date Today — Islamic Calendar & Gregorian Converter',
+    title: 'Hijri Date Today — Islamic Calendar | MyZoneTime',
     description:
-      'View the Hijri (Islamic) calendar for 1447–1448 AH / 2026–2027. Convert between Hijri and Gregorian dates. Includes Islamic holidays, today\'s Hijri date, and prayer month schedules.',
+      'Check today\'s Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months.',
     keywords:
-      'hijri calendar, hijri date today, islamic calendar, islamic date today, hijri to gregorian, today hijri date, current hijri date, hijri calendar today, islamic date now, arabic date today',
+      'hijri date today, muslim date today, islamic date today, current hijri date, hijri calendar today, hijri era, islamic lunar calendar, Hijri date today in Islamic calendar',
     canonical: 'https://myzonetime.com/hijri-calendar',
     ogType: 'website',
     structuredData: {
@@ -231,7 +250,7 @@ export const SEO = {
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description:
-        'Free Hijri / Islamic calendar for 2026–2027 with Gregorian date converter and Islamic holiday dates.',
+        'Current Hijri date, Islamic calendar month sequence, and explanation of the Hijri era.',
       mainEntity: {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -246,10 +265,10 @@ export const SEO = {
           },
           {
             '@type': 'Question',
-            name: 'How do I convert a Gregorian date to Hijri?',
+            name: 'What is the Hijri era?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Use the Hijri date converter at myzonetime.com/hijri-calendar. Enter any Gregorian date and instantly see the corresponding Islamic calendar date.',
+              text: 'The Hijri era counts years from the Hijra in 622 CE and uses the designation AH.',
             },
           },
         ],
@@ -260,7 +279,7 @@ export const SEO = {
   '/prayer-times': {
     title: 'Prayer Times Today — Fajr, Dhuhr, Asr, Maghrib, Isha | MyZoneTime',
     description:
-      'Accurate daily prayer times for your location — Fajr, Dhuhr, Asr, Maghrib, and Isha. Free Islamic prayer timetable based on your city and calculation method.',
+      'Daily prayer times for major cities — Fajr, Dhuhr, Asr, Maghrib, and Isha. Free Islamic prayer timetable.',
     keywords:
       'prayer times, prayer times today, dhuhr prayer time today, asr prayer time today, fajr time, namaz time, salah time, islamic prayer schedule, zohor time',
     canonical: 'https://myzonetime.com/prayer-times',
@@ -280,9 +299,9 @@ export const SEO = {
   '/sunrise-sunset': {
     title: 'Sunrise & Sunset Times Today — Daily Solar Times',
     description:
-      'Check today\'s sunrise and sunset times for your location or any city worldwide. Free solar schedule with golden hour, civil twilight, and day length information.',
+      'Check today\'s sunrise and sunset times for major cities worldwide. Free solar schedule with day length and solar noon.',
     keywords:
-      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times',
+      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times, sunrise and sunset times by city today, local daylight length and solar noon',
     canonical: 'https://myzonetime.com/sunrise-sunset',
     ogType: 'website',
     structuredData: {
@@ -354,7 +373,7 @@ export const SEO = {
   '/date-calculator': {
     title: 'Date Calculator — Days Between Two Dates | MyZoneTime',
     description:
-      'Calculate the number of days, weeks, or months between any two dates. Free date difference calculator — add or subtract days from any date instantly.',
+      'Count inclusive calendar days, weeks, and weekdays between two dates. Free date difference calculator with business-day totals.',
     keywords:
       'date calculator, date and time calculator, date calculator between two dates, calculate days between dates, date difference calculator, date duration',
     canonical: 'https://myzonetime.com/date-calculator',
@@ -367,7 +386,7 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Calculate days between dates or add/subtract days from a starting date.',
+      description: 'Calculate inclusive calendar days, weeks, and weekdays between two dates.',
     },
   },
 
@@ -493,7 +512,7 @@ export const SEO = {
     description:
       'Gulf Standard Time (GST) is UTC+4. Used year-round by the UAE (Dubai, Abu Dhabi), Oman, and other Gulf countries. No daylight saving time. See current GST time.',
     keywords:
-      'GST time zone, Gulf Standard Time, GST UTC+4, Dubai time zone, UAE time zone, Gulf time, GST time now, GST timing',
+      'GST time zone, Gulf Standard Time, GST UTC+4, Dubai time zone, UAE time zone, Gulf time, GST time now, GST timing, current Gulf Standard Time in Dubai and Abu Dhabi',
     canonical: 'https://myzonetime.com/timezone/gst',
     ogType: 'website',
     structuredData: {
@@ -524,7 +543,7 @@ export const SEO = {
     description:
       'Singapore Standard Time (SGT) is UTC+8. Used year-round in Singapore and Brunei. No daylight saving time. See current SGT time and convert SGT to UTC or any other time zone.',
     keywords:
-      'SGT time zone, Singapore Standard Time, SGT UTC+8, SGT to UTC, UTC to SGT, sgt timezone, Singapore time zone',
+      'SGT time zone, Singapore Standard Time, SGT UTC+8, SGT to UTC, UTC to SGT, sgt timezone, Singapore time zone, Singapore time now and UTC offset, convert Singapore time to other zones',
     canonical: 'https://myzonetime.com/timezone/sgt',
     ogType: 'website',
     structuredData: {
@@ -541,7 +560,7 @@ export const SEO = {
     description:
       'Greenwich Mean Time (GMT) is UTC+0 — the world\'s time reference. Used by UK in winter, Ireland, Iceland, Ghana, and more. See current GMT time and how it compares globally.',
     keywords:
-      'GMT time zone, Greenwich Mean Time, GMT UTC+0, GMT time now, gmt time london, what is GMT, london time GMT, UK time GMT',
+      'GMT time zone, Greenwich Mean Time, GMT UTC+0, GMT time now, gmt time london, what is GMT, london time GMT, UK time GMT, current Greenwich Mean Time in London, compare GMT with other time zones',
     canonical: 'https://myzonetime.com/timezone/gmt',
     ogType: 'website',
     structuredData: {
@@ -690,9 +709,9 @@ export const SEO = {
   },
 
   '/tokyo': {
-    title: 'Current Time in Tokyo — Japan (JST, UTC+9) | MyZoneTime',
+    title: 'Tokyo Time Now — Live JST Clock | MyZoneTime',
     description:
-      'Live current time in Tokyo, Japan. Tokyo uses Japan Standard Time (JST, UTC+9) year-round with no daylight saving time. Convert Tokyo time to any city.',
+      'Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving.',
     keywords: 'current time in tokyo, tokyo time, japan time, JST, japan standard time, what time is it in tokyo',
     canonical: 'https://myzonetime.com/tokyo',
     ogType: 'website',
@@ -716,9 +735,9 @@ export const SEO = {
   },
 
   '/singapore': {
-    title: 'Current Time in Singapore — SGT (UTC+8) | MyZoneTime',
+    title: 'Singapore Time Now — Live SGT Clock | MyZoneTime',
     description:
-      'Live current time in Singapore. Singapore uses SGT (UTC+8) all year with no daylight saving time. Free Singapore time converter and time zone information.',
+      'Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.',
     keywords: 'current time in singapore, singapore time, SGT, singapore standard time, singapore time zone UTC+8',
     canonical: 'https://myzonetime.com/singapore',
     ogType: 'website',
@@ -857,9 +876,9 @@ export const SEO = {
   },
 
   '/bangkok': {
-    title: 'Current Time in Bangkok — Thailand (ICT, UTC+7) | MyZoneTime',
+    title: 'Bangkok Time Now — Live ICT Clock | MyZoneTime',
     description:
-      'Live current time in Bangkok, Thailand. Bangkok uses Indochina Time (ICT, UTC+7) year-round with no daylight saving time. Free Bangkok time converter.',
+      'Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving.',
     keywords:
       'current time in bangkok, bangkok time, thailand time, ICT UTC+7, indochina time, what time is it in bangkok, bangkok time zone',
     canonical: 'https://myzonetime.com/bangkok',
@@ -872,6 +891,57 @@ export const SEO = {
       url: 'https://myzonetime.com/bangkok',
       description: 'Live clock and time zone info for Bangkok, Thailand (ICT, UTC+7).',
       about: { '@type': 'City', name: 'Bangkok', containedInPlace: { '@type': 'Country', name: 'Thailand' } },
+    },
+  },
+
+  '/paris': {
+    title: 'Paris Time Now — France Clock (CET/CEST) | MyZoneTime',
+    description: 'Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.',
+    keywords: 'current time in Paris, Paris time now, France time, France time zone, Europe/Paris, CET, CEST',
+    canonical: 'https://myzonetime.com/paris',
+    ogType: 'website',
+    cityData: { city: 'Paris', country: 'France', timezone: 'Europe/Paris', utcOffset: '+1:00 / +2:00', dst: true, currency: 'EUR', callingCode: '+33' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Paris Time Now — France Clock',
+      url: 'https://myzonetime.com/paris',
+      description: 'Current time in Paris and mainland France. Europe/Paris uses CET/CEST (UTC+1/UTC+2); overseas territories differ.',
+      about: { '@type': 'City', name: 'Paris', containedInPlace: { '@type': 'Country', name: 'France' } },
+    },
+  },
+
+  '/kuala-lumpur': {
+    title: 'Kuala Lumpur Time Now — Malaysia Time | MyZoneTime',
+    description: 'Check current time in Kuala Lumpur, Malaysia. Malaysia Time (MYT, UTC+8) is used nationwide, with no daylight saving time.',
+    keywords: 'Kuala Lumpur time now, Malaysia time now, current time in Malaysia, MYT, Asia/Kuala_Lumpur',
+    canonical: 'https://myzonetime.com/kuala-lumpur',
+    ogType: 'website',
+    cityData: { city: 'Kuala Lumpur', country: 'Malaysia', timezone: 'Asia/Kuala_Lumpur', utcOffset: '+8:00', dst: false, currency: 'MYR', callingCode: '+60' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Kuala Lumpur Time Now — Malaysia Time',
+      url: 'https://myzonetime.com/kuala-lumpur',
+      description: 'Current time in Kuala Lumpur and Malaysia: Malaysia Time (MYT, UTC+8), with no daylight saving.',
+      about: { '@type': 'City', name: 'Kuala Lumpur', containedInPlace: { '@type': 'Country', name: 'Malaysia' } },
+    },
+  },
+
+  '/chicago': {
+    title: 'Chicago Time Now — Live Clock | MyZoneTime',
+    description: 'What time is it in Chicago right now? Live CST/CDT clock (UTC−6 / UTC−5), daylight saving dates and time differences to major cities.',
+    keywords: 'Chicago time now, current time in Chicago, Chicago time zone, America/Chicago, CST, CDT',
+    canonical: 'https://myzonetime.com/chicago',
+    ogType: 'website',
+    cityData: { city: 'Chicago', country: 'United States', timezone: 'America/Chicago', utcOffset: '-6:00 / -5:00', dst: true, currency: 'USD', callingCode: '+1' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Chicago Time Now — Live Clock',
+      url: 'https://myzonetime.com/chicago',
+      description: 'Live local clock in Chicago, using America/Chicago with CST/CDT seasonal offsets.',
+      about: { '@type': 'City', name: 'Chicago', containedInPlace: { '@type': 'Country', name: 'United States' } },
     },
   },
 
@@ -957,6 +1027,23 @@ const CITY_NAME_MAP = {
   'sao-paulo': 'São Paulo',
 };
 
+const ROUTE_KEYWORD_SEEDS = {
+  '/timer': 'timer, online timer, free countdown timer, set a timer online with sound alert',
+  '/countdown': 'countdown, event countdown timer, days until a date, free online countdown to an event',
+  '/stopwatch': 'stopwatch, online stopwatch, free stopwatch with lap timer and millisecond precision',
+  '/world-clock-widget': 'world clock widget, embeddable clock, add a live world clock to a website',
+  '/week-number': 'week number, ISO week number, what week of the year is it today',
+  '/time-management-tips': 'time management, productivity tips, practical time management strategies for work',
+  '/about': 'MyZoneTime, about MyZoneTime, free world clock and time zone tools',
+  '/contact-us': 'contact MyZoneTime, MyZoneTime support, how to contact the MyZoneTime team',
+  '/privacy-policy': 'privacy policy, MyZoneTime privacy policy, how MyZoneTime handles personal data',
+  '/terms-of-service': 'terms of service, MyZoneTime terms, terms for using MyZoneTime tools',
+  '/timezone': 'time zones, time zone list, current UTC offsets and cities in each time zone',
+  '/ar': 'world clock, time zone converter, world clock in Arabic, time zone converter in Arabic, current time in cities in Arabic',
+  '/hi': 'world clock, time zone converter, world clock in Hindi, time zone converter in Hindi, current time in cities in Hindi',
+  '/es': 'world clock, time zone converter, world clock in Spanish, time zone converter in Spanish, current time in cities in Spanish',
+};
+
 function formatCitySlug(slug) {
   return CITY_NAME_MAP[slug] || toTitleCase(slug);
 }
@@ -974,7 +1061,7 @@ function getDynamicSEO(pathname) {
       return {
         title: `Time Difference: ${city1} and ${city2} — Live Clocks | MyZoneTime`,
         description: `See the current time difference between ${city1} and ${city2}. Live local clocks, best meeting windows, UTC offsets, and DST-aware conversion.`,
-        keywords: `time difference ${city1} ${city2}, ${city1} ${city2} time difference, ${city1.toLowerCase()} and ${city2.toLowerCase()} time`,
+        keywords: `time difference, ${city1.toLowerCase()} time, time difference between ${city1.toLowerCase()} and ${city2.toLowerCase()} today, ${city1.toLowerCase()} and ${city2.toLowerCase()} time`,
         canonical: `https://myzonetime.com/time-difference/${parts[0]}-and-${parts[1]}`,
         ogType: 'website',
         structuredData: {
@@ -1016,7 +1103,7 @@ function getDynamicSEO(pathname) {
     return {
       title: `${prettyName} Time Zone — UTC Offset, Countries & Current Time | MyZoneTime`,
       description: `Learn about the ${prettyName} time zone. See current ${prettyName} time, UTC offset, countries that use ${prettyName}, and daylight saving rules.`,
-      keywords: `${prettyName} time zone, ${prettyName} time, ${prettyName} UTC offset, ${tzSlug} timezone`,
+      keywords: `${prettyName} time, ${prettyName} time zone, ${prettyName} UTC offset, what time is it in ${prettyName} now, convert ${prettyName} to UTC`,
       canonical: `https://myzonetime.com/timezone/${tzSlug}`,
       ogType: 'website',
     };
@@ -1029,13 +1116,34 @@ function getDynamicSEO(pathname) {
     return {
       title: `Current Time in ${cityName} — Live Local Clock | MyZoneTime`,
       description: `Check the current local time in ${cityName}. Live city clock, time zone details, UTC offset, and DST-aware time conversion for international scheduling.`,
-      keywords: `current time in ${cityName.toLowerCase()}, ${cityName.toLowerCase()} time, ${cityName.toLowerCase()} time zone, what time is it in ${cityName.toLowerCase()}`,
+      keywords: `${cityName.toLowerCase()} time, ${cityName.toLowerCase()} clock, current time in ${cityName.toLowerCase()} right now, what time is it in ${cityName.toLowerCase()} today`,
       canonical: `https://myzonetime.com${cleanPath}`,
       ogType: 'website',
     };
   }
 
   return null;
+}
+
+export function getSEOKeywords(pathname) {
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  if (ROUTE_KEYWORD_SEEDS[cleanPath]) return ROUTE_KEYWORD_SEEDS[cleanPath];
+
+  const config = SEO[cleanPath] || getDynamicSEO(cleanPath);
+  if (config?.keywords) return config.keywords;
+  if (config) {
+    const shortTail = (config.title || '').split(/[—–|:]/)[0].trim().toLowerCase();
+    const longTail = (config.description || '').split(/[.!?]/)[0].trim().toLowerCase();
+    if (shortTail && longTail) return `${shortTail}, ${longTail}`;
+  }
+
+  const topic = cleanPath
+    .split('/')
+    .filter(Boolean)
+    .join(' ')
+    .replace(/-/g, ' ')
+    .toLowerCase();
+  return `${topic}, ${topic} online, free ${topic} tool`;
 }
 
 export function getSEO(pathname) {

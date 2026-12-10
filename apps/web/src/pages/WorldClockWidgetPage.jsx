@@ -22,7 +22,7 @@ function WidgetCityRow({ name, timezone }) {
     <div className="flex items-center justify-between py-3 border-b border-border/40 last:border-0">
       <span className="font-medium text-foreground">{name}</span>
       <span className="font-mono-time font-bold text-primary">
-        {formatTime(time, timezone, false, false)}
+        {formatTime(time, timezone, false, true)}
       </span>
     </div>
   );
@@ -67,7 +67,7 @@ export default function WorldClockWidgetPage() {
         Title here MUST match server.js routeMeta['/world-clock-widget'].title exactly.
       */}
       <Helmet>
-        <title>Free World Clock Widget — Embed on Any Website | MyZoneTime</title>
+        <title>Embed a World Clock Widget | MyZoneTime</title>
         <meta name="description" content="Free embeddable world clock for your site. Show live time for multiple cities with a simple copy-paste snippet. No coding needed." />
         <meta property="og:title" content="Free World Clock Widget — Embed on Any Website | MyZoneTime" />
         <meta property="og:description" content="Free embeddable world clock widget. Add live time display for multiple cities to your website with easy copy-paste HTML code." />
@@ -85,15 +85,10 @@ export default function WorldClockWidgetPage() {
       {/* Hero Section */}
       <section className="relative w-full h-[40vh] min-h-[350px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&auto=format&q=75&fit=crop"
-            alt=""
+          <div
             aria-hidden="true"
-            className="w-full h-full object-cover opacity-20"
-            loading="lazy"
-            decoding="async"
-            width="1400"
-            height="600"
+            className="absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1639060015191-9d83063eab2a?w=1400&h=600&auto=format&q=40&fit=crop&fm=webp")' }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
         </div>
@@ -147,7 +142,7 @@ export default function WorldClockWidgetPage() {
                   'Automatic daylight saving time adjustments',
                   'Fully responsive — works on mobile and desktop',
                   '100% free — no API key or account required',
-                  'Generates backlinks when you embed it (SEO benefit)',
+                  'Shows five fixed city clocks in the default embed',
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
@@ -193,11 +188,10 @@ export default function WorldClockWidgetPage() {
               </div>
             </div>
 
-            {/* Backlink note */}
             <p className="text-sm text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Good for your SEO too:</strong> Each embed includes a
-              "Powered by MyZoneTime" attribution link, but this is a soft link and won't affect your site's
-              performance. The widget itself is fast, loading via a single lightweight iframe.
+              The iframe includes a “Powered by MyZoneTime” attribution link. Search engines decide how
+              to treat links in embedded content, so use the widget for its clock rather than as an SEO
+              backlink strategy.
             </p>
           </div>
 
@@ -218,7 +212,7 @@ export default function WorldClockWidgetPage() {
               },
               {
                 q: 'Can I customise the cities shown?',
-                a: 'The default widget shows New York, London, Dubai, Tokyo, and Sydney. If you need a custom set of cities, contact us and we can discuss a custom embed configuration.',
+                a: 'The current embed shows New York, London, Dubai, Tokyo, and Sydney. It does not provide a control for choosing a custom city set.',
               },
               {
                 q: 'Does the widget handle daylight saving time?',

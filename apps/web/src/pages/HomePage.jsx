@@ -10,6 +10,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useGeolocation } from '@/hooks/useGeolocation.js';
 import { useWeather } from '@/hooks/useWeather.js';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 function unsplashUrl(url, width = 400, quality = 40) {
   try {
@@ -44,7 +45,7 @@ export default function HomePage() {
   const navigate = useNavigate();
   const { latitude, longitude, loading: geoLoading } = useGeolocation();
   const weather = useWeather(latitude, longitude);
-  const [localTime, setLocalTime] = useState(new Date());
+  const [localTime, setLocalTime] = useState(null);
   const [cityQuery, setCityQuery] = useState('');
   const [showDropdown, setShowDropdown] = useState(false);
   const [citiesData, setCitiesData] = useState([]);
@@ -61,6 +62,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const tick = () => { if (!document.hidden) setLocalTime(new Date()); };
+    tick();
     const timer = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
@@ -105,10 +107,27 @@ export default function HomePage() {
     setCityQuery('');
   };
 
+  const handleSearchSubmit = async (event) => {
+    event.preventDefault();
+    const query = cityQuery.trim().toLowerCase();
+    if (!query) return;
+
+    const { citiesData: allCities } = await import('@/data/citiesData.js');
+    const city = allCities.find(item => item.name.toLowerCase() === query) ||
+      allCities.find(item =>
+        item.name.toLowerCase().includes(query) || item.country.toLowerCase().includes(query)
+      );
+    if (city) {
+      handleCitySelect(city);
+    } else {
+      setCitiesData(allCities);
+      setShowDropdown(true);
+    }
+  };
+
 
   // ── Entity-first schema system ──────────────────────────────────────────────
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
 
   const organizationSchema = {
     '@type': 'Organization',
@@ -125,7 +144,7 @@ export default function HomePage() {
       caption: 'MyZoneTime — World Clock & Time Zone Tools',
     },
     image: { '@type': 'ImageObject', url: `${BASE}/og-image.png`, width: 1200, height: 630 },
-    description: 'MyZoneTime is a free global time intelligence platform providing world clocks, time zone converters, meeting planners, Hijri calendar, and AI-powered scheduling tools for 500+ cities worldwide.',
+    description: `MyZoneTime provides a free live world clock and time tools for ${SUPPORTED_CITY_COUNT} supported cities worldwide.`,
     knowsAbout: [
       { '@type': 'Thing', name: 'Time zones', sameAs: 'https://en.wikipedia.org/wiki/Time_zone' },
       { '@type': 'Thing', name: 'Coordinated Universal Time', sameAs: 'https://en.wikipedia.org/wiki/Coordinated_Universal_Time' },
@@ -135,9 +154,7 @@ export default function HomePage() {
       { '@type': 'Thing', name: 'International meeting scheduling' },
     ],
     sameAs: [
-      'https://twitter.com/myzonetime',
       'https://www.facebook.com/myzonetime',
-      'https://www.linkedin.com/company/myzonetime',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -182,12 +199,11 @@ export default function HomePage() {
     '@type': 'WebPage',
     '@id': `${BASE}/#webpage`,
     url: BASE,
-    name: 'World Clock & Time Zone Converter — Live Time in 500+ Cities | MyZoneTime',
-    description: 'Free world clock for 500+ cities. Time zone converter, meeting planner, Hijri calendar, and AI-powered scheduling tools for global teams.',
+    name: 'World Clock Online — Current Time | MyZoneTime',
+    description: `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',
@@ -207,7 +223,7 @@ export default function HomePage() {
     '@id': `${BASE}/#webapp`,
     name: 'MyZoneTime — Global Time Intelligence Platform',
     url: BASE,
-    description: 'AI-powered world clock and time zone tools for global teams. World clock, converter, meeting planner, Hijri calendar, and AI scheduling for 500+ cities.',
+    description: `Free world clock and time zone tools for global teams, with live city times across ${SUPPORTED_CITY_COUNT} supported cities.`,
     applicationCategory: 'UtilitiesApplication',
     applicationSubCategory: 'Time & Clock Tools',
     operatingSystem: 'Any',
@@ -216,16 +232,15 @@ export default function HomePage() {
     provider: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
     featureList: [
-      'Live world clock for 500+ cities',
+      `Live world clock for ${SUPPORTED_CITY_COUNT} cities`,
       'DST-aware time zone converter',
       'International meeting planner with business hours grid',
       'AI meeting planner with natural language scheduling',
-      'Hijri/Islamic calendar with Gregorian conversion',
+      'Today’s Hijri date and Islamic calendar',
       'Time difference calculator',
       'Work hours calculator for remote teams',
       'Stopwatch, timer, and countdown tools',
     ],
-    dateModified: TODAY,
   };
 
   const siteNavSchema = {
@@ -247,18 +262,18 @@ export default function HomePage() {
 
   const homeFaqs = [
     { question: 'What is the time difference between Dubai and London?', answer: 'Dubai (GST, UTC+4) is typically 4 hours ahead of London (GMT, UTC+0) in winter, and 3 hours ahead when the UK observes British Summer Time (BST). Dubai does not observe daylight saving time.' },
-    { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add all participant cities and it highlights overlapping business hours (9 AM – 6 PM) in green automatically. You can plan meetings for up to 7 cities simultaneously.' },
+    { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add participant cities and it highlights overlapping work hours (default 9 AM–5 PM) in green. You can customize work hours per city and plan with up to 10 cities.' },
     { question: 'What is UTC and why does it matter?', answer: 'UTC (Coordinated Universal Time) is the global time standard based on atomic clocks. It never observes daylight saving time, making it the universal baseline for aviation, finance, and international business.' },
-    { question: 'Does daylight saving time affect time zone conversions?', answer: 'Yes. When a region shifts clocks for daylight saving time, its UTC offset changes. MyZoneTime accounts for all DST transitions automatically across 500+ cities in real-time.' },
+    { question: 'Does daylight saving time affect time zone conversions?', answer: `Yes. When a region shifts clocks for daylight saving time, its UTC offset changes. MyZoneTime uses IANA time-zone data for its ${SUPPORTED_CITY_COUNT} supported cities, so local clocks reflect the applicable current rules.` },
     { question: 'What is the current Hijri date?', answer: 'The current Islamic (Hijri) date is shown on our dedicated Hijri Calendar page. The Hijri calendar is a lunar calendar that shifts approximately 11 days earlier each Gregorian year.' },
   ];
 
   return (
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
-        <title>World Clock & Time Zone Converter — Free | MyZoneTime</title>
-        <meta name="description" content="Check live time anywhere with our free world clock and DST-aware time zone converter. Schedule meetings across time zones and compare 500+ cities." />
-        <meta name="keywords" content="world clock, live world clock, time zone converter, convert time zones, meeting planner, time difference calculator, what time is it, schedule meetings across time zones" />
+        <title>World Clock Online — Current Time | MyZoneTime</title>
+        <meta name="description" content={`Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`} />
+        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, international time, current time around the world" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/* hreflang — tells Google which language version to serve per user */}
@@ -271,8 +286,8 @@ export default function HomePage() {
         <meta property="og:site_name" content="MyZoneTime" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content="https://myzonetime.com/" />
-        <meta property="og:title" content="MyZoneTime — World Clock, Time Zone Converter & Meeting Planner" />
-        <meta property="og:description" content="Free world clock, time zone converter, meeting planner, and time difference calculator for 500+ cities worldwide. Trusted by global teams." />
+        <meta property="og:title" content="World Clock Online — MyZoneTime" />
+        <meta property="og:description" content={`Check current world time with live local clocks in ${SUPPORTED_CITY_COUNT} supported cities. See UTC offsets and daylight-saving status.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -281,8 +296,8 @@ export default function HomePage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:creator" content="@myzonetime" />
-        <meta name="twitter:title" content="World Clock &amp; Time Zone Converter | MyZoneTime" />
-        <meta name="twitter:description" content="Free world clock, time zone converter, meeting planner, and live weather for 500+ cities." />
+        <meta name="twitter:title" content="World Clock Online | MyZoneTime" />
+        <meta name="twitter:description" content={`See live local time in ${SUPPORTED_CITY_COUNT} cities, with UTC offsets and daylight-saving status.`} />
          <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
@@ -303,25 +318,34 @@ export default function HomePage() {
         <div className="container relative z-10 flex flex-col items-center text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/20 border border-secondary/30 text-sm font-medium mb-4">
             <Globe2 className="w-4 h-4 text-primary" aria-hidden="true" />
-            AI-powered global time intelligence — 500+ Cities
+            Live World Clock · {SUPPORTED_CITY_COUNT} Cities
           </div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl" style={{ textWrap: 'balance' }}>
-            World Clock &amp; Time Zone Converter
+            World Clock
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Use a live world clock, time zone converter, and meeting planner to compare cities, calculate time differences, and schedule global calls without guesswork.
+            Check current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
           </p>
 
           {/* Accessible Search Combobox */}
-          <div ref={searchRef} className="relative w-full max-w-2xl mx-auto mt-8 z-50" role="search">
+          <form
+            ref={searchRef}
+            className="relative w-full max-w-2xl mx-auto mt-8 z-50"
+            role="search"
+            toolname="find_city_time"
+            tooldescription="Find the current local time for a supported city. Enter a city or country and submit."
+            onSubmit={handleSearchSubmit}
+          >
             <div className="relative flex items-center">
               <Search className="absolute left-4 w-5 h-5 text-muted-foreground pointer-events-none" aria-hidden="true" />
               <input
                 type="search"
+                name="city"
+                required
                 value={cityQuery}
                 onChange={handleSearchInput}
                 onFocus={() => { loadCitiesData(); setShowDropdown(true); }}
-                placeholder="Search any city worldwide with AI-informed suggestions…"
+                placeholder="Search a city or country…"
                 aria-label="Search for a city"
                 aria-autocomplete="list"
                 aria-controls={dropdownId}
@@ -329,11 +353,12 @@ export default function HomePage() {
                 role="combobox"
                 className="w-full h-14 pl-12 pr-4 rounded-2xl bg-card/60 backdrop-blur-md border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/50 text-lg shadow-sm transition-all"
               />
+              <button type="submit" className="sr-only">Find current city time</button>
             </div>
             {showDropdown && filteredCities.length > 0 && (
               <div id={dropdownId} role="listbox" aria-label="City suggestions" className="absolute top-full left-0 right-0 mt-2 py-2 bg-card border border-border rounded-xl shadow-xl overflow-hidden z-50">
                 {filteredCities.map(city => (
-                  <button key={city.id} role="option" aria-selected="false"
+                  <button key={city.id} type="button" role="option" aria-selected="false"
                     onClick={() => handleCitySelect(city)}
                     className="w-full px-4 py-3 flex items-center justify-between hover:bg-muted/50 transition-colors text-left">
                     <div>
@@ -341,17 +366,22 @@ export default function HomePage() {
                       <span className="text-sm text-muted-foreground ml-2">{city.country}</span>
                     </div>
                     <span className="font-mono text-sm bg-secondary/20 px-2 py-1 rounded">
-                      {new Date().toLocaleTimeString('en-US', { timeZone: city.timezone, hour: '2-digit', minute: '2-digit' })}
+                      {localTime ? localTime.toLocaleTimeString('en-US', { timeZone: city.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
                     </span>
                   </button>
                 ))}
               </div>
             )}
-          </div>
+            {showDropdown && cityQuery.trim() && citiesData.length > 0 && filteredCities.length === 0 && (
+              <div role="status" className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground shadow-xl">
+                No cities found for "{cityQuery}"
+              </div>
+            )}
+          </form>
 
           {/* Local time / weather strip */}
           <div className="w-full flex flex-col items-center justify-center">
-            {!geoLoading && latitude && (
+            {!geoLoading && latitude && localTime && (
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 px-6 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm text-sm w-full max-w-lg mx-auto">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -406,8 +436,8 @@ export default function HomePage() {
                   src={unsplashUrl(city.img, 400, index === 0 ? 50 : 30)}
                   srcSet={`${unsplashUrl(city.img, 200, 30)} 200w, ${unsplashUrl(city.img, 400, index === 0 ? 50 : 30)} 400w`}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  alt=""
-                  aria-hidden="true"
+                  alt={city.name}
+                  title={`${city.name} city`}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchpriority={index === 0 ? 'high' : 'low'}
                   decoding="async"
@@ -419,7 +449,7 @@ export default function HomePage() {
                 <div className="absolute bottom-0 left-0 p-5 w-full">
                   <h3 className="text-xl font-bold text-white drop-shadow-md">{city.name}</h3>
                   <p className="text-primary font-mono text-sm mt-1 font-semibold">
-                    {new Date().toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit' })}
+                    {localTime ? localTime.toLocaleTimeString('en-US', { timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
                   </p>
                 </div>
               </Link>
@@ -427,7 +457,7 @@ export default function HomePage() {
           </div>
           <div className="text-center">
             <Button asChild variant="outline" className="rounded-full px-8 py-5 border-border/50 hover:bg-primary/10 hover:text-primary">
-              <Link to="/world-clock"><Globe2 className="w-4 h-4 mr-2" aria-hidden="true" />View All 500+ Cities</Link>
+              <Link to="/world-clock"><Globe2 className="w-4 h-4 mr-2" aria-hidden="true" />View All {SUPPORTED_CITY_COUNT} Cities</Link>
             </Button>
           </div>
         </div>
@@ -437,17 +467,17 @@ export default function HomePage() {
       <section className="py-20 border-t border-border/40" style={{contentVisibility:'auto',containIntrinsicSize:'0 800px'}} aria-labelledby="features-heading">
         <div className="container max-w-6xl mx-auto">
           <div className="text-center space-y-4 mb-16">
-            <h2 id="features-heading" className="text-3xl md:text-4xl font-bold tracking-tight">Everything You Need for AI-Smart Global Time</h2>
+            <h2 id="features-heading" className="text-3xl md:text-4xl font-bold tracking-tight">World Clock and Time Tools for Global Teams</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Professional tools for remote teams, international business, and modern audience growth</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Globe2, title: 'World Clock', desc: 'Live time in 500+ cities with instant AI search and favourites.', path: '/world-clock' },
+              { icon: Globe2, title: 'World Clock', desc: `Search ${SUPPORTED_CITY_COUNT} supported cities and compare up to eight live clocks with seconds.`, path: '/world-clock' },
               { icon: ArrowRightLeft, title: 'Time Zone Converter', desc: 'Compare any two cities side-by-side with exact hour differences and share links.', path: '/timezone-converter' },
-              { icon: Calendar, title: 'Meeting Planner', desc: 'Find overlapping business hours for distributed teams across up to 7 cities.', path: '/meeting-planner' },
+              { icon: Calendar, title: 'Meeting Planner', desc: 'Compare up to 10 cities with date-specific overlap and configurable work hours per city.', path: '/meeting-planner' },
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },
               { icon: Timer, title: 'Time Difference', desc: 'Calculate exact hours between any two cities, DST-aware and always accurate.', path: '/time-difference-calculator' },
-              { icon: MapPin, title: 'City Pages', desc: 'Deep-dive city pages built for global audiences with weather, FAQs, and intelligent discovery.', path: '/world-clock' },
+              { icon: MapPin, title: 'City Pages', desc: 'Check live local time, IANA time zone, UTC offset, daylight-saving status, weather where available, and city comparisons.', path: '/world-clock' },
             ].map(({ icon: Icon, title, desc, path }) => (
               <Link key={title} to={path} className="premium-card p-6 flex flex-col gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl w-fit">
@@ -473,14 +503,14 @@ export default function HomePage() {
             Free World Clock &amp; Time Zone Tools for Global Teams
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            MyZoneTime is a free, no-signup platform that gives individuals and teams instant access to live time data for 500+ cities worldwide. Whether you need to schedule an international meeting, check prayer times, convert between time zones, or simply see what time it is right now in Tokyo or New York — we have a tool for that.
+            MyZoneTime is a free, no-signup world clock with live time data for {SUPPORTED_CITY_COUNT} supported cities. Whether you need the current time in Tokyo or New York, or want to open a separate tool for a specific time-zone conversion or meeting, start with the live clocks here.
           </p>
 
           <div className="grid gap-10 md:grid-cols-2 mb-12">
             <div>
-              <h3 className="text-xl font-semibold mb-3">World Clock for 500+ Cities</h3>
+              <h3 className="text-xl font-semibold mb-3">World Clock for {SUPPORTED_CITY_COUNT} Cities</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Our world clock displays live local times across hundreds of cities simultaneously. From Dubai and London to Sydney and Singapore, you can track multiple time zones at a glance. Each city page includes current time, UTC offset, daylight saving status, and local weather.
+                Search all {SUPPORTED_CITY_COUNT} supported cities and compare up to eight clock cards at once. Each available city page includes a live clock, IANA time zone, UTC offset, daylight-saving status, and weather where location data is available.
               </p>
             </div>
             <div>
@@ -492,7 +522,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Global Meeting Planner</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Planning a meeting across multiple continents? Our meeting planner highlights overlapping business hours for up to 7 cities at once. Stop guessing and avoid scheduling calls at 3am for someone on your team. Find the best time that works for everyone.
+                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location. Stop guessing and find the best time that works for everyone.
               </p>
             </div>
             <div>
@@ -504,7 +534,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Hijri Calendar &amp; Islamic Date</h3>
               <p className="text-muted-foreground leading-relaxed">
-                View today's Hijri (Islamic) date alongside the Gregorian calendar. Our Hijri calendar is updated daily and is widely used by Muslim communities worldwide for tracking prayer times, Ramadan dates, and Islamic holidays.
+                View today's calculated Hijri date alongside the Gregorian calendar. Local moon-sighting practice can mean the observed date differs by a day.
               </p>
             </div>
             <div>
@@ -544,8 +574,8 @@ export default function HomePage() {
             Unlike many time zone tools, MyZoneTime is completely free with no account required. We focus on speed, accuracy, and accessibility. Our tools are built for remote workers, digital nomads, international teams, and anyone who regularly works across time zones. The platform is mobile-friendly and designed to load instantly.
           </p>
           <ul className="list-disc list-inside text-muted-foreground space-y-2 text-sm leading-relaxed">
-            <li>Live time updates every second — always accurate</li>
-            <li>500+ cities across every continent and time zone</li>
+            <li>World Clock city cards show seconds and refresh every second</li>
+            <li>{SUPPORTED_CITY_COUNT} supported cities across every continent</li>
             <li>DST-aware conversions — no manual adjustments needed</li>
             <li>Hijri Islamic calendar built in</li>
             <li>Sunrise and sunset times for every city</li>

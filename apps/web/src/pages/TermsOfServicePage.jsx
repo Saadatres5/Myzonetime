@@ -24,7 +24,7 @@ export default function TermsOfServicePage() {
     <main className="flex-1 bg-background py-12 md:py-20" id="main-content">
       {/* Helmet — only real HTML tags allowed as children */}
       <Helmet>
-        <title>Terms of Service | MyZoneTime</title>
+        <title>Terms of Service &amp; Use | MyZoneTime</title>
         <meta name="description" content="Read the terms and conditions for using MyZoneTime. Understand your rights and responsibilities as a user." />
         <meta name="robots" content="index, follow" />
       </Helmet>
@@ -73,7 +73,7 @@ export default function TermsOfServicePage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-foreground">4. Advertising</h2>
             <p>
-              MyZoneTime is supported by advertising through Google AdSense. By using this site, you acknowledge that advertisements may be displayed. We are not responsible for the content of third-party advertisements. If you wish to opt out of personalised ads, visit <a href="https://www.google.com/settings/ads" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+              MyZoneTime is supported by advertising through Google AdSense. By using this site, you acknowledge that advertisements may be displayed. We are not responsible for the content of third-party advertisements. If you wish to opt out of personalised ads, visit <a href="https://adssettings.google.com" className="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
             </p>
           </section>
 

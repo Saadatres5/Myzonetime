@@ -4,6 +4,10 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { citiesData } from '@/data/citiesData.js';
+import { isISODate } from '@/utils/timeZoneHour.js';
+import { buildMeetingCandidates, MAX_MEETING_CITIES } from '@/utils/meetingSlots.js';
 import { Bot, Send, Clock, Globe2, AlertTriangle, Lightbulb, Calendar, Users, ChevronRight, RotateCcw, Copy, Check } from 'lucide-react';
 
 // ─── Structured data ─────────────────────────────────────────────────────────
@@ -12,7 +16,7 @@ const webAppSchema = {
   '@type': 'WebApplication',
   name: 'AI Meeting Planner Worldwide',
   url: 'https://myzonetime.com/ai-meeting-planner',
-  description: 'AI-powered worldwide meeting planner. Describe your meeting in plain language and get instant best time slots, time zones, DST warnings, and global scheduling advice.',
+  description: 'AI-assisted meeting planning with candidate local times calculated using IANA time-zone and daylight-saving rules.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -31,34 +35,42 @@ const breadcrumbSchema = {
 // ─── Example prompts ──────────────────────────────────────────────────────────
 const EXAMPLE_PROMPTS = [
   'Schedule a 1-hour meeting between Dubai, London, and New York next Monday',
-  'Find the best time for a weekly standup with teams in Abu Dhabi, Singapore, and Paris',
-  'I need to schedule a 30-min call between Sydney and San Francisco on a Friday',
-  'What is the overlap between Tokyo, Dubai, and Berlin for a global all-hands?',
-  'Best time to meet between Riyadh and New York avoiding early mornings?',
-  'Plan a 2-hour strategy session with attendees in Toronto, London, and Mumbai',
+  'Find the best time for a standup with Abu Dhabi, Singapore, and Paris next Tuesday',
+  'Schedule a 30-minute call between Sydney and San Francisco next Friday',
+  'Find the overlap between Tokyo, Dubai, and Berlin for next Wednesday',
+  'Meet between Riyadh and New York next Thursday, avoiding early mornings',
+  'Plan a 2-hour strategy session with Toronto, London, and Mumbai next Wednesday',
 ];
 
 // ─── FAQ data ─────────────────────────────────────────────────────────────────
 const AI_FAQS = [
   {
     question: 'What is an AI meeting planner worldwide?',
-    answer: 'An AI meeting planner worldwide is a tool that uses artificial intelligence to understand natural language scheduling requests and automatically calculate the best meeting times across multiple global time zones. Instead of manually checking time zone converters, you simply describe your meeting — cities, date, duration, preferences — and the AI returns the optimal slots, local times for every participant, DST warnings, and alternative scenarios.'
+    answer: 'The AI meeting planner interprets a plain-language request, then a deterministic IANA time-zone engine calculates valid candidate slots and local times. The AI ranks those calculated candidates without generating clock times.'
   },
   {
     question: 'How does the AI worldwide meeting planner work?',
-    answer: 'You type a plain-language request such as "Schedule a 1-hour meeting between Dubai, London, and New York next Tuesday". The AI parses the cities, date, and constraints, calculates overlapping business hours across all time zones with automatic DST adjustment, and returns a structured plan with the best slot, what time it is in each city, warnings about difficult overlaps, and alternative options.'
+    answer: 'Describe the cities, date, duration, and preferences in plain language. The AI extracts those details, the IANA time-zone engine computes local times for the selected date, and the AI ranks only the resulting valid candidates.'
+  },
+  {
+    question: 'How can AI find the best meeting time across time zones?',
+    answer: 'Describe the cities, date, meeting length, and preferences. The planner calculates date-specific local times deterministically, then ranks slots that fit the default 9 AM–5 PM work hours.',
+  },
+  {
+    question: 'Can I use it as an international conference call scheduler?',
+    answer: 'It calculates candidate times for an international call using each selected city’s IANA time zone, then ranks them against the preferences you describe.',
   },
   {
     question: 'Can the AI meeting planner handle Abu Dhabi and Gulf time zones?',
-    answer: 'Yes. The AI meeting planner fully supports Abu Dhabi, Dubai, Riyadh, and all Gulf Standard Time (GST, UTC+4) cities. It correctly notes that Gulf cities do not observe daylight saving time, which means their offset relative to London and New York shifts seasonally even though Abu Dhabi and Dubai stay fixed. The AI explains these nuances in its response.'
+    answer: 'You can include Abu Dhabi, Dubai, and Riyadh in a prompt. The planner resolves each city to its IANA time zone and calculates the local times for the requested date, including daylight-saving changes where applicable.'
   },
   {
     question: 'What makes this different from a regular meeting planner?',
-    answer: 'A regular meeting planner shows you a grid and you interpret it yourself. The AI meeting planner understands intent — you can say "avoid early mornings for the London team" or "we need at least a 45-minute window" and it factors those constraints in. It also explains its reasoning, warns you about problematic overlaps, and suggests async alternatives when no good slot exists.'
+    answer: 'The AI planner accepts plain-language requests and ranks valid time slots calculated by the same kind of IANA time-zone rules used by the regular planner. The regular meeting planner adds a visual grid and per-city work-hour settings.'
   },
   {
     question: 'Does the AI planner account for daylight saving time?',
-    answer: 'Yes. The AI is aware of DST transitions for all major time zones. If you schedule a meeting near a DST transition date (March or November for most regions), it flags the change and shows you the corrected times. It also notes which cities in your selection do not observe DST — such as Abu Dhabi, Dubai, Riyadh, and most of the Middle East.'
+    answer: 'Yes. Candidate slots are converted with IANA time-zone rules for the selected date, so daylight-saving offsets are applied to each participant city.'
   },
   {
     question: 'Can I ask follow-up questions to refine the meeting plan?',
@@ -84,13 +96,94 @@ function CopyButton({ text }) {
   );
 }
 
+function parseJsonResponse(text, stage) {
+  const match = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  try {
+    const parsed = JSON.parse(match ? match[1] : text);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('Expected a JSON object.');
+    }
+    return parsed;
+  } catch {
+    throw new Error(`The AI returned an unreadable ${stage} response. Please try again.`);
+  }
+}
+
+async function requestAI(system, messages) {
+  const response = await fetch('/api/ai-meeting', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system, messages }),
+  });
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('The AI service returned an unreadable response.');
+  }
+  if (!response.ok) {
+    throw new Error(data?.error || 'The AI request failed. Please try again.');
+  }
+  const content = data.content?.[0]?.text;
+  if (typeof content !== 'string' || !content.trim()) {
+    throw new Error('The AI service returned an empty response.');
+  }
+  return content.trim();
+}
+
+function createRankedSchedule(intent, candidates, ranking) {
+  const candidatesById = new Map(candidates.map(candidate => [candidate.id, candidate]));
+  const best = candidatesById.get(ranking.bestId);
+  if (!best) {
+    throw new Error('The AI did not select a valid calculated time slot. Please try again.');
+  }
+  if (!Array.isArray(ranking.alternativeIds)) {
+    throw new Error('The AI returned an invalid alternative-slot list. Please try again.');
+  }
+  if (ranking.alternativeIds.some(id => !candidatesById.has(id))) {
+    throw new Error('The AI selected an invalid alternative slot. Please try again.');
+  }
+
+  const reasonDescriptions = {
+    preference_match: 'Highest-ranked valid slot for your stated preferences.',
+    balanced_hours: 'Keeps participants’ local work hours balanced.',
+    earlier_finish: 'Finishes earlier for more participants.',
+    fewer_early_starts: 'Avoids the earliest available starts for more participants.',
+  };
+  if (!Object.prototype.hasOwnProperty.call(reasonDescriptions, ranking.reason)) {
+    throw new Error('The AI returned an unknown slot-ranking reason. Please try again.');
+  }
+  const alternatives = [...new Set(ranking.alternativeIds)]
+    .filter(id => id !== best.id)
+    .slice(0, 3)
+    .map(id => {
+      const candidate = candidatesById.get(id);
+      return {
+        utc: candidate.utc,
+        localSummary: candidate.localTimes.map(local => `${local.city}: ${local.time}`).join(' / '),
+        rating: 'Alternative',
+      };
+    });
+
+  return JSON.stringify({
+    bestSlot: {
+      utc: best.utc,
+      description: reasonDescriptions[ranking.reason] || reasonDescriptions.preference_match,
+      localTimes: best.localTimes,
+    },
+    alternatives,
+    warnings: [],
+    tips: [`Meeting duration: ${intent.durationMinutes} minutes. All displayed local times are calculated for the selected date.`],
+    summary: 'The AI ranked these candidates; UTC and local times were calculated deterministically from the cities’ IANA time zones.',
+  });
+}
+
 // ─── Message renderer ─────────────────────────────────────────────────────────
 function AIMessageCard({ content }) {
   // Parse the AI's structured JSON response
   let parsed = null;
   try {
-    const jsonMatch = content.match(/```json\n?([\s\S]*?)\n?```/);
-    if (jsonMatch) parsed = JSON.parse(jsonMatch[1]);
+    parsed = parseJsonResponse(content, 'assistant message');
   } catch {}
 
   // If we have structured data, render beautiful cards
@@ -101,7 +194,7 @@ function AIMessageCard({ content }) {
         {parsed.bestSlot && (
           <div className="rounded-2xl border border-green-500/30 bg-green-500/10 p-5">
             <div className="flex items-center gap-2 mb-3 text-green-400 font-semibold text-sm uppercase tracking-wide">
-              <Clock className="w-4 h-4" /> Best Meeting Slot
+              <Clock className="w-4 h-4" /> Suggested Meeting Slot
             </div>
             <div className="text-xl font-bold text-foreground mb-1">{parsed.bestSlot.utc}</div>
             <div className="text-sm text-muted-foreground mb-3">{parsed.bestSlot.description}</div>
@@ -195,35 +288,6 @@ export default function AIMeetingPlannerPage() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
-  const SYSTEM_PROMPT = `You are an expert worldwide meeting planner AI assistant. Your job is to help users find the best meeting times across global time zones.
-
-When the user describes a meeting scheduling request, respond with a JSON block (inside \`\`\`json ... \`\`\`) containing:
-{
-  "bestSlot": {
-    "utc": "e.g. 14:00 UTC on Monday 9 June 2025",
-    "description": "Brief reason why this is the best slot",
-    "localTimes": [
-      { "city": "Dubai", "time": "6:00 PM GST", "note": "end of business" },
-      ...
-    ]
-  },
-  "alternatives": [
-    { "utc": "13:00 UTC", "localSummary": "Dubai 5 PM / London 1 PM / NY 8 AM", "rating": "Good" },
-    ...
-  ],
-  "warnings": ["London observes BST in summer — offset shifts to UTC+1", ...],
-  "tips": ["Consider recording for async team members in Sydney", ...],
-  "summary": "One sentence summary of the scheduling situation."
-}
-
-Rules:
-- Always account for DST correctly. Abu Dhabi and Dubai are UTC+4 year-round (no DST). London is UTC+0 (GMT) in winter and UTC+1 (BST) in summer. New York is UTC-5 (EST) in winter and UTC-4 (EDT) in summer.
-- Business hours are 9 AM–6 PM local. Flag any slot outside this range.
-- If no overlap exists, recommend the least painful slot and suggest async alternatives.
-- For follow-up questions, maintain context from the full conversation history.
-- After the JSON block, optionally add 1-2 sentences of plain text context if helpful.
-- Always be specific — give exact times in each city's local time with timezone abbreviation.`;
-
   const sendMessage = useCallback(async (text) => {
     const userMsg = text.trim();
     if (!userMsg || loading) return;
@@ -235,24 +299,117 @@ Rules:
     setError(null);
 
     try {
-      const response = await fetch('/api/ai-meeting', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system: SYSTEM_PROMPT,
-          messages: newMessages.map(m => ({ role: m.role, content: m.content })),
-        }),
-      });
+      const conversation = newMessages
+        .filter(m => m.role === 'user' || !m.content.trimStart().startsWith('{'))
+        .slice(-10)
+        .map(m => ({ role: m.role, content: m.content.slice(-600) }));
+      const nameCounts = new Map();
+      for (const city of citiesData) {
+        nameCounts.set(city.name, (nameCounts.get(city.name) || 0) + 1);
+      }
+      const cityCatalog = citiesData.map(city =>
+        `${city.id}|${city.name}${nameCounts.get(city.name) > 1 ? `, ${city.country}` : ''}`
+      ).join('; ');
+      const extractionPrompt = `You parse meeting requests. Do not calculate, suggest, or output any clock times.
+Today's UTC date is ${new Date().toISOString().slice(0, 10)}. Interpret relative dates using the UTC calendar and choose the next future occurrence.
+Extract explicitly requested cities, a date, meeting duration, per-city work-hour constraints, and scheduling preferences from the full conversation.
+Use exact city IDs from this catalog; if a city is not listed, report it in unsupportedCities:
+${cityCatalog}
 
-      const data = await response.json();
-      if (!response.ok) {
-        setError(data?.error || 'Request failed. Please try again.');
+Return one JSON object only:
+{"cityIds":["..."],"unsupportedCities":[],"date":"YYYY-MM-DD or null","durationMinutes":60,"workHours":{"city-id":{"start":9,"end":17}},"preferences":"short description","clarification":null}
+Use 9 AM–5 PM for every city unless the user specifies different hours. Apply shared hours to all cities and city-specific hours only to the named city. Hours are integers from 0 to 24, and end must be later than start. Ask a brief clarification instead of guessing if fewer than two supported cities or a date are missing/ambiguous. Use 60 minutes when no duration is stated. Duration must be 15-480 minutes in 15-minute increments.`;
+      const intentText = await requestAI(extractionPrompt, conversation);
+      const intent = parseJsonResponse(intentText, 'request interpretation');
+      if (typeof intent.clarification === 'string' && intent.clarification.trim()) {
+        setMessages(prev => [...prev, { role: 'assistant', content: intent.clarification.trim() }]);
         return;
       }
-      const aiContent = data.content?.[0]?.text || 'Sorry, I could not generate a response. Please try again.';
+      if (Array.isArray(intent.unsupportedCities) && intent.unsupportedCities.length) {
+        throw new Error(`Unsupported city name(s): ${intent.unsupportedCities.join(', ')}. Please choose from the ${SUPPORTED_CITY_COUNT} supported cities.`);
+      }
+
+      const cityIds = Array.isArray(intent.cityIds) ? [...new Set(intent.cityIds)] : [];
+      if (cityIds.length < 2 || cityIds.some(id => typeof id !== 'string' || !citiesData.some(city => city.id === id))) {
+        throw new Error('I could not identify at least two supported cities. Please name them explicitly and try again.');
+      }
+      if (cityIds.length > MAX_MEETING_CITIES) {
+        throw new Error(`The meeting planner supports up to ${MAX_MEETING_CITIES} cities. Please remove some participants and try again.`);
+      }
+      if (!isISODate(intent.date)) {
+        throw new Error('I could not identify a valid meeting date. Please specify an exact date and try again.');
+      }
+      const durationMinutes = intent.durationMinutes === undefined ? 60 : intent.durationMinutes;
+      if (
+        !Number.isInteger(durationMinutes) ||
+        durationMinutes < 15 ||
+        durationMinutes > 480 ||
+        durationMinutes % 15 !== 0
+      ) {
+        throw new Error('Meeting duration must be between 15 minutes and 8 hours, in 15-minute increments.');
+      }
+
+      const cities = cityIds.map(id => citiesData.find(city => city.id === id));
+      const workHours = {};
+      if (intent.workHours !== undefined) {
+        if (!intent.workHours || typeof intent.workHours !== 'object' || Array.isArray(intent.workHours)) {
+          throw new Error('The AI returned invalid work-hour settings. Please try again.');
+        }
+        for (const [cityId, hours] of Object.entries(intent.workHours)) {
+          if (!cityIds.includes(cityId)) {
+            throw new Error('The AI assigned work hours to an unselected city. Please try again.');
+          }
+          if (
+            !hours ||
+            !Number.isInteger(hours.start) || hours.start < 0 || hours.start > 23 ||
+            !Number.isInteger(hours.end) || hours.end <= hours.start || hours.end > 24
+          ) {
+            throw new Error(`The requested work hours for ${cityId} are invalid.`);
+          }
+          workHours[cityId] = { start: hours.start, end: hours.end };
+        }
+      }
+      const candidates = buildMeetingCandidates({
+        cities,
+        date: intent.date,
+        durationMinutes,
+        workHours,
+      });
+      if (!candidates.length) {
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: 'No slot fits the default 9 AM–5 PM work hours for every city on that UTC date. Try another date or customize each city’s hours in the regular meeting planner.',
+        }]);
+        return;
+      }
+
+      const rankingPrompt = `Rank only the valid candidate IDs supplied in the final user message, using the stated scheduling preferences.
+The candidate UTC and local times were calculated by deterministic IANA time-zone code. Never calculate, alter, paraphrase, or output any times or dates.
+Return one JSON object only:
+{"bestId":"existing candidate ID","alternativeIds":["existing candidate IDs"],"reason":"preference_match|balanced_hours|earlier_finish|fewer_early_starts"}
+Select one best candidate and up to three distinct alternatives. Do not include any other fields or text.`;
+      const compactCandidates = candidates.map(candidate => ({
+        id: candidate.id,
+        utc: candidate.utc,
+        localTimes: candidate.localTimes.map((local, index) => `${cities[index].id}=${local.time}`),
+      }));
+      const rankingMessages = [{
+        role: 'user',
+        content: JSON.stringify({
+          cities: cities.map(city => ({ id: city.id, name: city.name })),
+          date: intent.date,
+          durationMinutes,
+          workHours,
+          preferences: typeof intent.preferences === 'string' ? intent.preferences : '',
+          candidates: compactCandidates,
+        }),
+      }];
+      const rankingText = await requestAI(rankingPrompt, rankingMessages);
+      const ranking = parseJsonResponse(rankingText, 'slot ranking');
+      const aiContent = createRankedSchedule({ durationMinutes }, candidates, ranking);
       setMessages(prev => [...prev, { role: 'assistant', content: aiContent }]);
-    } catch {
-      setError('Connection error. Please try again.');
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'The AI meeting plan could not be completed.');
     } finally {
       setLoading(false);
       setTimeout(() => inputRef.current?.focus(), 100);
@@ -277,14 +434,14 @@ Rules:
     <>
       <CanonicalTag path="/ai-meeting-planner" />
       <Helmet>
-        <title>AI Meeting Planner — Global Time Zone Scheduler | MyZoneTime</title>
-        <meta name="description" content="AI meeting planner for global teams. Get instant best time slots across any city — DST-aware, free, no signup required." />
+        <title>AI Meeting Planner for Global Teams | MyZoneTime</title>
+        <meta name="description" content="Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots." />
         <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
-        <meta property="og:description" content="Tell the AI your cities and date. Get the best meeting time worldwide with local times, DST notes, alternatives, and tips — instantly." />
+        <meta property="og:description" content="Get date-specific meeting slots calculated with IANA time-zone rules and ranked by AI for your preferences." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
-        <meta name="twitter:description" content="AI-powered global meeting scheduler. Describe your meeting, get optimal times across worldwide time zones." />
+        <meta name="twitter:description" content="Describe your meeting; deterministic IANA time-zone calculations produce valid local slots for AI to rank." />
       </Helmet>
       <StructuredData schemas={[webAppSchema]} breadcrumbSchema={breadcrumbSchema} />
 
@@ -298,17 +455,17 @@ Rules:
           <div className="container max-w-4xl mx-auto px-4 sm:px-6 text-center relative">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/25 text-sm font-medium text-primary mb-6">
               <Bot className="w-4 h-4" />
-              AI-Powered · Worldwide · Free
+              AI-ranked · DST-aware · Free
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
               AI Meeting Planner<br />
               <span className="text-primary">Worldwide</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-              Describe your meeting in plain language. The AI finds the best time worldwide — with local times for every city, DST warnings, alternatives, and scheduling tips.
+              Describe the cities, date, and preferences. IANA time-zone rules calculate valid local meeting times, and AI ranks the available slots.
             </p>
             <div className="flex flex-wrap justify-center gap-3 text-sm text-muted-foreground">
-              {['500+ cities', 'DST-aware', 'Multi-turn chat', 'Free forever'].map(f => (
+              {[`${SUPPORTED_CITY_COUNT} cities`, 'Time suggestions', 'Multi-turn chat', 'Free'].map(f => (
                 <span key={f} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/40 border border-border/40">
                   <Check className="w-3.5 h-3.5 text-green-400" />{f}
                 </span>
@@ -316,6 +473,15 @@ Rules:
             </div>
           </div>
         </section>
+
+        <div className="container max-w-3xl mx-auto px-4 sm:px-6 pt-6">
+          <div role="note" className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-muted-foreground">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+            <p>
+              The AI interprets your request and ranks candidates; UTC and local times are calculated with IANA daylight-saving rules. Dates use the UTC calendar, and work hours default to 9 AM–5 PM per city. Specify custom hours in your request or adjust them in the <Link to="/meeting-planner" className="text-primary underline">meeting planner</Link>.
+            </p>
+          </div>
+        </div>
 
         {/* ── Chat UI ── */}
         <section className="py-10 md:py-14" aria-label="AI meeting planner chat">
@@ -332,7 +498,7 @@ Rules:
                   </div>
                   <div>
                     <div className="text-sm font-semibold">AI Meeting Planner</div>
-                    <div className="text-xs text-muted-foreground">Worldwide · DST-aware</div>
+                    <div className="text-xs text-muted-foreground">Worldwide · AI-generated suggestions</div>
                   </div>
                 </div>
                 {!isEmpty && (
@@ -351,7 +517,7 @@ Rules:
                     </div>
                     <div>
                       <p className="font-medium text-foreground mb-1">Ask about any worldwide meeting</p>
-                      <p className="text-sm text-muted-foreground max-w-sm">Tell me your cities, date, and any preferences — I'll find the best time globally.</p>
+                      <p className="text-sm text-muted-foreground max-w-sm">Tell me at least two cities and an exact date — I’ll calculate valid slots and rank them by your preferences. Dates use the UTC calendar.</p>
                     </div>
                   </div>
                 ) : (
@@ -453,15 +619,15 @@ Rules:
           <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
 
             <div className="prose prose-sm max-w-none text-muted-foreground space-y-4">
-              <h2 className="text-2xl font-bold text-foreground">AI-powered worldwide meeting planner</h2>
+              <h2 className="text-2xl font-bold text-foreground">AI-assisted worldwide meeting planner</h2>
               <p>
-                Traditional meeting planners show you a grid — you still have to interpret it. This AI worldwide meeting planner understands natural language. Tell it what you need: the cities, the date, the duration, any preferences ("avoid Mondays", "no early morning for London") and it returns a complete, reasoned meeting plan in seconds.
+                Describe the cities, UTC date, meeting duration, and preferences in plain language. The AI extracts those details and ranks candidates computed by a deterministic IANA time-zone engine.
               </p>
               <p>
-                The AI accounts for <strong className="text-foreground">daylight saving time</strong> automatically for every city worldwide. It knows that Abu Dhabi and Dubai stay on Gulf Standard Time (UTC+4) year-round, while London alternates between GMT and BST, and New York between EST and EDT. It flags these transitions when they affect your meeting window and adjusts all times accordingly.
+                The deterministic engine applies <strong className="text-foreground">daylight saving time</strong> rules for each city and date. The AI receives only calculated candidate slots and cannot create or change the displayed times.
               </p>
               <p>
-                For teams with attendees across very different time zones — like a global company with staff in San Francisco, London, Abu Dhabi, and Singapore — the AI doesn't just find the "best" time, it also explains the trade-offs, identifies who is inconvenienced by each slot, and suggests async workflows for situations where no good overlap exists.
+                For teams across different time zones, the AI ranks valid work-hour overlaps by the preferences you describe. If no overlap fits, adjust the date or customize each city's hours in the regular meeting planner.
               </p>
             </div>
 
@@ -470,9 +636,9 @@ Rules:
               <h2 className="text-lg font-bold mb-6">How the AI meeting planner works</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 {[
-                  { step: '1', title: 'Describe your meeting', desc: 'Type your request in plain English — cities, date, duration, and any constraints. No forms, no dropdowns.' },
-                  { step: '2', title: 'AI calculates globally', desc: 'The AI parses your request, looks up time zones, applies DST rules, and finds overlapping business hours worldwide.' },
-                  { step: '3', title: 'Get a complete plan', desc: 'Receive best slot, local times per city, alternative options, DST warnings, and scheduling tips — all in one structured response.' },
+                  { step: '1', title: 'Describe your meeting', desc: 'Type your request in plain English — cities, date, duration, and preferences.' },
+                  { step: '2', title: 'Calculate valid slots', desc: 'The IANA time-zone engine applies date-specific offsets and daylight-saving rules to every city.' },
+                  { step: '3', title: 'Rank the candidates', desc: 'AI ranks only the calculated slots against your preferences; it does not generate or alter times.' },
                 ].map(s => (
                   <div key={s.step} className="flex gap-4">
                     <div className="w-9 h-9 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-sm flex-shrink-0">{s.step}</div>

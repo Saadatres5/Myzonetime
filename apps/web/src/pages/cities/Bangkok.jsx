@@ -125,8 +125,8 @@ export default function Bangkok() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Bangkok Time Now — Live Clock, ICT UTC+7 | MyZoneTime</title>
-        <meta name="description" content="Live clock for Bangkok, Thailand. Indochina Time (ICT, UTC+7), no DST. Business hours, weather, and best time to call Bangkok." />
+        <title>Bangkok Time Now — Live ICT Clock | MyZoneTime</title>
+        <meta name="description" content="Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving." />
         <meta property="og:title" content="Current Time in Bangkok, Thailand — UTC+7 | MyZoneTime" />
         <meta property="og:description" content="Live clock for Bangkok. Indochina Time (ICT), UTC+7. No DST." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -151,7 +151,7 @@ export default function Bangkok() {
           </h1>
           <div className="premium-card inline-flex flex-col items-center gap-2 px-10 py-6 rounded-3xl mx-auto" aria-live="polite" aria-label="Current time in Bangkok">
             <time dateTime={time?.toISOString()} className="font-mono-time text-6xl md:text-8xl font-bold text-primary tabular-nums tracking-tight">
-              {formatTime(time, TIMEZONE, false, false)}
+              {formatTime(time, TIMEZONE, false, true)}
             </time>
             <p className="text-muted-foreground text-lg font-medium">
               {time ? time.toLocaleDateString('en-US', { timeZone: TIMEZONE, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : ''}

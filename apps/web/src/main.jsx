@@ -4,9 +4,8 @@ import App from '@/App';
 import '@/index.css';
 import { registerWebMcpTools } from '@/webmcp.js';
 
-// Expose time tools to in-browser agents (WebMCP). No-op where unsupported.
-registerWebMcpTools();
-if (typeof window !== 'undefined') {
+// Register as soon as WebMCP is available; retry after page load if it is not.
+if (!registerWebMcpTools() && document.readyState !== 'complete') {
   window.addEventListener('load', registerWebMcpTools, { once: true });
 }
 

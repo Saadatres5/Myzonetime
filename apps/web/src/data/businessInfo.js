@@ -1,7 +1,8 @@
 /**
  * Business contact details used in Organization structured data (schema.org).
  *
- * These verified details are added to the Organization JSON-LD automatically.
+ * Fill in the two fields below with your REAL details and rebuild — they are added to the
+ * JSON-LD automatically. Leave them empty/null to omit them (nothing is invented).
  *
  *   telephone: '+971 50 000 0000'            ← international format
  *   address:   { streetAddress: '...', addressLocality: 'Dubai', addressRegion: 'Dubai',
@@ -9,11 +10,9 @@
  */
 export const BUSINESS = {
   email: 'info@myzonetime.com',
-  telephone: '+971 56 150 0773',
+  telephone: '+971561500773',
   address: {
-    streetAddress: 'Al Mutena',
     addressLocality: 'Dubai',
-    addressRegion: 'Dubai',
     addressCountry: 'AE',
   },
 };

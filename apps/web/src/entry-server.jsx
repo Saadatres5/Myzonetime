@@ -3,7 +3,7 @@
  * SSR entry for pre-rendering. Called by prerender.mjs at build time.
  * Uses renderToString so the client can hydrate the result.
  */
-import React from 'react';
+import React, { Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { HelmetProvider } from 'react-helmet-async';
@@ -65,7 +65,7 @@ function SSRApp({ url, helmetContext }) {
       <StaticRouter location={url}>
         <div className="min-h-screen flex flex-col w-full bg-background text-foreground">
           <Header settings={{}} updateSetting={() => {}} />
-          <Routes>
+          <Suspense fallback={null}><Routes>
             <Route path="/"                             element={<HomePage />} />
             <Route path="/world-clock"                  element={<WorldClockPage />} />
             <Route path="/timezone-converter"           element={<TimeZoneConverterPage />} />
@@ -112,7 +112,7 @@ function SSRApp({ url, helmetContext }) {
             <Route path="/es" element={<MultilingualHomePage lang="es" />} />
             <Route path="/:citySlug"    element={<DynamicCityPage />} />
             <Route path="*"             element={<NotFoundPage />} />
-          </Routes>
+          </Routes></Suspense>
           <Footer />
         </div>
       </StaticRouter>

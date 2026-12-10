@@ -1,7 +1,7 @@
 {
   "name": "myzonetime",
   "version": "1.0.0",
-  "description": "MyZoneTime \u2014 World Clock & Time Zone Converter. Live time in 500+ cities.",
+  "description": "MyZoneTime \u2014 World Clock and time tools. Live time in 363 supported cities.",
   "private": true,
   "engines": {
     "node": ">=18.0.0",
@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node server.js",
+    "check:robots": "node scripts/check-robots.cjs",
+    "check:indexation": "npm run check:robots && npm run check:pages --prefix apps/web",
     "build": "npm install --prefix apps/web && npm run build --prefix apps/web",
     "build:prod": "cross-env NODE_ENV=production npm run build",
     "dev": "npm run dev --prefix apps/web",
@@ -36,6 +38,7 @@
   "overrides": {
     "body-parser": "1.20.9",
     "proxy-addr": "2.0.8",
-    "qs": "6.16.1"
+    "qs": "6.16.1",
+    "cross-spawn": "7.1.1"
   }
 }

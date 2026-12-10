@@ -5,36 +5,30 @@
  */
 import { TOOL_DEFS, runTool } from '@/lib/timeTools.js';
 
-const registeredTools = new WeakMap();
-
 export function registerWebMcpTools() {
-  const mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
-  if (!mc || typeof mc.registerTool !== 'function') return;
-
-  let registered = registeredTools.get(mc);
-  if (!registered) {
-    registered = new Set();
-    registeredTools.set(mc, registered);
+  let mc;
+  try {
+    mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+  } catch (error) {
+    console.error('Could not access WebMCP modelContext:', error);
+    return false;
   }
-
+  if (!mc || typeof mc.registerTool !== 'function') return false;
   for (const def of TOOL_DEFS) {
-    if (registered.has(def.name)) continue;
     try {
       const registration = mc.registerTool({
         name: def.name,
         description: def.description,
         inputSchema: def.inputSchema,
+        annotations: def.annotations,
         execute: async (input) => runTool(def.name, input),
       });
-      registered.add(def.name);
-      if (registration && typeof registration.then === 'function') {
-        Promise.resolve(registration).catch((error) => {
-          registered.delete(def.name);
-          console.error(`WebMCP registration failed for "${def.name}".`, error);
-        });
+      if (registration && typeof registration.catch === 'function') {
+        registration.catch((error) => console.error(`Could not register WebMCP tool "${def.name}":`, error));
       }
     } catch (error) {
-      console.error(`WebMCP registration failed for "${def.name}".`, error);
+      console.error(`Could not register WebMCP tool "${def.name}":`, error);
     }
   }
+  return true;
 }

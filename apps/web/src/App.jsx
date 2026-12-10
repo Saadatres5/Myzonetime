@@ -6,9 +6,9 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
+import HomePage from './pages/HomePage.jsx';
 
 // ── Core tool pages ──────────────────────────────────────────────────────────
-const HomePage                     = React.lazy(() => import('./pages/HomePage.jsx'));
 const WorldClockPage               = React.lazy(() => import('./pages/WorldClockPage.jsx'));
 const TimeZoneConverterPage        = React.lazy(() => import('./pages/TimeZoneConverterPage.jsx'));
 const StopwatchPage                = React.lazy(() => import('./pages/StopwatchPage.jsx'));

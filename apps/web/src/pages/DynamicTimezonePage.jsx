@@ -13,6 +13,22 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
+// "<abbr> to UTC": built from the stored offset (format "+H:MM" / "-H:MM") so it is always consistent with the page.
+function utcConversionAnswer(data) {
+  const m = String(data.offset || '').match(/^([+-])(\d{1,2}):(\d{2})$/);
+  if (!m) return `Add or subtract ${data.abbr}'s UTC offset (${data.utcLabel}) to get the UTC time.`;
+  const sign = m[1] === '+' ? 1 : -1;
+  const mins = parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+  if (mins === 0) return `${data.abbr} has the same time as UTC (${data.utcLabel}), so no conversion is needed.`;
+  const h = parseInt(m[2], 10), mm = parseInt(m[3], 10);
+  const amount = `${h} hour${h === 1 ? '' : 's'}${mm ? ` ${mm} minutes` : ''}`;
+  const utc = (((12 * 60 - sign * mins) % 1440) + 1440) % 1440;
+  const fmt = `${String(Math.floor(utc / 60)).padStart(2, '0')}:${String(utc % 60).padStart(2, '0')}`;
+  return sign > 0
+    ? `${data.abbr} is ${amount} ahead of UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
+    : `${data.abbr} is ${amount} behind UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
+}
+
 function LiveClock({ ianaTz }) {
   const [time, setTime] = useState('');
   useEffect(() => {
@@ -39,16 +55,48 @@ export default function DynamicTimezonePage() {
 
   const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
 
-  const faqs = [
+  const faqsRaw = [
     ...data.faqs.map(f => ({ question: f.q, answer: f.a })),
+    {
+      question: `What does ${data.abbr} stand for?`,
+      answer: `${data.abbr} stands for ${data.fullName}. It is ${data.utcLabel}.`,
+    },
+    {
+      question: `What time is it in ${data.abbr} now?`,
+      answer: `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}). ${data.abbr} is ${data.utcLabel}.`,
+    },
+    ...(data.abbr === 'UTC' ? [] : [{
+      question: `How do I convert ${data.abbr} to UTC?`,
+      answer: utcConversionAnswer(data),
+    }]),
     {
       question: `How do I convert ${data.abbr} to another timezone?`,
       answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${data.utcLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
     },
   ];
+  const seenQuestions = new Set();
+  const faqs = faqsRaw.filter(f => {
+    const key = f.question.trim().toLowerCase();
+    if (seenQuestions.has(key)) return false;
+    seenQuestions.add(key);
+    return true;
+  });
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
-  const title = `${data.abbr} — ${data.fullName} (${data.utcLabel}) | MyZoneTime`;
-  const description = `What is ${data.abbr}? ${data.fullName} is ${data.utcLabel}. Learn which countries and cities use ${data.abbr}, current time, UTC offset, DST rules, and conversion examples.`;
+  // Keep the timezone and offset visible while leaving room for the snippet to display.
+  const { abbr, fullName, utcLabel } = data;
+  const titleOptions = [
+    `${abbr} Time Now — ${utcLabel} | MyZoneTime`,
+    `${abbr} Time Zone — ${utcLabel} | MyZoneTime`,
+    `${abbr} Time Now | MyZoneTime`,
+  ];
+  const title = titleOptions[0];
+  const descOptions = abbr === 'UTC' ? [
+    `UTC is ${fullName} (${utcLabel}). Check the live UTC clock, countries using UTC, and conversions to other time zones.`,
+  ] : [
+    `${abbr} is ${fullName} (${utcLabel}). Check the current time, DST rules, and conversion to UTC.`,
+    `${fullName} (${abbr}, ${utcLabel}): see the current time, DST rules, and UTC conversion.`,
+  ];
+  const description = descOptions[0];
 
   const BASE = 'https://myzonetime.com';
   const TODAY = new Date().toISOString().split('T')[0];
