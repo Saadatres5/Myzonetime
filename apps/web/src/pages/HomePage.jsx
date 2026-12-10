@@ -501,7 +501,7 @@ export default function HomePage() {
             Free World Clock &amp; Time Zone Tools for Global Teams
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            MyZoneTime is a free, no-signup world clock with live time data for {SUPPORTED_CITY_COUNT} supported cities. Whether you need the current time in Tokyo or New York, or want to open a separate tool for a specific time-zone conversion or meeting, start with the live clocks here.
+            MyZoneTime is a free, no-signup world clock with live time data for {SUPPORTED_CITY_COUNT} supported cities. Whether you need the current time in Tokyo or New York, or want to open a separate tool for a specific time-zone conversion or meeting, start with the live clocks here. For a dedicated live clock, visit the <Link to="/india-time" className="text-primary hover:underline">India time page</Link>.
           </p>
 
           <div className="grid gap-10 md:grid-cols-2 mb-12">
@@ -544,7 +544,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Work Hours &amp; Date Calculators</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Track billable work hours, calculate how many days between two dates, and use our countdown timer for deadlines or events. All tools are free, fast, and work directly in your browser — no app download or account needed.
+                Track billable work hours, use our <Link to="/date-calculator" className="text-primary hover:underline">date calculator</Link> to count days between two dates, and use our countdown timer for deadlines or events. All tools are free, fast, and work directly in your browser — no app download or account needed.
               </p>
             </div>
             <div>

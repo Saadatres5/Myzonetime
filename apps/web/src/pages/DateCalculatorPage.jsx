@@ -47,8 +47,8 @@ export default function DateCalculatorPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Date to Date Calculator — Days Between Two Dates</title>
-        <meta name="description" content="Free date calculator. Count calendar days and weekdays inclusively between two dates, with weeks and business days." />
+        <title>Date Calculator: Days Between Two Dates | MyZoneTime</title>
+        <meta name="description" content="Free date calculator to count calendar days, weeks, weekdays, and business days between any two dates. Both selected dates are included." />
         <meta property="og:title" content="Date Calculator — Calculate Days Between Dates | MyZoneTime" />
         <meta property="og:description" content="Count inclusive calendar days, weeks, and weekdays between any two dates." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -66,7 +66,7 @@ export default function DateCalculatorPage() {
       <div className="w-full max-w-3xl mx-auto space-y-12">
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">Date Calculator</h1>
-          <p className="text-muted-foreground">Find the exact duration between two dates</p>
+          <p className="text-muted-foreground">Calculate days between dates, including weeks and business days</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

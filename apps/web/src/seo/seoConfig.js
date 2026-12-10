@@ -297,11 +297,11 @@ export const SEO = {
   },
 
   '/sunrise-sunset': {
-    title: 'Sunrise & Sunset Times Today — Daily Solar Times',
+    title: 'Sunset Today & Sunrise Times by City | MyZoneTime',
     description:
-      'Check today\'s sunrise and sunset times for major cities worldwide. Free solar schedule with day length and solar noon.',
+      'See today\'s sunset and sunrise times, solar noon, and daylight length for 12 major cities. Choose a city to check its local solar times.',
     keywords:
-      'sunrise sunset times, sunrise time today, sunset times today, sunset schedule, sun schedule, golden hour, day length, solar times, sunrise and sunset times by city today, local daylight length and solar noon',
+      'sunrise sunset times, sunrise time today, sunset today, sunset times today, sunset schedule, golden hour, day length, solar times, sunrise and sunset times by city today, local daylight length and solar noon',
     canonical: 'https://myzonetime.com/sunrise-sunset',
     ogType: 'website',
     structuredData: {
@@ -312,7 +312,7 @@ export const SEO = {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description: 'Today\'s sunrise, sunset, and golden hour times for any location worldwide.',
+      description: 'Today\'s sunrise, sunset, solar noon, and daylight length for 12 major cities.',
     },
   },
 
@@ -371,9 +371,9 @@ export const SEO = {
   },
 
   '/date-calculator': {
-    title: 'Date Calculator — Days Between Two Dates | MyZoneTime',
+    title: 'Date Calculator: Days Between Two Dates | MyZoneTime',
     description:
-      'Count inclusive calendar days, weeks, and weekdays between two dates. Free date difference calculator with business-day totals.',
+      'Free date calculator to count calendar days, weeks, weekdays, and business days between any two dates. Both selected dates are included.',
     keywords:
       'date calculator, date and time calculator, date calculator between two dates, calculate days between dates, date difference calculator, date duration',
     canonical: 'https://myzonetime.com/date-calculator',
