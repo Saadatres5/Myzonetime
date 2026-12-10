@@ -1,33 +1,64 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-export function useGeolocation() {
-  const [state, setState] = useState({ latitude: null, longitude: null, error: null, loading: true });
+export function useGeolocation({ requestOnMount = true } = {}) {
+  const [state, setState] = useState({
+    latitude: null,
+    longitude: null,
+    error: null,
+    loading: requestOnMount,
+  });
+  const mountedRef = useRef(false);
+  const requestIdRef = useRef(0);
 
-  useEffect(() => {
+  const requestLocation = useCallback(() => {
+    const requestId = ++requestIdRef.current;
     if (!navigator.geolocation) {
       setState({ latitude: null, longitude: null, error: 'Geolocation not supported', loading: false });
-      return;
+      return undefined;
     }
 
-    let cancelled = false;
+    setState(current => ({ ...current, error: null, loading: true }));
     const timeout = setTimeout(() => {
-      if (!cancelled) setState(s => ({ ...s, loading: false, error: 'Location timeout' }));
+      if (mountedRef.current && requestIdRef.current === requestId) {
+        requestIdRef.current += 1;
+        setState(current => ({ ...current, loading: false, error: 'Location timeout' }));
+      }
     }, 5000); // 5s timeout (was 20s — bad UX)
 
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         clearTimeout(timeout);
-        if (!cancelled) setState({ latitude: coords.latitude, longitude: coords.longitude, error: null, loading: false });
+        if (mountedRef.current && requestIdRef.current === requestId) {
+          setState({ latitude: coords.latitude, longitude: coords.longitude, error: null, loading: false });
+        }
       },
       (err) => {
         clearTimeout(timeout);
-        if (!cancelled) setState({ latitude: null, longitude: null, error: err.message, loading: false });
+        if (mountedRef.current && requestIdRef.current === requestId) {
+          setState({ latitude: null, longitude: null, error: err.message, loading: false });
+        }
       },
       { enableHighAccuracy: false, timeout: 5000, maximumAge: 3_600_000 }
     );
 
-    return () => { cancelled = true; clearTimeout(timeout); };
+    return () => {
+      clearTimeout(timeout);
+      if (requestIdRef.current === requestId) requestIdRef.current += 1;
+    };
   }, []);
 
-  return state;
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      requestIdRef.current += 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (requestOnMount) return requestLocation();
+    return undefined;
+  }, [requestOnMount, requestLocation]);
+
+  return { ...state, requestLocation };
 }
