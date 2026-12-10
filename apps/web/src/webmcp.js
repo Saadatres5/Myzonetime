@@ -5,6 +5,8 @@
  */
 import { TOOL_DEFS, runTool } from '@/lib/timeTools.js';
 
+const registeredToolsByContext = new WeakMap();
+
 export function registerWebMcpTools() {
   let mc;
   try {
@@ -13,8 +15,16 @@ export function registerWebMcpTools() {
     console.error('Could not access WebMCP modelContext:', error);
     return false;
   }
-  if (!mc || typeof mc.registerTool !== 'function') return false;
+  if (!mc || (typeof mc !== 'object' && typeof mc !== 'function') || typeof mc.registerTool !== 'function') return false;
+  let registeredTools = registeredToolsByContext.get(mc);
+  if (!registeredTools) {
+    registeredTools = new Set();
+    registeredToolsByContext.set(mc, registeredTools);
+  }
+
+  let allRegistered = true;
   for (const def of TOOL_DEFS) {
+    if (registeredTools.has(def.name)) continue;
     try {
       const registration = mc.registerTool({
         name: def.name,
@@ -23,12 +33,17 @@ export function registerWebMcpTools() {
         annotations: def.annotations,
         execute: async (input) => runTool(def.name, input),
       });
-      if (registration && typeof registration.catch === 'function') {
-        registration.catch((error) => console.error(`Could not register WebMCP tool "${def.name}":`, error));
+      registeredTools.add(def.name);
+      if (registration && typeof registration.then === 'function') {
+        Promise.resolve(registration).catch((error) => {
+          registeredTools.delete(def.name);
+          console.error(`Could not register WebMCP tool "${def.name}":`, error);
+        });
       }
     } catch (error) {
+      allRegistered = false;
       console.error(`Could not register WebMCP tool "${def.name}":`, error);
     }
   }
-  return true;
+  return allRegistered && TOOL_DEFS.every((def) => registeredTools.has(def.name));
 }
