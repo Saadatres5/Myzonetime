@@ -208,11 +208,14 @@ const EXTRA_PAIRS = [
   'singapore-and-delhi',
 ];
 
-export const INDEXABLE_PAIRS = new Set(
-  CANONICAL_ORDER.flatMap((a, i) =>
-    CANONICAL_ORDER.slice(i + 1).map(b => `${a}-and-${b}`)
-  )
+const HUB_PAIRS = TIER1_SLUGS.flatMap((a, i) =>
+  TIER1_SLUGS.slice(i + 1).map(b => canonicalPairSlug(`${a}-and-${b}`)).filter(Boolean)
 );
+
+export const INDEXABLE_PAIRS = new Set([
+  ...HUB_PAIRS,
+  ...EXTRA_PAIRS.map(pair => canonicalPairSlug(pair)).filter(Boolean),
+]);
 
 export function isIndexablePair(canonicalSlug) {
   return INDEXABLE_PAIRS.has(canonicalSlug);
