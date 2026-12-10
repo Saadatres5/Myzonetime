@@ -8,6 +8,7 @@ import React, { Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import HighImpressionLinks from './components/HighImpressionLinks.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
 
@@ -125,6 +126,7 @@ function AppContent({ settings, updateSetting }) {
           </Routes>
         </Suspense>
       </ErrorBoundary>
+      <HighImpressionLinks />
       <Footer />
     </div>
   );
