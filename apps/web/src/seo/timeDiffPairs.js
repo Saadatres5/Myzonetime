@@ -208,11 +208,15 @@ const EXTRA_PAIRS = [
   'singapore-and-delhi',
 ];
 
-export const INDEXABLE_PAIRS = new Set(
-  CANONICAL_ORDER.flatMap((a, i) =>
-    CANONICAL_ORDER.slice(i + 1).map(b => `${a}-and-${b}`)
-  )
-);
+export const INDEXABLE_PAIRS = new Set([
+  // All combinations among the 13 hand-built hub cities.
+  ...TIER1_SLUGS.flatMap((a, i) =>
+    TIER1_SLUGS.slice(i + 1).map(b => canonicalPairSlug(`${a}-and-${b}`))
+  ),
+
+  // Additional pairs selected for specific search demand and internal links.
+  ...EXTRA_PAIRS.map(pair => canonicalPairSlug(pair)),
+].filter(Boolean));
 
 export function isIndexablePair(canonicalSlug) {
   return INDEXABLE_PAIRS.has(canonicalSlug);
