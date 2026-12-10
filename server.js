@@ -1032,6 +1032,7 @@ app.get("*", (req, res) => {
     const slug = routePath.slice("/time-difference/".length);
     if (!PAIRS) {
       isKnown = true;                       // module failed to load: don't hard-fail the site
+      noindex = true;                       // fail safely: do not index unverified pair routes
     } else {
       const canon = PAIRS.canonicalPairSlug(slug);
       if (!canon) {
@@ -1040,7 +1041,7 @@ app.get("*", (req, res) => {
         return res.redirect(301, `/time-difference/${canon}${qs}`);  // legacy / reversed order
       } else {
         isKnown = true;
-        noindex = false;  // valid canonical pair pages are indexable
+        noindex = !PAIRS.isIndexablePair(slug);
       }
     }
   } else {
