@@ -33,6 +33,14 @@ const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 's
 const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
+// The SEO allowlist is intentionally limited: 78 hub combinations + 35 demand-led extras.
+if (INDEXABLE_PAIRS.size !== 113) {
+  err(`expected 113 indexable time-difference pairs, found ${INDEXABLE_PAIRS.size}`);
+}
+for (const pair of INDEXABLE_PAIRS) {
+  if (canonicalPairSlug(pair) !== pair) err(`indexable pair is not canonical: ${pair}`);
+}
+
 console.log('Dataset: supported cities and meeting planner date handling');
 if (citiesData.length !== SUPPORTED_CITY_COUNT) {
   err(`supported city count is ${citiesData.length}, but public copy is set to ${SUPPORTED_CITY_COUNT}`);
