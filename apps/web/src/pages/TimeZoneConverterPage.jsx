@@ -200,7 +200,7 @@ export default function TimeZoneConverterPage() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <meta name="keywords" content="time zone converter, world time zone converter, time difference calculator, timezone calculator, convert time zones, date-specific time zone conversion, DST-aware time conversion" />
+        <meta name="keywords" content="time zone converter, world time zone converter, time converter, time zones converter, time difference calculator, timezone calculator, convert time zones, convert UTC time to local time, date-specific time zone conversion, DST-aware time conversion" />
         {/* Noindex shared/parameterized URLs like ?from=Europe/London */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />

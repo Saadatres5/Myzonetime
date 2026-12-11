@@ -125,6 +125,7 @@ export default function DynamicCityPage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="keywords" content={`${city.name} time now, current time in ${city.name}, time in ${city.name}, what time is it in ${city.name}, ${city.name} time zone, ${city.tzAbbr}`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content={city.geoRegion} />
         <meta name="geo.placename" content={`${city.name}, ${city.country}`} />

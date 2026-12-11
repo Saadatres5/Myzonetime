@@ -132,6 +132,9 @@ const WORLD_CLOCK_FAQS = [
   { question: 'Why do some cities have a half-hour time difference?', answer: 'Some countries chose time zones that are offset by 30 or 45 minutes from UTC instead of full hours. India (UTC+5:30), Afghanistan (UTC+4:30), Iran (UTC+3:30), and Nepal (UTC+5:45) are the most common examples. These offsets were adopted as compromises between geographic position and political preference for a single national time zone.' },
   { question: 'What is daylight saving time and which countries observe it?', answer: 'Daylight saving time (DST) is the practice of advancing clocks by one hour in summer to extend daylight into the evening. Most of North America, Europe, and parts of Australia and South America observe DST. The Middle East (including UAE, Saudi Arabia), most of Asia, Africa, and Japan do not. This means the time difference between UAE and UK is 4 hours in winter and 3 hours in summer.' },
   { question: 'Which cities are in the same time zone as Dubai?', answer: 'Dubai uses Gulf Standard Time (GST, UTC+4). Other cities sharing this time zone include Abu Dhabi, Muscat, Baku, Tbilisi, and Yerevan. No major European or US city shares this exact offset. GST has no daylight saving adjustment, so the offset from UTC stays fixed year-round.' },
+  { question: 'Is GMT the same as UTC?', answer: 'UTC (Coordinated Universal Time) is the global time standard. GMT (Greenwich Mean Time) is the time zone used in the UK in winter; in normal use, GMT and UTC read the same clock time. UTC is the more precise reference for time-zone calculations and is not itself a DST-adjusting regional time.' },
+  { question: 'What is an online clock with seconds?', answer: 'An online clock with seconds displays the live local time and updates continuously, unlike an ordinary hour-and-minute clock. MyZoneTime shows seconds for every city added to the world clock and includes the current UTC offset and daylight-saving status.' },
+  { question: 'How many time zones are shown around the world?', answer: 'A world map may show 24 standard hourly time zones, but real-world offsets include half-hour and 45-minute differences. Use the world clock to compare each city directly: every card uses the city IANA timezone and automatically applies any current DST rule.' },
 ];
 export default function WorldClockPage() {
   const [displayedCities, setDisplayedCities] = useState(DEFAULT_CITIES);
@@ -259,7 +262,7 @@ export default function WorldClockPage() {
       <Helmet>
         <title>World Clock with Seconds — Live Time Now | MyZoneTime</title>
         <meta name="description" content={`Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`} />
-        <meta name="keywords" content="world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, current world time, live time, time zone comparison" />
+        <meta name="keywords" content="world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, clock with seconds, online clock, world time, current world time, live time, time zones around the world, UTC and GMT, time zone comparison" />
         <meta property="og:title"       content="World Clock with Seconds — Live Time | MyZoneTime" />
         <meta property="og:description" content={`See live local time with seconds in up to eight clocks. Search ${SUPPORTED_CITY_COUNT} cities and check UTC offsets and daylight saving status.`} />
         <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
@@ -401,6 +404,10 @@ export default function WorldClockPage() {
           <h3 className="text-xl font-semibold mb-3">DST-Aware and Always Accurate</h3>
           <p className="text-muted-foreground leading-relaxed">
             All clocks automatically adjust for daylight saving time changes. When clocks spring forward or fall back in any country, MyZoneTime updates immediately — no manual changes needed. This makes it the reliable choice for remote teams scheduling across the US, Europe, and Australia where DST rules differ.
+          </p>
+          <h3 className="text-xl font-semibold mt-8 mb-3">World Time, UTC, and GMT</h3>
+          <p className="text-muted-foreground leading-relaxed">
+            There is no single local time for the entire world. UTC is the shared reference for global clock calculations, while GMT refers to the UK winter time zone and local places add or subtract an offset from UTC. The cards show the live time with seconds, the UTC offset, and the active standard or daylight-saving abbreviation where available.
           </p>
           <h3 className="text-xl font-semibold mt-8 mb-3">More Time Tools</h3>
           <p className="text-muted-foreground leading-relaxed">

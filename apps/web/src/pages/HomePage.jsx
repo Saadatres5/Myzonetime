@@ -279,7 +279,7 @@ export default function HomePage() {
       <Helmet>
         <title>World Clock Online — Current Time | MyZoneTime</title>
         <meta name="description" content={`Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`} />
-        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, international time, current time around the world" />
+        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/* hreflang — tells Google which language version to serve per user */}

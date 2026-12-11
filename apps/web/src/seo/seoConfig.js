@@ -24,7 +24,7 @@ export const SEO = {
     description:
       `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     keywords:
-      'world clock, world clock online, current world time, live world clock, international time, current time around the world',
+      'world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world',
     canonical: 'https://myzonetime.com/',
     ogType: 'website',
     structuredData: {
@@ -48,7 +48,7 @@ export const SEO = {
     description:
       `Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`,
     keywords:
-      'world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, current world time, compare time zones, city time',
+      'world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, clock with seconds, online clock, world time, current world time, time zones around the world, UTC and GMT, compare time zones, city time',
     canonical: 'https://myzonetime.com/world-clock',
     ogType: 'website',
     structuredData: {
@@ -68,7 +68,7 @@ export const SEO = {
     description:
       `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`,
     keywords:
-      'time zone converter, world time zone converter, time difference calculator, timezone calculator, convert time zones, date-specific time zone conversion, DST-aware converter',
+      'time zone converter, world time zone converter, time converter, time zones converter, time difference calculator, timezone calculator, convert time zones, convert UTC time to local time, date-specific time zone conversion, DST-aware converter',
     canonical: 'https://myzonetime.com/timezone-converter',
     ogType: 'website',
     structuredData: {
