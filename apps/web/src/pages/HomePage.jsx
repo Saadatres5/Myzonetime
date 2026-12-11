@@ -43,7 +43,13 @@ const knownCityPaths = {
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const { latitude, longitude, loading: geoLoading } = useGeolocation();
+  const {
+    latitude,
+    longitude,
+    loading: geoLoading,
+    error: geoError,
+    requestLocation,
+  } = useGeolocation({ requestOnMount: false });
   const weather = useWeather(latitude, longitude);
   const [localTime, setLocalTime] = useState(null);
   const [cityQuery, setCityQuery] = useState('');
@@ -294,8 +300,6 @@ export default function HomePage() {
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:alt" content="MyZoneTime — World Clock and Time Zone Tools" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@myzonetime" />
-        <meta name="twitter:creator" content="@myzonetime" />
         <meta name="twitter:title" content="World Clock Online | MyZoneTime" />
         <meta name="twitter:description" content={`See live local time in ${SUPPORTED_CITY_COUNT} cities, with UTC offsets and daylight-saving status.`} />
          <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
@@ -324,7 +328,7 @@ export default function HomePage() {
             World Clock
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Check current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
+            MyZoneTime shows current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
           </p>
 
           {/* Accessible Search Combobox */}
@@ -381,7 +385,7 @@ export default function HomePage() {
 
           {/* Local time / weather strip */}
           <div className="w-full flex flex-col items-center justify-center">
-            {!geoLoading && latitude && localTime && (
+            {!geoLoading && latitude !== null && longitude !== null && localTime && (
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 px-6 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm text-sm w-full max-w-lg mx-auto">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" aria-hidden="true" />
@@ -402,6 +406,18 @@ export default function HomePage() {
               </div>
             )}
             {geoLoading && <p className="text-sm text-muted-foreground">Detecting your location…</p>}
+            {!geoLoading && latitude === null && (
+              <div className="flex flex-col items-center gap-2">
+                <Button variant="link" className="text-sm underline underline-offset-4" onClick={requestLocation}>
+                  Use my location for local time and weather
+                </Button>
+                {geoError && (
+                  <p role="status" className="text-xs text-muted-foreground">
+                    Location is unavailable. You can still search for a city above.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6">
@@ -503,7 +519,8 @@ export default function HomePage() {
             Free World Clock &amp; Time Zone Tools for Global Teams
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            MyZoneTime is a free, no-signup world clock with live time data for {SUPPORTED_CITY_COUNT} supported cities. Whether you need the current time in Tokyo or New York, or want to open a separate tool for a specific time-zone conversion or meeting, start with the live clocks here.
+            MyZoneTime is a free, no-signup world clock with live time data for {SUPPORTED_CITY_COUNT} supported cities. Whether you need the current time in Tokyo or New York, or want to open a separate tool for a specific time-zone conversion or meeting, start with the live clocks here. For a dedicated live clock, visit the{' '}
+            <Link to="/india-time" className="text-primary underline underline-offset-4">India time page</Link>.
           </p>
 
           <div className="grid gap-10 md:grid-cols-2 mb-12">
@@ -522,13 +539,13 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Global Meeting Planner</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location. Stop guessing and find the best time that works for everyone.
+                Planning a meeting across multiple continents? Our meeting planner highlights overlapping work hours for up to 10 cities at once, with custom hours for each location, so you can identify a suitable time for everyone.
               </p>
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-3">Free World Clock Widget for Your Website</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Want a live clock on your own site or blog? Copy the code for our free <Link to="/world-clock-widget" className="text-primary hover:underline">embeddable world clock widget</Link>, which shows live time for New York, London, Dubai, Tokyo and Sydney, and paste it into any page. No account needed.
+                Want a live clock on your own site or blog? Copy the code for our free <Link to="/world-clock-widget" className="text-primary underline underline-offset-4">embeddable world clock widget</Link>, which shows live time for New York, London, Dubai, Tokyo and Sydney, and paste it into any page. No account needed.
               </p>
             </div>
             <div>
@@ -546,25 +563,25 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Work Hours &amp; Date Calculators</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Track billable work hours, calculate how many days between two dates, and use our countdown timer for deadlines or events. All tools are free, fast, and work directly in your browser — no app download or account needed.
+                Track billable work hours, use our <Link to="/date-calculator" className="text-primary underline underline-offset-4">date calculator</Link> to count days between two dates, and use our countdown timer for deadlines or events. All tools are free, fast, and work directly in your browser — no app download or account needed.
               </p>
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-3">Sunrise &amp; Sunset Times</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Find exact sunrise, sunset, solar noon, and day length for any city worldwide. Our <a href="/sunrise-sunset" className="text-primary hover:underline">sunrise and sunset calculator</a> is updated daily and accounts for your city's exact coordinates and daylight saving time.
+                Find today&apos;s sunrise, sunset, solar noon, and day length for 12 major cities. Our <a href="/sunrise-sunset" className="text-primary underline underline-offset-4">sunrise and sunset calculator</a> is updated daily and accounts for each city&apos;s coordinates and daylight saving time.
               </p>
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-3">Week Number &amp; ISO Calendar</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Find the current <a href="/week-number" className="text-primary hover:underline">ISO week number</a> instantly, or browse the full year's week calendar to find any week number by date. Follows the ISO 8601 standard used in Europe and international business.
+                Find the current <a href="/week-number" className="text-primary underline underline-offset-4">ISO week number</a> instantly, or browse the full year's week calendar to find any week number by date. Follows the ISO 8601 standard used in Europe and international business.
               </p>
             </div>
             <div>
               <h3 className="text-xl font-semibold mb-3">Unix Time &amp; Epoch Converter</h3>
               <p className="text-muted-foreground leading-relaxed">
-                See the live <a href="/unix-time" className="text-primary hover:underline">Unix timestamp</a> and convert any epoch time to a human-readable date. Includes code examples in JavaScript, Python, PHP, MySQL, Go, and more.
+                See the live <a href="/unix-time" className="text-primary underline underline-offset-4">Unix timestamp</a> and convert any epoch time to a human-readable date. Includes code examples in JavaScript, Python, PHP, MySQL, Go, and more.
               </p>
             </div>
           </div>
@@ -604,8 +621,8 @@ export default function HomePage() {
               <p className="text-muted-foreground leading-relaxed">Use MyZoneTime’s time zone converter to compare any two cities, see the exact hour difference, and avoid scheduling mistakes caused by daylight saving time.</p>
             </article>
             <article className="rounded-2xl border border-border/60 bg-card/60 p-6 shadow-sm">
-              <h3 className="text-xl font-semibold mb-3">How do I find the best meeting time?</h3>
-              <p className="text-muted-foreground leading-relaxed">Add each participant’s city to the meeting planner to view overlapping business hours, find the best time for everyone, and share the result instantly.</p>
+              <h3 className="text-xl font-semibold mb-3">How do I find overlapping work hours for a meeting?</h3>
+              <p className="text-muted-foreground leading-relaxed">Add each participant’s city to the meeting planner to compare work hours, identify when they overlap, and share the result.</p>
             </article>
             <article className="rounded-2xl border border-border/60 bg-card/60 p-6 shadow-sm">
               <h3 className="text-xl font-semibold mb-3">What is a time difference calculator?</h3>
@@ -615,7 +632,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <FAQSection faqs={homeFaqs} />
+      <FAQSection faqs={homeFaqs} alwaysVisible />
     </main>
   );
 }

@@ -79,6 +79,7 @@ const FAQS = [
   { question: 'Why does day length change throughout the year?', answer: 'Day length varies because the Earth is tilted on its axis at approximately 23.5°. As the Earth orbits the sun, different hemispheres are tilted toward or away from the sun. Near the summer solstice (around June 21), the northern hemisphere has its longest day. Near the winter solstice (around December 21), the shortest day occurs.' },
   { question: 'What is solar noon?', answer: 'Solar noon is the moment when the sun is at its highest point in the sky — directly south in the northern hemisphere and directly north in the southern hemisphere. It is not always 12:00 PM clock time because clocks are set to time zones that span 15° of longitude, and because of the Equation of Time.' },
   { question: 'Does sunrise time depend on my exact location?', answer: 'Yes. Sunrise and sunset times vary with both latitude and longitude. Sites closer to the equator have more consistent day lengths year-round, while polar regions experience extreme variation — including midnight sun (24-hour daylight) in summer and polar night in winter.' },
+  { question: 'What time is sunset today?', answer: 'Sunset time depends on your location and the date. Select one of the 12 cities above to see today’s local sunset time, calculated for that city’s coordinates and time zone.' },
   { question: 'What is the Equation of Time?', answer: 'The Equation of Time is the difference between solar time (based on the sun\'s actual position) and clock time (based on the mean solar day). It can vary by up to ±16 minutes throughout the year, causing apparent solar noon to shift relative to 12:00 PM clock time.' },
 ];
 
@@ -104,11 +105,11 @@ export default function SunriseSunsetPage() {
   return (
     <>
       <Helmet>
-        <title>Sunrise & Sunset Times — Daily Solar Times by City</title>
-        <meta name="description" content="Check today's sunrise and sunset times, solar noon and day length for major cities including Dubai, London and New York. Free solar schedule." />
+        <title>Sunset Today &amp; Sunrise Times by City | MyZoneTime</title>
+        <meta name="description" content="See today's sunset and sunrise times, solar noon, and daylight length for 12 major cities. Choose a city to check its local solar times." />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Sunrise & Sunset Times — Major Cities | MyZoneTime" />
-        <meta property="og:description" content="Exact sunrise, sunset, solar noon and day length for major cities. Free, updated daily." />
+        <meta property="og:title" content="Sunset Today &amp; Sunrise Times by City | MyZoneTime" />
+        <meta property="og:description" content="See today's sunrise, sunset, solar noon, and daylight length for 12 major cities." />
         <meta property="og:type" content="website" />
       </Helmet>
       <CanonicalTag pathname="/sunrise-sunset" />
@@ -121,8 +122,8 @@ export default function SunriseSunsetPage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
               <Sun className="w-4 h-4" aria-hidden="true" /> Solar Times Calculator
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Sunrise &amp; Sunset Times</h1>
-            <p className="text-lg text-muted-foreground">Exact solar times for major cities worldwide — updated daily, DST-aware.</p>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Today&apos;s Sunrise &amp; Sunset Times by City</h1>
+            <p className="text-lg text-muted-foreground">Check today&apos;s local sunset and sunrise, solar noon, and daylight length in 12 major cities.</p>
           </div>
         </section>
 
