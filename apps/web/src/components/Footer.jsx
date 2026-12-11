@@ -147,6 +147,22 @@ export default function Footer() {
         {/* ── Bottom bar ── */}
         <div className="border-t border-border/50 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <p>© {currentYear} MyZoneTime. All rights reserved.</p>
+          <a
+            href="https://queststack.io/"
+            title="Featured on QuestStack"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex shrink-0 items-center"
+          >
+            <img
+              src="https://queststack.io/badge/queststack-ember.svg"
+              alt="Featured on QuestStack"
+              width="226"
+              height="57"
+              loading="lazy"
+              className="h-auto w-[226px]"
+            />
+          </a>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Legal links">
             <Link to="/about"             className="hover:text-primary transition-colors">About</Link>
             <Link to="/privacy-policy"  className="hover:text-primary transition-colors">Privacy Policy</Link>

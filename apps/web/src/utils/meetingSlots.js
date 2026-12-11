@@ -1,10 +1,50 @@
-import { isISODate } from './timeZoneHour.js';
+import { getLocalHourForUtcDate, isISODate } from './timeZoneHour.js';
 
 const SLOT_STEP_MINUTES = 15;
 export const MAX_MEETING_CITIES = 10;
 export const DEFAULT_MEETING_WORK_HOURS = { start: 9, end: 17 };
 const partsFormatters = new Map();
 const displayFormatters = new Map();
+
+export function getMeetingHourStatus(localHour, startHour, endHour) {
+  if (endHour <= startHour) return 'invalid';
+  if (localHour >= startHour && localHour < endHour) return 'work';
+  const hoursBeforeStart = (startHour - localHour + 24) % 24;
+  const hoursAfterEnd = (localHour - endHour + 24) % 24;
+  if ((hoursBeforeStart > 0 && hoursBeforeStart <= 2) || hoursAfterEnd < 3) return 'near';
+  return 'off';
+}
+
+export function rankMeetingHours({ cities, date, workHours = {} }) {
+  if (!Array.isArray(cities) || cities.length < 2 || cities.length > MAX_MEETING_CITIES) {
+    throw new RangeError(`Choose between 2 and ${MAX_MEETING_CITIES} cities.`);
+  }
+  if (!isISODate(date)) {
+    throw new RangeError('Meeting date must be a valid ISO calendar date.');
+  }
+
+  const zones = cities.map(city => {
+    if (!city?.id || !city?.name || !city?.timezone) {
+      throw new TypeError('Every city must have an id, name, and IANA time zone.');
+    }
+    return { ...city, hours: getWorkHours(workHours, city.id) };
+  });
+
+  return Array.from({ length: 24 }, (_, hour) => {
+    const score = { hour, redCells: 0, yellowCells: 0 };
+    for (const city of zones) {
+      const localHour = getLocalHourForUtcDate(hour, city.timezone, date);
+      const status = getMeetingHourStatus(localHour, city.hours.start, city.hours.end);
+      if (status === 'off') score.redCells += 1;
+      if (status === 'near') score.yellowCells += 1;
+    }
+    return score;
+  }).sort((a, b) =>
+    a.redCells - b.redCells ||
+    a.yellowCells - b.yellowCells ||
+    a.hour - b.hour
+  );
+}
 
 function localParts(timeZone, instant) {
   let formatter = partsFormatters.get(timeZone);

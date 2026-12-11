@@ -9,7 +9,12 @@ import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { getLocalHourForUtcDate, isISODate } from '@/utils/timeZoneHour.js';
-import { DEFAULT_MEETING_WORK_HOURS as DEFAULT_WORK_HOURS, MAX_MEETING_CITIES as MAX_CITIES } from '@/utils/meetingSlots.js';
+import {
+  DEFAULT_MEETING_WORK_HOURS as DEFAULT_WORK_HOURS,
+  getMeetingHourStatus,
+  MAX_MEETING_CITIES as MAX_CITIES,
+  rankMeetingHours,
+} from '@/utils/meetingSlots.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -42,13 +47,11 @@ function getUTCOffsetLabel(timezone) {
 }
 
 function getCellClass(localHour, startHour, endHour) {
-  if (endHour <= startHour) return 'bg-muted/50';
-  if (localHour >= startHour && localHour < endHour) return 'bg-green-500/80 hover:bg-green-500';
-  const hoursBeforeStart = (startHour - localHour + 24) % 24;
-  const hoursAfterEnd = (localHour - endHour + 24) % 24;
-  if ((hoursBeforeStart > 0 && hoursBeforeStart <= 2) || hoursAfterEnd < 3)
-    return 'bg-yellow-400/70 hover:bg-yellow-400';
-  return 'bg-red-500/50 hover:bg-red-500/70';
+  const status = getMeetingHourStatus(localHour, startHour, endHour);
+  if (status === 'work') return 'bg-green-500/80 hover:bg-green-500';
+  if (status === 'near') return 'bg-yellow-400/70 hover:bg-yellow-400';
+  if (status === 'off') return 'bg-red-500/50 hover:bg-red-500/70';
+  return 'bg-muted/50';
 }
 
 function isOverlapHour(utcHour, cities, date, workHours) {
@@ -144,7 +147,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'How do I find a meeting time across time zones?',
-    answer: 'Add the city of every participant, pick the date, and the planner highlights the hours when everyone is inside their configured work hours. Choose a slot from the green overlap. If there is no full overlap, the yellow early or late windows show nearby options.',
+    answer: 'Add the city of every participant and pick the date. Choose a slot from the green overlap, or, if there is none, use the ranked alternatives with the fewest red cells first and the fewest yellow cells next.',
   },
   {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
@@ -276,8 +279,15 @@ export default function MeetingPlannerPage() {
     });
   };
 
+  const hasInvalidWorkHours = selectedCities.some(city => {
+    const hours = cityWorkHours[city.id] || DEFAULT_WORK_HOURS;
+    return hours.end <= hours.start;
+  });
   const overlapHours = selectedCities.length >= 2
     ? Array.from({ length: 24 }, (_, i) => i).filter(h => isOverlapHour(h, selectedCities, selectedDate, cityWorkHours))
+    : [];
+  const rankedHours = selectedCities.length >= 2 && !hasInvalidWorkHours && isISODate(selectedDate)
+    ? rankMeetingHours({ cities: selectedCities, date: selectedDate, workHours: cityWorkHours })
     : [];
 
   // ── Structured data (client-side supplement to server-side SSR) ──
@@ -299,7 +309,7 @@ export default function MeetingPlannerPage() {
       { '@type': 'HowToStep', position: 1, name: 'Add your cities', text: `Search for each city your team members are in and click to add them. You can add up to ${MAX_CITIES} cities and set work hours for each city.` },
       { '@type': 'HowToStep', position: 2, name: 'Pick your meeting date', text: 'Select the date of the planned meeting. The grid automatically adjusts for daylight saving time.' },
       { '@type': 'HowToStep', position: 3, name: 'Read the colour grid', text: 'Green = business hours. Yellow = early/late. Red = off hours. Look for columns where all rows are green.' },
-      { '@type': 'HowToStep', position: 4, name: 'Use the overlap summary', text: 'The Best Times to Meet section lists every hour where all cities are within their configured work hours.' },
+      { '@type': 'HowToStep', position: 4, name: 'Use the overlap summary', text: 'The Best Times to Meet section lists all shared work-hour slots, or ranks alternatives by fewest red cells and then fewest yellow cells when there is no full overlap.' },
       { '@type': 'HowToStep', position: 5, name: 'Share with your team', text: 'Click Share to copy a URL pre-loaded with your city selection.' },
     ]
   };
@@ -656,6 +666,34 @@ export default function MeetingPlannerPage() {
                     ))}
                   </div>
                 </div>
+              ) : hasInvalidWorkHours ? (
+                <p className="text-center py-6 text-sm text-muted-foreground">
+                  Choose an end time later than each start time to see meeting suggestions.
+                </p>
+              ) : rankedHours.length > 0 ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    No all-green overlap. These alternatives are ranked by fewest red cells first, then fewest yellow cells:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {rankedHours.slice(0, 5).map(({ hour, redCells, yellowCells }, index) => (
+                      <div
+                        key={hour}
+                        className="px-4 py-2 bg-primary/10 border border-primary/30 rounded-xl text-sm font-semibold flex flex-col items-center min-w-[112px]"
+                      >
+                        <span className="text-xs text-muted-foreground mb-0.5">#{index + 1} · UTC {hour}:00</span>
+                        {selectedCities.map(city => (
+                          <span key={city.id} className="text-xs text-foreground/80">
+                            {city.name}: {formatHour(getLocalHourForUtcDate(hour, city.timezone, selectedDate))}
+                          </span>
+                        ))}
+                        <span className="mt-1 text-[11px] text-muted-foreground">
+                          {redCells} red · {yellowCells} yellow
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ) : (
                 <div className="text-center py-6 space-y-2">
                   <p className="text-muted-foreground">No overlapping business hours found for these cities.</p>
@@ -700,7 +738,7 @@ export default function MeetingPlannerPage() {
                 { n: 1, t: 'Add your cities', d: `Type any city or country name in the search box and click to add it. You can add up to ${MAX_CITIES} cities. Try common combinations like London + New York + Dubai for cross-regional teams.` },
                 { n: 2, t: 'Pick a date', d: 'Use the date picker to select your planned meeting date. The grid recalculates immediately, applying the correct daylight saving time rules for every city on that exact date.' },
                 { n: 3, t: 'Read the colour grid', d: 'Green = configured work hours (default 9 AM–5 PM local). Yellow = near work hours. Red = off hours. Hover any cell to see the exact local time for that hour. Look for a column where all rows are green — that is your ideal slot.' },
-                { n: 4, t: 'Use the overlap summary', d: 'The "Best Times to Meet" section below the grid lists every hour where all your cities are within standard business hours simultaneously. Each card shows the local time in every city for that slot.' },
+                { n: 4, t: 'Use the overlap summary', d: 'The "Best Times to Meet" section lists every shared work-hour slot. If none exist, it ranks the top alternatives by fewest red cells, then fewest yellow cells, with local times for every city.' },
                 { n: 5, t: 'Share with your team', d: 'Click the Share button to copy a URL to your clipboard. The link is pre-loaded with your city selection and date, so your colleagues see the exact same grid when they open it.' },
               ].map(step => (
                 <li key={step.n} className="flex gap-3">

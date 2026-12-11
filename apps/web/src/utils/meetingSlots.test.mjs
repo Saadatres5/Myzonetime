@@ -1,9 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMeetingCandidates } from './meetingSlots.js';
+import { buildMeetingCandidates, rankMeetingHours } from './meetingSlots.js';
 
 const LONDON = { id: 'lon', name: 'London', timezone: 'Europe/London' };
 const NEW_YORK = { id: 'nyc', name: 'New York', timezone: 'America/New_York' };
+const SEOUL = { id: 'sel', name: 'Seoul', timezone: 'Asia/Seoul' };
+
+test('ranks no-overlap hours by fewest off-hours, then fewest near-work hours', () => {
+  const ranked = rankMeetingHours({
+    cities: [LONDON, SEOUL],
+    date: '2025-01-15',
+  });
+
+  assert.deepEqual(
+    ranked.slice(0, 5).map(({ hour, redCells, yellowCells }) => [hour, redCells, yellowCells]),
+    [
+      [7, 0, 1],
+      [9, 0, 1],
+      [10, 0, 1],
+      [8, 0, 2],
+      [0, 1, 0],
+    ]
+  );
+
+  const customized = rankMeetingHours({
+    cities: [LONDON, SEOUL],
+    date: '2025-01-15',
+    workHours: {
+      lon: { start: 8, end: 17 },
+      sel: { start: 9, end: 19 },
+    },
+  });
+  assert.deepEqual(
+    customized.filter(({ redCells, yellowCells }) => redCells === 0 && yellowCells === 0).map(({ hour }) => hour),
+    [8, 9]
+  );
+});
 
 test('candidate local times use each zone’s DST rules for the selected date', () => {
   const candidates = buildMeetingCandidates({
