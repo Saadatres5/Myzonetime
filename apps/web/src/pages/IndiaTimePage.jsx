@@ -53,6 +53,10 @@ const INDIA_FAQS = [
     answer: 'India follows a single national time zone called India Standard Time (IST), which is UTC+5:30. This applies across the entire country — from Mumbai to Kolkata, Delhi to Chennai — regardless of the time zone widget above showing the live current time in India.',
   },
   {
+    question: 'What time is it in India?',
+    answer: 'The current time throughout India is India Standard Time (IST, UTC+5:30). The live clock on this page updates every second and applies across the whole country.',
+  },
+  {
     question: 'What is IST time?',
     answer: 'IST stands for India Standard Time, fixed at UTC+5:30 — five hours and thirty minutes ahead of Coordinated Universal Time. It is one of only a handful of time zones in the world that uses a half-hour offset instead of a full hour. IST was officially adopted in 1947 and applies uniformly across all of India.',
   },

@@ -7,7 +7,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const toolLinks = [
-    { to: '/world-clock',               label: 'World Clock' },
+    { to: '/world-clock',               label: 'World Clock · Exact Time' },
     { to: '/timezone-converter',        label: 'Time Zone Converter' },
     { to: '/meeting-planner',           label: 'Meeting Planner' },
     { to: '/ai-meeting-planner',        label: 'AI Meeting Planner' },
@@ -15,9 +15,16 @@ export default function Footer() {
     { to: '/time-calculator',           label: 'Time Calculator' },
     { to: '/work-hours-calculator',     label: 'Work Hours Calculator' },
     { to: '/date-calculator',           label: 'Date Calculator' },
+    { to: '/holidays',                  label: 'US Holiday Calendar' },
+    { to: '/daylight-saving-time',      label: 'Daylight Saving Dates' },
     { to: '/hijri-calendar',            label: 'Hijri Calendar' },
     { to: '/india-time',                label: 'India Time' },
     { to: '/sunrise-sunset',            label: 'Sunrise & Sunset' },
+    { to: '/moon-phase',                label: 'Moon Phase' },
+    { to: '/hawaii-time',               label: 'Hawaii Time' },
+    { to: '/us/eastern-time',           label: 'Eastern Time' },
+    { to: '/us/central-time',           label: 'Central Time' },
+    { to: '/us/pacific-time',           label: 'Pacific Time' },
     { to: '/prayer-times',              label: 'Prayer Times' },
     { to: '/week-number',               label: 'Week Number' },
     { to: '/unix-time',                 label: 'Unix Time' },
@@ -33,6 +40,9 @@ export default function Footer() {
     { to: '/london',      label: 'London Time' },
     { to: '/new-york',    label: 'New York Time' },
     { to: '/tokyo',       label: 'Tokyo Time' },
+    { to: '/seoul',       label: 'Seoul Time' },
+    { to: '/miami',       label: 'Miami Time' },
+    { to: '/san-jose',    label: 'Costa Rica Time' },
     { to: '/singapore',   label: 'Singapore Time' },
     { to: '/sydney',      label: 'Sydney Time' },
     { to: '/riyadh',      label: 'Riyadh Time' },
@@ -157,6 +167,7 @@ export default function Footer() {
             <img
               src="https://queststack.io/badge/queststack-ember.svg"
               alt="Featured on QuestStack"
+              title="Featured on QuestStack"
               width="226"
               height="57"
               loading="lazy"

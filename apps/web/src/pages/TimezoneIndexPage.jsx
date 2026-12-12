@@ -82,6 +82,18 @@ export default function TimezoneIndexPage() {
           </div>
         </section>
 
+        <section className="container max-w-4xl mx-auto px-4 pb-12">
+          <h2 className="text-2xl font-bold mb-3">US Time Zones: Eastern, Central, and Pacific</h2>
+          <p className="text-muted-foreground leading-relaxed mb-4">
+            Find the current regional time with live, daylight-saving-aware clocks. Use Eastern Time (ET), Central Time (CT), or Pacific Time (PT) for year-round scheduling; EST, CST, and PST refer specifically to standard time.
+          </p>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <Link to="/us/eastern-time" className="text-primary hover:underline">Eastern Time now</Link>
+            <Link to="/us/central-time" className="text-primary hover:underline">Central Time now</Link>
+            <Link to="/us/pacific-time" className="text-primary hover:underline">Pacific Time now</Link>
+          </div>
+        </section>
+
         {/* SEO content */}
         <section className="py-14 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 space-y-8">

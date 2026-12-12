@@ -233,6 +233,8 @@ export const CITY_SEO_DATA = {
     overview: 'Tokyo is the capital of Japan and the most populous metropolitan area in the world, home to over 37 million people. As the hub of Japan\'s economy, it hosts the Tokyo Stock Exchange (TSE)—the third-largest in the world by market capitalization—along with headquarters of Sony, Toyota, and countless global corporations. Japan Standard Time (JST, UTC+9) has remained constant since 1951; Japan does not observe daylight saving time. Tokyo is 9 hours ahead of London in winter, 14 hours ahead of New York in winter, and 1 hour ahead of Beijing.',
     faqs: [
       { q: 'What time zone is Tokyo in?', a: 'Tokyo is in the Japan Standard Time (JST) zone, which is UTC+9. Japan does not observe daylight saving time.' },
+      { q: 'What time is it in Japan right now?', a: 'Japan time is Japan Standard Time (JST, UTC+9) year-round. The live clock at the top of this Tokyo page shows the current time in Japan.' },
+      { q: 'What is the time in Tokyo?', a: 'Tokyo uses Japan Standard Time (JST, UTC+9) and does not change clocks for daylight saving time. See the live clock above for the current time in Tokyo.' },
       { q: 'Does Japan observe daylight saving time?', a: 'No. Japan abolished daylight saving time in 1952 and has not observed it since. Tokyo maintains UTC+9 year-round.' },
       { q: 'What is the time difference between Tokyo and London?', a: 'Tokyo (UTC+9) is 9 hours ahead of London in winter (GMT) and 8 hours ahead in summer (BST).' },
       { q: 'What is the time difference between Tokyo and New York?', a: 'Tokyo (UTC+9) is 14 hours ahead of New York in winter (EST) and 13 hours ahead in summer (EDT).' },
@@ -271,6 +273,8 @@ export const CITY_SEO_DATA = {
     overview: 'Seoul is the capital of South Korea and one of the world\'s most technologically advanced cities. Home to global tech giants like Samsung, LG, and Hyundai, Seoul is a major hub for electronics, automobiles, and entertainment (K-pop, Korean cinema). Korea Standard Time (KST, UTC+9) is identical to Japan Standard Time, meaning Seoul and Tokyo have no time difference. South Korea does not observe daylight saving time.',
     faqs: [
       { q: 'What time zone is Seoul in?', a: 'Seoul uses Korea Standard Time (KST), which is UTC+9. South Korea does not observe daylight saving time.' },
+      { q: 'What is the current time in Korea?', a: 'South Korea uses Korea Standard Time (KST, UTC+9) year-round. The live clock at the top of this Seoul page shows the current time in Korea.' },
+      { q: 'What time is it in South Korea right now?', a: 'The current time throughout South Korea follows Korea Standard Time (KST, UTC+9). The live Seoul clock above is a current reference for the country.' },
       { q: 'Is Seoul time the same as Tokyo time?', a: 'Yes. Seoul (KST, UTC+9) and Tokyo (JST, UTC+9) share the same UTC offset. There is no time difference between the two cities.' },
       { q: 'What is the time difference between Seoul and London?', a: 'Seoul (UTC+9) is 9 hours ahead of London in winter (GMT) and 8 hours ahead in summer (BST).' },
       { q: 'What is the time difference between Seoul and New York?', a: 'Seoul (UTC+9) is 14 hours ahead of New York in winter (EST) and 13 hours ahead in summer (EDT).' },
@@ -289,6 +293,7 @@ export const CITY_SEO_DATA = {
     overview: 'Beijing is the capital of the People\'s Republic of China—a global political and cultural center and one of the world\'s largest cities. China operates on a single time zone: China Standard Time (CST, UTC+8). Despite spanning five natural time zones geographically, Beijing\'s UTC+8 is mandated nationwide. China does not observe daylight saving time. Beijing shares its offset with Shanghai, Hong Kong, Singapore, Taipei, and Perth. The Beijing Stock Exchange and Shanghai Stock Exchange both operate on CST.',
     faqs: [
       { q: 'What time zone is Beijing in?', a: 'Beijing uses China Standard Time (CST), which is UTC+8. All of China uses a single time zone—no daylight saving is observed.' },
+      { q: 'What is the current time in China?', a: 'China uses China Standard Time (UTC+8) nationwide, without daylight saving time. The live Beijing clock at the top of this page shows the current time in China.' },
       { q: 'Is Beijing time the same as Shanghai time?', a: 'Yes. All of China uses China Standard Time (CST, UTC+8), so Beijing and Shanghai always have the same time.' },
       { q: 'What is the time difference between Beijing and London?', a: 'Beijing (UTC+8) is 8 hours ahead of London in winter (GMT) and 7 hours ahead in summer (BST).' },
       { q: 'What is the time difference between Beijing and New York?', a: 'Beijing (UTC+8) is 13 hours ahead of New York in winter (EST) and 12 hours ahead in summer (EDT).' },
@@ -316,6 +321,7 @@ export const CITY_SEO_DATA = {
       { q: 'What is the time difference between London and Sydney?', a: 'The difference varies by season due to both cities observing DST at opposite times of year. It typically ranges from 9 to 11 hours, with Sydney ahead of London.' },
       { q: 'What are business hours in London?', a: 'Standard business hours are Monday to Friday, 9:00 AM to 5:30 PM GMT/BST. The City of London financial district often starts earlier, with trading floors active from 7:00 AM.' },
       { q: 'What is the current time in the UK?', a: 'The whole of the United Kingdom follows London time: GMT (UTC+0) in winter and BST (UTC+1) in summer. The live clock at the top of this page shows the current UK time.' },
+      { q: 'What time is it in London right now?', a: 'London follows GMT (UTC+0) in winter and BST (UTC+1) in summer. The live clock at the top of this page shows the current local time and applicable abbreviation.' },
       { q: 'Is the UK on GMT or BST right now?', a: 'The UK is on GMT (UTC+0) from the last Sunday in October to the last Sunday in March, and on BST (UTC+1) from the last Sunday in March to the last Sunday in October. The status line on this page shows which one applies today.' },
       { q: 'What is British time called?', a: 'British time is Greenwich Mean Time (GMT) in winter and British Summer Time (BST) in summer. BST is simply GMT plus one hour, so it is the same as UTC+1.' },
       { q: 'Is GMT the same as UTC?', a: 'For practical time-keeping purposes, yes—both are UTC+0. But they differ technically: UTC is maintained by atomic clocks, while GMT is a time zone based on solar time at the Greenwich meridian.' },
@@ -358,6 +364,7 @@ export const CITY_SEO_DATA = {
       { q: 'Is Berlin time the same as Paris time?', a: 'Yes. Both Berlin and Paris use CET in winter and CEST in summer, following the same DST schedule. There is no time difference.' },
       { q: 'What is the time difference between Berlin and London?', a: 'Berlin is 1 hour ahead of London in both winter (CET vs GMT) and summer (CEST vs BST), as both switch clocks on the same date.' },
       { q: 'What is the time difference between Berlin and New York?', a: 'Berlin is 6 hours ahead of New York in winter (CET vs EST) and 5 hours ahead in summer (CEST vs EDT).' },
+      { q: 'What time is it in Germany right now?', a: 'Germany uses Central European Time in winter and Central European Summer Time in summer. The live Berlin clock at the top of this page shows the current time in Germany.' },
       { q: 'Does Germany observe daylight saving time?', a: 'Yes. Germany switches to CEST (UTC+2) on the last Sunday in March and returns to CET (UTC+1) on the last Sunday in October, in line with EU DST rules.' },
     ],
     relatedCities: ['london', 'paris', 'amsterdam', 'vienna', 'warsaw', 'prague', 'budapest', 'new-york', 'moscow'],
@@ -551,6 +558,8 @@ export const CITY_SEO_DATA = {
     overview: 'Sydney is the largest city in Australia and its primary financial and business center, home to the Australian Securities Exchange (ASX). Sydney uses Australian Eastern Standard Time (AEST, UTC+10) in winter (April to October) and Australian Eastern Daylight Time (AEDT, UTC+11) in summer (October to April)—the Southern Hemisphere reversal means Sydney observes DST from the first Sunday in October to the first Sunday in April. This offset flip creates interesting coordination challenges with Northern Hemisphere partners, particularly London.',
     faqs: [
       { q: 'What time zone is Sydney in?', a: 'Sydney uses Australian Eastern Standard Time (AEST, UTC+10) in winter and Australian Eastern Daylight Time (AEDT, UTC+11) in summer (October to April, Southern Hemisphere summer).' },
+      { q: 'What time is it in Australia right now?', a: 'Australia has multiple time zones and some regions observe daylight saving. The live clock on this page shows Sydney time (AEST or AEDT); check the relevant city, such as Perth or Brisbane, for other Australian zones.' },
+      { q: 'What is the time in Sydney?', a: 'Sydney uses Australian Eastern Time: AEST (UTC+10) in winter and AEDT (UTC+11) during daylight saving time. The live clock above shows the current Sydney time.' },
       { q: 'Does Sydney observe daylight saving time?', a: 'Yes. New South Wales (including Sydney) observes DST from the first Sunday in October to the first Sunday in April—the reverse of the Northern Hemisphere schedule.' },
       { q: 'What is the time difference between Sydney and London?', a: 'The difference varies seasonally because both cities observe DST at opposite times of year, ranging from 9 to 11 hours, with Sydney ahead of London.' },
       { q: 'What is the time difference between Sydney and Dubai?', a: 'Sydney is 6 hours ahead of Dubai in Australian winter (AEST vs GST) and 7 hours ahead in Australian summer (AEDT vs GST).' },
@@ -882,6 +891,8 @@ export const CITY_SEO_DATA = {
     overview: 'Manila is the capital of the Philippines and the centre of the country\'s business process outsourcing and finance industries. It runs on Philippine Standard Time (PST, UTC+8) year-round with no daylight saving, the same offset as Singapore and Hong Kong. Manila\'s large outsourcing sector often works overnight shifts aligned with U.S. business hours, making it one of the few Asian cities with a substantial workforce actively scheduled around North American time zones.',
     faqs: [
       { q: 'What time zone is Manila in?', a: 'Manila uses Philippine Standard Time (PST), which is UTC+8 year-round with no daylight saving.' },
+      { q: 'What is Philippine time right now?', a: 'The Philippines uses Philippine Standard Time (UTC+8) year-round. The live Manila clock at the top of this page shows the current Philippine time.' },
+      { q: 'What time is it in the Philippines?', a: 'The Philippines uses one time zone, Philippine Standard Time (UTC+8), and does not observe daylight saving time. Check the live Manila clock above for the current time.' },
       { q: 'Is Manila time the same as Singapore?', a: 'Yes, both cities use UTC+8 year-round.' },
       { q: 'What is the time difference between Manila and New York?', a: 'Manila is 13 hours ahead of New York in winter (EST) and 12 hours ahead in summer (EDT).' },
       { q: 'Why do many Manila call centers work overnight?', a: 'The Philippines\' large outsourcing industry often schedules shifts to overlap with U.S. business hours, which fall overnight in Manila.' },
@@ -1080,12 +1091,32 @@ export const CITY_SEO_DATA = {
     overview: 'Bogotá is the capital of Colombia and one of the largest cities in South America, sitting at over 2,600 meters above sea level in the Andes. It runs on Colombia Time (COT, UTC−5) year-round with no daylight saving adjustments, making its offset to other regions completely predictable. As a growing tech and finance hub for the Andean region, Bogotá aligns closely with U.S. Eastern Time in winter, which makes coordinating with New York, Toronto, and Miami straightforward for most of the year.',
     faqs: [
       { q: 'What time zone is Bogotá in?', a: 'Bogotá uses Colombia Time (COT), which is UTC−5 year-round. Colombia does not observe daylight saving time.' },
+      { q: 'What is the current time in Colombia?', a: 'Colombia uses Colombia Time (COT, UTC−5) year-round with no daylight saving. The live Bogotá clock at the top of this page shows the current time in Colombia.' },
       { q: 'Is Bogotá the same time as New York?', a: 'Bogotá matches New York time (EST, UTC−5) in winter. In summer, when New York shifts to EDT (UTC−4), New York is 1 hour ahead of Bogotá.' },
       { q: 'What is the time difference between Bogotá and London?', a: 'Bogotá (UTC−5) is 5 hours behind London in winter (GMT) and 6 hours behind in summer (BST).' },
       { q: 'What are typical business hours in Bogotá?', a: 'Most Colombian businesses operate Monday to Friday, 8:00 AM to 6:00 PM COT, often with a midday break.' },
     ],
-    relatedCities: ['new-york', 'mexico-city', 'sao-paulo', 'buenos-aires'],
+    relatedCities: ['new-york', 'mexico-city', 'sao-paulo', 'buenos-aires', 'san-jose'],
     relatedTimezones: ['est', 'cst'],
+  },
+
+  'san-jose': {
+    name: 'San José', country: 'Costa Rica', countryCode: 'CR', region: 'Americas',
+    timezone: 'America/Costa_Rica', utcOffset: '-6:00', utcLabel: 'UTC−6',
+    tzName: 'Central Standard Time', tzAbbr: 'CST', dst: false,
+    lat: 9.9281, lon: -84.0907, geoRegion: 'CR-SJ',
+    currency: 'CRC', callingCode: '+506',
+    heroDescription: 'San José uses Costa Rica Time (UTC−6) year-round with no daylight saving time.',
+    overview: 'San José is the capital and largest city of Costa Rica. The country uses one time zone, Costa Rica Time (UTC−6), year-round and does not observe daylight saving time. San José is one hour behind Bogotá and aligns with Central Standard Time during the North American winter, although US Central Time shifts seasonally. This steady schedule can simplify travel planning and cross-border calls with nearby countries.',
+    faqs: [
+      { q: 'What time zone is San José, Costa Rica in?', a: 'San José uses Costa Rica Time at UTC−6 year-round. Costa Rica does not observe daylight saving time.' },
+      { q: 'What is Costa Rica time right now?', a: 'The live clock at the top of this page shows the current time in San José, Costa Rica. Costa Rica uses UTC−6 throughout the year.' },
+      { q: 'Does Costa Rica change its clocks?', a: 'No. Costa Rica does not observe daylight saving time, so clocks remain at UTC−6 throughout the year.' },
+      { q: 'Is Costa Rica time the same as Central Time?', a: 'Costa Rica stays at UTC−6 year-round. US Central Time may be UTC−5 during daylight saving time, so the two can differ seasonally.' },
+      { q: 'What is the time difference between Costa Rica and Colombia?', a: 'Costa Rica (UTC−6) is one hour behind Colombia (UTC−5) throughout the year.' },
+    ],
+    relatedCities: ['bogota', 'miami', 'mexico-city', 'lima'],
+    relatedTimezones: ['cst', 'est'],
   },
 
   'lima': {

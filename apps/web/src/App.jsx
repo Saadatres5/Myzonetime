@@ -46,6 +46,12 @@ const WeekNumberPage       = React.lazy(() => import('./pages/WeekNumberPage.jsx
 const UnixTimePage         = React.lazy(() => import('./pages/UnixTimePage.jsx'));
 const PrayerTimesPage      = React.lazy(() => import('./pages/PrayerTimesPage.jsx'));
 const MultilingualHomePage = React.lazy(() => import('./pages/MultilingualHomePage.jsx'));
+const USRegionalTimePage   = React.lazy(() => import('./pages/USRegionalTimePage.jsx'));
+const HawaiiTimePage       = React.lazy(() => import('./pages/HawaiiTimePage.jsx'));
+const DaylightSavingTimePage = React.lazy(() => import('./pages/DaylightSavingTimePage.jsx'));
+const HolidaysPage         = React.lazy(() => import('./pages/HolidaysPage.jsx'));
+const MoonPhasePage        = React.lazy(() => import('./pages/MoonPhasePage.jsx'));
+const SpanishMiamiTimePage = React.lazy(() => import('./pages/SpanishMiamiTimePage.jsx'));
 
 // ── Programmatic city pages ───────────────────────────────────────────────────
 // Static hand-crafted city pages (Tier 1 — retain for SEO continuity)
@@ -154,10 +160,18 @@ function AppContent({ settings, updateSetting }) {
             <Route path="/week-number"    element={<WeekNumberPage />} />
             <Route path="/unix-time"      element={<UnixTimePage />} />
             <Route path="/prayer-times"   element={<PrayerTimesPage />} />
+            <Route path="/daylight-saving-time" element={<DaylightSavingTimePage />} />
+            <Route path="/hawaii-time" element={<HawaiiTimePage />} />
+            <Route path="/holidays" element={<HolidaysPage />} />
+            <Route path="/moon-phase" element={<MoonPhasePage />} />
+            <Route path="/us/eastern-time" element={<USRegionalTimePage region="eastern" />} />
+            <Route path="/us/central-time" element={<USRegionalTimePage region="central" />} />
+            <Route path="/us/pacific-time" element={<USRegionalTimePage region="pacific" />} />
             {/* ── Multilingual pages ───────────────────────── */}
             <Route path="/ar" element={<MultilingualHomePage lang="ar" />} />
             <Route path="/hi" element={<MultilingualHomePage lang="hi" />} />
             <Route path="/es" element={<MultilingualHomePage lang="es" />} />
+            <Route path="/es/hora-miami" element={<SpanishMiamiTimePage />} />
 
             {/* ── Tier-2 programmatic city pages ───────────────────────────── */}
             {/* DynamicCityPage handles: /mumbai /delhi /karachi /lahore        */}

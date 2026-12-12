@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { Calendar as CalendarIcon, Type, RotateCcw } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -228,6 +229,9 @@ export default function CountdownPage() {
               The countdown calculates the difference between your target date/time and the current time in your local browser timezone. It subtracts the current timestamp from the target timestamp and breaks the result into days, hours, minutes, and seconds. The display updates every second. If your target date has already passed, the countdown will show zeroes or indicate that the event has occurred.
             </p>
           </div>
+          <p className="text-sm text-muted-foreground">
+            Need to count the calendar days between two dates instead? Use the <Link to="/date-calculator" className="text-primary hover:underline">date calculator</Link>.
+          </p>
         </div>
       </section>
       <ToolGuide id="countdown" />

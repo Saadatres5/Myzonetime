@@ -205,8 +205,8 @@ export default function HomePage() {
     '@type': 'WebPage',
     '@id': `${BASE}/#webpage`,
     url: BASE,
-    name: 'World Clock Online — Current Time | MyZoneTime',
-    description: `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
+    name: 'World Clock Online — Exact Time Now | MyZoneTime',
+    description: `Check current world time with a live clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
@@ -267,6 +267,11 @@ export default function HomePage() {
 
 
   const homeFaqs = [
+    { question: 'What is the exact time right now?', answer: 'The live world clock shows the current local time with seconds for selected cities. Search a city to see what time it is there right now, including the correct daylight-saving adjustment.' },
+    { question: 'What time does the live clock show?', answer: 'It shows real time in each selected city, including seconds. The clock updates continuously, so you can check the time with seconds without refreshing the page.' },
+    { question: 'What time zone am I in?', answer: 'Use the location-time prompt on this page to check your device’s local time, or search for your city to see its time zone and UTC offset. Location access is optional.' },
+    { question: 'Where can I explore time zones around the world?', answer: 'Browse the time-zone directory for major zones, their UTC offsets, current local times, and example cities. The world clock also lets you compare live times across locations.' },
+    { question: 'Is MyZoneTime the same website as timeanddate?', answer: 'No. MyZoneTime is an independent world clock and time-zone tools website. Use the live clocks, time-zone list, and converter here to compare time and date across locations.' },
     { question: 'What is the time difference between Dubai and London?', answer: 'Dubai (GST, UTC+4) is typically 4 hours ahead of London (GMT, UTC+0) in winter, and 3 hours ahead when the UK observes British Summer Time (BST). Dubai does not observe daylight saving time.' },
     { question: 'How do I schedule a meeting across time zones?', answer: 'Use the Meeting Planner on MyZoneTime. Add participant cities and it highlights overlapping work hours (default 9 AM–5 PM) in green. You can customize work hours per city and plan with up to 10 cities.' },
     { question: 'What is UTC and why does it matter?', answer: 'UTC (Coordinated Universal Time) is the global time standard based on atomic clocks. It never observes daylight saving time, making it the universal baseline for aviation, finance, and international business.' },
@@ -277,9 +282,9 @@ export default function HomePage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
-        <title>World Clock Online — Current Time | MyZoneTime</title>
-        <meta name="description" content={`Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`} />
-        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world" />
+        <title>World Clock Online — Exact Time Now | MyZoneTime</title>
+        <meta name="description" content={`Check current world time with a live clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`} />
+        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world, exact time, real time, what time, clock with seconds, real time clock, time right now, time with seconds, what time does, what is the time, timeanddate, time and date" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/* hreflang — tells Google which language version to serve per user */}
@@ -328,7 +333,7 @@ export default function HomePage() {
             World Clock
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            MyZoneTime shows current local time around the world. Search by city or country and compare live clocks with daylight-saving updates.
+            MyZoneTime shows the exact local time around the world with a real-time clock and seconds. Search by city or country to check what time it is right now, compare time zones, and see daylight-saving updates.
           </p>
 
           {/* Accessible Search Combobox */}

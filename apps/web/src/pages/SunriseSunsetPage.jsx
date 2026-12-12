@@ -5,6 +5,7 @@
  */
 import React, { useState, useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { Sun, Sunset, Moon, Clock, MapPin, Search } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
@@ -266,6 +267,11 @@ export default function SunriseSunsetPage() {
           </div>
         </section>
 
+        <section className="container max-w-3xl mx-auto px-4 pb-8">
+          <p className="text-sm text-muted-foreground">
+            Interested in the lunar cycle? <Link to="/moon-phase" className="text-primary hover:underline">Check today’s moon phase and the next full moon</Link>.
+          </p>
+        </section>
         <FAQSection faqs={FAQS} title="Sunrise &amp; Sunset — Frequently Asked Questions" />
       </main>
     </>

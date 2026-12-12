@@ -198,6 +198,16 @@ export default function MultilingualHomePage({ lang }) {
           </div>
         </section>
 
+        {lang === 'es' && (
+          <section className="container max-w-5xl mx-auto px-4 pb-12 text-center space-y-3">
+            <h2 className="text-2xl font-bold tracking-tight">Hora en Miami, Colombia y Venezuela</h2>
+            <p className="text-muted-foreground">Compara relojes en vivo de Miami, Bogotá y Caracas, con los cambios de horario de verano aplicados donde corresponda.</p>
+            <Link to="/es/hora-miami" className="inline-flex items-center gap-2 text-primary hover:underline">
+              Consulta la hora en Miami y América Latina <ArrowRightLeft className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </section>
+        )}
+
         {/* Tools grid */}
         <section className="border-t border-border/40 py-14 bg-card/30">
           <div className="container max-w-5xl mx-auto px-4">

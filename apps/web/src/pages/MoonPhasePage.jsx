@@ -1,0 +1,111 @@
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
+import CanonicalTag from '@/components/CanonicalTag.jsx';
+import FAQSection from '@/components/FAQSection.jsx';
+import StructuredData from '@/components/StructuredData.jsx';
+
+const SYNODIC_MONTH_DAYS = 29.530588853;
+const NEW_MOON_EPOCH = Date.UTC(2000, 0, 6, 18, 14);
+
+function localDateValue() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
+function getMoonDetails(dateValue) {
+  const date = new Date(`${dateValue}T12:00:00Z`);
+  const elapsedDays = (date.getTime() - NEW_MOON_EPOCH) / 86_400_000;
+  const phase = ((elapsedDays / SYNODIC_MONTH_DAYS) % 1 + 1) % 1;
+  const illumination = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
+  const phaseName = phase < 0.0625 || phase >= 0.9375 ? 'New Moon'
+    : phase < 0.1875 ? 'Waxing Crescent'
+      : phase < 0.3125 ? 'First Quarter'
+        : phase < 0.4375 ? 'Waxing Gibbous'
+          : phase < 0.5625 ? 'Full Moon'
+            : phase < 0.6875 ? 'Waning Gibbous'
+              : phase < 0.8125 ? 'Last Quarter'
+                : 'Waning Crescent';
+  const fullMoonNumber = Math.ceil(elapsedDays / SYNODIC_MONTH_DAYS - 0.5);
+  const nextFullMoon = new Date(NEW_MOON_EPOCH + (fullMoonNumber + 0.5) * SYNODIC_MONTH_DAYS * 86_400_000);
+  return { phaseName, illumination, nextFullMoon };
+}
+
+const FAQS = [
+  { question: 'What is the moon phase today?', answer: 'Choose today’s date or another date in the selector. The calculator estimates the lunar phase and illuminated fraction; the Moon’s phase is effectively the same worldwide at a given moment.' },
+  { question: 'When is the next full moon?', answer: 'The page estimates the next full moon from the average synodic month. Because the lunar orbit is not perfectly uniform, treat the displayed date as an estimate rather than an official astronomical ephemeris.' },
+  { question: 'How often does the Moon have a full phase?', answer: 'A complete cycle from one new moon to the next averages about 29.53 days. The full moon occurs approximately halfway through that cycle.' },
+  { question: 'Why is the moon phase date approximate?', answer: 'This lightweight browser calculator uses the average synodic month, not a high-precision astronomical model. Actual phase times vary with the Moon’s orbit, so dates near a phase boundary can differ by about a day.' },
+];
+
+export default function MoonPhasePage() {
+  const [date, setDate] = useState(localDateValue);
+  const details = getMoonDetails(date);
+  const title = 'Moon Phase Today & Next Full Moon | MyZoneTime';
+  const description = 'Check the estimated moon phase today, lunar illumination, and next full moon date. Choose a date to view the Moon’s approximate phase.';
+  const schema = {
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: 'https://myzonetime.com/moon-phase',
+    inLanguage: 'en',
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://myzonetime.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Moon Phase', item: 'https://myzonetime.com/moon-phase' },
+    ],
+  };
+
+  return (
+    <>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="keywords" content="moon phase, moon phase today, next full moon, lunar phase" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content="https://myzonetime.com/moon-phase" />
+      </Helmet>
+      <CanonicalTag pathname="/moon-phase" />
+      <StructuredData schemas={[schema, breadcrumb]} />
+      <main className="flex-1 w-full bg-background text-foreground" id="main-content">
+        <section className="py-16 md:py-20 border-b border-border/40 bg-gradient-to-b from-card/50 to-background">
+          <div className="container max-w-4xl mx-auto px-4 text-center space-y-5">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm">
+              <Moon className="w-4 h-4" aria-hidden="true" /> Lunar Calendar
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Moon Phase Today</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">See the estimated lunar phase, illumination, and next full moon. Select a date to explore the Moon’s approximate position in its monthly cycle.</p>
+            <label className="inline-flex items-center gap-3 text-sm font-medium">
+              Date
+              <input type="date" value={date} onChange={event => setDate(event.target.value)} className="rounded-lg border border-border bg-background px-3 py-2" />
+            </label>
+          </div>
+        </section>
+        <section className="container max-w-3xl mx-auto px-4 py-12 space-y-8">
+          <div className="rounded-2xl border border-border/50 bg-card/70 p-8 text-center space-y-4">
+            <Moon className="w-10 h-10 text-primary mx-auto" aria-hidden="true" />
+            <h2 className="text-3xl font-bold">{details.phaseName}</h2>
+            <p className="text-lg text-muted-foreground">{Math.round(details.illumination * 100)}% illuminated</p>
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm">
+              <Sun className="w-4 h-4 text-primary" aria-hidden="true" />
+              Estimated next full moon: {new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(details.nextFullMoon)}
+            </div>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-3">How the Moon phase is estimated</h2>
+            <p className="text-muted-foreground leading-relaxed">The lunar phase repeats on an average synodic cycle of about 29.53 days, measured from new moon to new moon. This page uses that average to estimate the selected date’s phase, illumination, and next full moon. It is an informational estimate, not a precision ephemeris; phase timing can vary slightly from the calculated date.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/sunrise-sunset" className="text-primary hover:underline">Check today’s sunrise and sunset</Link>
+            <Link to="/hijri-calendar" className="text-primary hover:underline">Explore the Hijri lunar calendar</Link>
+          </div>
+        </section>
+        <FAQSection faqs={FAQS} title="Moon Phase — Frequently Asked Questions" alwaysVisible />
+      </main>
+    </>
+  );
+}

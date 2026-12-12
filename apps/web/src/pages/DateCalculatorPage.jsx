@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { Calculator, CalendarDays } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -155,6 +156,9 @@ export default function DateCalculatorPage() {
               This calculator counts both the start and end dates: the elapsed date difference plus one day. Weekdays are counted over that same inclusive range; Saturdays and Sundays are excluded, but public holidays are not. Leap years are handled, and calendar-date arithmetic is independent of daylight-saving changes. Calculations run in your browser; no dates are sent to a server.
             </p>
           </div>
+          <p className="text-sm text-muted-foreground">
+            Planning an event? <Link to="/countdown" className="text-primary hover:underline">Create a countdown to your date</Link> or <Link to="/holidays" className="text-primary hover:underline">check the US holiday calendar</Link>.
+          </p>
         </div>
       </section>
       <ToolGuide id="date-calculator" />

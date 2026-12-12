@@ -20,9 +20,9 @@ export const SEO = {
 
   // ─── HOME ──────────────────────────────────────────────────────────────────
   '/': {
-    title: 'World Clock Online — Current Time | MyZoneTime',
+    title: 'World Clock Online — Exact Time Now | MyZoneTime',
     description:
-      `Check current world time with a live world clock online. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
+      `Check current world time with a live clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
     keywords:
       'world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world',
     canonical: 'https://myzonetime.com/',
@@ -1028,6 +1028,7 @@ const CITY_NAME_MAP = {
 };
 
 const ROUTE_KEYWORD_SEEDS = {
+  '/daylight-saving-time': 'DST, daylight saving time, when does time change, when is daylight savings, daylight saving time dates',
   '/timer': 'timer, online timer, free countdown timer, set a timer online with sound alert',
   '/countdown': 'countdown, event countdown timer, days until a date, free online countdown to an event',
   '/stopwatch': 'stopwatch, online stopwatch, free stopwatch with lap timer and millisecond precision',

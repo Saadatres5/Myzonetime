@@ -58,6 +58,12 @@ import WeekNumberPage    from './pages/WeekNumberPage.jsx';
 import UnixTimePage      from './pages/UnixTimePage.jsx';
 import PrayerTimesPage   from './pages/PrayerTimesPage.jsx';
 import MultilingualHomePage from './pages/MultilingualHomePage.jsx';
+import USRegionalTimePage from './pages/USRegionalTimePage.jsx';
+import HawaiiTimePage from './pages/HawaiiTimePage.jsx';
+import DaylightSavingTimePage from './pages/DaylightSavingTimePage.jsx';
+import HolidaysPage from './pages/HolidaysPage.jsx';
+import MoonPhasePage from './pages/MoonPhasePage.jsx';
+import SpanishMiamiTimePage from './pages/SpanishMiamiTimePage.jsx';
 
 function SSRApp({ url, helmetContext }) {
   return (
@@ -107,9 +113,17 @@ function SSRApp({ url, helmetContext }) {
             <Route path="/week-number"    element={<WeekNumberPage />} />
             <Route path="/unix-time"      element={<UnixTimePage />} />
             <Route path="/prayer-times"   element={<PrayerTimesPage />} />
+            <Route path="/daylight-saving-time" element={<DaylightSavingTimePage />} />
+            <Route path="/hawaii-time" element={<HawaiiTimePage />} />
+            <Route path="/holidays" element={<HolidaysPage />} />
+            <Route path="/moon-phase" element={<MoonPhasePage />} />
+            <Route path="/us/eastern-time" element={<USRegionalTimePage region="eastern" />} />
+            <Route path="/us/central-time" element={<USRegionalTimePage region="central" />} />
+            <Route path="/us/pacific-time" element={<USRegionalTimePage region="pacific" />} />
             <Route path="/ar" element={<MultilingualHomePage lang="ar" />} />
             <Route path="/hi" element={<MultilingualHomePage lang="hi" />} />
             <Route path="/es" element={<MultilingualHomePage lang="es" />} />
+            <Route path="/es/hora-miami" element={<SpanishMiamiTimePage />} />
             <Route path="/:citySlug"    element={<DynamicCityPage />} />
             <Route path="*"             element={<NotFoundPage />} />
           </Routes></Suspense>
