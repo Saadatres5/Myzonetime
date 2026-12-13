@@ -1029,6 +1029,13 @@ const CITY_NAME_MAP = {
 
 const ROUTE_KEYWORD_SEEDS = {
   '/daylight-saving-time': 'DST, daylight saving time, when does time change, when is daylight savings, daylight saving time dates',
+  '/hawaii-time': 'Hawaii time, Hawaii time now, current time in Hawaii, what time is it in Hawaii, Hawaii time zone, HST time, Hawaii daylight saving time',
+  '/holidays': "holidays, Father's Day, when is Thanksgiving, administrative professionals day 2026, is today a holiday, US holiday calendar, US holidays today, upcoming US holidays, federal holidays by year, upcoming federal holiday dates",
+  '/moon-phase': 'moon phase, moon phase today, next full moon, lunar phase, current moon phase, moon phase calendar, what moon phase is it tonight, moon phase by date',
+  '/es/hora-miami': 'hora Miami, hora en Miami, hora Colombia, hora en Venezuela, hora actual en Miami, hora actual en Colombia, hora actual en Venezuela',
+  '/us/eastern-time': 'EST now, EST time, ET time, time EST, current eastern time, current EST time, east coast time, eastern time now, EST right now, EST time now, ET time now, time in EST, what time is it in Eastern Time right now',
+  '/us/central-time': 'central time, CT time, central time now, current central time, central time right now, what time is it central time, what time is it in central time',
+  '/us/pacific-time': 'California time, Pacific Time, PST now, PST time, PT time, PST time now, time in California, Pacific Standard Time now, what time is it PST, what time is it in California, what time is it Pacific Time',
   '/timer': 'timer, online timer, free countdown timer, set a timer online with sound alert',
   '/countdown': 'countdown, event countdown timer, days until a date, free online countdown to an event',
   '/stopwatch': 'stopwatch, online stopwatch, free stopwatch with lap timer and millisecond precision',

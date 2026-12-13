@@ -99,7 +99,7 @@ export default function HolidaysPage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="holidays, Father's Day, when is Thanksgiving, administrative professionals day 2026, is today a holiday, US holiday calendar" />
+        <meta name="keywords" content="holidays, Father's Day, when is Thanksgiving, administrative professionals day 2026, is today a holiday, US holiday calendar, US holidays today, upcoming US holidays, federal holidays by year, upcoming federal holiday dates" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://myzonetime.com/holidays" />

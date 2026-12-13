@@ -499,6 +499,7 @@ export default function HomePage() {
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },
               { icon: Timer, title: 'Time Difference', desc: 'Calculate exact hours between any two cities, DST-aware and always accurate.', path: '/time-difference-calculator' },
               { icon: MapPin, title: 'City Pages', desc: 'Check live local time, IANA time zone, UTC offset, daylight-saving status, weather where available, and city comparisons.', path: '/world-clock' },
+              { icon: Calendar, title: 'US Holiday Calendar', desc: 'Check US federal holiday dates by year and see whether today is a listed holiday.', path: '/holidays' },
             ].map(({ icon: Icon, title, desc, path }) => (
               <Link key={title} to={path} className="premium-card p-6 flex flex-col gap-4">
                 <div className="p-3 bg-primary/10 rounded-xl w-fit">

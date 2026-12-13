@@ -96,6 +96,16 @@ const requiredPairs = [
   'nairobi-and-dubai',
   'amsterdam-and-sydney',
 ];
+const requiredKeywordPhrases = new Map([
+  ['/daylight-saving-time', 'DST'],
+  ['/hawaii-time', 'Hawaii time now'],
+  ['/holidays', 'upcoming US holidays'],
+  ['/moon-phase', 'moon phase today'],
+  ['/es/hora-miami', 'hora actual en Miami'],
+  ['/us/eastern-time', 'what time is it in Eastern Time right now'],
+  ['/us/central-time', 'what time is it in central time'],
+  ['/us/pacific-time', 'what time is it in California'],
+]);
 const sitemapPath = path.join(dist, 'sitemap.xml');
 const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
 for (const pair of requiredPairs) {
@@ -142,6 +152,10 @@ for (const p of pages) {
   const hasLongTail = keywordTerms.some(term => term.split(/\s+/).length >= 4);
   if (keywords.length !== 1 || !keywordTerms.length || !hasShortTail || !hasLongTail) {
     err(`${p}: keywords must include short-tail and long-tail terms`);
+  }
+  const requiredKeywordPhrase = requiredKeywordPhrases.get(p);
+  if (requiredKeywordPhrase && !keywordTerms.some(term => term.toLowerCase().includes(requiredKeywordPhrase.toLowerCase()))) {
+    err(`${p}: keywords are missing "${requiredKeywordPhrase}"`);
   }
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) warn(`${p}: image is missing width or height`);
