@@ -1,0 +1,19 @@
+# Optional: review the build command before enabling.
+name: Lighthouse CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      # Replace with your real build command if required.
+      - run: npm run build --if-present
+      - run: npx --yes @lhci/cli@0.17.x autorun
