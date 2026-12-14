@@ -601,7 +601,7 @@ export default function HomePage() {
             <li>{SUPPORTED_CITY_COUNT} supported cities across every continent</li>
             <li>DST-aware conversions — no manual adjustments needed</li>
             <li>Hijri Islamic calendar built in</li>
-            <li>Sunrise and sunset times for every city</li>
+            <li>Sunrise and sunset times for 12 major cities</li>
             <li>ISO week number calendar for the full year</li>
             <li>Unix/Epoch timestamp converter for developers</li>
             <li>No signup, no ads popup, no tracking walls</li>

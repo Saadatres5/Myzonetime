@@ -111,7 +111,7 @@ const MEETING_FAQS = [
   },
   {
     question: 'What is the time difference between Abu Dhabi and other major cities?',
-    answer: 'Abu Dhabi runs on Gulf Standard Time (GST, UTC+4) year-round with no daylight saving time. Key time differences: Abu Dhabi is 4 hours ahead of London (GMT) or 3 hours ahead when London is on BST. It is 9 hours ahead of New York (EST) or 8 hours ahead during EDT. It is 1 hour behind Singapore (SGT). Add Abu Dhabi and any city to the planner above to see the exact overlap for your chosen date.'
+    answer: 'Abu Dhabi runs on Gulf Standard Time (GST, UTC+4) year-round with no daylight saving time. Key time differences: Abu Dhabi is 4 hours ahead of London (GMT) or 3 hours ahead when London is on BST. It is 9 hours ahead of New York (EST) or 8 hours ahead during EDT. It is 4 hours behind Singapore (SGT, UTC+8). Add Abu Dhabi and any city to the planner above to see the exact overlap for your chosen date.'
   },
   {
     question: 'What is the best meeting time for Abu Dhabi and London?',
