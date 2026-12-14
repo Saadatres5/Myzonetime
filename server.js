@@ -1043,7 +1043,7 @@ app.get("*", (req, res) => {
         return res.redirect(301, `/time-difference/${canon}${qs}`);  // legacy / reversed order
       } else {
         isKnown = true;
-        noindex = false;  // valid canonical pair pages are indexable
+        noindex = !PAIRS.isIndexablePair(canon);
       }
     }
   } else {
