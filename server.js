@@ -930,9 +930,16 @@ function renderHtml(routePath, opts = {}) {
     } else if (/^\/[a-z0-9\-]+$/.test(routePath)) {
       // single city slug, e.g. /istanbul
       const slug = routePath.replace(/^\//, '');
-      Object.assign(meta, CITY_META.getCityPageMeta(slug));
+      const cityName = formatSlug(slug);
+      meta.title = `Current Time in ${cityName} — ${SITE_NAME}`;
+      meta.description = `What time is it in ${cityName} right now? Live local time and timezone information for ${cityName}.`;
       meta.canonical = `${BASE}${routePath}`;
     }
+  }
+
+  const citySlug = routePath.replace(/^\//, '');
+  if (!opts.notFound && !citySlug.includes('/') && CITY_META.isCityPageSlug(citySlug)) {
+    Object.assign(meta, CITY_META.getCityPageMeta(citySlug));
   }
 
   if (opts.noindex) meta.noindex = true;

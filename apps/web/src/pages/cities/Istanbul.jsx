@@ -2,16 +2,15 @@
  * Istanbul.jsx — Current Time in Istanbul, Turkey
  *
  * SEO notes:
- *  - Title/description/canonical/JSON-LD are injected SERVER-SIDE by server.js
- *    for Googlebot and AI crawlers. The Helmet tags here are a client-side
- *    fallback only (e.g. for SPA navigations after initial load).
+ *  - Shared metadata comes from cityMetadata.js for both React Helmet and the
+ *    server fallback, keeping crawler and SPA tags consistent.
  *  - Istanbul is high-priority: already ranking ~position 40 in GSC.
  *  - Turkey stopped observing DST in 2016 — always UTC+3. This is a common
  *    misconception worth calling out clearly in the FAQ.
  */
 
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
-import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
+import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -29,6 +28,7 @@ const CITY      = 'Istanbul';
 const COUNTRY   = 'Turkey';
 const UTC_LABEL = 'UTC+3 (TRT)';
 const FLAG      = '🇹🇷';
+const CITY_META = getCityPageMeta('istanbul');
 
 // Related cities — shown in the "Compare with other cities" section
 const relatedCities = [
@@ -101,7 +101,8 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/istanbul#webpage',
       url: BASE + '/istanbul',
-      name: 'Istanbul Time — Live Clock, TRT UTC+3 | MyZoneTime',
+      name: CITY_META.title,
+      description: CITY_META.description,
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/istanbul#city' },
@@ -120,7 +121,7 @@ const schema = {
       '@id': BASE + '/istanbul#webapp',
       name: 'Istanbul World Clock',
       url: BASE + '/istanbul',
-      description: 'Live current time in Istanbul, Turkey. TRT (UTC+3). Accurate world clock with DST-aware time zone tools.',
+      description: CITY_META.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -148,14 +149,14 @@ export default function Istanbul() {
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       {/* Client-side Helmet fallback — SSR tags set in server.js */}
       <Helmet>
-        <title>Istanbul Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Live clock for Istanbul, Turkey. Turkey Time (TRT, UTC+3), no DST since 2016. Business hours, weather, best time to call Istanbul." />
-        <meta property="og:title" content="Current Time in Istanbul, Turkey — UTC+3 | MyZoneTime" />
-        <meta property="og:description" content="Live clock for Istanbul. Turkey Time (TRT), UTC+3 year-round. No DST since 2016." />
+        <title>{CITY_META.title}</title>
+        <meta name="description" content={CITY_META.description} />
+        <meta property="og:title" content={CITY_META.title} />
+        <meta property="og:description" content={CITY_META.description} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Current Time in Istanbul, Turkey | MyZoneTime" />
-        <meta name="twitter:description" content="Live clock for Istanbul. Turkey Time (TRT), UTC+3. No daylight saving." />
+        <meta name="twitter:title" content={CITY_META.title} />
+        <meta name="twitter:description" content={CITY_META.description} />
         <meta name="geo.region" content="TR-34" />
         <meta name="geo.placename" content="Istanbul, Turkey" />
         <meta name="geo.position" content="41.0082;28.9784" />
@@ -332,7 +333,7 @@ export default function Istanbul() {
               { label: 'World Clock',              path: '/world-clock'                },
               { label: 'Time Zone Converter',      path: '/timezone-converter'         },
               { label: 'Meeting Planner',          path: '/meeting-planner'            },
-              { label: 'Time Difference Calculator', path: '/time-difference-calculator' },
+              { label: 'Paris and Istanbul time difference', path: '/time-difference/paris-and-istanbul' },
               { label: 'Hijri Calendar',           path: '/hijri-calendar'             },
               { label: 'Work Hours Calculator',    path: '/work-hours-calculator'      },
             ].map((link) => (

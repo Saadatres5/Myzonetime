@@ -11,7 +11,8 @@ import { getCityPageMeta, getCitySlugByName } from '@/seo/cityMetadata.js';
  */
 export default function CityPage({ city, country, region, currency, timezone, lat, lon, description, children }) {
   const [time, setTime] = useState(new Date());
-  const cityMeta = getCityPageMeta(getCitySlugByName(city, timezone));
+  const citySlug = useMemo(() => getCitySlugByName(city, timezone), [city, timezone]);
+  const cityMeta = useMemo(() => getCityPageMeta(citySlug), [citySlug]);
 
   // Pause ticking when tab is hidden — saves CPU
   useEffect(() => {

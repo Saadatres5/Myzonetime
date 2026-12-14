@@ -4,7 +4,7 @@
  */
 
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
-import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
+import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -22,6 +22,7 @@ const CITY      = 'Bangkok';
 const COUNTRY   = 'Thailand';
 const UTC_LABEL = 'UTC+7 (ICT)';
 const FLAG      = '🇹🇭';
+const CITY_META = getCityPageMeta('bangkok');
 
 const relatedCities = [
   { name: 'Singapore',     path: '/singapore',    tz: 'Asia/Singapore',    utc: 'UTC+8' },
@@ -90,7 +91,8 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/bangkok#webpage',
       url: BASE + '/bangkok',
-      name: 'Bangkok Time — Live Clock, ICT UTC+7 | MyZoneTime',
+      name: CITY_META.title,
+      description: CITY_META.description,
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/bangkok#city' },
@@ -109,7 +111,7 @@ const schema = {
       '@id': BASE + '/bangkok#webapp',
       name: 'Bangkok World Clock',
       url: BASE + '/bangkok',
-      description: 'Live current time in Bangkok, Thailand. ICT (UTC+7). Accurate world clock with DST-aware time zone tools.',
+      description: CITY_META.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -126,12 +128,14 @@ export default function Bangkok() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Bangkok Time Now — Live ICT Clock | MyZoneTime</title>
-        <meta name="description" content="Check current time in Bangkok, Thailand. Asia/Bangkok uses Indochina Time (ICT, UTC+7) year-round, with no daylight saving." />
-        <meta property="og:title" content="Current Time in Bangkok, Thailand — UTC+7 | MyZoneTime" />
-        <meta property="og:description" content="Live clock for Bangkok. Indochina Time (ICT), UTC+7. No DST." />
+        <title>{CITY_META.title}</title>
+        <meta name="description" content={CITY_META.description} />
+        <meta property="og:title" content={CITY_META.title} />
+        <meta property="og:description" content={CITY_META.description} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={CITY_META.title} />
+        <meta name="twitter:description" content={CITY_META.description} />
         <meta name="geo.region" content="TH-10" />
         <meta name="geo.placename" content="Bangkok, Thailand" />
         <meta name="geo.position" content="13.7563;100.5018" />
@@ -250,7 +254,7 @@ export default function Bangkok() {
               { label: 'World Clock', path: '/world-clock' },
               { label: 'Time Zone Converter', path: '/timezone-converter' },
               { label: 'Meeting Planner', path: '/meeting-planner' },
-              { label: 'Time Difference Calculator', path: '/time-difference-calculator' },
+              { label: 'London and Bangkok time difference', path: '/time-difference/london-and-bangkok' },
             ].map((link) => (
               <Button key={link.path} asChild variant="outline" size="sm" className="rounded-full">
                 <Link to={link.path}>{link.label}</Link>

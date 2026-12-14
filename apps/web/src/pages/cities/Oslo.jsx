@@ -5,7 +5,7 @@
  */
 
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
-import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
+import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -23,6 +23,7 @@ const CITY      = 'Oslo';
 const COUNTRY   = 'Norway';
 const UTC_LABEL = 'UTC+1/+2 (CET/CEST)';
 const FLAG      = '🇳🇴';
+const CITY_META = getCityPageMeta('oslo');
 
 const relatedCities = [
   { name: 'London',   path: '/london',    tz: 'Europe/London',    utc: 'UTC+0/+1' },
@@ -92,7 +93,8 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/oslo#webpage',
       url: BASE + '/oslo',
-      name: 'Oslo Time — Live Clock, CET/CEST | MyZoneTime',
+      name: CITY_META.title,
+      description: CITY_META.description,
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/oslo#city' },
@@ -111,7 +113,7 @@ const schema = {
       '@id': BASE + '/oslo#webapp',
       name: 'Oslo World Clock',
       url: BASE + '/oslo',
-      description: 'Live current time in Oslo, Norway. CET/CEST (UTC+1/UTC+2). Accurate world clock with DST-aware time zone tools.',
+      description: CITY_META.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -128,12 +130,14 @@ export default function Oslo() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Oslo Time Now — Live Clock, CET/CEST | MyZoneTime</title>
-        <meta name="description" content="Live clock for Oslo, Norway. Central European Time (CET/CEST, UTC+1/+2). Business hours, weather, best time to call Oslo." />
-        <meta property="og:title" content="Current Time in Oslo, Norway — CET/CEST | MyZoneTime" />
-        <meta property="og:description" content="Live clock for Oslo. CET (UTC+1) in winter, CEST (UTC+2) in summer." />
+        <title>{CITY_META.title}</title>
+        <meta name="description" content={CITY_META.description} />
+        <meta property="og:title" content={CITY_META.title} />
+        <meta property="og:description" content={CITY_META.description} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={CITY_META.title} />
+        <meta name="twitter:description" content={CITY_META.description} />
         <meta name="geo.region" content="NO-03" />
         <meta name="geo.placename" content="Oslo, Norway" />
         <meta name="geo.position" content="59.9139;10.7522" />
@@ -255,7 +259,7 @@ export default function Oslo() {
               { label: 'World Clock', path: '/world-clock' },
               { label: 'Time Zone Converter', path: '/timezone-converter' },
               { label: 'Meeting Planner', path: '/meeting-planner' },
-              { label: 'Time Difference Calculator', path: '/time-difference-calculator' },
+              { label: 'London and Oslo time difference', path: '/time-difference/london-and-oslo' },
             ].map((link) => (
               <Button key={link.path} asChild variant="outline" size="sm" className="rounded-full">
                 <Link to={link.path}>{link.label}</Link>

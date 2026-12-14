@@ -54,7 +54,7 @@ export default function RelatedTools({ city, relatedCity }) {
             <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100">International Meeting Planner</h3>
           </div>
           <p className="text-slate-600 dark:text-slate-400 mb-8 flex-grow leading-relaxed">
-            Compare work-hour overlap for {displayCity}, {displayRelated}, and another related city.
+            Compare work-hour overlap for {displayCity}, {displayRelated}, and related cities.
           </p>
           <div className="flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-auto">
             Open Planner 

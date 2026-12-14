@@ -18,8 +18,8 @@ export default function HijriCalendarPage() {
 
   const schema = {
     "@type": "WebPage",
-    "name": "Hijri Date Today — Islamic Calendar",
-    "description": "Check today's Hijri and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era."
+    "name": "Hijri Calendar – Today's Islamic Date",
+    "description": "Today's calculated Hijri date alongside the Gregorian calendar. Local moon-sighting practices may differ by a day."
   };
 
   const breadcrumbSchema = {

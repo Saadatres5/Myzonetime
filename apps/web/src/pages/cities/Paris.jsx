@@ -4,7 +4,7 @@
  */
 
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
-import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
+import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -22,6 +22,7 @@ const CITY      = 'Paris';
 const COUNTRY   = 'France';
 const UTC_LABEL = 'UTC+1/+2 (CET/CEST)';
 const FLAG      = '🇫🇷';
+const CITY_META = getCityPageMeta('paris');
 
 const relatedCities = [
   { name: 'London',   path: '/london',    tz: 'Europe/London',    utc: 'UTC+0/+1' },
@@ -91,7 +92,8 @@ const schema = {
       '@type': 'WebPage',
       '@id': BASE + '/paris#webpage',
       url: BASE + '/paris',
-      name: 'Paris Time Now — France Clock (CET/CEST) | MyZoneTime',
+      name: CITY_META.title,
+      description: CITY_META.description,
       isPartOf: { '@id': BASE + '/#website' },
       publisher: { '@id': BASE + '/#organization' },
       about: { '@id': BASE + '/paris#city' },
@@ -110,7 +112,7 @@ const schema = {
       '@id': BASE + '/paris#webapp',
       name: 'Paris World Clock',
       url: BASE + '/paris',
-      description: 'Current time in Paris and mainland France. Europe/Paris uses CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ.',
+      description: CITY_META.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'World Clock',
       operatingSystem: 'Any',
@@ -137,12 +139,14 @@ export default function Paris() {
   return (
     <main id="main-content" className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Paris Time Now — France Clock (CET/CEST) | MyZoneTime</title>
-        <meta name="description" content="Check current time in Paris, France. Mainland France uses Europe/Paris: CET (UTC+1) in winter and CEST (UTC+2) in summer; overseas territories differ." />
-        <meta property="og:title" content="Paris Time Now — France Clock | MyZoneTime" />
-        <meta property="og:description" content="Current Paris and mainland France time. Europe/Paris uses CET/CEST (UTC+1/UTC+2); overseas territories differ." />
+        <title>{CITY_META.title}</title>
+        <meta name="description" content={CITY_META.description} />
+        <meta property="og:title" content={CITY_META.title} />
+        <meta property="og:description" content={CITY_META.description} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={CITY_META.title} />
+        <meta name="twitter:description" content={CITY_META.description} />
         <meta name="geo.region" content="FR-75" />
         <meta name="geo.placename" content="Paris, France" />
         <meta name="geo.position" content="48.8566;2.3522" />
@@ -261,7 +265,7 @@ export default function Paris() {
               { label: 'World Clock', path: '/world-clock' },
               { label: 'Time Zone Converter', path: '/timezone-converter' },
               { label: 'Meeting Planner', path: '/meeting-planner' },
-              { label: 'Time Difference Calculator', path: '/time-difference-calculator' },
+              { label: 'London and Paris time difference', path: '/time-difference/london-and-paris' },
             ].map((link) => (
               <Button key={link.path} asChild variant="outline" size="sm" className="rounded-full">
                 <Link to={link.path}>{link.label}</Link>

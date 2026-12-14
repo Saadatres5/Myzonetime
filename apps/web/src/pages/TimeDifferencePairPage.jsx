@@ -26,6 +26,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowRightLeft, Clock, Globe, CalendarDays, Users } from 'lucide-react';
 import { citiesData } from '@/data/citiesData.js';
+import { countryLabel } from '@/data/countryLabels.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -252,6 +253,8 @@ export default function TimeDifferencePairPage() {
   }
 
   const { slug1, slug2, city1, city2, canonicalSlug } = resolved;
+  const c1 = countryLabel(city1.country);
+  const c2 = countryLabel(city2.country);
   const indexable = isIndexablePair(canonicalSlug);
   const overlapHours = getBestMeetingWindow(city1.timezone, city2.timezone);
   const conversionRows = getConversionRows(city1.timezone, city2.timezone);
