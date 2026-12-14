@@ -4,6 +4,7 @@
  */
 
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
+import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -165,7 +166,7 @@ export default function Bangkok() {
               <NoCrawlLink to="/timezone-converter?from=Asia/Bangkok"><ArrowRightLeft className="w-4 h-4 mr-2" />Convert Bangkok Time</NoCrawlLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full px-6">
-              <Link to="/meeting-planner"><Globe2 className="w-4 h-4 mr-2" />Meeting Planner</Link>
+              <NoCrawlLink to={getCityPlannerUrl('bangkok')}><Globe2 className="w-4 h-4 mr-2" />International Meeting Planner</NoCrawlLink>
             </Button>
           </div>
         </div>

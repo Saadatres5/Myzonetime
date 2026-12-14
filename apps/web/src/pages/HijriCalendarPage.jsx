@@ -80,17 +80,17 @@ export default function HijriCalendarPage() {
   return (
     <main className="flex-1 w-full bg-background text-foreground">
       <Helmet>
-        <title>Hijri Date Today — Islamic Calendar | MyZoneTime</title>
-        <meta name="description" content="Check today's Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months." />
-        <meta property="og:title" content="Hijri Date Today — Islamic Calendar | MyZoneTime" />
-        <meta property="og:description" content="Today's Islamic date, Hijri year, Gregorian comparison, and an explanation of the Hijri era." />
+        <title>Hijri Calendar – Today&apos;s Islamic Date | MyZoneTime</title>
+        <meta name="description" content="Today&apos;s calculated Hijri (Islamic) date alongside the Gregorian calendar. Local moon-sighting practices may differ by a day." />
+        <meta property="og:title" content="Hijri Calendar – Today&apos;s Islamic Date | MyZoneTime" />
+        <meta property="og:description" content="Today&apos;s calculated Hijri date alongside the Gregorian calendar. Local moon-sighting practices may differ by a day." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Hijri Date Today | MyZoneTime" />
-        <meta name="twitter:description" content="Check today's Muslim date and Hijri date alongside the Gregorian calendar." />
+        <meta name="twitter:title" content="Hijri Calendar – Today&apos;s Islamic Date | MyZoneTime" />
+        <meta name="twitter:description" content="Today&apos;s calculated Hijri date alongside the Gregorian calendar. Local moon-sighting practices may differ by a day." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag />

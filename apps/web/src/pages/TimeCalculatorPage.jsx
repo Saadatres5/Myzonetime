@@ -160,12 +160,16 @@ export default function TimeCalculatorPage() {
     <>
       <CanonicalTag pathname="/time-calculator" />
       <Helmet>
-        <title>Time Calculator — Time Duration Tool | MyZoneTime</title>
-        <meta name="description" content="Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator." />
+        <title>Time Calculator – Add, Subtract &amp; Hours Between Times</title>
+        <meta name="description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
         <meta name="keywords" content="time calculator, time duration calculator, duration calculator, add time, subtract time, duration between two times, overnight shift calculator" />
-        <meta property="og:title" content="Time Calculator | MyZoneTime" />
-        <meta property="og:description" content="Add, subtract, or find the duration between times instantly. Free online time calculator." />
+        <meta property="og:title" content="Time Calculator – Add, Subtract &amp; Hours Between Times" />
+        <meta property="og:description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Time Calculator – Add, Subtract &amp; Hours Between Times" />
+        <meta name="twitter:description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <StructuredData schemas={[webPageSchema, webAppSchema]} />
 

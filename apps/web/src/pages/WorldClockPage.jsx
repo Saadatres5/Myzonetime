@@ -260,16 +260,16 @@ export default function WorldClockPage() {
   return (
     <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-6xl">
       <Helmet>
-        <title>World Clock with Seconds — Live Time Now | MyZoneTime</title>
-        <meta name="description" content={`Check current world time with a live world clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities, see UTC offsets and DST, and compare up to eight clocks.`} />
+        <title>World Clock – Live Time in {SUPPORTED_CITY_COUNT} Cities with Seconds</title>
+        <meta name="description" content={`Live world clock for ${SUPPORTED_CITY_COUNT} cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.`} />
         <meta name="keywords" content="world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, clock with seconds, online clock, world time, current world time, live time, time zones around the world, UTC and GMT, time zone comparison" />
-        <meta property="og:title"       content="World Clock with Seconds — Live Time | MyZoneTime" />
-        <meta property="og:description" content={`See live local time with seconds in up to eight clocks. Search ${SUPPORTED_CITY_COUNT} cities and check UTC offsets and daylight saving status.`} />
+        <meta property="og:title"       content={`World Clock – Live Time in ${SUPPORTED_CITY_COUNT} Cities with Seconds`} />
+        <meta property="og:description" content={`Live world clock for ${SUPPORTED_CITY_COUNT} cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.`} />
         <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card"       content="summary_large_image" />
         <meta name="twitter:site"       content="@myzonetime" />
-        <meta name="twitter:title"      content="World Clock | MyZoneTime" />
-        <meta name="twitter:description" content={`Check live local time with seconds. Search ${SUPPORTED_CITY_COUNT} cities and compare up to eight clocks.`} />
+        <meta name="twitter:title"      content={`World Clock – Live Time in ${SUPPORTED_CITY_COUNT} Cities with Seconds`} />
+        <meta name="twitter:description" content={`Live world clock for ${SUPPORTED_CITY_COUNT} cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.`} />
         <meta name="twitter:image"      content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname="/world-clock" />

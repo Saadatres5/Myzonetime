@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import { ArrowRightLeft, Share2, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -192,8 +193,8 @@ export default function TimeZoneConverterPage() {
     ],
   };
 
-  const pageTitle = 'World Time Zone Converter | MyZoneTime';
-  const pageDesc = `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`;
+  const pageTitle = 'Time Zone Converter – Convert Time Between Any Two Cities';
+  const pageDesc = 'Convert time between any two cities or time zones, DST-aware for the exact date you pick. See the hour difference and share the result with a link.';
 
   return (
     <main className="flex-1 w-full" id="main-content">
@@ -311,6 +312,15 @@ export default function TimeZoneConverterPage() {
               <Share2 className="w-4 h-4" />
               Share this conversion
             </Button>
+          </div>
+          <div className="mt-4 text-center text-sm">
+            Planning a meeting across these cities?{' '}
+            <NoCrawlLink
+              to={`/meeting-planner?cities=${fromCity.id},${toCity.id}`}
+              className="text-primary underline underline-offset-4"
+            >
+              Open the international meeting planner
+            </NoCrawlLink>
           </div>
         </div>
 

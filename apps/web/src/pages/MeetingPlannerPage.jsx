@@ -325,20 +325,20 @@ export default function MeetingPlannerPage() {
   return (
     <>
       <Helmet>
-        <title>International Meeting Planner | MyZoneTime</title>
-        <meta name="description" content={`Plan meetings across time zones with up to ${MAX_CITIES} cities. Set work hours per city, find date-specific overlap, and share your plan.`} />
+        <title>International Meeting Planner – Find Overlapping Work Hours</title>
+        <meta name="description" content={`Plan meetings across up to ${MAX_CITIES} cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.`} />
         <meta name="keywords" content="international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones" />
         {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
         {typeof window !== 'undefined' && window.location.search
           ? <meta name="robots" content="noindex, nofollow" />
           : <meta name="robots" content="index, follow" />
         }
-        <meta property="og:title" content="International Meeting Planner | MyZoneTime" />
-        <meta property="og:description" content={`Schedule calls across time zones. Compare working-hour overlap for up to ${MAX_CITIES} cities on your selected date.`} />
+        <meta property="og:title" content="International Meeting Planner – Find Overlapping Work Hours" />
+        <meta property="og:description" content={`Plan meetings across up to ${MAX_CITIES} cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="International Meeting Planner | MyZoneTime" />
-        <meta name="twitter:description" content={`Compare working-hour overlap for up to ${MAX_CITIES} cities, customize hours per city, and share a global meeting plan.`} />
+        <meta name="twitter:title" content="International Meeting Planner – Find Overlapping Work Hours" />
+        <meta name="twitter:description" content={`Plan meetings across up to ${MAX_CITIES} cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.`} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
 

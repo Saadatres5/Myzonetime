@@ -206,7 +206,7 @@ export default function HomePage() {
     '@id': `${BASE}/#webpage`,
     url: BASE,
     name: 'World Clock Online — Exact Time Now | MyZoneTime',
-    description: `Check current world time with a live clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`,
+    description: `Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`,
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
@@ -283,7 +283,7 @@ export default function HomePage() {
     <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       <Helmet>
         <title>World Clock Online — Exact Time Now | MyZoneTime</title>
-        <meta name="description" content={`Check current world time with a live clock showing seconds. Search ${SUPPORTED_CITY_COUNT} cities for local time, UTC offsets and daylight-saving status.`} />
+        <meta name="description" content={`Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`} />
         <meta name="keywords" content="world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world, exact time, real time, what time, clock with seconds, real time clock, time right now, time with seconds, what time does, what is the time, timeanddate, time and date" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -297,16 +297,16 @@ export default function HomePage() {
         <meta property="og:site_name" content="MyZoneTime" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content="https://myzonetime.com/" />
-        <meta property="og:title" content="World Clock Online — MyZoneTime" />
-        <meta property="og:description" content={`Check current world time with live local clocks in ${SUPPORTED_CITY_COUNT} supported cities. See UTC offsets and daylight-saving status.`} />
+        <meta property="og:title" content="World Clock Online — Exact Time Now | MyZoneTime" />
+        <meta property="og:description" content={`Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:alt" content="MyZoneTime — World Clock and Time Zone Tools" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="World Clock Online | MyZoneTime" />
-        <meta name="twitter:description" content={`See live local time in ${SUPPORTED_CITY_COUNT} cities, with UTC offsets and daylight-saving status.`} />
+        <meta name="twitter:title" content="World Clock Online — Exact Time Now | MyZoneTime" />
+        <meta name="twitter:description" content={`Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`} />
          <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
@@ -427,10 +427,10 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6">
             <Button asChild className="premium-button px-8 py-6 text-lg rounded-full">
-              <Link to="/timezone-converter"><ArrowRightLeft className="w-5 h-5 mr-2" aria-hidden="true" />Time Converter</Link>
+              <Link to="/timezone-converter"><ArrowRightLeft className="w-5 h-5 mr-2" aria-hidden="true" />Time Zone Converter</Link>
             </Button>
             <Button asChild variant="outline" className="px-8 py-6 text-lg rounded-full border-border/50 hover:bg-secondary/10 hover:text-secondary">
-              <Link to="/meeting-planner"><Calendar className="w-5 h-5 mr-2" aria-hidden="true" />Meeting Planner</Link>
+              <Link to="/meeting-planner"><Calendar className="w-5 h-5 mr-2" aria-hidden="true" />International Meeting Planner</Link>
             </Button>
           </div>
         </div>
@@ -494,6 +494,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: Globe2, title: 'World Clock', desc: `Search ${SUPPORTED_CITY_COUNT} supported cities and compare up to eight live clocks with seconds.`, path: '/world-clock' },
+              { icon: Timer, title: 'Time Calculator', desc: 'Add or subtract time, calculate durations across midnight, and convert time to decimal hours.', path: '/time-calculator' },
               { icon: ArrowRightLeft, title: 'Time Zone Converter', desc: 'Compare any two cities side-by-side with exact hour differences and share links.', path: '/timezone-converter' },
               { icon: Calendar, title: 'Meeting Planner', desc: 'Compare up to 10 cities with date-specific overlap and configurable work hours per city.', path: '/meeting-planner' },
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },

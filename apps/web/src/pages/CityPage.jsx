@@ -1,15 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import WeatherCard from '@/components/WeatherCard.jsx';
 import BestTimeToCallSection from '@/components/BestTimeToCallSection.jsx';
 import DailyInfoCards from '@/components/DailyInfoCards.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
+import { getCityPageMeta, getCitySlugByName } from '@/seo/cityMetadata.js';
 
 /**
- * CityPage — layout-only component. NO <Helmet> here.
- * All meta tags, canonical, and schema belong in the city wrapper (Dubai.jsx etc.)
+ * CityPage owns shared city title/description metadata; canonical and schema stay in the wrappers.
  */
 export default function CityPage({ city, country, region, currency, timezone, lat, lon, description, children }) {
   const [time, setTime] = useState(new Date());
+  const cityMeta = getCityPageMeta(getCitySlugByName(city, timezone));
 
   // Pause ticking when tab is hidden — saves CPU
   useEffect(() => {
@@ -34,7 +36,16 @@ export default function CityPage({ city, country, region, currency, timezone, la
   const dateString = time.toLocaleDateString('en-US', { timeZone: timezone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <main className="flex-1 w-full bg-background text-foreground" id="main-content">
+    <>
+      <Helmet>
+        <title>{cityMeta.title}</title>
+        <meta name="description" content={cityMeta.description} />
+        <meta property="og:title" content={cityMeta.title} />
+        <meta property="og:description" content={cityMeta.description} />
+        <meta name="twitter:title" content={cityMeta.title} />
+        <meta name="twitter:description" content={cityMeta.description} />
+      </Helmet>
+      <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       {/* Hero */}
       <section className="relative w-full py-20 md:py-28 overflow-hidden bg-gradient-to-b from-card/50 to-background border-b border-border/40">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-3xl bg-primary/10 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
@@ -75,6 +86,7 @@ export default function CityPage({ city, country, region, currency, timezone, la
         {/* Page-specific content (FAQs, RelatedTools etc.) */}
         {children}
       </section>
-    </main>
+      </main>
+    </>
   );
 }

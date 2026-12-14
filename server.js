@@ -37,6 +37,10 @@ let PAIRS = null;
 const PAIRS_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/timeDiffPairs.js")).href)
   .then(m => { PAIRS = m; })
   .catch(err => { console.error("Could not load timeDiffPairs.js:", err.message); });
+let CITY_META = null;
+const CITY_META_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/cityMetadata.js")).href)
+  .then(m => { CITY_META = m; })
+  .catch(err => { console.error("Could not load cityMetadata.js:", err.message); });
 
 // ─── 1. Compression ────────────────────────────────────────────────────────
 app.use(compression({ level: 6 }));
@@ -639,8 +643,8 @@ const SITE_NAME = "MyZoneTime";
 
 const META = {
   "/": {
-    title: "World Clock Online — Current Time | MyZoneTime",
-    description: "Check current world time with a live world clock online. Search 363 cities for local time, UTC offsets and daylight-saving status.",
+    title: "World Clock Online — Exact Time Now | MyZoneTime",
+    description: "Exact time now in 363 cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.",
     canonical: `${BASE}/`,
     h1: "World Clock",
     schema: JSON.stringify({
@@ -656,20 +660,20 @@ const META = {
     }),
   },
   "/world-clock": {
-    title: "World Clock with Seconds — Live Time Now | MyZoneTime",
-    description: "Check current world time with a live world clock showing seconds. Search 363 cities, see UTC offsets and DST, and compare up to eight clocks.",
+    title: "World Clock – Live Time in 363 Cities with Seconds",
+    description: "Live world clock for 363 cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.",
     canonical: `${BASE}/world-clock`,
     h1: "World Clock with Seconds — Live Time",
   },
   "/timezone-converter": {
-    title: "World Time Zone Converter | MyZoneTime",
-    description: "Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across 363 supported cities.",
+    title: "Time Zone Converter – Convert Time Between Any Two Cities",
+    description: "Convert time between any two cities or time zones, DST-aware for the exact date you pick. See the hour difference and share the result with a link.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",
   },
   "/meeting-planner": {
-    title: "International Meeting Planner | MyZoneTime",
-    description: "Plan meetings across time zones with up to 10 cities. Set work hours per city, find date-specific overlap, and share your plan.",
+    title: "International Meeting Planner – Find Overlapping Work Hours",
+    description: "Plan meetings across up to 10 cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.",
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
@@ -686,20 +690,20 @@ const META = {
     h1: "Time Difference Calculator",
   },
   "/hijri-calendar": {
-    title: "Hijri Date Today — Islamic Calendar | MyZoneTime",
-    description: "Check today's Hijri date and Muslim date, compare it with the Gregorian calendar, and learn about the Hijri era and lunar months.",
+    title: "Hijri Calendar – Today's Islamic Date | MyZoneTime",
+    description: "Today's calculated Hijri (Islamic) date alongside the Gregorian calendar. Local moon-sighting practices may differ by a day.",
     canonical: `${BASE}/hijri-calendar`,
     h1: "Hijri Calendar",
   },
   "/india-time": {
-    title: "India Time Now – Current Time in India (IST) | MyZoneTime",
-    description: "Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.",
+    title: "India Time Now – Live IST Clock & Time Difference",
+    description: "Current time in India right now (IST, UTC+5:30) with live seconds, plus time difference to London, New York, Dubai, Singapore, Tokyo and Sydney.",
     canonical: `${BASE}/india-time`,
     h1: "India Time Now – Current Time in India",
   },
   "/time-calculator": {
-    title: "Time Calculator — Time Duration Tool | MyZoneTime",
-    description: "Add or subtract hours, minutes, and seconds; calculate time duration and overnight shifts. For calendar date math, use the separate Date Calculator.",
+    title: "Time Calculator – Add, Subtract & Hours Between Times",
+    description: "Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover.",
     canonical: `${BASE}/time-calculator`,
     h1: "Time Calculator",
   },
@@ -905,10 +909,9 @@ function renderHtml(routePath, opts = {}) {
 
     if (routePath.startsWith('/time-difference/')) {
       const tail = routePath.replace('/time-difference/', '');
-      const parts = tail.split('-and-').map(p => formatSlug(p.replace(/\//g, '')));
+      const parts = tail.split('-and-');
       if (parts.length === 2) {
-        meta.title = `Time difference between ${parts[0]} and ${parts[1]} — ${SITE_NAME}`;
-        meta.description = `Calculate the time difference between ${parts[0]} and ${parts[1]}. Convert times, plan meetings, and see local offsets instantly.`;
+        Object.assign(meta, CITY_META.getPairPageMeta(parts[0], parts[1]));
         meta.canonical = `${BASE}${routePath}`;
       }
     } else if (routePath.startsWith('/timezone/')) {
@@ -927,17 +930,8 @@ function renderHtml(routePath, opts = {}) {
     } else if (/^\/[a-z0-9\-]+$/.test(routePath)) {
       // single city slug, e.g. /istanbul
       const slug = routePath.replace(/^\//, '');
-      const cityName = formatSlug(slug);
-      meta.title = `Current Time in ${cityName} — ${SITE_NAME}`;
-      meta.description = `What time is it in ${cityName} right now? Live local time and timezone information for ${cityName}.`;
+      Object.assign(meta, CITY_META.getCityPageMeta(slug));
       meta.canonical = `${BASE}${routePath}`;
-      meta.schema = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: meta.title,
-        description: meta.description,
-        url: meta.canonical,
-      });
     }
   }
 
@@ -1072,7 +1066,7 @@ app.get("*", (req, res) => {
 });
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
-Promise.all([PAIRS_READY, TT_READY]).then(() => app.listen(PORT, "0.0.0.0", () => {
+Promise.all([PAIRS_READY, CITY_META_READY, TT_READY]).then(() => app.listen(PORT, "0.0.0.0", () => {
   console.log(`MyZoneTime running on port ${PORT} [${process.env.NODE_ENV || "development"}]`);
 
   // ── IndexNow ping on every deploy ──────────────────────────────────────────

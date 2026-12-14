@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import NoCrawlLink from './NoCrawlLink.jsx';
-import { SLUG_TO_ID, pairPath, isIndexablePair, canonicalPairSlug } from '@/seo/timeDiffPairs.js';
+import { isIndexablePair, canonicalPairSlug } from '@/seo/timeDiffPairs.js';
+import { getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import { ArrowRight, Calculator, CalendarClock } from 'lucide-react';
 
 export default function RelatedTools({ city, relatedCity }) {
@@ -19,7 +20,7 @@ export default function RelatedTools({ city, relatedCity }) {
   const s1 = toSlug(city), s2 = toSlug(relatedCity);
   const canon = canonicalPairSlug(`${s1}-and-${s2}`);
   const diffHref = canon && isIndexablePair(canon) ? `/time-difference/${canon}` : '/time-difference-calculator';
-  const planHref = SLUG_TO_ID[s1] && SLUG_TO_ID[s2] ? `/meeting-planner?cities=${SLUG_TO_ID[s1]},${SLUG_TO_ID[s2]}` : '/meeting-planner';
+  const planHref = getCityPlannerUrl(s1, s2);
   const displayCity = formatName(city);
   const displayRelated = formatName(relatedCity);
 
@@ -50,10 +51,10 @@ export default function RelatedTools({ city, relatedCity }) {
         >
           <div className="flex items-center gap-3 mb-4 text-indigo-600 dark:text-indigo-400">
             <CalendarClock className="w-6 h-6" />
-            <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100">Meeting Planner</h3>
+            <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100">International Meeting Planner</h3>
           </div>
           <p className="text-slate-600 dark:text-slate-400 mb-8 flex-grow leading-relaxed">
-            Find the perfect overlapping business hours to schedule meetings across {displayCity} and {displayRelated} timezones.
+            Compare work-hour overlap for {displayCity}, {displayRelated}, and another related city.
           </p>
           <div className="flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-auto">
             Open Planner 

@@ -12,12 +12,14 @@ import { pairPath, isIndexablePair, canonicalPairSlug } from '@/seo/timeDiffPair
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import CityPage from './CityPage.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 
-function buildSchema(city, slug, faqs) {
+function buildSchema(city, slug, faqs, meta) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -47,7 +49,8 @@ function buildSchema(city, slug, faqs) {
         '@type': 'WebPage',
         '@id': `https://myzonetime.com/${slug}#webpage`,
         url: `https://myzonetime.com/${slug}`,
-        name: `${city.name} Time — Live Clock ${city.tz} | MyZoneTime`,
+        name: meta.title,
+        description: meta.description,
         isPartOf: { '@id': 'https://myzonetime.com/#website' },
         publisher: { '@id': 'https://myzonetime.com/#organization' },
         about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'Country', name: city.country } },
@@ -110,21 +113,15 @@ export default function DynamicCityPage() {
       answer: `Use MyZoneTime's DST-aware timezone converter and select ${city.name} as the source city. The converter applies the exact date and UTC offset for both locations, including daylight saving transitions.`,
     },
   ];
-  const schema = buildSchema(city, citySlug, faqs);
-
-  // Title mirrors how people actually search ("istanbul time", "time in istanbul",
-  // "current time istanbul") and reads as a direct answer in the results list.
-  // Keep titles ≲60 chars: dual-offset labels like "UTC+1 / UTC+2 (CEST)" get cut off in Google.
-  const title = `${city.name} Time Now — Live Clock | MyZoneTime`;
-  const offsetLabel = city.utcLabel.replace(/\s*\([^)]*\)$/, '');
-  const description = `What time is it in ${city.name} right now? Live ${city.tzAbbr} clock (${offsetLabel}), ${city.dst ? 'daylight saving dates' : 'no daylight saving changes'} and time differences to major cities.`;
+  const cityMeta = getCityPageMeta(citySlug);
+  const schema = buildSchema(city, citySlug, faqs, cityMeta);
   const canonicalUrl = `https://myzonetime.com/${citySlug}`;
 
   return (
     <>
       <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={description} />
+        <title>{cityMeta.title}</title>
+        <meta name="description" content={cityMeta.description} />
         <meta name="keywords" content={`${city.name} time now, current time in ${city.name}, time in ${city.name}, what time is it in ${city.name}, ${city.name} time zone, ${city.tzAbbr}`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content={city.geoRegion} />
@@ -134,15 +131,15 @@ export default function DynamicCityPage() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="MyZoneTime" />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:title" content={cityMeta.title} />
+        <meta property="og:description" content={cityMeta.description} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
+        <meta name="twitter:title" content={cityMeta.title} />
+        <meta name="twitter:description" content={cityMeta.description} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <CanonicalTag pathname={`/${citySlug}`} />
@@ -240,11 +237,11 @@ export default function DynamicCityPage() {
                 <span className="font-semibold text-sm">Timezone Converter</span>
                 <span className="text-xs text-muted-foreground">Convert {city.name} time to any city</span>
               </Link>
-              <Link to="/meeting-planner" className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
+              <NoCrawlLink to={getCityPlannerUrl(citySlug)} className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
                 <Sun className="w-5 h-5 text-primary" />
-                <span className="font-semibold text-sm">Meeting Planner</span>
-                <span className="text-xs text-muted-foreground">Find overlap with {city.name}</span>
-              </Link>
+                <span className="font-semibold text-sm">International Meeting Planner</span>
+                <span className="text-xs text-muted-foreground">Compare work hours for {city.name} and related cities</span>
+              </NoCrawlLink>
               <Link to="/world-clock" className="flex flex-col gap-2 px-4 py-4 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors">
                 <Info className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-sm">World Clock</span>

@@ -12,8 +12,8 @@ import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
 const BASE = 'https://myzonetime.com';
-const INDIA_TITLE = 'India Time Now – Current Time in India (IST) | MyZoneTime';
-const INDIA_DESCRIPTION = 'Check India time now with a live IST clock. See the current date, India Standard Time (UTC+5:30), and time differences — with no daylight saving.';
+const INDIA_TITLE = 'India Time Now – Live IST Clock & Time Difference';
+const INDIA_DESCRIPTION = 'Current time in India right now (IST, UTC+5:30) with live seconds, plus time difference to London, New York, Dubai, Singapore, Tokyo and Sydney.';
 const IST_CITIES = ['Mumbai', 'New Delhi', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata', 'Pune', 'Ahmedabad'];
 
 const COMPARE_CITIES = [
@@ -143,9 +143,12 @@ export default function IndiaTimePage() {
         <meta name="description" content={INDIA_DESCRIPTION} />
         <meta name="keywords" content="India time now, Indian time now, current India time, India time right now, India Standard Time, IST time now" />
         <meta property="og:title" content={INDIA_TITLE} />
-        <meta property="og:description" content="Current India time, live IST clock, UTC+5:30, and no daylight saving." />
+        <meta property="og:description" content={INDIA_DESCRIPTION} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={INDIA_TITLE} />
+        <meta name="twitter:description" content={INDIA_DESCRIPTION} />
+        <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
       <StructuredData schemas={[webPageSchema, webAppSchema, placeSchema]} />
 
@@ -250,6 +253,10 @@ export default function IndiaTimePage() {
             <Link to="/timezone-converter" className="text-primary hover:underline">Convert India time to another city</Link>
             <Link to="/time-difference-calculator" className="text-primary hover:underline">Calculate an India time difference</Link>
             <Link to="/meeting-planner" className="text-primary hover:underline">Schedule a meeting with India</Link>
+            <Link to="/time-difference/london-and-delhi" className="text-primary hover:underline">India time versus London</Link>
+            <Link to="/time-difference/dubai-and-mumbai" className="text-primary hover:underline">India time versus Dubai</Link>
+            <Link to="/time-difference/new-york-and-mumbai" className="text-primary hover:underline">India time versus New York</Link>
+            <Link to="/hijri-calendar" className="text-primary hover:underline">Check today&apos;s Hijri date</Link>
           </div>
         </section>
 

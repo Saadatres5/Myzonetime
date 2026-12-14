@@ -23,7 +23,6 @@
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { countryLabel } from '@/data/countryLabels.js';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowRightLeft, Clock, Globe, CalendarDays, Users } from 'lucide-react';
 import { citiesData } from '@/data/citiesData.js';
@@ -31,6 +30,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
+import { getPairPageMeta } from '@/seo/cityMetadata.js';
 
 import {
   SLUG_TO_ID,
@@ -283,29 +283,9 @@ export default function TimeDifferencePairPage() {
     : briefly
       ? `The time difference is ${num(lo)} ${unit(lo)} for most of the year, and ${otherGaps.map(num).join(' or ')} hours for a few weeks when the two places change their clocks on different dates.`
       : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
-  const yearWord = briefly ? 'for most of the year' : 'all year';
-  const dir = diff > 0 ? 'ahead of' : 'behind';
-  const pageTitle = `Time Difference: ${city1.name} vs ${city2.name}`;
-  const gapText = diff === 0 && !varies
-    ? 'currently have the same local time — no time difference'
-    : varies
-      ? `is ${num(lo)}–${num(hi)} hours ${dir} ${city1.name} depending on daylight saving`
-      : `is ${num(lo)} ${unit(lo)} ${dir} ${city1.name} ${yearWord}`;
-  // People search "UK", "Saudi Arabia", "KSA" rather than city names, so add the country in
-  // brackets when it is unambiguous (single-time-zone countries only) and the cross-country case.
-  const c1 = city1.country !== city2.country ? countryLabel(city1.country) : null;
-  const c2 = city1.country !== city2.country ? countryLabel(city2.country) : null;
-  const withCountry = (name, c) => (c && c.plain !== name ? `${name} (${c.plain})` : name);
-  const buildDesc = (l1, l2, tail) => {
-    const gap = diff === 0 && !varies
-      ? `${l1} and ${l2} currently have the same local time — no time difference.`
-      : varies
-        ? `${l2} is ${num(lo)}–${num(hi)} hours ${dir} ${l1} depending on daylight saving.`
-        : `${l2} is ${num(lo)} ${unit(lo)} ${dir} ${l1} ${yearWord}.`;
-    return `${gap} ${tail}`.trim();
-  };
-  const L1 = withCountry(city1.name, c1), L2 = withCountry(city2.name, c2);
-  const pageDesc = buildDesc(L1, L2, 'See live clocks and meeting hours.');
+  const pairMeta = getPairPageMeta(slug1, slug2);
+  const pageTitle = pairMeta.title;
+  const pageDesc = pairMeta.description;
 
   // ── FAQ data ──
   const faqs = [
