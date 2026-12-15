@@ -77,7 +77,7 @@ export default function HolidaysPage() {
   const holidays = useMemo(() => getUSHolidays(year), [year]);
   const todayKey = localDateKey(new Date());
   const todayHoliday = holidays.find(item => dateKey(item.date) === todayKey);
-  const title = 'US Holidays & Calendar — Dates by Year | MyZoneTime';
+  const title = 'US Holidays & Calendar — Dates by Year';
   const description = 'Browse US federal holidays, Thanksgiving, Father’s Day, and Administrative Professionals Day by year. Check whether today is a listed US holiday.';
   const schema = {
     '@type': 'WebPage',

@@ -48,16 +48,16 @@ export default function DateCalculatorPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Date Calculator: Days Between Two Dates | MyZoneTime</title>
+        <title>Date Calculator: Days Between Two Dates</title>
         <meta name="description" content="Free date calculator to count calendar days, weeks, weekdays, and business days between any two dates. Both selected dates are included." />
-        <meta property="og:title" content="Date Calculator — Calculate Days Between Dates | MyZoneTime" />
+        <meta property="og:title" content="Date Calculator: Days Between Two Dates" />
         <meta property="og:description" content="Count inclusive calendar days, weeks, and weekdays between any two dates." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Date Calculator | MyZoneTime" />
+        <meta name="twitter:title" content="Date Calculator: Days Between Two Dates" />
         <meta name="twitter:description" content="Count inclusive calendar days, weeks, and weekdays between any two dates." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

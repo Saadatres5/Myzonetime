@@ -128,16 +128,16 @@ export default function TimerPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Online Timer — Set Countdown Timer | MyZoneTime</title>
+        <title>Online Timer — Set a Timer with Alarm</title>
         <meta name="description" content="Free online countdown timer. Set custom time intervals for workouts, cooking, studying, and more." />
-        <meta property="og:title" content="Online Timer — Set Countdown Timer | MyZoneTime" />
+        <meta property="og:title" content="Online Timer — Set a Timer with Alarm" />
         <meta property="og:description" content="Free online countdown timer. Set custom time intervals for workouts, cooking, studying, and more." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Timer | MyZoneTime" />
+        <meta name="twitter:title" content="Online Timer — Set a Timer with Alarm" />
         <meta name="twitter:description" content="Customizable countdown timer with alerts." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

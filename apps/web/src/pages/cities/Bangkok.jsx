@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import RelatedTools from '@/components/RelatedTools.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
@@ -245,6 +246,10 @@ export default function Bangkok() {
         <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok' }} />
       </div>
       <FAQSection faqs={faqs} />
+
+      <div className="container max-w-4xl mx-auto px-4">
+        <RelatedTools city="Bangkok" relatedCity="London" />
+      </div>
 
       <section className="py-12 border-t border-border/40">
         <div className="container max-w-4xl mx-auto px-4 space-y-4">

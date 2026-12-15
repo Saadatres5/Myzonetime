@@ -238,7 +238,7 @@ export default function TimeCalculatorPage() {
             {/* Duration calculator */}
             <div className="premium-card p-6 md:p-8">
               <h2 className="text-lg font-bold mb-5 flex items-center gap-2">
-                <ArrowRight className="w-5 h-5 text-primary" /> Time Duration Calculator
+                <ArrowRight className="w-5 h-5 text-primary" /> Duration Between Two Times
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
@@ -334,6 +334,38 @@ export default function TimeCalculatorPage() {
         </section>
 
         <section className="py-12 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 sm:px-6 prose prose-sm max-w-none text-muted-foreground space-y-4">
+            <h2 className="text-2xl font-bold text-foreground">Hours between two times</h2>
+            <p>
+              To find the hours between two times, subtract the start time from the end time. For example,
+              from 8:30 to 17:00 is 8 hours 30 minutes: 8:30 to 16:30 is 8 hours, plus the final 30 minutes.
+              When the end time is earlier than the start time, the interval crosses midnight — from 9:00 PM
+              to 6:00 AM is 9 hours, not a negative number. The duration calculator above handles that
+              rollover automatically and reports the result in hours, minutes, and decimal hours, which is
+              the form payroll and timesheets usually need: 8 hours 30 minutes is 8.5 decimal hours.
+            </p>
+            <p>
+              This is the calculation behind shift lengths, flight durations on a single clock, and “how long
+              until” questions. If the two times are in different cities, clock arithmetic alone is not
+              enough, because each city sits on a different UTC offset — use the{' '}
+              <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>{' '}
+              for that instead.
+            </p>
+            <h2 className="text-2xl font-bold text-foreground">Time duration calculator</h2>
+            <p>
+              A time duration calculator works with lengths of time rather than clock readings: add two
+              durations together, subtract one from another, or multiply and divide a duration by a number.
+              Adding 1 hour 45 minutes and 2 hours 30 minutes gives 4 hours 15 minutes; dividing 1 hour
+              45 minutes by 2 gives 52 minutes 30 seconds. The calculators on this page keep hours, minutes,
+              and seconds in their proper bases — 60 seconds to a minute, 60 minutes to an hour — so results
+              never show impossible values like 1 hour 75 minutes. Durations can also be added to or
+              subtracted from a starting clock time to find when something finishes, including across
+              midnight, with the day change noted in the result.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-12 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 sm:px-6 text-muted-foreground space-y-6">
             <h2 className="text-2xl font-bold text-foreground">Common Time Calculations, Solved</h2>
             <p>Quick answers to the time sums people look up most. Use the calculators above for your own numbers.</p>
@@ -347,7 +379,7 @@ export default function TimeCalculatorPage() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-foreground mb-2">Hours between two times</h3>
+                <h3 className="font-semibold text-foreground mb-2">Worked examples: hours between two times</h3>
                 <ul className="space-y-1 list-disc pl-5">
                   <li>8:30 to 17:00 = 8 hours 30 minutes</li>
                   <li>10:30 to 11:50 = 1 hour 20 minutes</li>

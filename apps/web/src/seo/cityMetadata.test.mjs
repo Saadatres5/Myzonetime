@@ -31,6 +31,23 @@ test('indexable city-pair metadata stays within title and description length tar
   }
 });
 
+test('pair title uses Between form with brand suffix only under 45 chars', () => {
+  assert.equal(
+    getPairPageMeta('oslo', 'dubai').title,
+    'Time Difference Between Oslo and Dubai | MyZoneTime',
+  );
+  const long = getPairPageMeta('abu-dhabi', 'kuala-lumpur').title;
+  assert.equal(long, 'Time Difference Between Abu Dhabi and Kuala Lumpur');
+  assert.ok(long.length <= 65);
+});
+
+test('ambiguous city titles include the country', () => {
+  assert.match(getCityPageMeta('paris').title, /^Paris, France Time Now/);
+  assert.match(getCityPageMeta('san-jose').title, /^San José, Costa Rica Time Now/);
+  assert.match(getCityPageMeta('perth').title, /^Perth, Australia Time Now/);
+  assert.doesNotMatch(getCityPageMeta('london').title, /United Kingdom/);
+});
+
 test('city planner links preload the city and up to two related cities', () => {
   const url = new URL(getCityPlannerUrl('london'), 'https://myzonetime.com');
   const cities = url.searchParams.get('cities').split(',');

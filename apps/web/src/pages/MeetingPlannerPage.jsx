@@ -98,16 +98,8 @@ const DEFAULT_CITIES = ['lon', 'nyc', 'tyo'];
 
 const MEETING_FAQS = [
   {
-    question: 'What is a global meeting planner?',
-    answer: 'A global meeting planner is a free online tool that helps international and worldwide teams find the best time to schedule a meeting across multiple time zones simultaneously. It displays each city\'s 24-hour day on a colour-coded grid — green for business hours, yellow for early/late, red for night — so you can instantly spot when everyone is available without manual time zone arithmetic.'
-  },
-  {
     question: 'What is an international meeting planner?',
     answer: `An international meeting planner (also called a world meeting planner or global time zone scheduler) helps you coordinate meeting times for participants in different countries. Unlike simple time zone converters, it handles up to ${MAX_CITIES} cities at once, automatically applies daylight saving time rules for every location, and highlights overlapping work hours in real time. The default work hours are 9 AM–5 PM and can be customized for each city.`
-  },
-  {
-    question: 'What is a meeting time planner?',
-    answer: 'A meeting time planner shows you what time a chosen UTC hour corresponds to in each participant\'s city, colour-coded by whether it falls within business hours. You pick a date, add your cities, and the grid calculates every local time simultaneously — making it easy to find a slot that works for your entire international team.'
   },
   {
     question: 'What is the time difference between Abu Dhabi and other major cities?',
@@ -130,10 +122,6 @@ const MEETING_FAQS = [
     answer: 'For US East Coast (EST/EDT) and Europe (CET/CEST), the best international meeting schedule window is 9 AM-12 PM Eastern / 3-6 PM Central European. For US West Coast (PST/PDT), the window is very limited — 9 AM Pacific is already 6 PM in Europe. Use the planner to find the least inconvenient slot for your specific cities.'
   },
   {
-    question: 'What is world meeting planning and why does it matter?',
-    answer: 'World meeting planning is the process of coordinating meeting times for distributed or remote global teams across different time zones. It matters because errors cost productivity — a 9 AM call in New York is 2 AM in Singapore. A world meeting planner eliminates those mistakes by showing every participant\'s local time on one grid and highlighting the hours that work for everyone.'
-  },
-  {
     question: 'How many cities can I add to the international meeting planner?',
     answer: `The MyZoneTime global meeting planner supports up to ${MAX_CITIES} cities at once, searchable from ${SUPPORTED_CITY_COUNT} supported cities. Add each participant city and customize its work hours; the planner highlights UTC slots that fit everyone's hours.`
   },
@@ -146,20 +134,12 @@ const MEETING_FAQS = [
     answer: 'Yes. Click the Share button to copy a URL to your clipboard. The link encodes your full city selection and date so anyone who opens it sees the identical worldwide meeting grid. No account or signup required.'
   },
   {
-    question: 'How do I find a meeting time across time zones?',
-    answer: 'Add the city of every participant and pick the date. Choose a slot from the green overlap, or, if there is none, use the ranked alternatives with the fewest red cells first and the fewest yellow cells next.',
+    question: 'How do we rotate meeting times fairly across time zones?',
+    answer: 'When no slot falls inside everyone\'s work hours, rotate who takes the early or late call instead of fixing one city with the inconvenient time every week. Alternate between a slot that favours the easternmost city and one that favours the westernmost, and use the planner\'s ranked alternatives to pick the least-bad option for each rotation. Sharing the planner link for each date lets every participant check their own local time before the invite goes out.',
   },
   {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
     answer: `Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to ${MAX_CITIES} cities, configure each city's work hours, see the overlap for your date, and copy a share link so your team opens the same grid.`,
-  },
-  {
-    question: 'How do I schedule a conference call across time zones?',
-    answer: 'List every participant city in the planner, choose the call date, and pick a time inside the green overlap so nobody joins outside working hours. Copy the share link and send it with the invite so everyone can check their own local time.',
-  },
-  {
-    question: 'Is the global meeting planner free?',
-    answer: `Yes, completely free. No account, registration, or payment required. The planner works in any modern browser on desktop, tablet, or mobile. Each plan supports up to ${MAX_CITIES} cities, and you can create and share as many plans as you need.`
   },
 ];
 

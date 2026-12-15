@@ -59,16 +59,16 @@ export default function StopwatchPage() {
   return (
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
-        <title>Online Stopwatch — Free Accurate Timer | MyZoneTime</title>
+        <title>Online Stopwatch — Free Accurate Timer with Laps</title>
         <meta name="description" content="Free online stopwatch with millisecond precision. Perfect for timing workouts, races, and productivity sessions." />
-        <meta property="og:title" content="Online Stopwatch — Free Accurate Timer | MyZoneTime" />
+        <meta property="og:title" content="Online Stopwatch — Free Accurate Timer with Laps" />
         <meta property="og:description" content="Free online stopwatch with millisecond precision. Perfect for timing workouts, races, and productivity sessions." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}
         <meta name="twitter:site" content="@myzonetime" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Stopwatch | MyZoneTime" />
+        <meta name="twitter:title" content="Online Stopwatch — Free Accurate Timer with Laps" />
         <meta name="twitter:description" content="Precision online stopwatch with lap tracking." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

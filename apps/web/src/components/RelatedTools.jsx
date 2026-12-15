@@ -16,11 +16,16 @@ export default function RelatedTools({ city, relatedCity }) {
 
   // Only render when both cities are given (MeetingPlannerPage mounts this without props)
   if (!city || !relatedCity) return null;
-  const toSlug = (n) => n.trim().toLowerCase().replace(/\s+/g, '-');
-  const s1 = toSlug(city), s2 = toSlug(relatedCity);
+  // Strip diacritics so Bogotá/São Paulo/San José map to their route slugs;
+  // an unmapped slug here previously crashed prerendering those city pages.
+  const toSlug = (n) => n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+  const alias = { 'new-delhi': 'delhi' };
+  const s1 = alias[toSlug(city)] || toSlug(city);
+  const s2 = alias[toSlug(relatedCity)] || toSlug(relatedCity);
   const canon = canonicalPairSlug(`${s1}-and-${s2}`);
   const diffHref = canon && isIndexablePair(canon) ? `/time-difference/${canon}` : '/time-difference-calculator';
-  const planHref = getCityPlannerUrl(s1, s2);
+  let planHref = '/meeting-planner';
+  try { planHref = getCityPlannerUrl(s1, s2); } catch { /* unknown slug: plain planner */ }
   const displayCity = formatName(city);
   const displayRelated = formatName(relatedCity);
 
@@ -34,13 +39,13 @@ export default function RelatedTools({ city, relatedCity }) {
         >
           <div className="flex items-center gap-3 mb-4 text-blue-600 dark:text-blue-400">
             <Calculator className="w-6 h-6" />
-            <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100">Time Difference</h3>
+            <h3 className="text-xl font-medium text-slate-900 dark:text-slate-100">{displayCity}–{displayRelated} time difference</h3>
           </div>
           <p className="text-slate-600 dark:text-slate-400 mb-8 flex-grow leading-relaxed">
             Calculate the exact time difference and hours ahead or behind between {displayCity} and {displayRelated}.
           </p>
           <div className="flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 mt-auto">
-            Open Converter 
+            {displayCity}–{displayRelated} time difference
             <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
           </div>
         </Link>
@@ -57,7 +62,7 @@ export default function RelatedTools({ city, relatedCity }) {
             Compare work-hour overlap for {displayCity}, {displayRelated}, and related cities.
           </p>
           <div className="flex items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-auto">
-            Open Planner 
+            Plan a {displayCity}–{displayRelated} meeting
             <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
           </div>
         </NoCrawlLink>

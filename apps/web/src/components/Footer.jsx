@@ -11,28 +11,14 @@ export default function Footer() {
     { to: '/timezone-converter',        label: 'Time Zone Converter' },
     { to: '/meeting-planner',           label: 'Meeting Planner' },
     { to: '/ai-meeting-planner',        label: 'AI Meeting Planner' },
-    { to: '/time-difference-calculator',label: 'Time Difference' },
+    { to: '/time-difference-calculator',label: 'Time Difference Calculator' },
     { to: '/time-calculator',           label: 'Time Calculator' },
+    { to: '/india-time',                label: 'India Time' },
+    { to: '/hijri-calendar',            label: 'Hijri Calendar' },
+    { to: '/daylight-saving-time',      label: 'Daylight Saving Dates' },
     { to: '/work-hours-calculator',     label: 'Work Hours Calculator' },
     { to: '/date-calculator',           label: 'Date Calculator' },
-    { to: '/holidays',                  label: 'US Holiday Calendar' },
-    { to: '/daylight-saving-time',      label: 'Daylight Saving Dates' },
-    { to: '/hijri-calendar',            label: 'Hijri Calendar' },
-    { to: '/india-time',                label: 'India Time' },
     { to: '/sunrise-sunset',            label: 'Sunrise & Sunset' },
-    { to: '/moon-phase',                label: 'Moon Phase' },
-    { to: '/hawaii-time',               label: 'Hawaii Time' },
-    { to: '/us/eastern-time',           label: 'Eastern Time' },
-    { to: '/us/central-time',           label: 'Central Time' },
-    { to: '/us/pacific-time',           label: 'Pacific Time' },
-    { to: '/prayer-times',              label: 'Prayer Times' },
-    { to: '/week-number',               label: 'Week Number' },
-    { to: '/unix-time',                 label: 'Unix Time' },
-    { to: '/stopwatch',                 label: 'Stopwatch' },
-    { to: '/timer',                     label: 'Timer' },
-    { to: '/countdown',                 label: 'Countdown' },
-    { to: '/time-management-tips',      label: 'Time Management Tips' },
-    { to: '/windows-time-settings',     label: 'Windows Time Settings' },
   ];
 
   const cityLinks = [
@@ -54,12 +40,12 @@ export default function Footer() {
   ];
 
   const timeDiffLinks = [
-    { to: '/time-difference/new-york-and-london',   label: 'New York ↔ London' },
-    { to: '/time-difference/london-and-dubai',      label: 'Dubai ↔ London' },
-    { to: '/time-difference/new-york-and-dubai',    label: 'Dubai ↔ New York' },
-    { to: '/time-difference/london-and-singapore',  label: 'London ↔ Singapore' },
-    { to: '/time-difference/london-and-sydney',     label: 'Sydney ↔ London' },
-    { to: '/time-difference/london-and-riyadh',     label: 'Riyadh ↔ London' },
+    { to: '/time-difference/new-york-and-london',   label: 'New York ↔ London time difference' },
+    { to: '/time-difference/london-and-dubai',      label: 'London ↔ Dubai time difference' },
+    { to: '/time-difference/new-york-and-dubai',    label: 'New York ↔ Dubai time difference' },
+    { to: '/time-difference/london-and-singapore',  label: 'London ↔ Singapore time difference' },
+    { to: '/time-difference/london-and-sydney',     label: 'London ↔ Sydney time difference' },
+    { to: '/time-difference/london-and-riyadh',     label: 'London ↔ Riyadh time difference' },
   ];
 
   return (

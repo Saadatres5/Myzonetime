@@ -52,11 +52,21 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
           scheduling, development, and travel planning.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          When comparing {name} with cities in other time zones, remember to check whether
-          either location is currently observing daylight saving time (DST). DST shifts can change the
-          difference by one full hour, and the transition dates differ by country — the US changes in
-          March and November, while most of Europe changes in March and October, and many countries in
-          the Middle East, Asia, and Africa do not observe DST at all.
+          {facts?.observesDst ? (
+            <>
+              {name} observes daylight saving time (DST), so its UTC offset changes during the year and
+              the gap to cities that do not observe DST — or that switch on different dates — changes with
+              it. The US changes clocks in March and November, while most of Europe changes in March and
+              October, so always convert for the specific date rather than assuming today's difference.
+            </>
+          ) : (
+            <>
+              {name} does not observe daylight saving time, so its UTC offset stays the same all year.
+              When the gap to another city changes seasonally, that change comes entirely from the other
+              city's DST rules — the US changes clocks in March and November, and most of Europe in March
+              and October.
+            </>
+          )}
         </p>
         <p className="text-muted-foreground leading-relaxed">
           Use the tools on this page to convert {name} time to any other city, find the best meeting

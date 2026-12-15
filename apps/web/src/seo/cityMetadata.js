@@ -13,6 +13,12 @@ function getOffsetMinutes(timezone, date) {
   return match[1] === '-' ? -minutes : minutes;
 }
 
+// City names shared with well-known places elsewhere get their country in
+// the title so the SERP result is unambiguous (Paris, France vs Paris,
+// Texas; San José, Costa Rica vs San Jose, California; Perth, Australia
+// vs Perth, Scotland).
+const AMBIGUOUS_CITY_SLUGS = new Set(['paris', 'san-jose', 'perth']);
+
 export function getCityPageMeta(slug) {
   const city = CITY_SEO_DATA[slug];
   if (!city) throw new RangeError(`Unknown city metadata slug: ${slug}`);
@@ -22,7 +28,9 @@ export function getCityPageMeta(slug) {
     : facts.currentLabel;
 
   return {
-    title: `${city.name} Time Now – Live Clock & Time Zone`,
+    title: AMBIGUOUS_CITY_SLUGS.has(slug)
+      ? `${city.name}, ${city.country} Time Now – Live Clock & Time Zone`
+      : `${city.name} Time Now – Live Clock & Time Zone`,
     description: `Current time in ${city.name} with live seconds, ${city.timezone} (${offsetDescription}), ${facts.observesDst ? 'seasonal DST' : 'no DST'}, and time differences to major cities.`,
   };
 }
@@ -54,6 +62,13 @@ export function getCityPlannerUrl(slug, preferredPartnerSlug) {
     : '/meeting-planner';
 }
 
+// Brand suffix rule: "| MyZoneTime" only when the title itself is under
+// 45 characters; longer pair titles stand alone so they stay <=65 chars.
+function pairTitle(name1, name2) {
+  const base = `Time Difference Between ${name1} and ${name2}`;
+  return base.length < 45 ? `${base} | MyZoneTime` : base;
+}
+
 export function getPairPageMeta(slug1, slug2, date = new Date()) {
   const city1 = CITY_SEO_DATA[slug1];
   const city2 = CITY_SEO_DATA[slug2];
@@ -65,7 +80,7 @@ export function getPairPageMeta(slug1, slug2, date = new Date()) {
     const name1 = city1?.name || formatSlug(slug1);
     const name2 = city2?.name || formatSlug(slug2);
     return {
-      title: `Time Difference Between ${name1} and ${name2} | MyZoneTime`,
+      title: pairTitle(name1, name2),
       description: `Compare the current time in ${name1} and ${name2}, the hour difference between them, and how daylight saving affects meeting times.`,
     };
   }
@@ -83,7 +98,7 @@ export function getPairPageMeta(slug1, slug2, date = new Date()) {
     : `${city2.name} is currently ${duration} ${difference > 0 ? 'ahead of' : 'behind'} ${city1.name}.`;
 
   return {
-    title: `Time Difference: ${city1.name} & ${city2.name} | MyZoneTime`,
+    title: pairTitle(city1.name, city2.name),
     description: `${currentDifference} Compare live clocks and see how daylight saving affects meeting times.`,
   };
 }

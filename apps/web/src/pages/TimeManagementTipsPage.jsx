@@ -104,7 +104,7 @@ export default function TimeManagementTipsPage() {
     '@type': 'WebPage',
     '@id': `${BASE}/time-management-tips#webpage`,
     url: `${BASE}/time-management-tips`,
-    name: 'Time Management Tips — 8 Proven Strategies | MyZoneTime',
+    name: 'Time Management Tips — 8 Proven Strategies',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
     dateModified: MODIFIED_DATE,
@@ -122,9 +122,9 @@ export default function TimeManagementTipsPage() {
     <>
       <CanonicalTag pathname="/time-management-tips" />
       <Helmet>
-        <title>Time Management Tips: 8 Proven Strategies | MyZoneTime</title>
+        <title>Time Management Tips: 8 Proven Strategies</title>
         <meta name="description" content="8 research-backed time management tips: prioritization, time blocking, energy management, and practical strategies for today." />
-        <meta property="og:title" content="Effective Time Management Tips | MyZoneTime" />
+        <meta property="og:title" content="Time Management Tips: 8 Proven Strategies" />
         <meta property="og:description" content="8 proven time management strategies — Eisenhower Matrix, time blocking, the two-minute rule, and more." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

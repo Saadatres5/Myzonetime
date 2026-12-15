@@ -159,6 +159,9 @@ const directionAssertions = {
   '/india-time': [
     ['Sydney', '4 hours 30 minutes ahead of India'],
     ['Sydney', '5 hours 30 minutes ahead of India'],
+    ['India', 'India is 4 hours 30 minutes or 5 hours 30 minutes ahead of London'],
+    ['India', 'India is 1 hour 30 minutes ahead of Dubai'],
+    ['India', 'India is 9 hours 30 minutes or 10 hours 30 minutes ahead of New York'],
   ],
   '/dubai': [
     ['Mumbai', '1 hour 30 minutes ahead of Dubai'],

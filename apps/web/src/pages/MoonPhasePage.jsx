@@ -42,7 +42,7 @@ const FAQS = [
 export default function MoonPhasePage() {
   const [date, setDate] = useState(localDateValue);
   const details = getMoonDetails(date);
-  const title = 'Moon Phase Today & Next Full Moon | MyZoneTime';
+  const title = 'Moon Phase Today & Next Full Moon';
   const description = 'Check the estimated moon phase today, lunar illumination, and next full moon date. Choose a date to view the Moon’s approximate phase.';
   const schema = {
     '@type': 'WebPage',

@@ -86,7 +86,7 @@ export default function WindowsTimeSettingsPage() {
     '@type': 'WebPage',
     '@id': `${BASE}/windows-time-settings#webpage`,
     url: `${BASE}/windows-time-settings`,
-    name: 'How to Set Time, Time Zone & Time Format in Windows | MyZoneTime',
+    name: 'How to Set Time, Time Zone & Time Format in Windows',
     description: 'Step-by-step guide: set your time and time zone manually in Windows, and change the time format from 12-hour to 24-hour.',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
@@ -131,9 +131,9 @@ export default function WindowsTimeSettingsPage() {
     <>
       <CanonicalTag pathname="/windows-time-settings" />
       <Helmet>
-        <title>Change Time in Windows 10 &amp; 11 | MyZoneTime</title>
+        <title>Change Time in Windows 10 &amp; 11 — Settings Guide</title>
         <meta name="description" content="How to set time and time zone in Windows 10/11, and switch between 12-hour and 24-hour format. Step-by-step, simple instructions." />
-        <meta property="og:title" content="Set Time & Time Zone Manually in Windows | MyZoneTime" />
+        <meta property="og:title" content="Change Time in Windows 10 & 11 — Settings Guide" />
         <meta property="og:description" content="Complete guide to manually setting time, time zone, and changing time format in Windows." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

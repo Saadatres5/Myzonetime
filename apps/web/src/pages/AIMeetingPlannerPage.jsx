@@ -434,13 +434,13 @@ Select one best candidate and up to three distinct alternatives. Do not include 
     <>
       <CanonicalTag path="/ai-meeting-planner" />
       <Helmet>
-        <title>AI Meeting Planner for Global Teams | MyZoneTime</title>
+        <title>AI Meeting Planner for Global Teams</title>
         <meta name="description" content="Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots." />
-        <meta property="og:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
+        <meta property="og:title" content="AI Meeting Planner for Global Teams" />
         <meta property="og:description" content="Get date-specific meeting slots calculated with IANA time-zone rules and ranked by AI for your preferences." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Meeting Planner Worldwide | MyZoneTime" />
+        <meta name="twitter:title" content="AI Meeting Planner for Global Teams" />
         <meta name="twitter:description" content="Describe your meeting; deterministic IANA time-zone calculations produce valid local slots for AI to rank." />
       </Helmet>
       <StructuredData schemas={[webAppSchema]} breadcrumbSchema={breadcrumbSchema} />

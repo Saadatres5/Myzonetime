@@ -10,6 +10,8 @@ import StructuredData from '@/components/StructuredData.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import { wallToInstant, todayInZone } from '@/lib/wallTime.js';
+import { Link } from 'react-router-dom';
+import { formatGapSentence } from '@/lib/zoneFacts.js';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
 /* ─── helpers ───────────────────────────────────────────────────────────────── */
@@ -353,6 +355,82 @@ export default function TimeZoneConverterPage() {
             </div>
           ))}
         </div>
+
+
+        {/* Editorial depth: how conversion works */}
+        <section className="mt-10 space-y-8 text-muted-foreground leading-relaxed">
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">How to convert time between time zones</h2>
+            <p className="mb-3">
+              To convert a time from one city to another, pick the city you are converting from and the city
+              you are converting to, then enter the date and time in the first city under “Convert a specific
+              time”. The converter reads each city's UTC offset for that exact date from the IANA time zone
+              database and shows the equivalent local time in the second city. Leave the date and time empty
+              to compare the current local times instead. Because the date matters — offsets change when
+              daylight saving starts or ends — always convert for the day the call, flight, or deadline
+              actually falls on, not for today. The share button copies a link that reopens the same
+              conversion, so the person at the other end sees exactly the time you meant.
+            </p>
+            <p>
+              A common mistake is converting with abbreviations alone. EST and EDT are different offsets for
+              the same region, and abbreviations like CST are reused in different countries. Converting by
+              city and date avoids both traps: the city fixes the IANA rules, and the date fixes which offset
+              those rules give on the day in question.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">Daylight saving time and time zone conversion</h2>
+            <p className="mb-3">
+              Daylight saving time (DST) moves clocks forward by one hour in spring and back in autumn in the
+              countries that observe it, which changes their UTC offset — and therefore the gap to every
+              other city — twice a year. The United States changes clocks on the second Sunday in March and
+              the first Sunday in November, while most of Europe changes on the last Sunday in March and the
+              last Sunday in October. For the weeks between those dates, the difference between a US city and
+              a European city is one hour smaller or larger than usual. Cities near the equator, and places
+              such as Dubai, Mumbai, Singapore, and Tokyo, do not observe DST at all, so their offset never
+              moves; any seasonal change in the gap comes entirely from the other city.
+            </p>
+            <p>
+              That is why a conversion that is correct in January can be an hour out in July. This converter
+              applies each city's DST rules for the date you choose, including the transition weekends
+              themselves, so a meeting converted for a future date stays correct after the clocks change.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">Popular time zone conversions</h2>
+            <p className="mb-3">
+              These are the city pairs people convert most often. Each row links to a dedicated page with
+              live clocks, a conversion table, and meeting-time guidance for that pair.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border border-border/40 rounded-xl">
+                <thead className="bg-muted/50">
+                  <tr>
+                    <th className="text-left px-4 py-2 font-medium">Conversion</th>
+                    <th className="text-left px-4 py-2 font-medium">Time difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ['London–Dubai time difference', '/time-difference/london-and-dubai', formatGapSentence('Asia/Dubai', 'Europe/London', 'Dubai', 'London')],
+                    ['New York–London time difference', '/time-difference/new-york-and-london', formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York')],
+                    ['Dubai–Mumbai time difference', '/time-difference/dubai-and-mumbai', formatGapSentence('Asia/Kolkata', 'Asia/Dubai', 'Mumbai', 'Dubai')],
+                    ['London–Singapore time difference', '/time-difference/london-and-singapore', formatGapSentence('Asia/Singapore', 'Europe/London', 'Singapore', 'London')],
+                    ['New York–Dubai time difference', '/time-difference/new-york-and-dubai', formatGapSentence('Asia/Dubai', 'America/New_York', 'Dubai', 'New York')],
+                    ['London–Sydney time difference', '/time-difference/london-and-sydney', formatGapSentence('Australia/Sydney', 'Europe/London', 'Sydney', 'London')],
+                  ].map(([label, href, sentence]) => (
+                    <tr key={href} className="border-t border-border/40">
+                      <td className="px-4 py-2">
+                        <Link to={href} className="text-primary hover:underline">{label}</Link>
+                      </td>
+                      <td className="px-4 py-2">{sentence}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         {/* FAQ */}
         <FAQSection faqs={TZ_CONVERTER_FAQS} title="About Time Zone Conversion" />

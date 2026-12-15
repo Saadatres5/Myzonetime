@@ -137,6 +137,20 @@ export default function USRegionalTimePage({ region }) {
               Most US locations in {data.name} move clocks forward on the second Sunday in March and back on the first Sunday in November. The clock above uses the IANA time-zone database for America/{region === 'eastern' ? 'New_York' : region === 'central' ? 'Chicago' : 'Los_Angeles'}, so it automatically shows the right offset for the date. Local exceptions exist, so check the specific city when accuracy matters.
             </p>
           </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-3">{data.name} abbreviations: standard vs daylight</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              This page answers “what time is it in {data.name} now?”. For the abbreviation and UTC offset
+              reference behind the live clock, see{' '}
+              <Link to={`/timezone/${region === 'eastern' ? 'est' : region === 'central' ? 'cst' : 'pst'}`} className="text-primary hover:underline">
+                {region === 'eastern' ? 'EST' : region === 'central' ? 'CST' : 'PST'} abbreviation and UTC offset
+              </Link>{' '}
+              and{' '}
+              <Link to={`/timezone/${region === 'eastern' ? 'edt' : region === 'central' ? 'cdt' : 'pdt'}`} className="text-primary hover:underline">
+                {region === 'eastern' ? 'EDT' : region === 'central' ? 'CDT' : 'PDT'} abbreviation and UTC offset
+              </Link>.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/timezone-converter" className="text-primary hover:underline">Convert {data.name} to another time zone</Link>
             <Link to="/meeting-planner" className="text-primary hover:underline">Find a meeting time across cities</Link>

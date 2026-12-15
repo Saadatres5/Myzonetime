@@ -15,6 +15,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import NoCrawlLink from '@/components/NoCrawlLink.jsx';
 import CityPage from './CityPage.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
+import RelatedTools from '@/components/RelatedTools.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
@@ -269,7 +270,7 @@ export default function DynamicCityPage() {
                 Working across time zones requires knowing not just the current offset, but also whether daylight saving time applies and when transitions occur. A city might be UTC+1 in winter and UTC+2 in summer — meaning the gap between it and a non-DST city changes by an hour twice a year. This is why it's important to use a DST-aware tool like MyZoneTime rather than relying on a fixed offset.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                For international teams, the most practical approach is to identify the overlapping business hours between your locations. Our Meeting Planner does exactly this — enter up to seven cities and it highlights the hours when everyone is within their standard working day, making it easy to find a time that works for all participants without anyone having to join a call at an unusual hour.
+                For international teams, the most practical approach is to identify the overlapping business hours between your locations. Our Meeting Planner does exactly this — enter up to ten cities and it highlights the hours when everyone is within their standard working day, making it easy to find a time that works for all participants without anyone having to join a call at an unusual hour.
               </p>
             </div>
             <div>
@@ -291,6 +292,15 @@ export default function DynamicCityPage() {
             }}
           />
         </div>
+
+        {existingRelated.length > 0 && (
+          <div className="container max-w-3xl mx-auto px-4">
+            <RelatedTools
+              city={city.name}
+              relatedCity={getCityData(existingRelated[0])?.name || existingRelated[0].replace(/-/g, ' ')}
+            />
+          </div>
+        )}
 
         <FAQSection faqs={faqs} includeSchema={false} title={`${city.name} Time Zone — FAQ`} />
       </CityPage>

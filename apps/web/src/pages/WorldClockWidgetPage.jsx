@@ -67,15 +67,15 @@ export default function WorldClockWidgetPage() {
         Title here MUST match server.js routeMeta['/world-clock-widget'].title exactly.
       */}
       <Helmet>
-        <title>Embed a World Clock Widget | MyZoneTime</title>
+        <title>Embed a World Clock Widget Free on Your Website</title>
         <meta name="description" content="Free embeddable world clock for your site. Show live time for multiple cities with a simple copy-paste snippet. No coding needed." />
-        <meta property="og:title" content="Free World Clock Widget — Embed on Any Website | MyZoneTime" />
+        <meta property="og:title" content="Embed a World Clock Widget Free on Your Website" />
         <meta property="og:description" content="Free embeddable world clock widget. Add live time display for multiple cities to your website with easy copy-paste HTML code." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@myzonetime" />
-        <meta name="twitter:title" content="Free World Clock Widget — Embed on Any Website | MyZoneTime" />
+        <meta name="twitter:title" content="Embed a World Clock Widget Free on Your Website" />
         <meta name="twitter:description" content="Free embeddable world clock widget for your website or blog. Copy-paste HTML code, no signup required." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>

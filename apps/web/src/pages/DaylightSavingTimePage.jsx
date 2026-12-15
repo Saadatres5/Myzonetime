@@ -42,7 +42,7 @@ export default function DaylightSavingTimePage() {
   const ukStart = lastWeekday(year, 2, 0);
   const ukEnd = lastWeekday(year, 9, 0);
 
-  const title = 'When Does Time Change? Daylight Saving Dates | MyZoneTime';
+  const title = 'When Does Time Change? Daylight Saving Dates';
   const description = 'Find when clocks change for daylight saving time in the US and UK. Choose a year to see spring-forward and fall-back dates.';
   const schema = {
     '@type': 'WebPage',

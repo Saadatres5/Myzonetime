@@ -11,7 +11,7 @@ import StructuredData from '@/components/StructuredData.jsx';
 import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
-import { formatGapRange } from '@/lib/zoneFacts.js';
+import { formatGapRange, formatGapSentence } from '@/lib/zoneFacts.js';
 
 const BASE = 'https://myzonetime.com';
 const INDIA_TITLE = 'India Time Now – Live IST Clock & Time Difference';
@@ -56,10 +56,6 @@ const INDIA_FAQS = [
   {
     question: 'What is the current time in India right now?',
     answer: 'India follows a single national time zone called India Standard Time (IST), which is UTC+5:30. This applies across the entire country — from Mumbai to Kolkata, Delhi to Chennai — regardless of the time zone widget above showing the live current time in India.',
-  },
-  {
-    question: 'What time is it in India?',
-    answer: 'The current time throughout India is India Standard Time (IST, UTC+5:30). The live clock on this page updates every second and applies across the whole country.',
   },
   {
     question: 'What is IST time?',
@@ -247,6 +243,49 @@ export default function IndiaTimePage() {
             <p>
               India has not observed daylight saving time since 1945. IST remains fixed at UTC+5:30 throughout the calendar year, providing a predictable reference point when scheduling calls with Indian colleagues, clients, or family.
             </p>
+          </div>
+        </section>
+
+
+        {/* India time to major cities */}
+        <section className="py-12 border-t border-border/40 bg-muted/10">
+          <div className="container max-w-4xl mx-auto px-4 sm:px-6 space-y-8 text-muted-foreground leading-relaxed">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to London</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'Europe/London', 'India', 'London')} London is on GMT
+                (UTC+0) in winter and British Summer Time (BST, UTC+1) in summer, while India stays on IST
+                (UTC+5:30) all year, so the gap narrows by an hour when the UK clocks go forward. A 9:00 AM
+                start in London is 2:30 PM in India in winter and 1:30 PM in summer, which makes the London
+                morning and India afternoon the natural overlap for calls. See the{' '}
+                <Link to="/time-difference/london-and-delhi" className="text-primary hover:underline">London–New Delhi time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to Dubai</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'Asia/Dubai', 'India', 'Dubai')} Dubai uses Gulf Standard
+                Time (GST, UTC+4) and neither India nor the UAE observes daylight saving time, so this
+                difference never changes. When it is 10:00 AM in Dubai it is 11:30 AM in India, and the two
+                working days overlap almost completely. See the{' '}
+                <Link to="/time-difference/dubai-and-mumbai" className="text-primary hover:underline">Dubai–Mumbai time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to New York</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'America/New_York', 'India', 'New York')} New York is on
+                Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) in
+                summer, while India never changes its offset, so the gap shifts by an hour with the US clock
+                changes. A 9:00 AM start in New York is 7:30 PM in India in winter and 6:30 PM in summer,
+                which is why India–US East Coast calls usually sit at the start of the US day and the end of
+                the India day. See the{' '}
+                <Link to="/time-difference/new-york-and-mumbai" className="text-primary hover:underline">New York–Mumbai time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
           </div>
         </section>
 

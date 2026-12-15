@@ -31,7 +31,7 @@ test('reports stable year-round gaps without exposing transition-only values', (
   assert.equal(formatGapSentence('Asia/Kolkata', 'Asia/Dubai', 'Mumbai', 'Dubai', 2026),
     'Mumbai is 1 hour 30 minutes ahead of Dubai year-round.');
   assert.equal(formatGapSentence('Australia/Sydney', 'Asia/Kolkata', 'Sydney', 'India', 2026),
-    'Sydney is 4 hours 30 minutes ahead of or 5 hours 30 minutes ahead of India, depending on the DST season.');
+    'Sydney is 4 hours 30 minutes or 5 hours 30 minutes ahead of India, depending on the DST season.');
 });
 
 test('preserves direction from the first zone to the second', () => {

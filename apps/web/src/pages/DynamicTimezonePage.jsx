@@ -51,6 +51,9 @@ export default function DynamicTimezonePage() {
   if (!data) return <Navigate to="/404" replace />;
 
   const facts = getZoneFacts(data.ianaTz);
+  // US abbreviation pages are the offset/abbreviation reference; the
+  // /us/*-time pages own the "what time is it there now" intent.
+  const usRegion = { EST: 'eastern', EDT: 'eastern', CST: 'central', CDT: 'central', PST: 'pacific', PDT: 'pacific' }[data.abbr];
   const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
 
   const faqsRaw = [
@@ -179,12 +182,19 @@ export default function DynamicTimezonePage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
               Time Zone · {facts.currentLabel} · {facts.observesDst ? 'DST Observed' : 'No DST'}
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">{data.abbr}</h1>
-            <p className="text-xl text-muted-foreground">{data.fullName}</p>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">{data.abbr} Time Now — {data.fullName}</h1>
             <div className="text-4xl font-mono font-bold text-primary tabular-nums">
               <LiveClock ianaTz={data.ianaTz} />
             </div>
             <p className="text-base text-muted-foreground max-w-2xl mx-auto">{facts.currentLabel} — {facts.observesDst ? 'Observes daylight saving time' : 'No daylight saving time'}</p>
+            {usRegion && (
+              <p className="text-sm text-muted-foreground">
+                Looking for the live US clock instead of the {data.abbr} reference?{' '}
+                <Link to={`/us/${usRegion}-time`} className="text-primary hover:underline">
+                  {usRegion[0].toUpperCase() + usRegion.slice(1)} Time now — live clock
+                </Link>
+              </p>
+            )}
           </div>
         </section>
 

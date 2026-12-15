@@ -129,10 +129,18 @@ export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
       ? `${nameA} is ${direction} ${nameB} year-round.`
       : `${nameA} is ${direction} ${nameB} year-round except during DST transition weeks.`;
   }
-  const gaps = getZoneGapRange(timeZoneA, timeZoneB, year).map(gap =>
+  const gapValues = getZoneGapRange(timeZoneA, timeZoneB, year);
+  const gaps = gapValues.map(gap =>
     gap === 0 ? 'the same time as' : `${formatDuration(gap)} ${gap > 0 ? 'ahead of' : 'behind'}`);
   if (gaps.length === 1) {
     return `${nameA} is ${gaps[0]} ${nameB} year-round except during DST transition weeks.`;
+  }
+  // Same direction all year: state it once ("4 hours 30 minutes or
+  // 5 hours 30 minutes ahead of X") instead of repeating it per value.
+  if (gapValues.every(gap => gap > 0) || gapValues.every(gap => gap < 0)) {
+    const direction = gapValues[0] > 0 ? 'ahead of' : 'behind';
+    const durations = gapValues.map(gap => formatDuration(gap)).join(' or ');
+    return `${nameA} is ${durations} ${direction} ${nameB}, depending on the DST season.`;
   }
   return `${nameA} is ${gaps.join(' or ')} ${nameB}, depending on the DST season.`;
 }

@@ -262,7 +262,7 @@ export default function HomePage() {
             Live World Clock · {SUPPORTED_CITY_COUNT} Cities
           </div>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl" style={{ textWrap: 'balance' }}>
-            World Clock
+            World Clock &amp; Time Zone Tools
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             MyZoneTime shows the exact local time around the world with a real-time clock and seconds. Search by city or country to check what time it is right now, compare time zones, and see daylight-saving updates.
