@@ -176,7 +176,7 @@ export default function Dubai() {
               <ul className="list-disc list-inside text-muted-foreground space-y-2 leading-relaxed">
                 <li><strong className="text-foreground">Dubai ↔ London:</strong> 9:00 AM–1:00 PM Dubai time overlaps with 5:00–9:00 AM London (GMT). The afternoon window of 1:00–5:00 PM Dubai aligns with 9:00 AM–1:00 PM London.</li>
                 <li><strong className="text-foreground">Dubai ↔ New York:</strong> Best window is 4:00–6:00 PM Dubai (8:00–10:00 AM New York EST). Morning Dubai time (9:00–11:00 AM) falls in the early hours in New York (1:00–3:00 AM), so late afternoon Dubai is strongly preferred.</li>
-                <li><strong className="text-foreground">Dubai ↔ India:</strong> Nearly all of the Dubai business day overlaps with India. Any time from 9:00 AM to 6:00 PM Dubai is {indiaCallWindow.label} in Mumbai or Delhi.</li>
+                <li><strong className="text-foreground">Dubai ↔ India:</strong> Mumbai is 1 hour 30 minutes ahead of Dubai. Any time from 9:00 AM to 6:00 PM Dubai is {indiaCallWindow.label} in Mumbai or Delhi.</li>
                 <li><strong className="text-foreground">Dubai ↔ Singapore / Hong Kong:</strong> 9:00 AM–2:00 PM Dubai time maps to 1:00–6:00 PM in Singapore (SGT, UTC+8). A productive overlap for trade and financial calls.</li>
               </ul>
             </div>

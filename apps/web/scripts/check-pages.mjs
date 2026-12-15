@@ -123,7 +123,7 @@ function validatePairClaims(html, page) {
     const duration = `(?:\\d+\\s*(?:hours?|hrs?)(?:\\s*(?:and\\s*)?\\d+\\s*minutes?)?|\\d+\\s*minutes?)`;
     const pattern = new RegExp(`\\b${leftName}\\b(?:\\s*\\([^)]*\\))?\\s+(?:is|runs)\\s+(${duration})\\s+(ahead of|behind)\\s+${rightName}\\b`, 'gi');
     for (const match of text.matchAll(pattern)) {
-      const claimedMinutes = parseDuration(match[1]) * (match[2] === 'ahead of' ? -1 : 1);
+      const claimedMinutes = parseDuration(match[1]) * (match[2] === 'ahead of' ? 1 : -1);
       const validRange = getZoneGapRange(leftZone, rightZone);
       if (!validRange.includes(claimedMinutes)) {
         err(`${page}: ${leftName}/${rightName} claim ${match[1]} ${match[2]} is outside IANA gap range ${validRange.join(', ')}`);
@@ -135,19 +135,32 @@ function validatePairClaims(html, page) {
 
 const exactFactClaims = {
   '/new-york': [
-    formatGapSentence('Europe/London', 'America/New_York', 'New York', 'London'),
+    formatGapSentence('America/New_York', 'Europe/London', 'New York', 'London'),
     formatGapSentence('America/New_York', 'Europe/Paris', 'New York', 'Paris'),
-    formatGap('Europe/London', 'America/New_York'),
+    formatGap('America/New_York', 'Europe/London'),
     formatGap('America/New_York', 'Europe/Paris'),
   ],
   '/london': [
-    formatGapSentence('America/New_York', 'Europe/London', 'London', 'New York'),
-    formatGapSentence('America/Los_Angeles', 'Europe/London', 'London', 'Los Angeles'),
-    formatGap('America/New_York', 'Europe/London'),
-    formatGap('America/Los_Angeles', 'Europe/London'),
+    formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York'),
+    formatGapSentence('Europe/London', 'America/Los_Angeles', 'London', 'Los Angeles'),
+    formatGap('Europe/London', 'America/New_York'),
+    formatGap('Europe/London', 'America/Los_Angeles'),
   ],
   '/dubai': [
     getCallWindow('Asia/Dubai', 'Asia/Kolkata').label,
+  ],
+};
+
+const directionAssertions = {
+  '/london': [
+    ['London', '5 hours ahead of New York'],
+  ],
+  '/india-time': [
+    ['Sydney', '4 hours 30 minutes ahead of India'],
+    ['Sydney', '5 hours 30 minutes ahead of India'],
+  ],
+  '/dubai': [
+    ['Mumbai', '1 hour 30 minutes ahead of Dubai'],
   ],
 };
 
@@ -191,12 +204,16 @@ const titles = new Map(), descs = new Map();
 const pairInbound = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
+  const pageText = html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   validatePairClaims(html, p);
   for (const claim of exactFactClaims[p] || []) {
     if (!html.includes(claim)) err(`${p}: missing generated IANA fact "${claim}"`);
   }
   for (const claim of bannedExactClaims[p] || []) {
     if (html.includes(claim)) err(`${p}: stale hardcoded fact "${claim}"`);
+  }
+  for (const [subject, claim] of directionAssertions[p] || []) {
+    if (!pageText.includes(claim)) err(`${p}: missing ${subject} direction assertion "${claim}"`);
   }
   const organizationCount = (html.match(/"@type":"Organization"/g) || []).length;
   const websiteCount = (html.match(/"@type":"WebSite"/g) || []).length;

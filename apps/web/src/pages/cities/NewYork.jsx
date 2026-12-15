@@ -7,6 +7,7 @@ import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
 import { formatGap, formatGapSentence } from '@/lib/zoneFacts.js';
+import { getCallWindow } from '@/lib/callWindow.js';
 
 export default function NewYork() {
   const [timeStr, setTimeStr] = useState('');
@@ -17,13 +18,20 @@ export default function NewYork() {
     return () => clearInterval(t);
   }, []);
 
-  const londonGap = formatGap('Europe/London', 'America/New_York');
+  const londonGap = formatGap('America/New_York', 'Europe/London');
   const parisGap = formatGap('America/New_York', 'Europe/Paris');
+  const dubaiDecemberWindow = getCallWindow(
+    'America/New_York',
+    'Asia/Dubai',
+    new Date('2026-12-15T12:00:00Z'),
+    '08:00',
+    '10:00',
+  );
   const faqs = [
     { question: 'What time zone is New York in?', answer: 'New York City is in the Eastern Time Zone. It uses Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) in summer.' },
     { question: 'When does New York change clocks?', answer: 'New York clocks spring forward at 2:00 AM on the second Sunday of March and fall back at 2:00 AM on the first Sunday of November.' },
     { question: 'What are NYSE trading hours?', answer: 'The New York Stock Exchange (NYSE) and Nasdaq are open Monday through Friday from 9:30 AM to 4:00 PM Eastern Time. Pre-market trading runs 4:00–9:30 AM and after-hours trading 4:00–8:00 PM ET.' },
-    { question: 'What is the time difference between New York and London?', answer: formatGapSentence('Europe/London', 'America/New_York', 'New York', 'London') },
+    { question: 'What is the time difference between New York and London?', answer: formatGapSentence('America/New_York', 'Europe/London', 'New York', 'London') },
     { question: 'What is the time difference between New York and Paris?', answer: formatGapSentence('America/New_York', 'Europe/Paris', 'New York', 'Paris') },
     { question: 'What is the time difference between New York and Los Angeles?', answer: 'New York (ET) is always 3 hours ahead of Los Angeles (PT), regardless of daylight saving time, because both cities observe DST on the same schedule.' },
     { question: 'What is the time difference between New York and Dubai?', answer: 'Dubai (UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4).' },
@@ -165,7 +173,7 @@ export default function NewYork() {
               <h2 className="text-2xl font-bold tracking-tight mb-4">Best Times to Schedule Calls with New York</h2>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 leading-relaxed">
                 <li><strong className="text-foreground">New York ↔ London:</strong> When New York is on EST, 9:00 AM–12:00 PM EST = 2:00–5:00 PM GMT. The overlap after New York's market open is the most productive transatlantic window.</li>
-                <li><strong className="text-foreground">New York ↔ Dubai:</strong> 8:00–10:00 AM New York = 4:00–6:00 PM Dubai. New York mornings catch Dubai's late business day before it closes.</li>
+                <li><strong className="text-foreground">New York ↔ Dubai:</strong> In December, 8:00–10:00 AM New York EST = {dubaiDecemberWindow.label} Dubai. New York mornings catch Dubai's late business day before it closes.</li>
                 <li><strong className="text-foreground">New York ↔ Los Angeles:</strong> Any time during business hours works — LA is always 3 hours behind, so a 9 AM New York call is 6 AM LA (early but workable), while 12 PM New York = 9 AM LA is ideal.</li>
                 <li><strong className="text-foreground">New York ↔ Singapore:</strong> There is no clean business-hours overlap. 8:00 AM New York = 9:00 PM Singapore. Early New York morning or Singapore end-of-day are the only options.</li>
               </ul>

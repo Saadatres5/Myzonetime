@@ -24,10 +24,10 @@ const COMPARE_CITIES = [
   { name: 'Dubai', tz: 'Asia/Dubai' },
   { name: 'Singapore', tz: 'Asia/Singapore' },
   { name: 'Tokyo', tz: 'Asia/Tokyo' },
-  { name: 'Sydney', tz: 'Australia/Sydney', label: 'AEST/AEDT' },
+  { name: 'Sydney', tz: 'Australia/Sydney', label: 'AEST/AEDT', subject: 'Sydney', comparisonZone: 'Asia/Kolkata' },
 ].map(city => ({
   ...city,
-  gaps: formatGapRange('Asia/Kolkata', city.tz),
+  gaps: formatGapRange(city.subject === 'Sydney' ? city.tz : 'Asia/Kolkata', city.subject === 'Sydney' ? city.comparisonZone : city.tz),
 }));
 
 function useISTClock() {
@@ -221,8 +221,8 @@ export default function IndiaTimePage() {
                   {COMPARE_CITIES.map(c => (
                     <tr key={c.name} className="border-b border-border/30">
                       <td className="py-3 px-3 font-medium">{c.name}{c.label ? ` (${c.label})` : ''}</td>
-                      <td className="py-3 px-3 text-muted-foreground">India is {c.gaps[0]}</td>
-                      <td className="py-3 px-3 text-muted-foreground">{c.gaps[1] ? `India is ${c.gaps[1]}` : 'No seasonal change'}</td>
+                      <td className="py-3 px-3 text-muted-foreground">{c.subject || 'India'} is {c.gaps[0]}{c.subject ? ' of India' : ''}</td>
+                      <td className="py-3 px-3 text-muted-foreground">{c.gaps[1] ? `${c.subject || 'India'} is ${c.gaps[1]}${c.subject ? ' of India' : ''}` : 'No seasonal change'}</td>
                     </tr>
                   ))}
                 </tbody>

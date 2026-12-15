@@ -17,14 +17,14 @@ export default function London() {
     return () => clearInterval(t);
   }, []);
 
-  const newYorkGap = formatGap('America/New_York', 'Europe/London');
-  const losAngelesGap = formatGap('America/Los_Angeles', 'Europe/London');
+  const newYorkGap = formatGap('Europe/London', 'America/New_York');
+  const losAngelesGap = formatGap('Europe/London', 'America/Los_Angeles');
   const faqs = [
     { question: 'What time zone is London in?', answer: 'London uses GMT (Greenwich Mean Time, UTC+0) in winter and BST (British Summer Time, UTC+1) in summer. Clocks go forward in late March and back in late October.' },
     { question: 'When does London change clocks?', answer: 'London clocks go forward by 1 hour at 1:00 AM on the last Sunday of March (start of BST) and go back at 2:00 AM on the last Sunday of October (return to GMT).' },
     { question: 'What are business hours in London?', answer: 'Standard London business hours are Monday to Friday, 9:00 AM to 5:30 PM GMT/BST. The London Stock Exchange (LSE) operates from 8:00 AM to 4:30 PM GMT.' },
-    { question: 'What is the time difference between London and New York?', answer: formatGapSentence('America/New_York', 'Europe/London', 'London', 'New York') },
-    { question: 'What is the time difference between London and Los Angeles?', answer: formatGapSentence('America/Los_Angeles', 'Europe/London', 'London', 'Los Angeles') },
+    { question: 'What is the time difference between London and New York?', answer: formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York') },
+    { question: 'What is the time difference between London and Los Angeles?', answer: formatGapSentence('Europe/London', 'America/Los_Angeles', 'London', 'Los Angeles') },
     { question: 'What is the time difference between London and Dubai?', answer: 'Dubai (UTC+4) is 4 hours ahead of London in winter (GMT) and 3 hours ahead in summer (BST, UTC+1).' },
     { question: 'What is the time difference between London and Sydney?', answer: 'Sydney is typically 10–11 hours ahead of London, depending on whether the UK and Australia are both observing summer time. The gap varies between 9 and 11 hours throughout the year.' },
     { question: 'Does London observe daylight saving time?', answer: 'Yes. The UK observes British Summer Time (BST, UTC+1) from the last Sunday of March to the last Sunday of October each year.' },

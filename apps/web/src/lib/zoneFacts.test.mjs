@@ -13,14 +13,20 @@ test('derives current offsets and DST behavior from IANA zones', () => {
 });
 
 test('samples weekly gap ranges without hardcoded offsets', () => {
-  assert.deepEqual(getZoneGapRange('Asia/Dubai', 'Asia/Kolkata', 2026), [90]);
-  assert.deepEqual(getZoneGapRange('Europe/London', 'America/New_York', 2026), [-300, -240]);
+  assert.deepEqual(getZoneGapRange('Asia/Dubai', 'Asia/Kolkata', 2026), [-90]);
+  assert.deepEqual(getZoneGapRange('America/New_York', 'Europe/London', 2026), [-300, -240]);
 });
 
 test('reports stable year-round gaps without exposing transition-only values', () => {
-  assert.equal(formatGap('Europe/London', 'America/New_York', 2026), '5 hours behind (year-round except transition weeks)');
-  assert.equal(formatGap('America/New_York', 'Europe/Paris', 2026), '6 hours ahead (year-round except transition weeks)');
-  assert.equal(formatGap('America/Los_Angeles', 'Europe/London', 2026), '8 hours ahead (year-round except transition weeks)');
-  assert.equal(formatGapSentence('Europe/London', 'America/New_York', 'New York', 'London', 2026),
+  assert.equal(formatGap('America/New_York', 'Europe/London', 2026), '5 hours behind (year-round except transition weeks)');
+  assert.equal(formatGap('America/New_York', 'Europe/Paris', 2026), '6 hours behind (year-round except transition weeks)');
+  assert.equal(formatGap('Europe/London', 'America/Los_Angeles', 2026), '8 hours ahead (year-round except transition weeks)');
+  assert.equal(formatGapSentence('America/New_York', 'Europe/London', 'New York', 'London', 2026),
     'New York is 5 hours behind London year-round except during DST transition weeks.');
+});
+
+test('preserves direction from the first zone to the second', () => {
+  assert.deepEqual(getZoneGapRange('Europe/London', 'America/New_York', 2026), [240, 300]);
+  assert.deepEqual(getZoneGapRange('Australia/Sydney', 'Asia/Kolkata', 2026), [270, 330]);
+  assert.deepEqual(getZoneGapRange('Asia/Kolkata', 'Asia/Dubai', 2026), [90]);
 });

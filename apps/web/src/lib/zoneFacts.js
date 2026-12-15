@@ -75,7 +75,7 @@ export function getZoneGapRange(timeZoneA, timeZoneB, year = new Date().getUTCFu
   const gaps = new Set();
   for (let week = 0; week < 52; week++) {
     const date = new Date(Date.UTC(year, 0, 1 + week * 7, 12));
-    const gap = zoneOffsetMinutes(timeZoneB, date.getTime()) - zoneOffsetMinutes(timeZoneA, date.getTime());
+    const gap = zoneOffsetMinutes(timeZoneA, date.getTime()) - zoneOffsetMinutes(timeZoneB, date.getTime());
     gaps.add(gap);
   }
   return [...gaps].sort((a, b) => a - b);
@@ -102,8 +102,8 @@ export function formatGapRange(timeZoneA, timeZoneB, year) {
 export function getStableGap(timeZoneA, timeZoneB, year = new Date().getUTCFullYear()) {
   const january = new Date(Date.UTC(year, 0, 15, 12));
   const july = new Date(Date.UTC(year, 6, 15, 12));
-  const januaryGap = zoneOffsetMinutes(timeZoneB, january.getTime()) - zoneOffsetMinutes(timeZoneA, january.getTime());
-  const julyGap = zoneOffsetMinutes(timeZoneB, july.getTime()) - zoneOffsetMinutes(timeZoneA, july.getTime());
+  const januaryGap = zoneOffsetMinutes(timeZoneA, january.getTime()) - zoneOffsetMinutes(timeZoneB, january.getTime());
+  const julyGap = zoneOffsetMinutes(timeZoneA, july.getTime()) - zoneOffsetMinutes(timeZoneB, july.getTime());
   return januaryGap === julyGap ? januaryGap : null;
 }
 

@@ -1,9 +1,9 @@
 import { wallToInstant, todayInZone } from './wallTime.js';
 
-export function getCallWindow(targetTimezone, visitorTimezone, now = new Date()) {
+export function getCallWindow(targetTimezone, visitorTimezone, now = new Date(), startTime = '09:00', endTime = '18:00') {
   const date = todayInZone(targetTimezone, now);
-  const start = wallToInstant(targetTimezone, date, '09:00');
-  const end = wallToInstant(targetTimezone, date, '18:00');
+  const start = wallToInstant(targetTimezone, date, startTime);
+  const end = wallToInstant(targetTimezone, date, endTime);
   if (!start || !end) throw new RangeError(`Unable to calculate call window for ${targetTimezone}`);
 
   const format = new Intl.DateTimeFormat('en-US', {
