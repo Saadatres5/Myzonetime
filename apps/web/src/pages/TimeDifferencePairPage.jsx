@@ -195,8 +195,9 @@ function getConversionRows(tz1, tz2, city1Name, city2Name) {
     const dayShift = Number(day2) === Number(day1) ? '' : (Number(day2) > Number(day1) || Number(day1) - Number(day2) > 20 ? ' (next day)' : ' (previous day)');
     const city1Time = fmt(tz1);
     const city2Time = fmt(tz2) + dayShift;
-    const offsetMinutes = (new Date(city2Time.replace(' (next day)', '').replace(' (previous day)', '')).getTime() - new Date(city1Time).getTime()) / 60000;
-    const offsetHours = offsetMinutes / 60;
+    // Signed difference from the zones' UTC offsets. (Parsing the
+    // formatted clock strings as Dates gave Invalid Date -> "NaN hrs".)
+    const offsetHours = (offsetMinutes(tz2, d) - offsetMinutes(tz1, d)) / 60;
     rows.push({ h1, city1Time, city2Time, dayShift, offsetHours, city1Name, city2Name });
   }
   return rows.sort((a, b) => a.h1 - b.h1);
@@ -566,8 +567,10 @@ export default function TimeDifferencePairPage() {
                   </thead>
                   <tbody>
                     {conversionRows.map(r => {
-                      const sign = r.offsetHours >= 0 ? '+' : '';
-                      const diffText = `${sign}${r.offsetHours} hrs (${r.city2Name} is ${Math.abs(r.offsetHours)} hour${Math.abs(r.offsetHours) !== 1 ? 's' : ''} ${r.offsetHours >= 0 ? 'ahead of' : 'behind'} ${r.city1Name})`;
+                      const sign = r.offsetHours > 0 ? '+' : '';
+                      const diffText = r.offsetHours === 0
+                        ? `Same time (${r.city1Name} and ${r.city2Name} share a time zone)`
+                        : `${sign}${r.offsetHours} hrs (${r.city2Name} is ${Math.abs(r.offsetHours)} hour${Math.abs(r.offsetHours) !== 1 ? 's' : ''} ${r.offsetHours > 0 ? 'ahead of' : 'behind'} ${r.city1Name})`;
                       return (
                         <tr key={r.h1} className="border-t border-border/40">
                           <td className="px-4 py-2">{r.city1Time}</td>

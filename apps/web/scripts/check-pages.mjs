@@ -135,10 +135,11 @@ function validatePairClaims(html, page) {
 
 const exactFactClaims = {
   '/new-york': [
-    formatGapSentence('America/New_York', 'Europe/London', 'New York', 'London'),
-    formatGapSentence('America/New_York', 'Europe/Paris', 'New York', 'Paris'),
-    formatGap('America/New_York', 'Europe/London'),
-    formatGap('America/New_York', 'Europe/Paris'),
+    // Table rows use explicit-subject ahead sentences (London/Paris ahead
+    // of New York); the reverse New-York-behind sentences live only in
+    // FAQ answers, which are not in the prerendered HTML.
+    formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York'),
+    formatGapSentence('Europe/Paris', 'America/New_York', 'Paris', 'New York'),
   ],
   '/london': [
     formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York'),
