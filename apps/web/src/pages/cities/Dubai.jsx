@@ -6,6 +6,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
+import { getCallWindow } from '@/lib/callWindow.js';
 
 export default function Dubai() {
   const [timeStr, setTimeStr] = useState('');
@@ -16,6 +17,7 @@ export default function Dubai() {
     return () => clearInterval(t);
   }, []);
 
+  const indiaCallWindow = getCallWindow('Asia/Dubai', 'Asia/Kolkata');
   const faqs = [
     { question: 'What time zone is Dubai in?', answer: 'Dubai is in the Gulf Standard Time (GST) zone, which is UTC+4. It is 4 hours ahead of Coordinated Universal Time (UTC) and does not shift for any season.' },
     { question: 'Does Dubai observe daylight saving time?', answer: 'No. Dubai does not observe daylight saving time. The UAE permanently stays on GST (UTC+4) year-round, so the offset never changes regardless of the season.' },
@@ -174,7 +176,7 @@ export default function Dubai() {
               <ul className="list-disc list-inside text-muted-foreground space-y-2 leading-relaxed">
                 <li><strong className="text-foreground">Dubai ↔ London:</strong> 9:00 AM–1:00 PM Dubai time overlaps with 5:00–9:00 AM London (GMT). The afternoon window of 1:00–5:00 PM Dubai aligns with 9:00 AM–1:00 PM London.</li>
                 <li><strong className="text-foreground">Dubai ↔ New York:</strong> Best window is 4:00–6:00 PM Dubai (8:00–10:00 AM New York EST). Morning Dubai time (9:00–11:00 AM) falls in the early hours in New York (1:00–3:00 AM), so late afternoon Dubai is strongly preferred.</li>
-                <li><strong className="text-foreground">Dubai ↔ India:</strong> Nearly all of the Dubai business day overlaps with India. Any time from 9:00 AM to 6:00 PM Dubai is 9:30 AM to 6:30 PM in Mumbai or Delhi.</li>
+                <li><strong className="text-foreground">Dubai ↔ India:</strong> Nearly all of the Dubai business day overlaps with India. Any time from 9:00 AM to 6:00 PM Dubai is {indiaCallWindow.label} in Mumbai or Delhi.</li>
                 <li><strong className="text-foreground">Dubai ↔ Singapore / Hong Kong:</strong> 9:00 AM–2:00 PM Dubai time maps to 1:00–6:00 PM in Singapore (SGT, UTC+8). A productive overlap for trade and financial calls.</li>
               </ul>
             </div>

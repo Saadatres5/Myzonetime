@@ -11,6 +11,7 @@ import StructuredData from '@/components/StructuredData.jsx';
 import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
+import { formatGapRange } from '@/lib/zoneFacts.js';
 
 const BASE = 'https://myzonetime.com';
 const INDIA_TITLE = 'India Time Now – Live IST Clock & Time Difference';
@@ -18,13 +19,16 @@ const INDIA_DESCRIPTION = 'Current time in India right now (IST, UTC+5:30) with 
 const IST_CITIES = ['Mumbai', 'New Delhi', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata', 'Pune', 'Ahmedabad'];
 
 const COMPARE_CITIES = [
-  { name: 'London', tz: 'Europe/London', diffWinter: '5h 30m ahead', diffSummer: '4h 30m ahead' },
-  { name: 'New York', tz: 'America/New_York', diffWinter: '10h 30m ahead', diffSummer: '9h 30m ahead' },
-  { name: 'Dubai', tz: 'Asia/Dubai', diffWinter: '1h 30m ahead', diffSummer: '1h 30m ahead' },
-  { name: 'Singapore', tz: 'Asia/Singapore', diffWinter: '2h 30m behind', diffSummer: '2h 30m behind' },
-  { name: 'Tokyo', tz: 'Asia/Tokyo', diffWinter: '3h 30m behind', diffSummer: '3h 30m behind' },
-  { name: 'Sydney', tz: 'Australia/Sydney', diffWinter: '4h 30m behind', diffSummer: '5h 30m behind' },
-];
+  { name: 'London', tz: 'Europe/London' },
+  { name: 'New York', tz: 'America/New_York' },
+  { name: 'Dubai', tz: 'Asia/Dubai' },
+  { name: 'Singapore', tz: 'Asia/Singapore' },
+  { name: 'Tokyo', tz: 'Asia/Tokyo' },
+  { name: 'Sydney', tz: 'Australia/Sydney', label: 'AEST/AEDT' },
+].map(city => ({
+  ...city,
+  gaps: formatGapRange('Asia/Kolkata', city.tz),
+}));
 
 function useISTClock() {
   const [time, setTime] = useState('');
@@ -209,16 +213,16 @@ export default function IndiaTimePage() {
                 <thead>
                   <tr className="border-b border-border/50">
                     <th className="text-left py-3 px-3 font-semibold">City</th>
-                    <th className="text-left py-3 px-3 font-semibold">Winter Difference</th>
-                    <th className="text-left py-3 px-3 font-semibold">Summer Difference</th>
+                    <th className="text-left py-3 px-3 font-semibold">Standard-time difference</th>
+                    <th className="text-left py-3 px-3 font-semibold">Daylight-time difference</th>
                   </tr>
                 </thead>
                 <tbody>
                   {COMPARE_CITIES.map(c => (
                     <tr key={c.name} className="border-b border-border/30">
-                      <td className="py-3 px-3 font-medium">{c.name}</td>
-                      <td className="py-3 px-3 text-muted-foreground">India is {c.diffWinter}</td>
-                      <td className="py-3 px-3 text-muted-foreground">India is {c.diffSummer}</td>
+                      <td className="py-3 px-3 font-medium">{c.name}{c.label ? ` (${c.label})` : ''}</td>
+                      <td className="py-3 px-3 text-muted-foreground">India is {c.gaps[0]}</td>
+                      <td className="py-3 px-3 text-muted-foreground">{c.gaps[1] ? `India is ${c.gaps[1]}` : 'No seasonal change'}</td>
                     </tr>
                   ))}
                 </tbody>

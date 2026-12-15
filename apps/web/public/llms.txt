@@ -17,7 +17,6 @@ Time zone data follows the IANA time zone database and is daylight-saving aware.
 ## Reference pages
 - [Time zones by abbreviation](https://myzonetime.com/timezone): EST, PST, GMT, IST, GST, AEST and more
 - [Daylight saving time](https://myzonetime.com/daylight-saving-time): rules and transition dates
-- [Time zones by abbreviation](https://myzonetime.com/timezone): abbreviation reference
 - [United States time zones](https://myzonetime.com/us/eastern-time): Eastern, Central and Pacific time
 
 ## City and comparison pages

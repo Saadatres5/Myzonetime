@@ -99,4 +99,38 @@ export function formatGapRange(timeZoneA, timeZoneB, year) {
   });
 }
 
+export function getStableGap(timeZoneA, timeZoneB, year = new Date().getUTCFullYear()) {
+  const january = new Date(Date.UTC(year, 0, 15, 12));
+  const july = new Date(Date.UTC(year, 6, 15, 12));
+  const januaryGap = zoneOffsetMinutes(timeZoneB, january.getTime()) - zoneOffsetMinutes(timeZoneA, january.getTime());
+  const julyGap = zoneOffsetMinutes(timeZoneB, july.getTime()) - zoneOffsetMinutes(timeZoneA, july.getTime());
+  return januaryGap === julyGap ? januaryGap : null;
+}
+
+export function formatGap(timeZoneA, timeZoneB, year) {
+  const stableGap = getStableGap(timeZoneA, timeZoneB, year);
+  if (stableGap !== null) {
+    const direction = stableGap === 0
+      ? 'same time'
+      : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead' : 'behind'}`;
+    return `${direction} (year-round except transition weeks)`;
+  }
+  return formatGapRange(timeZoneA, timeZoneB, year).join(' / ');
+}
+
+export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
+  const stableGap = getStableGap(timeZoneA, timeZoneB, year);
+  if (stableGap !== null) {
+    const direction = stableGap === 0
+      ? 'same time'
+      : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead of' : 'behind'}`;
+    return `${nameA} is ${direction} ${nameB} year-round except during DST transition weeks.`;
+  }
+  const gaps = formatGapRange(timeZoneA, timeZoneB, year);
+  if (gaps.length === 1) {
+    return `${nameA} is ${gaps[0]} ${nameB} year-round except during DST transition weeks.`;
+  }
+  return `${nameA} is ${gaps.join(' or ')} ${nameB}, depending on the DST season.`;
+}
+
 export { formatOffset };

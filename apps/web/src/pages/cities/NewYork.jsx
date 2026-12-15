@@ -6,6 +6,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
+import { formatGap, formatGapSentence } from '@/lib/zoneFacts.js';
 
 export default function NewYork() {
   const [timeStr, setTimeStr] = useState('');
@@ -16,11 +17,14 @@ export default function NewYork() {
     return () => clearInterval(t);
   }, []);
 
+  const londonGap = formatGap('Europe/London', 'America/New_York');
+  const parisGap = formatGap('America/New_York', 'Europe/Paris');
   const faqs = [
     { question: 'What time zone is New York in?', answer: 'New York City is in the Eastern Time Zone. It uses Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) in summer.' },
     { question: 'When does New York change clocks?', answer: 'New York clocks spring forward at 2:00 AM on the second Sunday of March and fall back at 2:00 AM on the first Sunday of November.' },
     { question: 'What are NYSE trading hours?', answer: 'The New York Stock Exchange (NYSE) and Nasdaq are open Monday through Friday from 9:30 AM to 4:00 PM Eastern Time. Pre-market trading runs 4:00–9:30 AM and after-hours trading 4:00–8:00 PM ET.' },
-    { question: 'What is the time difference between New York and London?', answer: 'New York is 5 hours behind London when London is on GMT and New York is on EST, and 4 hours behind when London is on BST and New York is on EDT. Transition weeks can briefly differ.' },
+    { question: 'What is the time difference between New York and London?', answer: formatGapSentence('Europe/London', 'America/New_York', 'New York', 'London') },
+    { question: 'What is the time difference between New York and Paris?', answer: formatGapSentence('America/New_York', 'Europe/Paris', 'New York', 'Paris') },
     { question: 'What is the time difference between New York and Los Angeles?', answer: 'New York (ET) is always 3 hours ahead of Los Angeles (PT), regardless of daylight saving time, because both cities observe DST on the same schedule.' },
     { question: 'What is the time difference between New York and Dubai?', answer: 'Dubai (UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4).' },
     { question: 'What is EST vs EDT?', answer: 'EST (Eastern Standard Time) is UTC−5, observed from November to March. EDT (Eastern Daylight Time) is UTC−4, observed from March to November. Collectively they are referred to as Eastern Time (ET).' },
@@ -145,9 +149,9 @@ export default function NewYork() {
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">London</td><td className="py-2 pr-4">GMT/BST</td><td className="py-2">+5 hrs (EST/GMT) / +4 hrs (EDT/BST)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">London</td><td className="py-2 pr-4">GMT/BST</td><td className="py-2">{londonGap}</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Dubai</td><td className="py-2 pr-4">GST</td><td className="py-2">+9 hrs (winter) / +8 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Paris / Berlin</td><td className="py-2 pr-4">CET/CEST</td><td className="py-2">+6 hrs (EST/CET) / +5 hrs (EDT/CEST)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Paris / Berlin</td><td className="py-2 pr-4">CET/CEST</td><td className="py-2">{parisGap}</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai</td><td className="py-2 pr-4">IST</td><td className="py-2">+10:30 hrs (winter) / +9:30 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore</td><td className="py-2 pr-4">SGT</td><td className="py-2">+13 hrs (winter) / +12 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Los Angeles</td><td className="py-2 pr-4">PST/PDT</td><td className="py-2">−3 hrs (always)</td></tr>
@@ -160,7 +164,7 @@ export default function NewYork() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Best Times to Schedule Calls with New York</h2>
               <ul className="list-disc list-inside text-muted-foreground space-y-2 leading-relaxed">
-                <li><strong className="text-foreground">New York ↔ London:</strong> 9:00 AM–12:00 PM New York = 2:00–5:00 PM London. The overlap after New York's market open is the most productive transatlantic window.</li>
+                <li><strong className="text-foreground">New York ↔ London:</strong> When New York is on EST, 9:00 AM–12:00 PM EST = 2:00–5:00 PM GMT. The overlap after New York's market open is the most productive transatlantic window.</li>
                 <li><strong className="text-foreground">New York ↔ Dubai:</strong> 8:00–10:00 AM New York = 4:00–6:00 PM Dubai. New York mornings catch Dubai's late business day before it closes.</li>
                 <li><strong className="text-foreground">New York ↔ Los Angeles:</strong> Any time during business hours works — LA is always 3 hours behind, so a 9 AM New York call is 6 AM LA (early but workable), while 12 PM New York = 9 AM LA is ideal.</li>
                 <li><strong className="text-foreground">New York ↔ Singapore:</strong> There is no clean business-hours overlap. 8:00 AM New York = 9:00 PM Singapore. Early New York morning or Singapore end-of-day are the only options.</li>

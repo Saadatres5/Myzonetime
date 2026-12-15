@@ -31,7 +31,8 @@ const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citi
 const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
 const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
-const { getZoneFacts, getZoneGapRange } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
+const { getZoneFacts, getZoneGapRange, formatGap, formatGapSentence } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
+const { getCallWindow } = await import(pathToFileURL(path.join(root, 'src/lib/callWindow.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
 console.log('Dataset: supported cities and meeting planner date handling');
@@ -94,6 +95,14 @@ for (const [label, pattern] of bannedPhrases) {
   if (pattern.test(sourceText)) err(`banned phrase detected: ${label}`);
 }
 
+const robotsText = fs.existsSync(path.join(dist, 'robots.txt'))
+  ? fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8')
+  : '';
+if (/Disallow:\s*\/\*\?\*/i.test(robotsText)) err('robots.txt must not broadly disallow every query string');
+for (const required of ['Disallow: /api/', 'Disallow: /embed/', 'Disallow: /health', 'Sitemap: https://myzonetime.com/sitemap.xml']) {
+  if (!robotsText.includes(required)) err(`robots.txt is missing "${required}"`);
+}
+
 function parseDuration(text) {
   const hours = /(\d+)\s*(?:hours?|hrs?)/i.exec(text);
   const minutes = /(\d+)\s*minutes?/i.exec(text);
@@ -119,9 +128,34 @@ function validatePairClaims(html, page) {
       if (!validRange.includes(claimedMinutes)) {
         err(`${page}: ${leftName}/${rightName} claim ${match[1]} ${match[2]} is outside IANA gap range ${validRange.join(', ')}`);
       }
+
     }
   }
 }
+
+const exactFactClaims = {
+  '/new-york': [
+    formatGapSentence('Europe/London', 'America/New_York', 'New York', 'London'),
+    formatGapSentence('America/New_York', 'Europe/Paris', 'New York', 'Paris'),
+    formatGap('Europe/London', 'America/New_York'),
+    formatGap('America/New_York', 'Europe/Paris'),
+  ],
+  '/london': [
+    formatGapSentence('America/New_York', 'Europe/London', 'London', 'New York'),
+    formatGapSentence('America/Los_Angeles', 'Europe/London', 'London', 'Los Angeles'),
+    formatGap('America/New_York', 'Europe/London'),
+    formatGap('America/Los_Angeles', 'Europe/London'),
+  ],
+  '/dubai': [
+    getCallWindow('Asia/Dubai', 'Asia/Kolkata').label,
+  ],
+};
+
+const bannedExactClaims = {
+  '/new-york': ['+5 hrs (EST/GMT) / +4 hrs (EDT/BST)', '+6 hrs (EST/CET) / +5 hrs (EDT/CEST)'],
+  '/london': ['−5 hrs (GMT/EST) / −4 hrs (BST/EDT)', '−8 hrs (GMT/PST) / −7 hrs (BST/PDT)'],
+  '/dubai': ['9:30 AM to 6:30 PM'],
+};
 
 // ── Built-page checks ───────────────────────────────────────────────────────
 console.log('Built pages');
@@ -158,6 +192,12 @@ const pairInbound = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
   validatePairClaims(html, p);
+  for (const claim of exactFactClaims[p] || []) {
+    if (!html.includes(claim)) err(`${p}: missing generated IANA fact "${claim}"`);
+  }
+  for (const claim of bannedExactClaims[p] || []) {
+    if (html.includes(claim)) err(`${p}: stale hardcoded fact "${claim}"`);
+  }
   const organizationCount = (html.match(/"@type":"Organization"/g) || []).length;
   const websiteCount = (html.match(/"@type":"WebSite"/g) || []).length;
   if (organizationCount !== 1) err(`${p}: expected one Organization entity, found ${organizationCount}`);

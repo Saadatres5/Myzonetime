@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Calendar, Moon, Info } from 'lucide-react';
@@ -6,7 +6,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import { useIslamicDate } from '@/hooks/useIslamicDate.js';
-import { gregorianToHijri, formatHijriDate } from '@/utils/islamicDateConverter.js';
+import { gregorianToHijri, formatHijriDate, getHijriMonthSpans } from '@/utils/islamicDateConverter.js';
 
 export default function HijriCalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -34,20 +34,15 @@ export default function HijriCalendarPage() {
     ]
   };
 
-  const monthsComparison = [
-    { number: 1, hijri: "Muharram", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 2, hijri: "Safar", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 3, hijri: "Rabi' al-Awwal", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 4, hijri: "Rabi' al-Thani", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 5, hijri: "Jumada al-Awwal", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 6, hijri: "Jumada al-Thani", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 7, hijri: "Rajab", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 8, hijri: "Sha'ban", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 9, hijri: "Ramadan", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 10, hijri: "Shawwal", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 11, hijri: "Dhu al-Qi'dah", days: "29 or 30", greg: "Moves earlier each year" },
-    { number: 12, hijri: "Dhu al-Hijjah", days: "29 or 30", greg: "Moves earlier each year" }
-  ];
+  const monthsComparison = useMemo(() => {
+    const year = Number(hijriDate?.year) || new Date().getUTCFullYear() + 579;
+    return getHijriMonthSpans(year).map((month, index) => ({
+      number: index + 1,
+      hijri: month.monthName,
+      days: Math.round((month.end - month.start) / 86400000) + 1,
+      greg: month.gregorianSpan,
+    }));
+  }, [hijriDate?.year]);
 
   const hijriFaqs = [
     {
