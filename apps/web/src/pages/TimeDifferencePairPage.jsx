@@ -175,8 +175,12 @@ function observesDst(timezone) {
 
 const TABLE_HOURS = [6, 9, 12, 15, 18, 21];
 
-/** Rows like: 9:00 AM in city1 = 2:00 PM in city2 (+0 day). */
-function getConversionRows(tz1, tz2) {
+/**
+ * Returns conversion rows with explicit direction.
+ * Each row: { city1Time, city2Time, dayShift, offsetHours: signed (city2 - city1) }
+ * offsetHours > 0 means city2 is ahead of city1.
+ */
+function getConversionRows(tz1, tz2, city1Name, city2Name) {
   const rows = [];
   const base = new Date();
   for (let utcH = 0; utcH < 24; utcH++) {
@@ -189,7 +193,11 @@ function getConversionRows(tz1, tz2) {
     const day2 = new Intl.DateTimeFormat('en-US', { timeZone: tz2, day: 'numeric' }).format(d);
     const fmt = tz => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
     const dayShift = Number(day2) === Number(day1) ? '' : (Number(day2) > Number(day1) || Number(day1) - Number(day2) > 20 ? ' (next day)' : ' (previous day)');
-    rows.push({ h1, left: fmt(tz1), right: fmt(tz2) + dayShift });
+    const city1Time = fmt(tz1);
+    const city2Time = fmt(tz2) + dayShift;
+    const offsetMinutes = (new Date(city2Time.replace(' (next day)', '').replace(' (previous day)', '')).getTime() - new Date(city1Time).getTime()) / 60000;
+    const offsetHours = offsetMinutes / 60;
+    rows.push({ h1, city1Time, city2Time, dayShift, offsetHours, city1Name, city2Name });
   }
   return rows.sort((a, b) => a.h1 - b.h1);
 }
@@ -258,7 +266,7 @@ export default function TimeDifferencePairPage() {
   const c2 = countryLabel(city2.country);
   const indexable = isIndexablePair(canonicalSlug);
   const overlapHours = getBestMeetingWindow(city1.timezone, city2.timezone);
-  const conversionRows = getConversionRows(city1.timezone, city2.timezone);
+  const conversionRows = getConversionRows(city1.timezone, city2.timezone, city1.name, city2.name);
   const dst1 = observesDst(city1.timezone);
   const dst2 = observesDst(city2.timezone);
 
@@ -553,15 +561,21 @@ export default function TimeDifferencePairPage() {
                     <tr>
                       <th className="text-left px-4 py-2 font-medium">{city1.name}</th>
                       <th className="text-left px-4 py-2 font-medium">{city2.name}</th>
+                      <th className="text-left px-4 py-2 font-medium">Difference</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {conversionRows.map(r => (
-                      <tr key={r.h1} className="border-t border-border/40">
-                        <td className="px-4 py-2">{r.left}</td>
-                        <td className="px-4 py-2">{r.right}</td>
-                      </tr>
-                    ))}
+                    {conversionRows.map(r => {
+                      const sign = r.offsetHours >= 0 ? '+' : '';
+                      const diffText = `${sign}${r.offsetHours} hrs (${r.city2Name} is ${Math.abs(r.offsetHours)} hour${Math.abs(r.offsetHours) !== 1 ? 's' : ''} ${r.offsetHours >= 0 ? 'ahead of' : 'behind'} ${r.city1Name})`;
+                      return (
+                        <tr key={r.h1} className="border-t border-border/40">
+                          <td className="px-4 py-2">{r.city1Time}</td>
+                          <td className="px-4 py-2">{r.city2Time}</td>
+                          <td className="px-4 py-2 font-mono tabular-nums text-primary">{diffText}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

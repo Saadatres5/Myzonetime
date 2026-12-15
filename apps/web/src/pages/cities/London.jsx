@@ -6,7 +6,29 @@ import FAQSection from '@/components/FAQSection.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
-import { formatGap, formatGapSentence } from '@/lib/zoneFacts.js';
+import { formatGapSentence } from '@/lib/zoneFacts.js';
+
+const COMPARE_CITIES = [
+  { name: 'New York', tz: 'America/New_York', label: 'EST/EDT' },
+  { name: 'Dubai', tz: 'Asia/Dubai', label: 'GST' },
+  { name: 'Mumbai / Delhi', tz: 'Asia/Kolkata', label: 'IST' },
+  { name: 'Singapore', tz: 'Asia/Singapore', label: 'SGT' },
+  { name: 'Tokyo', tz: 'Asia/Tokyo', label: 'JST' },
+  { name: 'Sydney', tz: 'Australia/Sydney', label: 'AEST/AEDT' },
+  { name: 'Los Angeles', tz: 'America/Los_Angeles', label: 'PST/PDT' },
+  { name: 'Paris / Berlin', tz: 'Europe/Paris', label: 'CET/CEST' },
+];
+
+function DiffRow({ city, tz, label }) {
+  const sentence = formatGapSentence('Europe/London', tz, 'London', city);
+  return (
+    <tr className="border-b border-border/50">
+      <td className="py-2 pr-4">{city}</td>
+      <td className="py-2 pr-4">{label}</td>
+      <td className="py-2">{sentence}</td>
+    </tr>
+  );
+}
 
 export default function London() {
   const [timeStr, setTimeStr] = useState('');
@@ -17,8 +39,6 @@ export default function London() {
     return () => clearInterval(t);
   }, []);
 
-  const newYorkGap = formatGap('Europe/London', 'America/New_York');
-  const losAngelesGap = formatGap('Europe/London', 'America/Los_Angeles');
   const faqs = [
     { question: 'What time zone is London in?', answer: 'London uses GMT (Greenwich Mean Time, UTC+0) in winter and BST (British Summer Time, UTC+1) in summer. Clocks go forward in late March and back in late October.' },
     { question: 'When does London change clocks?', answer: 'London clocks go forward by 1 hour at 1:00 AM on the last Sunday of March (start of BST) and go back at 2:00 AM on the last Sunday of October (return to GMT).' },
@@ -79,48 +99,54 @@ export default function London() {
 
   return (
     <>
+      <CanonicalTag pathname="/london" />
       <Helmet>
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <meta name="geo.region" content="GB-ENG" />
-        <meta name="geo.placename" content="London, United Kingdom" />
-        <meta name="geo.position" content="51.5074;-0.1278" />
-        <meta name="ICBM" content="51.5074, -0.1278" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="MyZoneTime" />
-        <meta property="og:url" content="https://myzonetime.com/london" />
-        <meta property="og:title" content="London Time — Live Clock GMT/BST | MyZoneTime" />
-        <meta property="og:description" content="Live clock for London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. Business hours, LSE trading hours, and time differences." />
+        <title>London Time — Live Clock, GMT/BST | MyZoneTime</title>
+        <meta name="description" content="Current local time in London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. DST dates, business hours, time differences." />
+        <meta property="og:title" content="London Time — Live Clock, GMT/BST | MyZoneTime" />
+        <meta property="og:description" content="Current local time in London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. DST dates, business hours, time differences." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@myzonetime" />
-        <meta name="twitter:title" content="London Time — GMT/BST Live Clock | MyZoneTime" />
-        <meta name="twitter:description" content="Live time in London, UK. GMT in winter, BST in summer. Compare with New York, Dubai, Sydney." />
+        <meta name="twitter:title" content="London Time — Live Clock, GMT/BST | MyZoneTime" />
+        <meta name="twitter:description" content="Current local time in London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. DST dates, business hours, time differences." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
-      <CanonicalTag pathname="/london" />
-      <StructuredData schema={schema} />
-      <CityPage
-        city="London" country="United Kingdom" timezone="Europe/London"
-        lat={51.5074} lon={-0.1278}
-        pathname="/london"
-        title="London Time Now — Live Clock | MyZoneTime"
-        description="Live time in London, UK: GMT in winter and BST in summer. Check the current clock, daylight saving, and London time differences."
-        heroDescription="London follows Greenwich Mean Time (GMT, UTC+0) in winter and British Summer Time (BST, UTC+1) in summer. As the home of the Greenwich meridian, London is the reference point from which all world time zones are measured — making it uniquely central to global timekeeping."
-      >
+      <StructuredData schemas={[schema]} />
+
+      <CityPage>
+        <div className="text-center mb-10">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">London Time</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Live clock showing current time in London, UK. GMT in winter, BST in summer. Includes DST dates, business hours, and time differences to major cities worldwide.</p>
+        </div>
+
+        <section className="mb-10">
+          <div className="premium-card p-8 text-center space-y-4">
+            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">United Kingdom</div>
+            <div className="text-3xl font-bold">London</div>
+            <div className="text-5xl md:text-6xl font-mono font-semibold text-primary tabular-nums">{timeStr}</div>
+            <div className="text-lg text-muted-foreground">
+              {new Date().toLocaleDateString('en-US', { timeZone: 'Europe/London', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            </div>
+            <LiveZoneStatus city={{ name: 'London', timezone: 'Europe/London' }} />
+          </div>
+        </section>
+
         <section className="py-10 border-t border-border/40">
-          <div className="max-w-3xl mx-auto space-y-8">
+          <div className="container max-w-3xl mx-auto space-y-8">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">London Time Zone: GMT and BST Explained</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">London Time Zone: GMT and BST</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                London is the home of Greenwich Mean Time (GMT), the world's original time standard established at the Royal Observatory in Greenwich in 1884. GMT is UTC+0 — it serves as the zero point from which all other time zones on Earth are measured. During British Summer Time (BST), the UK moves to UTC+1, shifting clocks forward by one hour to extend evening daylight.
+                London is the reference point for world time. The city uses Greenwich Mean Time (GMT, UTC+0) during winter and British Summer Time (BST, UTC+1) during summer. The switch occurs at 1:00 AM on the last Sunday of March (clocks forward) and 2:00 AM on the last Sunday of October (clocks back).
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                This biannual clock change affects the time difference between London and cities that do not observe DST — such as Dubai, Singapore, Mumbai, and Tokyo — as well as cities that change on different dates, like New York and Los Angeles.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                The transition to BST happens at 1:00 AM on the last Sunday of March each year, and clocks return to GMT at 2:00 AM on the last Sunday of October. This means London's UTC offset changes twice a year, which is important to account for when scheduling international calls or meetings that span the clock-change dates.
+                All times on this page are calculated from the IANA Time Zone Database (Europe/London), ensuring accuracy for every date, including historical transitions and future DST rule changes.
               </p>
             </div>
-
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">London Business Hours and Financial Markets</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">London Business Hours and the Financial District</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Standard business hours in London are Monday to Friday, 9:00 AM to 5:30 PM GMT/BST. The City of London — London's financial district — often starts earlier, with many traders and bankers at their desks by 7:00 or 8:00 AM.
               </p>
@@ -137,17 +163,11 @@ export default function London() {
                     <tr className="border-b border-border">
                       <th className="text-left py-2 pr-4 font-semibold">City</th>
                       <th className="text-left py-2 pr-4 font-semibold">Time Zone</th>
-                      <th className="text-left py-2 font-semibold">Difference from London</th>
+                      <th className="text-left py-2 font-semibold">Time Difference</th>
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">New York</td><td className="py-2 pr-4">EST/EDT</td><td className="py-2">{newYorkGap}</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Dubai</td><td className="py-2 pr-4">GST</td><td className="py-2">+4 hrs (winter) / +3 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai / Delhi</td><td className="py-2 pr-4">IST</td><td className="py-2">+5:30 hrs (winter) / +4:30 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore</td><td className="py-2 pr-4">SGT</td><td className="py-2">+8 hrs (winter) / +7 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Tokyo</td><td className="py-2 pr-4">JST</td><td className="py-2">+9 hrs (winter) / +8 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Sydney</td><td className="py-2 pr-4">AEST/AEDT</td><td className="py-2">+10–11 hrs (varies)</td></tr>
-                    <tr><td className="py-2 pr-4">Los Angeles</td><td className="py-2 pr-4">PST/PDT</td><td className="py-2">{losAngelesGap}</td></tr>
+                    {COMPARE_CITIES.map(c => <DiffRow key={c.name} {...c} />)}
                   </tbody>
                 </table>
               </div>
