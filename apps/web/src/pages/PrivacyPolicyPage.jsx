@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
       <Helmet>
         <title>Privacy Policy &amp; Data Practices | MyZoneTime</title>
         <meta name="description" content="Learn how MyZoneTime collects, uses, and protects your data. Read our comprehensive privacy policy." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       </Helmet>
 
       {/* CanonicalTag and StructuredData MUST be outside <Helmet> */}

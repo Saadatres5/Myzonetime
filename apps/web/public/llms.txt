@@ -16,19 +16,27 @@ Time zone data follows the IANA time zone database and is daylight-saving aware.
 
 ## Reference pages
 - [Time zones by abbreviation](https://myzonetime.com/timezone): EST, PST, GMT, IST, GST, AEST and more
-- [Time zones by country](https://myzonetime.com/time-zones-in): USA, Canada, Australia, Russia and others
-- [Time zone conversions](https://myzonetime.com/convert): for example PST to IST, EST to GMT
-- [Daylight saving time 2027](https://myzonetime.com/daylight-saving-time-2027)
+- [Daylight saving time](https://myzonetime.com/daylight-saving-time): rules and transition dates
+- [Time zones by abbreviation](https://myzonetime.com/timezone): abbreviation reference
+- [United States time zones](https://myzonetime.com/us/eastern-time): Eastern, Central and Pacific time
 
 ## City and comparison pages
-- City pages use the form https://myzonetime.com/dubai, /london, /new-york, /tokyo and so on.
-- Comparison pages use the form https://myzonetime.com/time-difference/london-and-dubai
+- [Dubai time](https://myzonetime.com/dubai)
+- [London time](https://myzonetime.com/london)
+- [New York time](https://myzonetime.com/new-york)
+- [Tokyo time](https://myzonetime.com/tokyo)
+- [London–Dubai time difference](https://myzonetime.com/time-difference/london-and-dubai)
 
 ## For agents
-- [MCP server card](https://myzonetime.com/.well-known/mcp/server-card.json): read-only MCP server at https://myzonetime.com/mcp with tools get_current_time, convert_time, time_difference
+- [MCP server card](https://myzonetime.com/.well-known/mcp/server-card.json): read-only MCP server with tools get_current_time, convert_time, time_difference
 - Every page is also available as Markdown: request it with the header `Accept: text/markdown`
 - Browser agents: the same three tools are registered through WebMCP (navigator.modelContext)
 - [Contact](https://myzonetime.com/contact-us): info@myzonetime.com
+- [About MyZoneTime](https://myzonetime.com/about): editorial and site information
+- [Methodology](https://myzonetime.com/about#methodology): IANA time-zone rules and calculation methods
+- [Author](https://myzonetime.com/about#founder): Saadat Ali, Founder & Editor
+
+Offsets and daylight-saving status are calculated dynamically from the IANA time zone database for the selected date. The site does not hardcode a current offset.
 
 ## Sitemap
-- https://myzonetime.com/sitemap-index.xml
+- [Sitemap](https://myzonetime.com/sitemap.xml)

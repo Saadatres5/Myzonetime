@@ -2,13 +2,9 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-# Query-string URLs are shared tool states, not indexable pages
-Disallow: /*?*
-
-# Internal paths
-Disallow: /health
+# Tool-state parameters remain indexable through canonical URLs
 Disallow: /api/
 Disallow: /embed/
+Disallow: /health
 
-Sitemap: https://myzonetime.com/sitemap-index.xml
 Sitemap: https://myzonetime.com/sitemap.xml

@@ -10,6 +10,7 @@ import { getTimezoneData } from '@/data/timezoneData.js';
 import { getCityData } from '@/data/cityPageData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 
@@ -99,7 +100,7 @@ export default function DynamicTimezonePage() {
   const description = descOptions[0];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
+  const lastModified = getPageLastModified('/timezone');
 
   const schema = {
     '@context': 'https://schema.org',
@@ -138,7 +139,7 @@ export default function DynamicTimezonePage() {
         isPartOf: { '@id': BASE + '/#website' },
         publisher: { '@id': BASE + '/#organization' },
         about: { '@id': canonicalUrl + '#timezone' },
-        dateModified: TODAY,
+        dateModified: lastModified,
         inLanguage: 'en',
         breadcrumb: {
           '@type': 'BreadcrumbList',

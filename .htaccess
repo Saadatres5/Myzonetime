@@ -1,9 +1,6 @@
 # ═══════════════════════════════════════════════════════════════════════════════
-# MyZoneTime — .htaccess (2026-07-22)
-#
-# Changes:
-#  1. Added 301 redirects for old-format /time-difference/ URLs (no -and-)
-#  2. All other rules unchanged
+# MyZoneTime — .htaccess
+# The Node server owns redirects, route status, and sitemap delivery.
 # ═══════════════════════════════════════════════════════════════════════════════
 
 Options -Indexes
@@ -17,12 +14,8 @@ FileETag None
   RewriteCond %{HTTP_HOST} ^www\.myzonetime\.com$ [NC]
   RewriteRule ^ https://myzonetime.com%{REQUEST_URI} [R=301,L]
 
-  # Pass these files directly — no rewrites
+  # Pass static files directly; no SPA fallback.
   RewriteRule ^sitemap\.xml$                 - [L]
-  RewriteRule ^sitemap-index\.xml$           - [L]
-  RewriteRule ^city-sitemap\.xml$            - [L]
-  RewriteRule ^timezone-sitemap\.xml$        - [L]
-  RewriteRule ^time-difference-sitemap\.xml$ - [L]
   RewriteRule ^robots\.txt$                  - [L]
   RewriteRule ^ads\.txt$                     - [L]
   RewriteRule ^llms\.txt$                    - [L]
@@ -42,11 +35,6 @@ FileETag None
   RewriteRule ^time-difference/istanbul-london$      /time-difference/london-and-istanbul      [R=301,L]
   RewriteRule ^time-difference/istanbul-new-york$    /time-difference/new-york-and-istanbul    [R=301,L]
   RewriteRule ^time-difference/abu-dhabi-london$     /time-difference/london-and-abu-dhabi     [R=301,L]
-
-  # 5. SPA fallback — serve index.html for all non-file, non-directory requests
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
 
 </IfModule>
 

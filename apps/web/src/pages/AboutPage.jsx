@@ -2,13 +2,13 @@
  * AboutPage.jsx — Route: /about
  * Critical E-E-A-T page. Establishes brand identity, expertise, and trust signals.
  */
-import { businessSchemaFields } from '@/data/businessInfo.js';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Globe2, Clock, Users, Zap, Shield, Heart, MapPin, ChevronRight } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 
 const BASE = 'https://myzonetime.com';
@@ -32,19 +32,7 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
-  const TODAY = new Date().toISOString().split('T')[0];
-
-  const orgSchema = {
-    '@type': 'Organization',
-    '@id': `${BASE}/#organization`,
-    name: 'MyZoneTime',
-    url: BASE,
-    description: `MyZoneTime offers a free world clock, time-zone tools, an international meeting planner, Hijri date information, and AI-generated meeting suggestions for ${SUPPORTED_CITY_COUNT} supported cities worldwide.`,
-    logo: { '@type': 'ImageObject', url: `${BASE}/favicon.svg`, width: 512, height: 512 },
-    foundingLocation: { '@type': 'Place', name: 'United Arab Emirates' },
-    ...businessSchemaFields(),
-    areaServed: { '@type': 'Place', name: 'Worldwide' },
-  };
+  const lastModified = getPageLastModified('/about');
 
   const webPageSchema = {
     '@type': 'WebPage',
@@ -55,7 +43,7 @@ export default function AboutPage() {
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
     about: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
+    dateModified: lastModified,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',
@@ -76,7 +64,7 @@ export default function AboutPage() {
         <meta property="og:description" content={`Free world clocks, time-zone tools, meeting planners, and Hijri date information for ${SUPPORTED_CITY_COUNT} supported cities.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
-      <StructuredData schemas={[webPageSchema, orgSchema]} />
+      <StructuredData schemas={[webPageSchema]} />
 
       <main id="main-content" className="min-h-screen bg-background">
 

@@ -93,7 +93,7 @@ export default function ContactPage() {
         <meta property="og:description" content="Get in touch with the MyZoneTime team. Send queries, suggestions, bug reports or feedback." />
         <meta property="og:image"       content="https://myzonetime.com/og-image.png" />
         <meta name="twitter:card"       content="summary_large_image" />
-        <meta name="robots"             content="index, follow" />
+        <meta name="robots"             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       </Helmet>
       <CanonicalTag pathname="/contact-us" />
 

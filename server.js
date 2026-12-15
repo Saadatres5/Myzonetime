@@ -4,7 +4,7 @@
  * SEO fixes applied:
  *  1. SSR meta tag injection per route (title, description, canonical, OG, JSON-LD)
  *  2. A single canonical link in each HTML document
- *  3. Dynamic sitemap.xml with all 21 routes (replaces static file)
+ *  3. One generated sitemap.xml shared by the app and server
  *  4. Corrected robots.txt with Sitemap declaration
  *  5. X-Robots-Tag header removed from normal pages (was accidentally blocking indexing)
  *  6. Proper 404 handler (prevents soft-404s)
@@ -41,6 +41,10 @@ let CITY_META = null;
 const CITY_META_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/cityMetadata.js")).href)
   .then(m => { CITY_META = m; })
   .catch(err => { console.error("Could not load cityMetadata.js:", err.message); });
+let ROUTE_REGISTRY = null;
+const ROUTE_REGISTRY_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/routeRegistry.js")).href)
+  .then(m => { ROUTE_REGISTRY = m; })
+  .catch(err => { console.error("Could not load routeRegistry.js:", err.message); });
 
 // ─── 1. Compression ────────────────────────────────────────────────────────
 app.use(compression({ level: 6 }));
@@ -135,12 +139,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── 4b. Noindex all query-parameter URLs ────────────────────────────────────
-// URLs like /meeting-planner?cities=dxb,lon are shared tool states, not pages.
-// Even though robots.txt blocks crawling, add X-Robots-Tag as belt-and-suspenders
-// so if Google somehow accesses them, they are never indexed.
+// ─── 4b. Noindex tool-state query URLs only ────────────────────────────────
+const TOOL_STATE_PARAMS = new Set(['cities', 'date', 'hours', 'from', 'to']);
 app.use((req, res, next) => {
-  if (req.query && Object.keys(req.query).length > 0) {
+  if (req.query && Object.keys(req.query).some(param => TOOL_STATE_PARAMS.has(param))) {
     res.set("X-Robots-Tag", "noindex, nofollow");
   }
   next();
@@ -218,126 +220,30 @@ app.get("/robots.txt", (req, res) => {
     return res.status(404).send("robots.txt not found");
   }
   res.send(fs.readFileSync(robotsPath, "utf8").replace(
-    /Sitemap: https:\/\/myzonetime\.com\/sitemap-index\.xml/g,
-    `Sitemap: ${BASE}/sitemap-index.xml`,
-  ).replace(
     /Sitemap: https:\/\/myzonetime\.com\/sitemap\.xml/g,
     `Sitemap: ${BASE}/sitemap.xml`,
   ));
 });
 
-// ─── Sitemap cache (1 hour) — prevents slow generation causing 403 timeouts ─
-const DEPLOY_DATE = new Date().toISOString().split('T')[0]; // lastmod = last deploy, not 'now'
-const _sitemapCache = new Map();
-function getCached(key, buildFn) {
-  const hit = _sitemapCache.get(key);
-  if (hit && Date.now() - hit.t < 3600000) return hit.xml;
-  const xml = buildFn();
-  _sitemapCache.set(key, { xml, t: Date.now() });
-  return xml;
-}
-
-// ─── Fallback paths (used if file-parsing fails) ──────────────────────────
-const FALLBACK_CITY_PATHS = [
-  '/dubai','/abu-dhabi','/london','/new-york','/paris','/tokyo',
-  '/singapore','/sydney','/bangkok','/istanbul','/kuala-lumpur','/oslo','/riyadh',
-];
-const FALLBACK_TZ_PATHS = [
-  '/timezone/utc','/timezone/gmt','/timezone/est','/timezone/edt','/timezone/cst',
-  '/timezone/pst','/timezone/ist','/timezone/gst','/timezone/cet','/timezone/eet',
-  '/timezone/jst','/timezone/sgt','/timezone/aest','/timezone/msk',
-];
-
-// ─── Sitemap helpers ───────────────────────────────────────────────────────
-function xmlUrl(loc, lastmod, changefreq, priority) {
-  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-}
-function sitemapHeader() {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
-}
-function sitemapFooter() { return `</urlset>`; }
-function sendXml(res, body) {
+// ─── One sitemap system: generated static sitemap.xml ─────────────────────
+app.get('/sitemap.xml', (req, res) => {
+  const sitemapPath = path.join(DIST, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) return res.status(404).send('sitemap.xml not found');
   res.set('Content-Type', 'application/xml; charset=utf-8');
   res.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-  // NOTE: Do NOT add X-Robots-Tag: noindex to sitemaps — that blocks Google from reading them!
-  res.send(body);
-}
-
-// ─── sitemap-index — dual routes (.xml + extension-less WAF bypass) ─────────
-app.get(['/sitemap-index.xml', '/sitemap-index'], (req, res) => {
-  const xml = getCached('index', () => {
-    const today = DEPLOY_DATE;
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${BASE}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
-  <sitemap><loc>${BASE}/city-sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
-  <sitemap><loc>${BASE}/timezone-sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
-  <sitemap><loc>${BASE}/time-difference-sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
-</sitemapindex>`;
-  });
-  sendXml(res, xml);
+  res.sendFile(sitemapPath);
 });
-
-// ─── sitemap.xml — core tool pages ─────────────────────────────────────────
-app.get(['/sitemap.xml', '/sitemap'], (req, res) => {
-  const xml = getCached('sitemap', () => {
-  const today = DEPLOY_DATE;
-  const urls = CORE_ROUTES
-    .concat([
-      { path: '/privacy-policy',     priority: '0.3', changefreq: 'yearly'  },
-      { path: '/terms-of-service',   priority: '0.3', changefreq: 'yearly'  },
-      { path: '/contact-us',         priority: '0.4', changefreq: 'yearly'  },
-      { path: '/world-clock-widget', priority: '0.5', changefreq: 'monthly' },
-    ])
-    .map(r => xmlUrl(`${BASE}${r.path}`, today, r.changefreq, r.priority))
-    .join('\n');
-  return `${sitemapHeader()}\n${urls}\n${sitemapFooter()}`;
-  });
-  sendXml(res, xml);
-});
-
-// ─── city-sitemap — dual routes, cached, with fallback ───────────────────
-app.get(['/city-sitemap.xml', '/city-sitemap'], (req, res) => {
-  const xml = getCached('city', () => {
-    const today = DEPLOY_DATE;
-    try {
-      const paths = getCityRoutePaths();
-      const list = paths.length > 0 ? paths : FALLBACK_CITY_PATHS;
-      return `${sitemapHeader()}\n${list.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.8')).join('\n')}\n${sitemapFooter()}`;
-    } catch(e) {
-      return `${sitemapHeader()}\n${FALLBACK_CITY_PATHS.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.8')).join('\n')}\n${sitemapFooter()}`;
-    }
-  });
-  sendXml(res, xml);
-});
-
-// ─── timezone-sitemap — dual routes, cached, with fallback ─────────────────
-app.get(['/timezone-sitemap.xml', '/timezone-sitemap'], (req, res) => {
-  const xml = getCached('timezone', () => {
-    const today = DEPLOY_DATE;
-    const indexUrl = '';
-    try {
-      const paths = getTimezoneRoutePaths().filter(p => p !== '@timezone-index@');
-      const list = paths.length > 0 ? paths : FALLBACK_TZ_PATHS;
-      return `${sitemapHeader()}\n${list.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
-    } catch(e) {
-      return `${sitemapHeader()}\n${FALLBACK_TZ_PATHS.map(p => xmlUrl(`${BASE}${p}`, today, 'weekly', '0.7')).join('\n')}\n${sitemapFooter()}`;
-    }
-  });
-  sendXml(res, xml);
-});
-
-// ─── time-difference-sitemap — dual routes, CACHED (canonical, indexable pairs only) ───────────────
-app.get(['/time-difference-sitemap.xml', '/time-difference-sitemap'], (req, res) => {
-  const xml = getCached('timediff', () => {
-    const today = DEPLOY_DATE;
-    const urls = getTimeDifferenceRoutes()
-      .map(r => xmlUrl(`${BASE}${r.path}`, today, r.changefreq, r.priority))
-      .join('\n');
-    return `${sitemapHeader()}\n${urls}\n${sitemapFooter()}`;
-  });
-  sendXml(res, xml);
-});
+app.get([
+  '/sitemap',
+  '/sitemap-index.xml',
+  '/sitemap-index',
+  '/city-sitemap.xml',
+  '/city-sitemap',
+  '/timezone-sitemap.xml',
+  '/timezone-sitemap',
+  '/time-difference-sitemap.xml',
+  '/time-difference-sitemap',
+], (req, res) => res.redirect(301, '/sitemap.xml'));
 
 // ─── 7. ads.txt ────────────────────────────────────────────────────────────
 app.get("/ads.txt", (req, res) => {
@@ -497,132 +403,8 @@ app.get("/.well-known/mcp/server-card.json", (req, res) => {
 });
 
 // ─── 10. Health check (noindex) ────────────────────────────────────────────
-function parseTopLevelObjectKeys(filePath, exportName) {
-  if (!fs.existsSync(filePath)) return [];
-  const text = fs.readFileSync(filePath, 'utf8');
-  const marker = `export const ${exportName}`;
-  const start = text.indexOf(marker);
-  if (start === -1) return [];
-  const braceStart = text.indexOf('{', start);
-  if (braceStart === -1) return [];
-
-  // Walk the top-level keys of the exported object
-  const objectBody = text.slice(braceStart + 1);
-  const keys = [];
-  let depth = 0;
-  let j = 0;
-  while (j < objectBody.length) {
-    const ch = objectBody[j];
-    if (depth === 0) {
-      // Keys may be bare (dubai:) or quoted ('abu-dhabi':). Quoted keys were
-      // previously skipped, so every hyphenated city/timezone 404'd.
-      if (ch === "'" || ch === '"') {
-        const q = ch;
-        let k = j + 1, key = '';
-        while (k < objectBody.length && objectBody[k] !== q && objectBody[k] !== '\n') { key += objectBody[k]; k++; }
-        if (objectBody[k] === q) {
-          let m = k + 1;
-          while (m < objectBody.length && /\s/.test(objectBody[m])) m++;
-          if (objectBody[m] === ':' && /^[A-Za-z0-9_\-\/]+$/.test(key)) { keys.push(key); j = m + 1; continue; }
-        }
-        j++;
-        continue;
-      }
-      if (/[A-Za-z0-9_\-]/.test(ch)) {
-        let key = '';
-        while (j < objectBody.length && /[A-Za-z0-9_\-]/.test(objectBody[j])) {
-          key += objectBody[j];
-          j++;
-        }
-        while (j < objectBody.length && /\s/.test(objectBody[j])) j++;
-        if (objectBody[j] === ':') {
-          keys.push(key);
-        }
-        j++;
-        continue;
-      }
-    }
-
-    if (ch === '{') {
-      depth++;
-    } else if (ch === '}') {
-      if (depth > 0) depth--;
-    }
-    j++;
-  }
-
-  return keys;
-}
-
-function getCityRoutePaths() {
-  const cityFile = path.join(__dirname, 'apps/web/src/data/cityPageData.js');
-  const keys = parseTopLevelObjectKeys(cityFile, 'CITY_SEO_DATA');
-  return keys.sort().map(key => `/${key}`);
-}
-
-function getTimezoneRoutePaths() {
-  const tzFile = path.join(__dirname, 'apps/web/src/data/timezoneData.js');
-  const keys = parseTopLevelObjectKeys(tzFile, 'TIMEZONE_DATA');
-  return ['@timezone-index@', ...keys.sort().map(key => `/timezone/${key}`)];
-}
-
-function uniqueRoutes(routes) {
-  const seen = new Set();
-  return routes.filter(route => {
-    if (seen.has(route.path)) return false;
-    seen.add(route.path);
-    return true;
-  });
-}
-
-const CORE_ROUTES = [
-  { path: "/",                           priority: "1.0", changefreq: "daily"   },
-  { path: "/world-clock",                priority: "0.9", changefreq: "daily"   },
-  { path: "/timezone-converter",         priority: "0.9", changefreq: "daily"   },
-  { path: "/meeting-planner",            priority: "0.8", changefreq: "weekly"  },
-  { path: "/ai-meeting-planner",         priority: "0.9", changefreq: "weekly"  },
-  { path: "/time-difference-calculator", priority: "0.8", changefreq: "weekly"  },
-  { path: "/hijri-calendar",             priority: "0.8", changefreq: "daily"   },
-  { path: "/prayer-times",               priority: "0.8", changefreq: "daily"   },
-  { path: "/sunrise-sunset",             priority: "0.7", changefreq: "daily"   },
-  { path: "/week-number",                priority: "0.7", changefreq: "weekly"  },
-  { path: "/unix-time",                  priority: "0.6", changefreq: "daily"   },
-  { path: "/stopwatch",                  priority: "0.7", changefreq: "monthly" },
-  { path: "/timer",                      priority: "0.7", changefreq: "monthly" },
-  { path: "/countdown",                  priority: "0.7", changefreq: "monthly" },
-  { path: "/date-calculator",            priority: "0.7", changefreq: "monthly" },
-  { path: "/work-hours-calculator",      priority: "0.7", changefreq: "monthly" },
-  { path: "/time-calculator",            priority: "0.7", changefreq: "monthly" },
-  { path: "/india-time",                 priority: "0.7", changefreq: "daily"   },
-  { path: "/time-management-tips",       priority: "0.5", changefreq: "monthly" },
-  { path: "/windows-time-settings",      priority: "0.5", changefreq: "monthly" },
-  { path: "/timezone",                   priority: "0.8", changefreq: "weekly"  },
-  { path: "/about",                      priority: "0.4", changefreq: "yearly"  },
-  { path: "/ar",                         priority: "0.8", changefreq: "daily"   },
-  { path: "/hi",                         priority: "0.8", changefreq: "daily"   },
-  { path: "/es",                         priority: "0.8", changefreq: "daily"   },
-];
-
-function getTimeDifferenceRoutes() {
-  if (!PAIRS) return [];
-  return [...PAIRS.INDEXABLE_PAIRS].sort().map(slug => ({
-    path: `/time-difference/${slug}`, priority: '0.6', changefreq: 'weekly',
-  }));
-}
-
-const ROUTES = uniqueRoutes([
-  ...CORE_ROUTES,
-  ...getCityRoutePaths().map(path => ({ path, priority: '0.7', changefreq: 'weekly' })),
-  ...getTimezoneRoutePaths().map(path => ({
-    path: path === '@timezone-index@' ? '/timezone' : path,
-    priority: path === '@timezone-index@' ? '0.8' : '0.7',
-    changefreq: 'weekly',
-  })),
-  { path: "/privacy-policy",    priority: "0.3", changefreq: "yearly"  },
-  { path: "/terms-of-service",  priority: "0.3", changefreq: "yearly"  },
-  { path: "/contact-us",        priority: "0.4", changefreq: "yearly"  },
-  { path: "/world-clock-widget",priority: "0.5", changefreq: "monthly" },
-]);
+let CORE_ROUTES = [];
+let ROUTES = [];
 
 
 // ─── IndexNow key file ─────────────────────────────────────────────────────
@@ -647,17 +429,6 @@ const META = {
     description: "Exact time now in 363 cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.",
     canonical: `${BASE}/`,
     h1: "World Clock",
-    schema: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": SITE_NAME,
-      "url": BASE,
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": { "@type": "EntryPoint", "urlTemplate": `${BASE}/timezone-converter?from={search_term_string}` },
-        "query-input": "required name=search_term_string"
-      }
-    }),
   },
   "/world-clock": {
     title: "World Clock – Live Time in 363 Cities with Seconds",
@@ -988,8 +759,7 @@ app.use(express.static(DIST, {
 }));
 
 // ─── 14. SPA catch-all — real status codes, one canonical URL per page ─────
-const KNOWN_ROUTES = new Set(ROUTES.map(r => r.path));
-KNOWN_ROUTES.add("/embed/world-clock");
+const KNOWN_ROUTES = new Set();
 // Safety net: every pre-rendered page is, by definition, a real page. Never serve
 // a 404 status for something that has a built index.html.
 (function addPrerenderedRoutes() {
@@ -1073,7 +843,18 @@ app.get("*", (req, res) => {
 });
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
-Promise.all([PAIRS_READY, CITY_META_READY, TT_READY]).then(() => app.listen(PORT, "0.0.0.0", () => {
+Promise.all([PAIRS_READY, CITY_META_READY, ROUTE_REGISTRY_READY, TT_READY]).then(() => {
+  CORE_ROUTES = ROUTE_REGISTRY.STATIC_ROUTES.filter(route => route.kind === 'core').map(route => ({ path: route.path }));
+  const corePaths = new Set(CORE_ROUTES.map(route => route.path));
+  ROUTES = [
+    ...CORE_ROUTES,
+    ...ROUTE_REGISTRY.getKnownRoutes()
+      .filter(path => !corePaths.has(path))
+      .map(path => ({ path })),
+  ];
+  for (const route of ROUTES) KNOWN_ROUTES.add(route.path);
+  KNOWN_ROUTES.add('/embed/world-clock');
+  app.listen(PORT, "0.0.0.0", () => {
   console.log(`MyZoneTime running on port ${PORT} [${process.env.NODE_ENV || "development"}]`);
 
   // ── IndexNow ping on every deploy ──────────────────────────────────────────
@@ -1102,6 +883,7 @@ Promise.all([PAIRS_READY, CITY_META_READY, TT_READY]).then(() => app.listen(PORT
       .catch(e => console.log(`IndexNow [${engine.split('/')[2]}] error: ${e.message}`));
     });
   }
-}));
+  });
+});
 
 module.exports = app;

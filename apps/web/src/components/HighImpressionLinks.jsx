@@ -27,6 +27,12 @@ const highImpressionPages = [
     description: 'Compare live time around the world',
     icon: Globe,
   },
+  {
+    to: '/india-time',
+    label: 'India Time Now',
+    description: 'Check the current time in India',
+    icon: Clock3,
+  },
 ];
 
 export default function HighImpressionLinks() {
@@ -39,7 +45,7 @@ export default function HighImpressionLinks() {
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           Popular time tools
         </p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {highImpressionPages.map(({ to, label, description, icon: Icon }) => (
             <Link
               key={to}

@@ -9,97 +9,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getSitemapRoutes } from '../src/seo/routeRegistry.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://myzonetime.com';
-const TODAY = new Date().toISOString().split('T')[0];
+const LANGUAGE_HOME_PAGES = {
+  '/': 'en',
+  '/ar': 'ar',
+  '/hi': 'hi',
+  '/es': 'es',
+};
 
-// ── Static, high-priority pages ──────────────────────────────────────────────
-const STATIC_PAGES = [
-  { url: '/',                            priority: '1.0', freq: 'daily' },
-  { url: '/world-clock',                 priority: '0.9', freq: 'daily' },
-  { url: '/timezone-converter',          priority: '0.9', freq: 'daily' },
-  { url: '/meeting-planner',             priority: '0.8', freq: 'weekly' },
-  { url: '/ai-meeting-planner',          priority: '0.8', freq: 'weekly' },
-  { url: '/time-difference-calculator',  priority: '0.8', freq: 'weekly' },
-  { url: '/time-calculator',             priority: '0.7', freq: 'monthly' },
-  { url: '/work-hours-calculator',       priority: '0.7', freq: 'monthly' },
-  { url: '/date-calculator',             priority: '0.7', freq: 'monthly' },
-  { url: '/hijri-calendar',              priority: '0.8', freq: 'daily' },
-  { url: '/india-time',                  priority: '0.7', freq: 'daily' },
-  { url: '/sunrise-sunset',              priority: '0.7', freq: 'daily' },
-  { url: '/moon-phase',                  priority: '0.7', freq: 'daily' },
-  { url: '/daylight-saving-time',         priority: '0.7', freq: 'yearly' },
-  { url: '/holidays',                    priority: '0.7', freq: 'yearly' },
-  { url: '/hawaii-time',                 priority: '0.7', freq: 'daily' },
-  { url: '/us/eastern-time',             priority: '0.7', freq: 'daily' },
-  { url: '/us/central-time',             priority: '0.7', freq: 'daily' },
-  { url: '/us/pacific-time',             priority: '0.7', freq: 'daily' },
-  { url: '/es/hora-miami',               priority: '0.7', freq: 'daily' },
-  { url: '/prayer-times',                priority: '0.7', freq: 'daily' },
-  { url: '/week-number',                 priority: '0.7', freq: 'weekly' },
-  { url: '/unix-time',                   priority: '0.6', freq: 'daily' },
-  { url: '/stopwatch',                   priority: '0.6', freq: 'monthly' },
-  { url: '/timer',                       priority: '0.6', freq: 'monthly' },
-  { url: '/countdown',                   priority: '0.6', freq: 'monthly' },
-  { url: '/time-management-tips',        priority: '0.5', freq: 'monthly' },
-  { url: '/windows-time-settings',       priority: '0.5', freq: 'monthly' },
-  { url: '/world-clock-widget',          priority: '0.5', freq: 'monthly' },
-  { url: '/timezone',                    priority: '0.7', freq: 'weekly' },
-  { url: '/about',                       priority: '0.4', freq: 'monthly' },
-  { url: '/contact-us',                  priority: '0.4', freq: 'monthly' },
-  { url: '/privacy-policy',              priority: '0.3', freq: 'yearly' },
-  { url: '/terms-of-service',            priority: '0.3', freq: 'yearly' },
-  { url: '/ar',                          priority: '0.8', freq: 'daily' },
-  { url: '/hi',                          priority: '0.8', freq: 'daily' },
-  { url: '/es',                          priority: '0.8', freq: 'daily' },
-];
-
-// ── Tier-1 hand-crafted city pages ───────────────────────────────────────────
-const TIER1_CITIES = [
-  'london', 'dubai', 'new-york', 'tokyo', 'singapore', 'sydney', 'riyadh',
-  'abu-dhabi', 'istanbul', 'oslo', 'bangkok', 'paris', 'kuala-lumpur',
-];
-
-// ── Tier-2 dynamic city pages (from cityPageData.js) ────────────────────────
-async function getCitySlugs() {
-  const mod = await import('../src/data/cityPageData.js');
-  return Object.keys(mod.CITY_SEO_DATA).filter(s => !TIER1_CITIES.includes(s));
-}
-
-// ── Timezone pages (read from the data file so the sitemap can't list a 404) ─
-async function getTimezoneSlugs() {
-  const mod = await import('../src/data/timezoneData.js');
-  return Object.keys(mod.TIMEZONE_DATA);
-}
-
-// ── Time-difference pair pages: canonical + indexable only ───────────────────
-async function getPairSlugs() {
-  const mod = await import('../src/seo/timeDiffPairs.js');
-  return [...mod.INDEXABLE_PAIRS].sort();
-}
-
-function urlEntry({ url, priority, freq, lastmod = TODAY }) {
+function urlEntry({ url }) {
+  const alternates = LANGUAGE_HOME_PAGES[url]
+    ? Object.entries(LANGUAGE_HOME_PAGES).map(([path, lang]) =>
+        `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${path}" />`
+      ).join('\n')
+    : '';
   return `  <url>
     <loc>${SITE}${url}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${freq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
+${alternates ? `${alternates}\n` : ''}  </url>`;
 }
 
 async function generate() {
-  const citySlugs = await getCitySlugs();
-  const tzSlugs = await getTimezoneSlugs();
-  const pairSlugs = await getPairSlugs();
-
-  const entries = [
-    ...STATIC_PAGES.map(urlEntry),
-    ...TIER1_CITIES.map(slug => urlEntry({ url: `/${slug}`, priority: '0.8', freq: 'daily' })),
-    ...citySlugs.map(slug => urlEntry({ url: `/${slug}`, priority: '0.7', freq: 'daily' })),
-    ...tzSlugs.map(tz => urlEntry({ url: `/timezone/${tz}`, priority: '0.6', freq: 'weekly' })),
-    ...pairSlugs.map(pair => urlEntry({ url: `/time-difference/${pair}`, priority: '0.6', freq: 'weekly' })),
-  ];
+  const entries = getSitemapRoutes().map(route => urlEntry({ url: route.path }));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -117,15 +50,11 @@ ${entries.join('\n')}
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-# Query-string URLs are shared tool states, not indexable pages
-Disallow: /*?*
-
-# Internal paths
-Disallow: /health
+# Tool-state parameters remain indexable through canonical URLs
 Disallow: /api/
 Disallow: /embed/
+Disallow: /health
 
-Sitemap: ${SITE}/sitemap-index.xml
 Sitemap: ${SITE}/sitemap.xml
 `;
   const robotsPath = path.resolve(__dirname, '../public/robots.txt');

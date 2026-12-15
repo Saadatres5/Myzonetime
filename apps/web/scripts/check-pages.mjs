@@ -98,6 +98,7 @@ const requiredPairs = [
 ];
 const sitemapPath = path.join(dist, 'sitemap.xml');
 const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 for (const pair of requiredPairs) {
   const slug = canonicalPairSlug(pair);
   if (!slug || !isIndexablePair(slug)) {
@@ -112,9 +113,14 @@ const titles = new Map(), descs = new Map();
 const pairInbound = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
+  const organizationCount = (html.match(/"@type":"Organization"/g) || []).length;
+  const websiteCount = (html.match(/"@type":"WebSite"/g) || []).length;
+  if (organizationCount !== 1) err(`${p}: expected one Organization entity, found ${organizationCount}`);
+  if (websiteCount !== 1) err(`${p}: expected one WebSite entity, found ${websiteCount}`);
   if (/https?:\/\/www\.google\.com\/settings\/ads/i.test(html)) {
     err(`${p}: redirecting or legacy Google Ads Settings URL is present`);
   }
+
   for (const pair of INDEXABLE_PAIRS) {
     if (html.includes(`/time-difference/${pair}`) || html.includes(`https://myzonetime.com/time-difference/${pair}`)) {
       pairInbound.set(pair, (pairInbound.get(pair) || 0) + 1);
@@ -129,7 +135,10 @@ for (const p of pages) {
   if (canon.length !== 1) err(`${p}: ${canon.length} canonical tags`);
   else if (canon[0].replace(/\/$/, '') !== want) err(`${p}: canonical is ${canon[0]}`);
   const robots = tag(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/);
-  if (robots && /noindex/i.test(robots)) warn(`${p}: noindex (ok only if intentional)`);
+  if (!robots) err(`${p}: robots meta is missing`);
+  else if (!/index,\s*follow,\s*max-snippet:-1,\s*max-image-preview:large/i.test(robots)) {
+    err(`${p}: robots meta must include index,follow and large preview directives`);
+  }
   const title = tag(/<title[^>]*>([^<]*)<\/title>/) || '';
   if (title.length < 30 || title.length > 60) warn(`${p}: title length ${title.length}`);
   if (titles.has(title)) err(`${p}: duplicate title with ${titles.get(title)}`); else titles.set(title, p);
@@ -153,6 +162,10 @@ for (const p of pages) {
   if (!/application\/ld\+json/.test(html)) warn(`${p}: no JSON-LD`);
   const links = new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)].map(m => m[1]));
   if (links.size < 3) warn(`${p}: only ${links.size} internal links`);
+}
+
+if (sitemapUrls.length !== pages.length) {
+  err(`sitemap URL count ${sitemapUrls.length} does not match prerendered indexable page count ${pages.length}`);
 }
 
 for (const pair of INDEXABLE_PAIRS) {

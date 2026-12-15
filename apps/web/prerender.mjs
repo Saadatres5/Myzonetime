@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPrerenderRoutes } from './src/seo/routeRegistry.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir   = path.resolve(__dirname, 'dist');
@@ -36,81 +37,7 @@ if (!serverEntry) {
   process.exit(1);
 }
 
-// ── All routes to pre-render ─────────────────────────────────────────────────
-// Static routes
-const STATIC_ROUTES = [
-  '/',
-  '/world-clock',
-  '/timezone-converter',
-  '/stopwatch',
-  '/timer',
-  '/countdown',
-  '/date-calculator',
-  '/work-hours-calculator',
-  '/meeting-planner',
-  '/ai-meeting-planner',
-  '/hijri-calendar',
-  '/india-time',
-  '/time-calculator',
-  '/time-management-tips',
-  '/windows-time-settings',
-  '/time-difference-calculator',
-  '/world-clock-widget',
-  '/about',
-  '/privacy-policy',
-  '/terms-of-service',
-  '/contact-us',
-  '/timezone',
-  // Tier-1 city pages
-  '/london',
-  '/dubai',
-  '/new-york',
-  '/tokyo',
-  '/singapore',
-  '/sydney',
-  '/riyadh',
-  '/abu-dhabi',
-  '/istanbul',
-  '/oslo',
-  '/bangkok',
-  '/paris',
-  '/kuala-lumpur',
-  // New competitive pages
-  '/sunrise-sunset',
-  '/week-number',
-  '/unix-time',
-  '/prayer-times',
-  '/daylight-saving-time',
-  '/hawaii-time',
-  '/holidays',
-  '/moon-phase',
-  '/us/eastern-time',
-  '/us/central-time',
-  '/us/pacific-time',
-  '/es/hora-miami',
-  // Multilingual pages
-  '/ar',
-  '/hi',
-  '/es',
-];
-
-// Dynamic routes come straight from the data files, so we never pre-render
-// a slug that has no page (that used to produce empty "not found" HTML files).
-const { CITY_SEO_DATA } = await import('./src/data/cityPageData.js');
-const { TIMEZONE_DATA } = await import('./src/data/timezoneData.js');
-const { INDEXABLE_PAIRS } = await import('./src/seo/timeDiffPairs.js');
-
-const CITY_SLUGS = Object.keys(CITY_SEO_DATA);
-const TZ_SLUGS   = Object.keys(TIMEZONE_DATA);
-const TD_PAIRS   = [...INDEXABLE_PAIRS];
-
-const ALL_ROUTES = [
-  ...STATIC_ROUTES,
-  ...CITY_SLUGS.map(s => `/${s}`),
-  ...TZ_SLUGS.map(s => `/timezone/${s}`),
-  ...TD_PAIRS.map(s => `/time-difference/${s}`),
-  // deduplicate
-].filter((v, i, a) => a.indexOf(v) === i);
+const ALL_ROUTES = getPrerenderRoutes();
 
 
 // ── Social-tag safety net ────────────────────────────────────────────────────

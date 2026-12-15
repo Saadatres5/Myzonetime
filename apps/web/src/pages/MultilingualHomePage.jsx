@@ -135,7 +135,7 @@ export default function MultilingualHomePage({ lang }) {
         <html lang={t.lang} dir={t.dir} />
         <title>{t.homeTitle}</title>
         <meta name="description" content={t.homeDesc} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content={t.homeTitle} />
         <meta property="og:description" content={t.homeDesc} />
         <meta property="og:locale" content={t.locale} />

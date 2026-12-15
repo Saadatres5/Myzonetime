@@ -5,9 +5,11 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HighImpressionLinks from './components/HighImpressionLinks.jsx';
+import EntitySchema from './components/EntitySchema.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
 import HomePage from './pages/HomePage.jsx';
+import { STATIC_ROUTES } from './seo/routeRegistry.js';
 
 // ── Core tool pages ──────────────────────────────────────────────────────────
 const WorldClockPage               = React.lazy(() => import('./pages/WorldClockPage.jsx'));
@@ -76,6 +78,60 @@ const DynamicCityPage = React.lazy(() => import('./pages/DynamicCityPage.jsx'));
 // ── 404 page ─────────────────────────────────────────────────────────────────
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage.jsx'));
 
+const STATIC_ROUTE_COMPONENTS = {
+  home: HomePage,
+  'world-clock': WorldClockPage,
+  'timezone-converter': TimeZoneConverterPage,
+  stopwatch: StopwatchPage,
+  timer: TimerPage,
+  countdown: CountdownPage,
+  'date-calculator': DateCalculatorPage,
+  'work-hours-calculator': WorkHoursCalculatorPage,
+  'meeting-planner': MeetingPlannerPage,
+  'ai-meeting-planner': AIMeetingPlannerPage,
+  'hijri-calendar': HijriCalendarPage,
+  'india-time': IndiaTimePage,
+  'time-calculator': TimeCalculatorPage,
+  'time-management-tips': TimeManagementTipsPage,
+  'windows-time-settings': WindowsTimeSettingsPage,
+  'time-difference-calculator': TimeDifferenceCalculatorPage,
+  'world-clock-widget': WorldClockWidgetPage,
+  'embed-world-clock': EmbedPage,
+  'privacy-policy': PrivacyPolicyPage,
+  'terms-of-service': TermsOfServicePage,
+  about: AboutPage,
+  'contact-us': ContactPage,
+  'timezone-index': TimezoneIndexPage,
+  london: London,
+  dubai: Dubai,
+  'new-york': NewYork,
+  tokyo: Tokyo,
+  singapore: Singapore,
+  sydney: Sydney,
+  riyadh: Riyadh,
+  'abu-dhabi': AbuDhabi,
+  istanbul: Istanbul,
+  oslo: Oslo,
+  bangkok: Bangkok,
+  paris: Paris,
+  'kuala-lumpur': KualaLumpur,
+  'sunrise-sunset': SunriseSunsetPage,
+  'week-number': WeekNumberPage,
+  'unix-time': UnixTimePage,
+  'prayer-times': PrayerTimesPage,
+  'daylight-saving-time': DaylightSavingTimePage,
+  'hawaii-time': HawaiiTimePage,
+  holidays: HolidaysPage,
+  'moon-phase': MoonPhasePage,
+  'us-eastern-time': USRegionalTimePage,
+  'us-central-time': USRegionalTimePage,
+  'us-pacific-time': USRegionalTimePage,
+  'ar-home': MultilingualHomePage,
+  'hi-home': MultilingualHomePage,
+  'es-home': MultilingualHomePage,
+  'es-hora-miami': SpanishMiamiTimePage,
+};
+
 // ── Loading skeleton ──────────────────────────────────────────────────────────
 function PageSkeleton() {
   return (
@@ -103,29 +159,10 @@ function AppContent({ settings, updateSetting }) {
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
 
-            {/* ── Core tools ──────────────────────────────────────────────── */}
-            <Route path="/"                             element={<HomePage />} />
-            <Route path="/world-clock"                  element={<WorldClockPage />} />
-            <Route path="/timezone-converter"           element={<TimeZoneConverterPage />} />
-            <Route path="/stopwatch"                    element={<StopwatchPage />} />
-            <Route path="/timer"                        element={<TimerPage />} />
-            <Route path="/countdown"                    element={<CountdownPage />} />
-            <Route path="/date-calculator"              element={<DateCalculatorPage />} />
-            <Route path="/work-hours-calculator"        element={<WorkHoursCalculatorPage />} />
-            <Route path="/meeting-planner"              element={<MeetingPlannerPage />} />
-            <Route path="/ai-meeting-planner"           element={<AIMeetingPlannerPage />} />
-            <Route path="/hijri-calendar"               element={<HijriCalendarPage />} />
-            <Route path="/india-time"                   element={<IndiaTimePage />} />
-            <Route path="/time-calculator"              element={<TimeCalculatorPage />} />
-            <Route path="/time-management-tips"         element={<TimeManagementTipsPage />} />
-            <Route path="/windows-time-settings"        element={<WindowsTimeSettingsPage />} />
-            <Route path="/time-difference-calculator"   element={<TimeDifferenceCalculatorPage />} />
-            <Route path="/world-clock-widget"           element={<WorldClockWidgetPage />} />
-            <Route path="/embed/world-clock"            element={<EmbedPage />} />
-            <Route path="/about"                       element={<AboutPage />} />
-            <Route path="/privacy-policy"               element={<PrivacyPolicyPage />} />
-            <Route path="/terms-of-service"             element={<TermsOfServicePage />} />
-            <Route path="/contact-us"                   element={<ContactPage />} />
+            {STATIC_ROUTES.map(({ key, path, props }) => {
+              const Component = STATIC_ROUTE_COMPONENTS[key];
+              return <Route key={key} path={path} element={<Component {...props} />} />;
+            })}
 
             {/* ── Timezone pages ───────────────────────────────────────────── */}
             <Route path="/timezone"       element={<TimezoneIndexPage />} />
@@ -141,38 +178,6 @@ function AppContent({ settings, updateSetting }) {
             <Route path="/newyork"      element={<Navigate to="/new-york"           replace />} />
             <Route path="/abudhabi"     element={<Navigate to="/abu-dhabi"          replace />} />
             <Route path="/world_clock"  element={<Navigate to="/world-clock"        replace />} />
-
-            {/* ── Tier-1 hand-crafted city pages (retain for SEO continuity) ─ */}
-            <Route path="/london"        element={<London />} />
-            <Route path="/dubai"         element={<Dubai />} />
-            <Route path="/new-york"      element={<NewYork />} />
-            <Route path="/tokyo"         element={<Tokyo />} />
-            <Route path="/singapore"     element={<Singapore />} />
-            <Route path="/sydney"        element={<Sydney />} />
-            <Route path="/riyadh"        element={<Riyadh />} />
-            <Route path="/abu-dhabi"     element={<AbuDhabi />} />
-            <Route path="/istanbul"      element={<Istanbul />} />
-            <Route path="/oslo"          element={<Oslo />} />
-            <Route path="/bangkok"       element={<Bangkok />} />
-            <Route path="/paris"         element={<Paris />} />
-            <Route path="/kuala-lumpur"  element={<KualaLumpur />} />
-            {/* ── New competitive pages ────────────────────── */}
-            <Route path="/sunrise-sunset" element={<SunriseSunsetPage />} />
-            <Route path="/week-number"    element={<WeekNumberPage />} />
-            <Route path="/unix-time"      element={<UnixTimePage />} />
-            <Route path="/prayer-times"   element={<PrayerTimesPage />} />
-            <Route path="/daylight-saving-time" element={<DaylightSavingTimePage />} />
-            <Route path="/hawaii-time" element={<HawaiiTimePage />} />
-            <Route path="/holidays" element={<HolidaysPage />} />
-            <Route path="/moon-phase" element={<MoonPhasePage />} />
-            <Route path="/us/eastern-time" element={<USRegionalTimePage region="eastern" />} />
-            <Route path="/us/central-time" element={<USRegionalTimePage region="central" />} />
-            <Route path="/us/pacific-time" element={<USRegionalTimePage region="pacific" />} />
-            {/* ── Multilingual pages ───────────────────────── */}
-            <Route path="/ar" element={<MultilingualHomePage lang="ar" />} />
-            <Route path="/hi" element={<MultilingualHomePage lang="hi" />} />
-            <Route path="/es" element={<MultilingualHomePage lang="es" />} />
-            <Route path="/es/hora-miami" element={<SpanishMiamiTimePage />} />
 
             {/* ── Tier-2 programmatic city pages ───────────────────────────── */}
             {/* DynamicCityPage handles: /mumbai /delhi /karachi /lahore        */}
@@ -222,6 +227,7 @@ export default function App() {
         <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="//api.open-meteo.com" />
       </Helmet>
+      <EntitySchema />
       <Router>
         <ScrollToTop />
         <AppContent settings={settings} updateSetting={updateSetting} />

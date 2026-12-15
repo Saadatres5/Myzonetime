@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Globe2, MapPin, ArrowRight, Calendar } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
@@ -88,7 +89,7 @@ const INDIA_FAQS = [
 
 export default function IndiaTimePage() {
   const { time, date } = useISTClock();
-  const TODAY = new Date().toISOString().split('T')[0];
+  const lastModified = getPageLastModified('/india-time');
 
   const webPageSchema = {
     '@type': 'WebPage',
@@ -98,7 +99,7 @@ export default function IndiaTimePage() {
     description: INDIA_DESCRIPTION,
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
+    dateModified: lastModified,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',

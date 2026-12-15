@@ -29,6 +29,7 @@ import { citiesData } from '@/data/citiesData.js';
 import { countryLabel } from '@/data/countryLabels.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import { getPairPageMeta } from '@/seo/cityMetadata.js';
@@ -334,7 +335,7 @@ export default function TimeDifferencePairPage() {
 
   // ── Structured data (entity-first, no FAQPage) ──
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
+  const lastModified = getPageLastModified('/time-difference');
 
   const pairSchema = {
     '@context': 'https://schema.org',
@@ -347,7 +348,7 @@ export default function TimeDifferencePairPage() {
         description: pageDesc,
         isPartOf: { '@id': BASE + '/#website' },
         publisher: { '@id': BASE + '/#organization' },
-        dateModified: TODAY,
+        dateModified: lastModified,
         inLanguage: 'en',
         breadcrumb: {
           '@type': 'BreadcrumbList',

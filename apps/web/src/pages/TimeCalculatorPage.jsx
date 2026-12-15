@@ -10,6 +10,7 @@ import { Clock, Plus, Minus, ArrowRight, X, Divide } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
@@ -120,7 +121,7 @@ export default function TimeCalculatorPage() {
     };
   }, [mdHours, mdMinutes, mdSeconds, mdOp, mdFactor]);
 
-  const TODAY = new Date().toISOString().split('T')[0];
+  const lastModified = getPageLastModified('/time-calculator');
 
   const webAppSchema = {
     '@type': 'WebApplication',
@@ -135,7 +136,7 @@ export default function TimeCalculatorPage() {
     provider: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
     isPartOf: { '@id': `${BASE}/#website` },
-    dateModified: TODAY,
+    dateModified: lastModified,
   };
 
   const webPageSchema = {
@@ -145,7 +146,7 @@ export default function TimeCalculatorPage() {
     name: 'Time Calculator — Add & Subtract Hours and Minutes',
     isPartOf: { '@id': `${BASE}/#website` },
     publisher: { '@id': `${BASE}/#organization` },
-    dateModified: TODAY,
+    dateModified: lastModified,
     inLanguage: 'en',
     breadcrumb: {
       '@type': 'BreadcrumbList',

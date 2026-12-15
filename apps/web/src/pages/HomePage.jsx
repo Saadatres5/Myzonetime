@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { BUSINESS, businessSchemaFields } from '@/data/businessInfo.js';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Globe2, Calendar, ArrowRightLeft, MapPin, Thermometer, Clock, Search, Moon, Timer } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -135,72 +134,6 @@ export default function HomePage() {
   // ── Entity-first schema system ──────────────────────────────────────────────
   const BASE = 'https://myzonetime.com';
 
-  const organizationSchema = {
-    '@type': 'Organization',
-    '@id': `${BASE}/#organization`,
-    name: 'MyZoneTime',
-    alternateName: ['MyZoneTime.com', 'MZT'],
-    url: BASE,
-    logo: {
-      '@type': 'ImageObject',
-      '@id': `${BASE}/#logo`,
-      url: `${BASE}/favicon.svg`,
-      width: 512,
-      height: 512,
-      caption: 'MyZoneTime — World Clock & Time Zone Tools',
-    },
-    image: { '@type': 'ImageObject', url: `${BASE}/og-image.png`, width: 1200, height: 630 },
-    description: `MyZoneTime provides a free live world clock and time tools for ${SUPPORTED_CITY_COUNT} supported cities worldwide.`,
-    knowsAbout: [
-      { '@type': 'Thing', name: 'Time zones', sameAs: 'https://en.wikipedia.org/wiki/Time_zone' },
-      { '@type': 'Thing', name: 'Coordinated Universal Time', sameAs: 'https://en.wikipedia.org/wiki/Coordinated_Universal_Time' },
-      { '@type': 'Thing', name: 'Daylight saving time', sameAs: 'https://en.wikipedia.org/wiki/Daylight_saving_time' },
-      { '@type': 'Thing', name: 'Islamic calendar', sameAs: 'https://en.wikipedia.org/wiki/Islamic_calendar' },
-      { '@type': 'Thing', name: 'Gulf Standard Time', sameAs: 'https://en.wikipedia.org/wiki/Gulf_Standard_Time' },
-      { '@type': 'Thing', name: 'International meeting scheduling' },
-    ],
-    sameAs: [
-      'https://www.facebook.com/myzonetime',
-    ],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'MyZoneTime Free Tools',
-      itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'World Clock', url: `${BASE}/world-clock` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Time Zone Converter', url: `${BASE}/timezone-converter` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Global Meeting Planner', url: `${BASE}/meeting-planner` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'AI Meeting Planner', url: `${BASE}/ai-meeting-planner` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Hijri Calendar', url: `${BASE}/hijri-calendar` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Time Difference Calculator', url: `${BASE}/time-difference-calculator` } },
-        { '@type': 'Offer', itemOffered: { '@type': 'WebApplication', name: 'Work Hours Calculator', url: `${BASE}/work-hours-calculator` } },
-      ],
-    },
-    ...businessSchemaFields(),
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer support',
-      availableLanguage: ['English', 'Arabic'],
-      url: `${BASE}/contact-us`,
-      ...(BUSINESS.email ? { email: BUSINESS.email } : {}),
-      ...(BUSINESS.telephone ? { telephone: BUSINESS.telephone } : {}),
-    },
-    areaServed: { '@type': 'Place', name: 'Worldwide' },
-  };
-
-  const websiteSchema = {
-    '@type': 'WebSite',
-    '@id': `${BASE}/#website`,
-    name: 'MyZoneTime',
-    url: BASE,
-    publisher: { '@id': `${BASE}/#organization` },
-    inLanguage: 'en',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${BASE}/world-clock?q={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
-  };
-
   const homePageSchema = {
     '@type': 'WebPage',
     '@id': `${BASE}/#webpage`,
@@ -301,7 +234,7 @@ export default function HomePage() {
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:alt" content="MyZoneTime — World Clock and Time Zone Tools" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="World Clock Online — Exact Time Now | MyZoneTime" />
@@ -310,7 +243,7 @@ export default function HomePage() {
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
       <CanonicalTag pathname="/" />
-      <StructuredData schemas={[organizationSchema, websiteSchema, homePageSchema, webApplicationSchema, siteNavSchema, {
+      <StructuredData schemas={[homePageSchema, webApplicationSchema, siteNavSchema, {
         '@type': 'WebPage',
         '@id': 'https://myzonetime.com/#speakable',
         speakable: {

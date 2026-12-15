@@ -6,11 +6,12 @@
 import React, { Suspense } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HighImpressionLinks from './components/HighImpressionLinks.jsx';
+import EntitySchema from './components/EntitySchema.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 
 // ── Import all pages directly (no React.lazy for SSR) ────────────────────────
@@ -65,66 +66,98 @@ import DaylightSavingTimePage from './pages/DaylightSavingTimePage.jsx';
 import HolidaysPage from './pages/HolidaysPage.jsx';
 import MoonPhasePage from './pages/MoonPhasePage.jsx';
 import SpanishMiamiTimePage from './pages/SpanishMiamiTimePage.jsx';
+import EmbedPage from './pages/EmbedPage.jsx';
+import { STATIC_ROUTES } from './seo/routeRegistry.js';
+
+const STATIC_ROUTE_COMPONENTS = {
+  home: HomePage,
+  'world-clock': WorldClockPage,
+  'timezone-converter': TimeZoneConverterPage,
+  stopwatch: StopwatchPage,
+  timer: TimerPage,
+  countdown: CountdownPage,
+  'date-calculator': DateCalculatorPage,
+  'work-hours-calculator': WorkHoursCalculatorPage,
+  'meeting-planner': MeetingPlannerPage,
+  'ai-meeting-planner': AIMeetingPlannerPage,
+  'hijri-calendar': HijriCalendarPage,
+  'india-time': IndiaTimePage,
+  'time-calculator': TimeCalculatorPage,
+  'time-management-tips': TimeManagementTipsPage,
+  'windows-time-settings': WindowsTimeSettingsPage,
+  'time-difference-calculator': TimeDifferenceCalculatorPage,
+  'world-clock-widget': WorldClockWidgetPage,
+  'embed-world-clock': EmbedPage,
+  'privacy-policy': PrivacyPolicyPage,
+  'terms-of-service': TermsOfServicePage,
+  about: AboutPage,
+  'contact-us': ContactPage,
+  'timezone-index': TimezoneIndexPage,
+  london: London,
+  dubai: Dubai,
+  'new-york': NewYork,
+  tokyo: Tokyo,
+  singapore: Singapore,
+  sydney: Sydney,
+  riyadh: Riyadh,
+  'abu-dhabi': AbuDhabi,
+  istanbul: Istanbul,
+  oslo: Oslo,
+  bangkok: Bangkok,
+  paris: Paris,
+  'kuala-lumpur': KualaLumpur,
+  'sunrise-sunset': SunriseSunsetPage,
+  'week-number': WeekNumberPage,
+  'unix-time': UnixTimePage,
+  'prayer-times': PrayerTimesPage,
+  'daylight-saving-time': DaylightSavingTimePage,
+  'hawaii-time': HawaiiTimePage,
+  holidays: HolidaysPage,
+  'moon-phase': MoonPhasePage,
+  'us-eastern-time': USRegionalTimePage,
+  'us-central-time': USRegionalTimePage,
+  'us-pacific-time': USRegionalTimePage,
+  'ar-home': MultilingualHomePage,
+  'hi-home': MultilingualHomePage,
+  'es-home': MultilingualHomePage,
+  'es-hora-miami': SpanishMiamiTimePage,
+};
 
 function SSRApp({ url, helmetContext }) {
   return (
     <HelmetProvider context={helmetContext}>
       <StaticRouter location={url}>
+        <EntitySchema />
+        <Helmet
+          defaultTitle="MyZoneTime — World Clock & Time Zone Tools"
+          titleTemplate="%s"
+        >
+          <html lang="en" />
+          <meta name="application-name" content="MyZoneTime" />
+          <meta property="og:site_name" content="MyZoneTime" />
+          <meta property="og:locale" content="en_US" />
+          <meta name="twitter:site" content="@myzonetime" />
+          <meta name="twitter:creator" content="@myzonetime" />
+          <meta name="theme-color" content="#0EA5E9" />
+          <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+          <meta name="apple-mobile-web-app-title" content="MyZoneTime" />
+          <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+          <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+          <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
+          <link rel="dns-prefetch" href="//api.open-meteo.com" />
+        </Helmet>
         <div className="min-h-screen flex flex-col w-full bg-background text-foreground">
           <Header settings={{}} updateSetting={() => {}} />
           <Suspense fallback={null}><Routes>
-            <Route path="/"                             element={<HomePage />} />
-            <Route path="/world-clock"                  element={<WorldClockPage />} />
-            <Route path="/timezone-converter"           element={<TimeZoneConverterPage />} />
-            <Route path="/stopwatch"                    element={<StopwatchPage />} />
-            <Route path="/timer"                        element={<TimerPage />} />
-            <Route path="/countdown"                    element={<CountdownPage />} />
-            <Route path="/date-calculator"              element={<DateCalculatorPage />} />
-            <Route path="/work-hours-calculator"        element={<WorkHoursCalculatorPage />} />
-            <Route path="/meeting-planner"              element={<MeetingPlannerPage />} />
-            <Route path="/ai-meeting-planner"           element={<AIMeetingPlannerPage />} />
-            <Route path="/hijri-calendar"               element={<HijriCalendarPage />} />
-            <Route path="/india-time"                   element={<IndiaTimePage />} />
-            <Route path="/time-calculator"              element={<TimeCalculatorPage />} />
-            <Route path="/time-management-tips"         element={<TimeManagementTipsPage />} />
-            <Route path="/windows-time-settings"        element={<WindowsTimeSettingsPage />} />
-            <Route path="/time-difference-calculator"   element={<TimeDifferenceCalculatorPage />} />
-            <Route path="/world-clock-widget"           element={<WorldClockWidgetPage />} />
-            <Route path="/about"                        element={<AboutPage />} />
-            <Route path="/privacy-policy"               element={<PrivacyPolicyPage />} />
-            <Route path="/terms-of-service"             element={<TermsOfServicePage />} />
-            <Route path="/contact-us"                   element={<ContactPage />} />
-            <Route path="/timezone"                     element={<TimezoneIndexPage />} />
+            {STATIC_ROUTES.filter(route => route.prerender).map(({ key, path, props }) => {
+              const Component = STATIC_ROUTE_COMPONENTS[key];
+              return <Route key={key} path={path} element={<Component {...props} />} />;
+            })}
             <Route path="/timezone/:tz"                 element={<DynamicTimezonePage />} />
             <Route path="/time-difference/:pair"        element={<TimeDifferencePairPage />} />
-            <Route path="/london"       element={<London />} />
-            <Route path="/dubai"        element={<Dubai />} />
-            <Route path="/new-york"     element={<NewYork />} />
-            <Route path="/tokyo"        element={<Tokyo />} />
-            <Route path="/singapore"    element={<Singapore />} />
-            <Route path="/sydney"       element={<Sydney />} />
-            <Route path="/riyadh"       element={<Riyadh />} />
-            <Route path="/abu-dhabi"    element={<AbuDhabi />} />
-            <Route path="/istanbul"     element={<Istanbul />} />
-            <Route path="/oslo"         element={<Oslo />} />
-            <Route path="/bangkok"      element={<Bangkok />} />
-            <Route path="/paris"        element={<Paris />} />
-            <Route path="/kuala-lumpur" element={<KualaLumpur />} />
-            <Route path="/sunrise-sunset" element={<SunriseSunsetPage />} />
-            <Route path="/week-number"    element={<WeekNumberPage />} />
-            <Route path="/unix-time"      element={<UnixTimePage />} />
-            <Route path="/prayer-times"   element={<PrayerTimesPage />} />
-            <Route path="/daylight-saving-time" element={<DaylightSavingTimePage />} />
-            <Route path="/hawaii-time" element={<HawaiiTimePage />} />
-            <Route path="/holidays" element={<HolidaysPage />} />
-            <Route path="/moon-phase" element={<MoonPhasePage />} />
-            <Route path="/us/eastern-time" element={<USRegionalTimePage region="eastern" />} />
-            <Route path="/us/central-time" element={<USRegionalTimePage region="central" />} />
-            <Route path="/us/pacific-time" element={<USRegionalTimePage region="pacific" />} />
-            <Route path="/ar" element={<MultilingualHomePage lang="ar" />} />
-            <Route path="/hi" element={<MultilingualHomePage lang="hi" />} />
-            <Route path="/es" element={<MultilingualHomePage lang="es" />} />
-            <Route path="/es/hora-miami" element={<SpanishMiamiTimePage />} />
             <Route path="/:citySlug"    element={<DynamicCityPage />} />
             <Route path="*"             element={<NotFoundPage />} />
           </Routes></Suspense>

@@ -137,7 +137,7 @@ export default function PrayerTimesPage() {
       <Helmet>
         <title>Prayer Times Today — Salah Times for Major Cities</title>
         <meta name="description" content="Islamic prayer times (Salah) for major cities including Mecca, Medina, Dubai and Riyadh. Fajr, Dhuhr, Asr, Maghrib and Isha, updated daily. Free." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content="Prayer Times Today — Salah Times | MyZoneTime" />
         <meta property="og:description" content="Free daily prayer times (Fajr, Dhuhr, Asr, Maghrib, Isha) for Dubai, Mecca, Riyadh, Cairo, and more." />
         <meta property="og:type" content="website" />

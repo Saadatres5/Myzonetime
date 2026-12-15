@@ -26,7 +26,7 @@ export default function TermsOfServicePage() {
       <Helmet>
         <title>Terms of Service &amp; Use | MyZoneTime</title>
         <meta name="description" content="Read the terms and conditions for using MyZoneTime. Understand your rights and responsibilities as a user." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       </Helmet>
 
       {/* CanonicalTag and StructuredData MUST be outside <Helmet> */}

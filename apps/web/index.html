@@ -89,50 +89,6 @@
     });
   </script>
 
-  <!-- Organization schema (static, always present) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MyZoneTime",
-    "url": "https://myzonetime.com",
-    "telephone": "+971561500773",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Dubai",
-      "addressCountry": "AE"
-    },
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://myzonetime.com/logo.png",
-      "width": 512,
-      "height": 512
-    },
-    "description": "Free world clock and time zone tools for global teams — converter, meeting planner, Hijri calendar, and more.",
-    "sameAs": [
-      "https://www.facebook.com/myzonetime",
-      "https://www.instagram.com/myzonetime"
-    ]
-  }
-  </script>
-
-  <!-- WebSite schema with SearchAction -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "MyZoneTime",
-    "url": "https://myzonetime.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://myzonetime.com/world-clock?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
-  }
-  </script>
   <!--app-head-->
 </head>
 <body>

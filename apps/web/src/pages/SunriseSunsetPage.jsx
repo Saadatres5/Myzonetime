@@ -108,7 +108,7 @@ export default function SunriseSunsetPage() {
       <Helmet>
         <title>Sunset Today &amp; Sunrise Times by City | MyZoneTime</title>
         <meta name="description" content="See today's sunset and sunrise times, solar noon, and daylight length for 12 major cities. Choose a city to check its local solar times." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content="Sunset Today &amp; Sunrise Times by City | MyZoneTime" />
         <meta property="og:description" content="See today's sunrise, sunset, solar noon, and daylight length for 12 major cities." />
         <meta property="og:type" content="website" />
