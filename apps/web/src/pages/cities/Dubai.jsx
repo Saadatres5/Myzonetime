@@ -86,8 +86,6 @@ export default function Dubai() {
   return (
     <>
       <Helmet>
-        <title>Dubai Time Now — Live Dubai Time & GST Clock</title>
-        <meta name="description" content="Check Dubai time right now live. Dubai uses Gulf Standard Time (GST, UTC+4), with no DST. Compare Dubai time with London, New York and India." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="AE-DU" />
         <meta name="geo.placename" content="Dubai, United Arab Emirates" />
@@ -114,7 +112,9 @@ export default function Dubai() {
         lat={25.2048} lon={55.2708}
         heroImage="https://images.unsplash.com/photo-1637739256584-43c96dac387f"
         pathname="/dubai"
-        description="Dubai runs on Gulf Standard Time (GST, UTC+4) year-round with no daylight saving adjustments. As the commercial heart of the UAE and a global aviation hub, it bridges Asian mornings with European afternoons — making it one of the world's most strategically timed cities for international business."
+        title="Dubai Time Now — Live Dubai Time & GST Clock"
+        description="Check Dubai time right now live. Dubai uses Gulf Standard Time (GST, UTC+4), with no DST. Compare Dubai time with London, New York and India."
+        heroDescription="Dubai runs on Gulf Standard Time (GST, UTC+4) year-round with no daylight saving adjustments. As the commercial heart of the UAE and a global aviation hub, it bridges Asian mornings with European afternoons — making it one of the world's most strategically timed cities for international business."
       >
         {/* Rich content for AdSense quality */}
         <section className="py-10 border-t border-border/40">

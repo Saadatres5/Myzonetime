@@ -14,7 +14,6 @@ const REGIONS = {
     daylight: 'Eastern Daylight Time (EDT, UTC−4)',
     examples: 'New York, Miami, Atlanta, Washington, D.C., and Toronto',
     description: 'Eastern Time covers the US East Coast and parts of eastern Canada. It is EST in winter and EDT during daylight saving time.',
-    keywords: 'EST now, EST time, ET time, time EST, current eastern time, current EST time, east coast time, eastern time now, EST right now, EST time now, ET time now, time in EST',
     faq: [
       { question: 'What time is it in Eastern Time right now?', answer: 'The live clock above shows the current Eastern Time for the selected date and automatically switches between EST (UTC−5) and EDT (UTC−4) under current daylight-saving rules.' },
       { question: 'What is EST time now?', answer: 'EST means Eastern Standard Time (UTC−5), used in winter. In summer, most places in the Eastern Time zone use EDT (UTC−4). The live clock shows the correct current Eastern Time, including its seasonal abbreviation.' },
@@ -31,7 +30,6 @@ const REGIONS = {
     daylight: 'Central Daylight Time (CDT, UTC−5)',
     examples: 'Chicago, Dallas, Houston, Minneapolis, and New Orleans',
     description: 'US Central Time covers much of the central United States. It is CST in winter and CDT during daylight saving time; some regions outside the US use CST year-round.',
-    keywords: 'central time, CT time, central time now, current central time, central time right now, what time is it central time, what time is it in central time',
     faq: [
       { question: 'What is Central Time now?', answer: 'The live clock above shows current US Central Time using America/Chicago. It switches between CST (UTC−6) and CDT (UTC−5) according to US daylight-saving rules.' },
       { question: 'What does CT time mean?', answer: 'CT means Central Time and is a year-round label for the US Central zone. Depending on the date, the local abbreviation is CST or CDT.' },
@@ -47,7 +45,6 @@ const REGIONS = {
     daylight: 'Pacific Daylight Time (PDT, UTC−7)',
     examples: 'Los Angeles, San Francisco, Seattle, Portland, and Vancouver',
     description: 'Pacific Time covers the US West Coast and parts of western Canada. It is PST in winter and PDT during daylight saving time.',
-    keywords: 'California time, Pacific Time, PST now, PST time, PT time, PST time now, time in California, Pacific Standard Time now, what time is it PST, what time is it in California, what time is it Pacific Time',
     faq: [
       { question: 'What time is it in Pacific Time now?', answer: 'The live clock above shows current Pacific Time using America/Los_Angeles. It switches between PST (UTC−8) and PDT (UTC−7) according to daylight-saving rules.' },
       { question: 'What is PST time now?', answer: 'PST is Pacific Standard Time (UTC−8), used in winter. During daylight saving time, most of the same region uses PDT (UTC−7); the live clock shows the correct local time for today.' },
@@ -105,7 +102,6 @@ export default function USRegionalTimePage({ region }) {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={`https://myzonetime.com/us/${region}-time`} />
-        <meta name="keywords" content={data.keywords} />
       </Helmet>
       <CanonicalTag pathname={`/us/${region}-time`} />
       <StructuredData schemas={[schema, breadcrumb]} />

@@ -64,7 +64,6 @@ export default function MoonPhasePage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="moon phase, moon phase today, next full moon, lunar phase" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://myzonetime.com/moon-phase" />

@@ -284,7 +284,6 @@ export default function HomePage() {
       <Helmet>
         <title>World Clock Online — Exact Time Now | MyZoneTime</title>
         <meta name="description" content={`Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`} />
-        <meta name="keywords" content="world clock, world clock online, current world time, live world clock, world time, time zones, time zone map, what time zone am I in, international time, current time around the world, exact time, real time, what time, clock with seconds, real time clock, time right now, time with seconds, what time does, what is the time, timeanddate, time and date" />
         <meta name="author" content="MyZoneTime" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/* hreflang — tells Google which language version to serve per user */}

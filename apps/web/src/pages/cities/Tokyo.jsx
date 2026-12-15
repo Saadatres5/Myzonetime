@@ -77,8 +77,6 @@ export default function Tokyo() {
   return (
     <>
       <Helmet>
-        <title>Tokyo Time Now — Live JST Clock | MyZoneTime</title>
-        <meta name="description" content="Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="JP-13" />
         <meta name="geo.placename" content="Tokyo, Japan" />
@@ -105,7 +103,9 @@ export default function Tokyo() {
         lat={35.6762} lon={139.6503}
         heroImage="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf"
         pathname="/tokyo"
-        description="Tokyo operates on Japan Standard Time (JST, UTC+9) every day of the year with absolutely no daylight saving adjustments. As Asia's largest financial centre and home to the Tokyo Stock Exchange — the world's third-largest by market capitalisation — Tokyo anchors the Asian trading session and sets the day in motion before London and New York open."
+        title="Tokyo Time Now — Live JST Clock | MyZoneTime"
+        description="Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving."
+        heroDescription="Tokyo operates on Japan Standard Time (JST, UTC+9) every day of the year with absolutely no daylight saving adjustments. As Asia's largest financial centre and home to the Tokyo Stock Exchange — the world's third-largest by market capitalisation — Tokyo anchors the Asian trading session and sets the day in motion before London and New York open."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

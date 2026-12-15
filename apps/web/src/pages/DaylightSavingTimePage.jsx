@@ -64,7 +64,6 @@ export default function DaylightSavingTimePage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="DST, daylight saving time, when does time change, when is daylight savings, when does the time change, when is daylight savings time, daylight saving time dates" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://myzonetime.com/daylight-saving-time" />

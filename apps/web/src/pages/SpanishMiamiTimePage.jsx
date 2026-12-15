@@ -51,7 +51,6 @@ export default function SpanishMiamiTimePage() {
       <Helmet htmlAttributes={{ lang: 'es' }}>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="hora Miami, hora en Miami, hora Colombia, hora en Venezuela" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://myzonetime.com/es/hora-miami" />

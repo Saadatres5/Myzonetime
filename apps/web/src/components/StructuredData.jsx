@@ -19,8 +19,8 @@ export default function StructuredData({ schemas, schema, breadcrumbSchema }) {
     items.push(...schemas);
   } else {
     if (schema) items.push(schema);
-    if (breadcrumbSchema) items.push(breadcrumbSchema);
   }
+  if (breadcrumbSchema) items.push(breadcrumbSchema);
 
   if (items.length === 0) return null;
 

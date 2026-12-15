@@ -201,12 +201,7 @@ export default function TimeZoneConverterPage() {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
-        <meta name="keywords" content="time zone converter, world time zone converter, time converter, time zones converter, time difference calculator, timezone calculator, convert time zones, convert UTC time to local time, date-specific time zone conversion, DST-aware time conversion" />
-        {/* Noindex shared/parameterized URLs like ?from=Europe/London */}
-        {typeof window !== 'undefined' && window.location.search
-          ? <meta name="robots" content="noindex, nofollow" />
-          : <meta name="robots" content="index, follow" />
-        }
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title"       content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url"         content="https://myzonetime.com/timezone-converter" />

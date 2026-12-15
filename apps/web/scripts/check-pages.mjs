@@ -6,7 +6,7 @@
  *
  * Checks (per page, on the pre-rendered HTML in dist/):
  *   one canonical = its own URL · indexable robots · unique <title> (30-60 chars) ·
- *   unique meta description (70-155 chars) · keywords · image dimensions · exactly one <h1> · >= 250 words of body text ·
+ *   unique meta description (70-155 chars) · image dimensions · exactly one <h1> · >= 250 words of body text ·
  *   JSON-LD present · >= 3 internal links out
  * Dataset checks (cities + time zones):
  *   required fields · overview >= 60 words · >= 5 FAQs · FAQ answers not duplicated across
@@ -96,16 +96,6 @@ const requiredPairs = [
   'nairobi-and-dubai',
   'amsterdam-and-sydney',
 ];
-const requiredKeywordPhrases = new Map([
-  ['/daylight-saving-time', 'DST'],
-  ['/hawaii-time', 'Hawaii time now'],
-  ['/holidays', 'upcoming US holidays'],
-  ['/moon-phase', 'moon phase today'],
-  ['/es/hora-miami', 'hora actual en Miami'],
-  ['/us/eastern-time', 'what time is it in Eastern Time right now'],
-  ['/us/central-time', 'what time is it in central time'],
-  ['/us/pacific-time', 'what time is it in California'],
-]);
 const sitemapPath = path.join(dist, 'sitemap.xml');
 const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
 for (const pair of requiredPairs) {
@@ -146,17 +136,7 @@ for (const p of pages) {
   const desc = tag(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || '';
   if (desc.length < 70 || desc.length > 155) warn(`${p}: description length ${desc.length}`);
   if (descs.has(desc)) err(`${p}: duplicate description with ${descs.get(desc)}`); else descs.set(desc, p);
-  const keywords = [...html.matchAll(/<meta[^>]*name="keywords"[^>]*content="([^"]*)"/g)];
-  const keywordTerms = keywords[0]?.[1].split(',').map(term => term.trim()).filter(Boolean) || [];
-  const hasShortTail = keywordTerms.some(term => term.split(/\s+/).length <= 3);
-  const hasLongTail = keywordTerms.some(term => term.split(/\s+/).length >= 4);
-  if (keywords.length !== 1 || !keywordTerms.length || !hasShortTail || !hasLongTail) {
-    err(`${p}: keywords must include short-tail and long-tail terms`);
-  }
-  const requiredKeywordPhrase = requiredKeywordPhrases.get(p);
-  if (requiredKeywordPhrase && !keywordTerms.some(term => term.toLowerCase().includes(requiredKeywordPhrase.toLowerCase()))) {
-    err(`${p}: keywords are missing "${requiredKeywordPhrase}"`);
-  }
+  if (/name="keywords"/i.test(html)) err(`${p}: meta keywords are forbidden`);
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\bwidth="\d+"/i.test(image[0]) || !/\bheight="\d+"/i.test(image[0])) warn(`${p}: image is missing width or height`);
     if (!/\btitle="[^"]+"/i.test(image[0])) warn(`${p}: image is missing a title`);

@@ -141,7 +141,6 @@ export default function IndiaTimePage() {
       <Helmet>
         <title>{INDIA_TITLE}</title>
         <meta name="description" content={INDIA_DESCRIPTION} />
-        <meta name="keywords" content="India time now, Indian time now, current India time, India time right now, India Standard Time, IST time now" />
         <meta property="og:title" content={INDIA_TITLE} />
         <meta property="og:description" content={INDIA_DESCRIPTION} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

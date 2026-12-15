@@ -85,8 +85,6 @@ export default function AbuDhabi() {
   return (
     <>
       <Helmet>
-        <title>Abu Dhabi Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Current time in Abu Dhabi, UAE. Gulf Standard Time (GST, UTC+4), no DST. ADX hours, time differences to London and New York." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="AE-AZ" />
         <meta name="geo.placename" content="Abu Dhabi, United Arab Emirates" />
@@ -113,7 +111,9 @@ export default function AbuDhabi() {
         lat={24.4539} lon={54.3773}
         heroImage="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
         pathname="/abu-dhabi"
-        description="Abu Dhabi, the capital of the UAE and seat of the federal government, operates on Gulf Standard Time (GST, UTC+4) year-round without daylight saving. Home to sovereign wealth fund ADIA, the Abu Dhabi Securities Exchange (ADX) and the headquarters of leading energy companies, Abu Dhabi's stable clock is a cornerstone of Gulf region financial scheduling."
+        title="Abu Dhabi Time Now — Live Clock | MyZoneTime"
+        description="Current time in Abu Dhabi, UAE. Gulf Standard Time (GST, UTC+4), no DST. ADX hours, time differences to London and New York."
+        heroDescription="Abu Dhabi, the capital of the UAE and seat of the federal government, operates on Gulf Standard Time (GST, UTC+4) year-round without daylight saving. Home to sovereign wealth fund ADIA, the Abu Dhabi Securities Exchange (ADX) and the headquarters of leading energy companies, Abu Dhabi's stable clock is a cornerstone of Gulf region financial scheduling."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

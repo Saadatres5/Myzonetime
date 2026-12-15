@@ -1,7 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { getSEOKeywords } from '@/seo/seoConfig.js';
 
 export default function CanonicalTag({ pathname }) {
   const location = useLocation();
@@ -13,7 +12,6 @@ export default function CanonicalTag({ pathname }) {
   return (
     <Helmet>
       <link rel="canonical" href={canonicalUrl} />
-      <meta name="keywords" content={getSEOKeywords(currentPath)} />
     </Helmet>
   );
 }

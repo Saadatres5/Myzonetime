@@ -4,6 +4,7 @@ import { HelmetProvider, Helmet } from 'react-helmet-async';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import HighImpressionLinks from './components/HighImpressionLinks.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
 import HomePage from './pages/HomePage.jsx';
@@ -187,6 +188,7 @@ function AppContent({ settings, updateSetting }) {
           </Routes>
         </Suspense>
       </ErrorBoundary>
+      <HighImpressionLinks />
       <Footer />
     </div>
   );

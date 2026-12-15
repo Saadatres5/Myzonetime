@@ -162,7 +162,6 @@ export default function TimeCalculatorPage() {
       <Helmet>
         <title>Time Calculator – Add, Subtract &amp; Hours Between Times</title>
         <meta name="description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
-        <meta name="keywords" content="time calculator, time duration calculator, duration calculator, add time, subtract time, duration between two times, overnight shift calculator" />
         <meta property="og:title" content="Time Calculator – Add, Subtract &amp; Hours Between Times" />
         <meta property="og:description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

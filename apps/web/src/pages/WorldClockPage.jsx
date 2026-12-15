@@ -262,7 +262,6 @@ export default function WorldClockPage() {
       <Helmet>
         <title>{`World Clock – Live Time in ${SUPPORTED_CITY_COUNT} Cities with Seconds`}</title>
         <meta name="description" content={`Live world clock for ${SUPPORTED_CITY_COUNT} cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.`} />
-        <meta name="keywords" content="world clock, live world clock, world clock time live, worldwide clock, world clock with seconds, clock with seconds, online clock, world time, current world time, live time, time zones around the world, UTC and GMT, time zone comparison" />
         <meta property="og:title"       content={`World Clock – Live Time in ${SUPPORTED_CITY_COUNT} Cities with Seconds`} />
         <meta property="og:description" content={`Live world clock for ${SUPPORTED_CITY_COUNT} cities: compare up to 8 clocks side by side with seconds, UTC offsets and daylight-saving status. Free, no signup.`} />
         <meta property="og:image"       content="https://myzonetime.com/og-image.png" />

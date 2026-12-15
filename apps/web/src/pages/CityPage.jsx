@@ -9,10 +9,12 @@ import { getCityPageMeta, getCitySlugByName } from '@/seo/cityMetadata.js';
 /**
  * CityPage owns shared city title/description metadata; canonical and schema stay in the wrappers.
  */
-export default function CityPage({ city, country, region, currency, timezone, lat, lon, description, children }) {
+export default function CityPage({ city, country, region, currency, timezone, lat, lon, title, description, heroDescription, children }) {
   const [time, setTime] = useState(new Date());
   const citySlug = useMemo(() => getCitySlugByName(city, timezone), [city, timezone]);
   const cityMeta = useMemo(() => getCityPageMeta(citySlug), [citySlug]);
+  const pageTitle = title || cityMeta.title;
+  const pageDescription = description || cityMeta.description;
 
   // Pause ticking when tab is hidden — saves CPU
   useEffect(() => {
@@ -39,12 +41,12 @@ export default function CityPage({ city, country, region, currency, timezone, la
   return (
     <>
       <Helmet>
-        <title>{cityMeta.title}</title>
-        <meta name="description" content={cityMeta.description} />
-        <meta property="og:title" content={cityMeta.title} />
-        <meta property="og:description" content={cityMeta.description} />
-        <meta name="twitter:title" content={cityMeta.title} />
-        <meta name="twitter:description" content={cityMeta.description} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
       </Helmet>
       <main className="flex-1 w-full bg-background text-foreground" id="main-content">
       {/* Hero */}
@@ -65,8 +67,8 @@ export default function CityPage({ city, country, region, currency, timezone, la
             {timeString}
           </time>
           <p className="text-xl text-muted-foreground">{dateString}</p>
-          {description && (
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mt-4">{description}</p>
+          {heroDescription && (
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mt-4">{heroDescription}</p>
           )}
         </div>
       </section>

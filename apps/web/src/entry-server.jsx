@@ -10,6 +10,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import HighImpressionLinks from './components/HighImpressionLinks.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 
 // ── Import all pages directly (no React.lazy for SSR) ────────────────────────
@@ -127,6 +128,7 @@ function SSRApp({ url, helmetContext }) {
             <Route path="/:citySlug"    element={<DynamicCityPage />} />
             <Route path="*"             element={<NotFoundPage />} />
           </Routes></Suspense>
+          <HighImpressionLinks />
           <Footer />
         </div>
       </StaticRouter>

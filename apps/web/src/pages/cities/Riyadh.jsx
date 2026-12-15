@@ -85,8 +85,6 @@ export default function Riyadh() {
   return (
     <>
       <Helmet>
-        <title>Riyadh Time Now — Live Saudi Arabia Clock | AST</title>
-        <meta name="description" content="Check Riyadh time now live. Arabia Standard Time (AST, UTC+3) does not change for DST. Compare Riyadh time with Dubai, London and New York." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="SA-01" />
         <meta name="geo.placename" content="Riyadh, Saudi Arabia" />
@@ -113,7 +111,9 @@ export default function Riyadh() {
         lat={24.7136} lon={46.6753}
         heroImage="https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6"
         pathname="/riyadh"
-        description="Riyadh, the capital of Saudi Arabia, operates on Arabia Standard Time (AST, UTC+3) all year with no daylight saving adjustments. As the political and economic capital of the Arab world's largest economy and home to Saudi Aramco headquarters, Riyadh's fixed clock is a key reference point for energy markets, Islamic finance and Gulf region business scheduling."
+        title="Riyadh Time Now — Live Saudi Arabia Clock | AST"
+        description="Check Riyadh time now live. Arabia Standard Time (AST, UTC+3) does not change for DST. Compare Riyadh time with Dubai, London and New York."
+        heroDescription="Riyadh, the capital of Saudi Arabia, operates on Arabia Standard Time (AST, UTC+3) all year with no daylight saving adjustments. As the political and economic capital of the Arab world's largest economy and home to Saudi Aramco headquarters, Riyadh's fixed clock is a key reference point for energy markets, Islamic finance and Gulf region business scheduling."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

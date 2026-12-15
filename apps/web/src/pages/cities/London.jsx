@@ -76,8 +76,6 @@ export default function London() {
   return (
     <>
       <Helmet>
-        <title>London Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Live time in London, UK: GMT in winter and BST in summer. Check the current clock, daylight saving, and London time differences." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="GB-ENG" />
         <meta name="geo.placename" content="London, United Kingdom" />
@@ -101,7 +99,9 @@ export default function London() {
         city="London" country="United Kingdom" timezone="Europe/London"
         lat={51.5074} lon={-0.1278}
         pathname="/london"
-        description="London follows Greenwich Mean Time (GMT, UTC+0) in winter and British Summer Time (BST, UTC+1) in summer. As the home of the Greenwich meridian, London is the reference point from which all world time zones are measured — making it uniquely central to global timekeeping."
+        title="London Time Now — Live Clock | MyZoneTime"
+        description="Live time in London, UK: GMT in winter and BST in summer. Check the current clock, daylight saving, and London time differences."
+        heroDescription="London follows Greenwich Mean Time (GMT, UTC+0) in winter and British Summer Time (BST, UTC+1) in summer. As the home of the Greenwich meridian, London is the reference point from which all world time zones are measured — making it uniquely central to global timekeeping."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

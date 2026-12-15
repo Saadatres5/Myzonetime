@@ -174,6 +174,7 @@ export default function MeetingPlannerPage() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const searchRef = useRef(null);
   const dropdownRef = useRef(null);
+  const urlNeedsUpdateRef = useRef(false);
 
   // ── init from URL or defaults ──
   useEffect(() => {
@@ -194,18 +195,24 @@ export default function MeetingPlannerPage() {
     return () => clearInterval(t);
   }, []);
 
-  // ── sync URL ──
-  useEffect(() => {
-    if (!selectedCities.length) return;
-    const ids = selectedCities.map(c => c.id).join(',');
+  const writeStateToUrl = (cities, date, workHours) => {
+    if (!cities.length) return;
+    const ids = cities.map(c => c.id).join(',');
     const url = new URL(window.location.href);
     url.searchParams.set('cities', ids);
-    url.searchParams.set('date', selectedDate);
-    url.searchParams.set('hours', selectedCities.map(city => {
-      const hours = cityWorkHours[city.id] || DEFAULT_WORK_HOURS;
+    url.searchParams.set('date', date);
+    url.searchParams.set('hours', cities.map(city => {
+      const hours = workHours[city.id] || DEFAULT_WORK_HOURS;
       return `${city.id}:${hours.start}:${hours.end}`;
     }).join(','));
     window.history.replaceState({}, '', url.toString());
+  };
+
+  // ── sync URL after explicit user changes only ──
+  useEffect(() => {
+    if (!urlNeedsUpdateRef.current) return;
+    urlNeedsUpdateRef.current = false;
+    writeStateToUrl(selectedCities, selectedDate, cityWorkHours);
   }, [selectedCities, selectedDate, cityWorkHours]);
 
   // ── close dropdown on outside click ──
@@ -238,6 +245,7 @@ export default function MeetingPlannerPage() {
 
   const addCity = useCallback((city) => {
     if (selectedCities.length >= MAX_CITIES || selectedIds.has(city.id)) return;
+    urlNeedsUpdateRef.current = true;
     setSelectedCities(prev => [...prev, city]);
     setCityWorkHours(prev => ({ ...prev, [city.id]: { ...DEFAULT_WORK_HOURS } }));
     setSearchQuery('');
@@ -245,6 +253,7 @@ export default function MeetingPlannerPage() {
   }, [selectedCities, selectedIds]);
 
   const removeCity = useCallback((id) => {
+    urlNeedsUpdateRef.current = true;
     setSelectedCities(prev => prev.filter(c => c.id !== id));
     setCityWorkHours(prev => {
       const next = { ...prev };
@@ -254,6 +263,7 @@ export default function MeetingPlannerPage() {
   }, []);
 
   const updateWorkHour = (cityId, field, value) => {
+    urlNeedsUpdateRef.current = true;
     setCityWorkHours(prev => ({
       ...prev,
       [cityId]: { ...(prev[cityId] || DEFAULT_WORK_HOURS), [field]: Number(value) },
@@ -261,6 +271,7 @@ export default function MeetingPlannerPage() {
   };
 
   const moveCity = useCallback((id, dir) => {
+    urlNeedsUpdateRef.current = true;
     setSelectedCities(prev => {
       const idx = prev.findIndex(c => c.id === id);
       if (idx < 0) return prev;
@@ -273,6 +284,7 @@ export default function MeetingPlannerPage() {
   }, []);
 
   const handleShare = () => {
+    writeStateToUrl(selectedCities, selectedDate, cityWorkHours);
     navigator.clipboard.writeText(window.location.href).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -327,12 +339,7 @@ export default function MeetingPlannerPage() {
       <Helmet>
         <title>International Meeting Planner – Find Overlapping Work Hours</title>
         <meta name="description" content={`Plan meetings across up to ${MAX_CITIES} cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.`} />
-        <meta name="keywords" content="international meeting planner, world meeting planner, global meeting scheduler, schedule calls across time zones, meeting time planner, plan a meeting across time zones" />
-        {/* Noindex shared/parameterized URLs — these are tool states not indexable pages */}
-        {typeof window !== 'undefined' && window.location.search
-          ? <meta name="robots" content="noindex, nofollow" />
-          : <meta name="robots" content="index, follow" />
-        }
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content="International Meeting Planner – Find Overlapping Work Hours" />
         <meta property="og:description" content={`Plan meetings across up to ${MAX_CITIES} cities for free: see overlapping work hours on one grid, DST-aware for any date, with shareable links. No signup needed.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
@@ -381,7 +388,10 @@ export default function MeetingPlannerPage() {
                 <input
                   type="date"
                   value={selectedDate}
-                  onChange={e => setSelectedDate(e.target.value)}
+                  onChange={e => {
+                    urlNeedsUpdateRef.current = true;
+                    setSelectedDate(e.target.value);
+                  }}
                   className="h-10 rounded-xl border border-border/50 bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   aria-label="Select meeting date"
                 />

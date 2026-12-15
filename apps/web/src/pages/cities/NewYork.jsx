@@ -72,8 +72,6 @@ export default function NewYork() {
   return (
     <>
       <Helmet>
-        <title>New York Time Now — Live Clock | MyZoneTime</title>
-        <meta name="description" content="Live time in New York: EST in winter and EDT in summer. Check the current clock, daylight saving, and local comparisons." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="US-NY" />
         <meta name="geo.placename" content="New York City, United States" />
@@ -97,7 +95,9 @@ export default function NewYork() {
         city="New York" country="United States" timezone="America/New_York"
         lat={40.7128} lon={-74.006}
         pathname="/new-york"
-        description="New York City runs on Eastern Time — EST (UTC−5) in winter and EDT (UTC−4) in summer. Home to the New York Stock Exchange and Nasdaq, New York's financial markets set the global trading agenda each afternoon and are the most-watched market close in the world."
+        title="New York Time Now — Live Clock | MyZoneTime"
+        description="Live time in New York: EST in winter and EDT in summer. Check the current clock, daylight saving, and local comparisons."
+        heroDescription="New York City runs on Eastern Time — EST (UTC−5) in winter and EDT (UTC−4) in summer. Home to the New York Stock Exchange and Nasdaq, New York's financial markets set the global trading agenda each afternoon and are the most-watched market close in the world."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

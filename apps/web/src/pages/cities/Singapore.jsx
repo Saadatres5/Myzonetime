@@ -76,8 +76,6 @@ export default function Singapore() {
   return (
     <>
       <Helmet>
-        <title>Singapore Time Now — Live SGT Clock | MyZoneTime</title>
-        <meta name="description" content="Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="SG" />
         <meta name="geo.placename" content="Singapore" />
@@ -104,7 +102,9 @@ export default function Singapore() {
         lat={1.3521} lon={103.8198}
         heroImage="https://images.unsplash.com/photo-1525625293386-3f8f99389edd"
         pathname="/singapore"
-        description="Singapore operates on Singapore Standard Time (SGT, UTC+8) year-round with no daylight saving. As Southeast Asia's premier financial hub and one of the world's busiest ports, Singapore's fixed clock makes it a reliable anchor for cross-timezone scheduling between European, Middle Eastern and Asia-Pacific business partners."
+        title="Singapore Time Now — Live SGT Clock | MyZoneTime"
+        description="Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving."
+        heroDescription="Singapore operates on Singapore Standard Time (SGT, UTC+8) year-round with no daylight saving. As Southeast Asia's premier financial hub and one of the world's busiest ports, Singapore's fixed clock makes it a reliable anchor for cross-timezone scheduling between European, Middle Eastern and Asia-Pacific business partners."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">

@@ -84,8 +84,6 @@ export default function Sydney() {
   return (
     <>
       <Helmet>
-        <title>Sydney Time Now — Live Clock, AEST/AEDT UTC+10/+11</title>
-        <meta name="description" content="Current time in Sydney. AEST (UTC+10) winter, AEDT (UTC+11) summer. ASX hours, DST dates, time differences to London and New York." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="geo.region" content="AU-NSW" />
         <meta name="geo.placename" content="Sydney, Australia" />
@@ -112,7 +110,9 @@ export default function Sydney() {
         lat={-33.8688} lon={151.2093}
         heroImage="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9"
         pathname="/sydney"
-        description="Sydney runs on Australian Eastern Time — AEST (UTC+10) in autumn and winter, and AEDT (UTC+11) in spring and summer. As Australia's largest city and financial capital, home to the ASX, Sydney is the first major financial centre to open each trading day, setting the tone for Asian and then global markets."
+        title="Sydney Time Now — Live Clock, AEST/AEDT UTC+10/+11"
+        description="Current time in Sydney. AEST (UTC+10) winter, AEDT (UTC+11) summer. ASX hours, DST dates, time differences to London and New York."
+        heroDescription="Sydney runs on Australian Eastern Time — AEST (UTC+10) in autumn and winter, and AEDT (UTC+11) in spring and summer. As Australia's largest city and financial capital, home to the ASX, Sydney is the first major financial centre to open each trading day, setting the tone for Asian and then global markets."
       >
         <section className="py-10 border-t border-border/40">
           <div className="max-w-3xl mx-auto space-y-8">
