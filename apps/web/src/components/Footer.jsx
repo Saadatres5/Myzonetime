@@ -176,6 +176,7 @@ export default function Footer() {
           </a>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Legal links">
             <Link to="/about"             className="hover:text-primary transition-colors">About</Link>
+            <Link to="/about#methodology" className="hover:text-primary transition-colors">Methodology</Link>
             <Link to="/privacy-policy"  className="hover:text-primary transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-primary transition-colors">Terms of Service</Link>
             <PrivacySettingsButton className="hover:text-primary transition-colors" />

@@ -6,7 +6,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
-import { formatGap, formatGapSentence } from '@/lib/zoneFacts.js';
+import { formatGapSentence } from '@/lib/zoneFacts.js';
 import { getCallWindow } from '@/lib/callWindow.js';
 
 export default function NewYork() {
@@ -18,8 +18,8 @@ export default function NewYork() {
     return () => clearInterval(t);
   }, []);
 
-  const londonGap = formatGap('America/New_York', 'Europe/London');
-  const parisGap = formatGap('America/New_York', 'Europe/Paris');
+  const londonGap = formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York');
+  const parisGap = formatGapSentence('Europe/Paris', 'America/New_York', 'Paris', 'New York');
   const dubaiDecemberWindow = getCallWindow(
     'America/New_York',
     'Asia/Dubai',

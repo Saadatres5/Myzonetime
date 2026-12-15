@@ -124,9 +124,13 @@ export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
     const direction = stableGap === 0
       ? 'same time'
       : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead of' : 'behind'}`;
-    return `${nameA} is ${direction} ${nameB} year-round except during DST transition weeks.`;
+    const neitherObservesDst = !getZoneFacts(timeZoneA).observesDst && !getZoneFacts(timeZoneB).observesDst;
+    return neitherObservesDst
+      ? `${nameA} is ${direction} ${nameB} year-round.`
+      : `${nameA} is ${direction} ${nameB} year-round except during DST transition weeks.`;
   }
-  const gaps = formatGapRange(timeZoneA, timeZoneB, year);
+  const gaps = getZoneGapRange(timeZoneA, timeZoneB, year).map(gap =>
+    gap === 0 ? 'the same time as' : `${formatDuration(gap)} ${gap > 0 ? 'ahead of' : 'behind'}`);
   if (gaps.length === 1) {
     return `${nameA} is ${gaps[0]} ${nameB} year-round except during DST transition weeks.`;
   }

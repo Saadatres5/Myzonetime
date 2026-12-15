@@ -23,6 +23,15 @@ test('reports stable year-round gaps without exposing transition-only values', (
   assert.equal(formatGap('Europe/London', 'America/Los_Angeles', 2026), '8 hours ahead (year-round except transition weeks)');
   assert.equal(formatGapSentence('America/New_York', 'Europe/London', 'New York', 'London', 2026),
     'New York is 5 hours behind London year-round except during DST transition weeks.');
+  // Direction assertions: explicit subject must match true ahead/behind.
+  assert.equal(formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York', 2026),
+    'London is 5 hours ahead of New York year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('Europe/Paris', 'America/New_York', 'Paris', 'New York', 2026),
+    'Paris is 6 hours ahead of New York year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('Asia/Kolkata', 'Asia/Dubai', 'Mumbai', 'Dubai', 2026),
+    'Mumbai is 1 hour 30 minutes ahead of Dubai year-round.');
+  assert.equal(formatGapSentence('Australia/Sydney', 'Asia/Kolkata', 'Sydney', 'India', 2026),
+    'Sydney is 4 hours 30 minutes ahead of or 5 hours 30 minutes ahead of India, depending on the DST season.');
 });
 
 test('preserves direction from the first zone to the second', () => {

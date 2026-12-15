@@ -527,11 +527,11 @@ export default function HomePage() {
 
           <h2 className="text-2xl font-bold tracking-tight mb-4">Why Use MyZoneTime?</h2>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            Unlike many time zone tools, MyZoneTime is completely free with no account required. We focus on speed, accuracy, and accessibility. Our tools are built for remote workers, digital nomads, international teams, and anyone who regularly works across time zones. The platform is mobile-friendly and designed to load instantly.
+            Unlike many time zone tools, MyZoneTime is completely free with no account required. We focus on speed, accuracy, and accessibility. Our tools are built for remote workers, digital nomads, international teams, and anyone who regularly works across time zones. The platform is mobile-friendly and designed to load fast.
           </p>
           <ul className="list-disc list-inside text-muted-foreground space-y-2 text-sm leading-relaxed">
             <li>World Clock city cards show seconds and refresh every second</li>
-            <li>{SUPPORTED_CITY_COUNT} supported cities across every continent</li>
+            <li>{SUPPORTED_CITY_COUNT} supported cities worldwide</li>
             <li>DST-aware conversions — no manual adjustments needed</li>
             <li>Hijri Islamic calendar built in</li>
             <li>Sunrise and sunset times for 12 major cities</li>

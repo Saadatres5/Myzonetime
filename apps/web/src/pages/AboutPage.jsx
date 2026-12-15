@@ -10,12 +10,13 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { getPageLastModified } from '@/data/pageDates.js';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { INDEXABLE_PAIRS } from '@/seo/timeDiffPairs.js';
 
 const BASE = 'https://myzonetime.com';
 
 const TOOLS = [
   { name: 'World Clock', path: '/world-clock', desc: `Live time in ${SUPPORTED_CITY_COUNT} cities` },
-  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Compare up to 7 cities with per-city work hours' },
+  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Compare up to 10 cities with per-city work hours' },
   { name: 'AI Meeting Planner', path: '/ai-meeting-planner', desc: 'Natural language scheduling' },
   { name: 'Time Zone Converter', path: '/timezone-converter', desc: 'DST-aware conversion' },
   { name: 'Hijri Calendar', path: '/hijri-calendar', desc: 'Today’s Islamic date and Hijri era' },
@@ -25,10 +26,10 @@ const TOOLS = [
 ];
 
 const VALUES = [
-  { icon: Zap, title: 'Fast & Free', desc: 'Every tool loads in under 2 seconds and costs nothing. No signup, no subscription, no catch.' },
+  { icon: Zap, title: 'Fast & Free', desc: 'Tools are built to load fast and cost nothing. No signup, no subscription.' },
   { icon: Shield, title: 'Accurate', desc: 'We use IANA timezone data — the authoritative global standard — ensuring correct DST handling for every city.' },
   { icon: Globe2, title: 'Globally inclusive', desc: 'We build for every region, not just the West. The Gulf, South Asia, East Asia, and Africa are first-class citizens here.' },
-  { icon: Heart, title: 'Privacy-first', desc: 'We collect no personal data, require no accounts, and our tools work entirely in your browser.' },
+  { icon: Heart, title: 'Privacy-first', desc: 'No accounts required. Advertising and analytics use consent-managed cookies where applicable; see our Privacy Policy.' },
 ];
 
 export default function AboutPage() {
@@ -151,7 +152,7 @@ export default function AboutPage() {
               {[
                 { value: String(SUPPORTED_CITY_COUNT), label: 'Cities covered' },
                 { value: '13', label: 'Hub city pages' },
-                { value: '104', label: 'City pair comparisons' },
+                { value: String(INDEXABLE_PAIRS.size), label: 'City pair comparisons' },
                 { value: '100%', label: 'Free, always' },
               ].map(s => (
                 <div key={s.label} className="premium-card p-5">
@@ -186,7 +187,7 @@ export default function AboutPage() {
           <div className="container max-w-3xl mx-auto px-4 sm:px-6 space-y-5 text-muted-foreground">
             <h2 className="text-2xl font-bold text-foreground">Our Methodology</h2>
             <p>
-              All time zone data on MyZoneTime follows the <strong className="text-foreground">IANA Time Zone Database</strong> — the authoritative standard maintained by the Internet Assigned Numbers Authority and used by operating systems, browsers, and programming languages worldwide. We never hardcode offsets or assume fixed values.
+              All time zone data on MyZoneTime follows the <strong className="text-foreground">IANA Time Zone Database</strong> — the authoritative standard used by operating systems, browsers, and programming languages worldwide. Offsets and differences are calculated for the selected date rather than assumed fixed. Live clocks are calculated from your device clock with IANA offset and DST rules applied, so if your device clock is wrong, displayed times will be too.
             </p>
             <div className="space-y-3">
               <div>
@@ -204,7 +205,7 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-semibold text-foreground mb-1">Hijri calendar</h3>
                 <p>
-                  The Hijri date shown on MyZoneTime uses arithmetic calculation (Kuwaiti algorithm) to convert between Gregorian and Hijri calendars. Note that actual Islamic dates may vary by 1–2 days depending on local moon-sighting practices and regional authorities. We present the calculated date and note this variation for dates tied to religious observance.
+                  The Hijri date shown on MyZoneTime is calculated with the Umm al-Qura calendar. Local moon sighting may differ by one day, so religious observances should follow the relevant local authority.
                 </p>
               </div>
               <div>
