@@ -252,7 +252,7 @@ export default function KualaLumpur() {
       </div>
 
       <div className="container max-w-3xl mx-auto px-4 pb-6">
-        <LiveZoneStatus city={{ name: 'Kuala Lumpur', timezone: 'Asia/Kuala_Lumpur', dst: false, tzAbbr: 'MYT' }} />
+        <LiveZoneStatus city={{ name: 'Kuala Lumpur', timezone: 'Asia/Kuala_Lumpur' }} />
       </div>
       <FAQSection faqs={faqs} />
 

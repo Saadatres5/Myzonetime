@@ -10,52 +10,13 @@ import { Sun, Sunset, Moon, Clock, MapPin, Search } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import { todayInZone } from '@/lib/wallTime.js';
+import { calculateSunriseSunset, formatSolarDuration } from '@/utils/sunrise.js';
 
 // ── Solar calculation utilities ───────────────────────────────────────────────
-function toRad(d) { return d * Math.PI / 180; }
-function toDeg(r) { return r * 180 / Math.PI; }
-
-function calcSunriseSunset(lat, lon, date = new Date()) {
-  const JD = date / 86400000 + 2440587.5;
-  const n  = Math.floor(JD - 2451545.0 + 0.0008);
-  const Js = n - lon / 360;
-  const M  = (357.5291 + 0.98560028 * Js) % 360;
-  const C  = 1.9148 * Math.sin(toRad(M)) + 0.0200 * Math.sin(toRad(2*M)) + 0.0003 * Math.sin(toRad(3*M));
-  const lam = (M + C + 180 + 102.9372) % 360;
-  const Jt  = 2451545.0 + Js + 0.0053 * Math.sin(toRad(M)) - 0.0069 * Math.sin(toRad(2*lam));
-  const sinD = Math.sin(toRad(lam)) * Math.sin(toRad(23.4397));
-  const cosD = Math.cos(Math.asin(sinD));
-  const cosW = (Math.sin(toRad(-0.833)) - Math.sin(toRad(lat)) * sinD) / (Math.cos(toRad(lat)) * cosD);
-
-  if (cosW < -1) return { type: 'midnight_sun' };
-  if (cosW >  1) return { type: 'polar_night' };
-
-  const W   = toDeg(Math.acos(cosW));
-  const Jss = Jt + W / 360;
-  const Jsr = Jt - W / 360;
-
-  const toTime = jd => {
-    const ms = (jd - 2440587.5) * 86400000;
-    return new Date(ms);
-  };
-
-  const sunrise = toTime(Jsr);
-  const sunset  = toTime(Jss);
-  const solarNoon = toTime(Jt);
-  const dayLength = (Jss - Jsr) * 24 * 60; // minutes
-
-  return { type: 'normal', sunrise, sunset, solarNoon, dayLength };
-}
-
 function fmtTime(date, tz) {
   if (!date) return '—';
   return date.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: true });
-}
-
-function fmtDuration(minutes) {
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
-  return `${h}h ${m}m`;
 }
 
 // Popular cities for quick selection
@@ -95,7 +56,9 @@ export default function SunriseSunsetPage() {
   }, []);
 
   useEffect(() => {
-    const result = calcSunriseSunset(selected.lat, selected.lon, now);
+    const localDate = todayInZone(selected.tz, now);
+    const [year, month, day] = localDate.split('-').map(Number);
+    const result = calculateSunriseSunset(selected.lat, selected.lon, new Date(Date.UTC(year, month - 1, day, 12)));
     setSolar(result);
   }, [selected, now]);
 
@@ -180,7 +143,7 @@ export default function SunriseSunsetPage() {
                       { label: 'Sunrise', value: fmtTime(solar.sunrise, selected.tz), icon: Sun, color: 'text-amber-400' },
                       { label: 'Solar Noon', value: fmtTime(solar.solarNoon, selected.tz), icon: Sun, color: 'text-yellow-400' },
                       { label: 'Sunset', value: fmtTime(solar.sunset, selected.tz), icon: Sun, color: 'text-orange-400' },
-                      { label: 'Day Length', value: fmtDuration(solar.dayLength), icon: Clock, color: 'text-primary' },
+                      { label: 'Day Length', value: formatSolarDuration(solar.dayLength), icon: Clock, color: 'text-primary' },
                     ].map(({ label, value, icon: Icon, color }) => (
                       <div key={label} className="p-5 rounded-2xl bg-card border border-border/60 text-center">
                         <Icon className={`w-6 h-6 ${color} mx-auto mb-2`} />
@@ -195,12 +158,11 @@ export default function SunriseSunsetPage() {
                     <p className="text-sm font-medium mb-3">Daylight Hours</p>
                     <div className="relative h-8 rounded-full bg-muted overflow-hidden">
                       {(() => {
-                        const riseH = solar.sunrise.getUTCHours() + solar.sunrise.getUTCMinutes()/60;
-                        const setH  = solar.sunset.getUTCHours()  + solar.sunset.getUTCMinutes()/60;
-                        // Adjust for timezone offset
-                        const tzOffset = (new Date().toLocaleString('en-US', {timeZone: selected.tz, hour:'numeric',hour12:false}) - new Date().getUTCHours());
-                        const localRise = ((riseH + tzOffset) % 24 + 24) % 24;
-                        const localSet  = ((setH  + tzOffset) % 24 + 24) % 24;
+                        const localHour = date => Number(new Intl.DateTimeFormat('en-US', {
+                          timeZone: selected.tz, hour: 'numeric', hour12: false,
+                        }).format(date));
+                        const localRise = localHour(solar.sunrise);
+                        const localSet = localHour(solar.sunset);
                         const left  = `${(localRise / 24 * 100).toFixed(1)}%`;
                         const width = `${((localSet - localRise) / 24 * 100).toFixed(1)}%`;
                         return (
@@ -234,7 +196,7 @@ export default function SunriseSunsetPage() {
                 Sunrise and sunset times vary every day based on your location's latitude, longitude, and the time of year. Near the equator, sunrise and sunset times are relatively consistent year-round — typically within 30 minutes of 6:00 AM and 6:00 PM. But at higher latitudes like Scandinavia or Alaska, day length can range from nearly 24 hours of daylight in summer (midnight sun) to fewer than 6 hours of daylight in winter.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                This tool calculates solar times using the NOAA Solar Calculator algorithm, which provides accuracy within one minute for locations between 72°N and 72°S latitude for dates between 1901 and 2099. All times shown are local times for the selected city, accounting for the city's time zone and any daylight saving time currently in effect.
+                This tool uses a simplified solar-position calculation for the selected city coordinates and date. It provides an estimate suitable for general planning; local terrain, atmospheric conditions, and official sunrise tables can change the observed time.
               </p>
             </div>
             <div>

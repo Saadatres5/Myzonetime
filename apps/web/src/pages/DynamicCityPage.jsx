@@ -18,6 +18,7 @@ import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
+import { getZoneFacts } from '@/lib/zoneFacts.js';
 
 function buildSchema(city, slug, faqs, meta) {
   return {
@@ -97,16 +98,17 @@ export default function DynamicCityPage() {
     const rel = getCityData(slug);
     return { slug, href: `/time-difference/${canon}`, label: rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
   }).filter(Boolean);
+  const zoneFacts = getZoneFacts(city.timezone);
 
   const faqs = [
     ...city.faqs.map(f => ({ question: f.q, answer: f.a })),
     ...(SINGLE_ZONE_COUNTRIES.has(city.countryCode) ? [{
       question: `What is the current time in ${city.country}?`,
-      answer: `${MAINLAND_WORDING.has(city.countryCode) ? `Across mainland ${city.country}` : `Across ${city.country}`} the clock follows ${city.name} time: ${city.tzName || city.tzAbbr} (${city.utcLabel}). The live clock at the top of this page shows the current time in ${city.country}.`,
+      answer: `${MAINLAND_WORDING.has(city.countryCode) ? `Across mainland ${city.country}` : `Across ${city.country}`} the clock follows ${city.name} time: ${city.tzName || city.tzAbbr} (${zoneFacts.currentLabel}). The live clock at the top of this page shows the current time in ${city.country}.`,
     }] : []),
     {
       question: `What time is it in ${city.name} right now?`,
-      answer: `The live clock above shows the current time in ${city.name}, ${city.country}. It uses the IANA timezone ${city.timezone} (${city.utcLabel}) and automatically reflects current daylight saving time rules when applicable.`,
+      answer: `The live clock above shows the current time in ${city.name}, ${city.country}. It uses the IANA timezone ${city.timezone} (${zoneFacts.currentLabel}) and automatically reflects current daylight saving time rules when applicable.`,
     },
     {
       question: `How do I convert ${city.name} time to another timezone?`,
@@ -162,15 +164,15 @@ export default function DynamicCityPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
               <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">UTC Offset</p>
-                <p className="font-bold text-primary">{city.utcLabel}</p>
+                <p className="font-bold text-primary">{zoneFacts.currentLabel}</p>
               </div>
               <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">Timezone</p>
-                <p className="font-bold">{city.tzAbbr}</p>
+                <p className="font-bold">{zoneFacts.currentName}</p>
               </div>
               <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">DST</p>
-                <p className="font-bold">{city.dst ? 'Yes' : 'No'}</p>
+                <p className="font-bold">{zoneFacts.observesDst ? 'Yes' : 'No'}</p>
               </div>
               <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">Currency</p>
@@ -285,7 +287,6 @@ export default function DynamicCityPage() {
             data={{
               cityName: city.name,
               timezone: city.timezone,
-              utcOffset: city.utcOffset,
               country: city.country,
             }}
           />

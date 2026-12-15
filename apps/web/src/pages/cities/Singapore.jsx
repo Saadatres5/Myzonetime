@@ -151,7 +151,7 @@ export default function Singapore() {
           </div>
         </section>
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'Singapore', timezone: 'Asia/Singapore', dst: false, tzAbbr: 'SGT' }} />
+          <LiveZoneStatus city={{ name: 'Singapore', timezone: 'Asia/Singapore' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="Singapore" relatedCity="Dubai" />

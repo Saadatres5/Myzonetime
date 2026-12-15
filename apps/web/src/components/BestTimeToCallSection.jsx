@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PhoneCall, CheckCircle2, XCircle } from 'lucide-react';
+import { getCallWindow } from '@/lib/callWindow.js';
 
 export default function BestTimeToCallSection({ timezone }) {
   const [localTimezone] = useState(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -14,23 +15,15 @@ export default function BestTimeToCallSection({ timezone }) {
   useEffect(() => {
     try {
       const now = new Date();
-      
-      // Create dates for 9 AM and 6 PM in the target timezone
-      const targetDateStr = now.toLocaleDateString('en-US', { timeZone: timezone });
-      const targetStart = new Date(`${targetDateStr} 09:00:00`);
-      const targetEnd = new Date(`${targetDateStr} 18:00:00`);
-
-      // Format these times in the local timezone
-      const localStartStr = targetStart.toLocaleTimeString('en-US', { timeZone: localTimezone, hour: 'numeric', minute: '2-digit', hour12: true });
-      const localEndStr = targetEnd.toLocaleTimeString('en-US', { timeZone: localTimezone, hour: 'numeric', minute: '2-digit', hour12: true });
+      const callWindow = getCallWindow(timezone, localTimezone, now);
 
       // Check if current local time overlaps with target business hours
       const currentTargetHour = parseInt(now.toLocaleTimeString('en-US', { timeZone: timezone, hour: 'numeric', hour12: false }), 10);
       const isBusinessHours = currentTargetHour >= 9 && currentTargetHour < 18;
 
       setCallInfo({
-        localStart: localStartStr,
-        localEnd: localEndStr,
+        localStart: callWindow.label,
+        localEnd: '',
         isGoodTime: isBusinessHours,
         message: isBusinessHours ? 'Good time to call' : 'Outside business hours'
       });
@@ -53,7 +46,7 @@ export default function BestTimeToCallSection({ timezone }) {
         </p>
         <div className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 border border-border/50">
           <div className="text-lg font-semibold tabular-nums">
-            {callInfo.localStart} - {callInfo.localEnd}
+            {callInfo.localStart}
           </div>
           <div className="text-sm text-muted-foreground font-medium">
             Your Time ({localTimezone.replace(/_/g, ' ')})

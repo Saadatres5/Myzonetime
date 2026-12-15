@@ -1,5 +1,6 @@
 import { CITY_SEO_DATA } from '../data/cityPageData.js';
 import { SLUG_TO_ID } from './timeDiffPairs.js';
+import { getZoneFacts } from '../lib/zoneFacts.js';
 
 function getOffsetMinutes(timezone, date) {
   const name = new Intl.DateTimeFormat('en-US', {
@@ -15,10 +16,14 @@ function getOffsetMinutes(timezone, date) {
 export function getCityPageMeta(slug) {
   const city = CITY_SEO_DATA[slug];
   if (!city) throw new RangeError(`Unknown city metadata slug: ${slug}`);
+  const facts = getZoneFacts(city.timezone);
+  const offsetDescription = facts.observesDst
+    ? `${facts.standardLabel} / ${facts.daylightLabel} (${facts.daylightName})`
+    : facts.currentLabel;
 
   return {
     title: `${city.name} Time Now – Live Clock & Time Zone`,
-    description: `Current time in ${city.name} with live seconds, ${city.timezone} (${city.utcLabel}), ${city.dst ? 'seasonal DST' : 'no DST'}, and time differences to major cities.`,
+    description: `Current time in ${city.name} with live seconds, ${city.timezone} (${offsetDescription}), ${facts.observesDst ? 'seasonal DST' : 'no DST'}, and time differences to major cities.`,
   };
 }
 

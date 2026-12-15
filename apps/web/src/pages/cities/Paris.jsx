@@ -253,7 +253,7 @@ export default function Paris() {
       </div>
 
       <div className="container max-w-3xl mx-auto px-4 pb-6">
-        <LiveZoneStatus city={{ name: 'Paris', timezone: 'Europe/Paris', dst: true, tzAbbr: 'CET/CEST' }} />
+        <LiveZoneStatus city={{ name: 'Paris', timezone: 'Europe/Paris' }} />
       </div>
       <FAQSection faqs={faqs} />
 

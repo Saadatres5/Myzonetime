@@ -13,21 +13,17 @@ import StructuredData from '@/components/StructuredData.jsx';
 import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
+import { getZoneFacts, formatDuration } from '@/lib/zoneFacts.js';
 
-// "<abbr> to UTC": built from the stored offset (format "+H:MM" / "-H:MM") so it is always consistent with the page.
-function utcConversionAnswer(data) {
-  const m = String(data.offset || '').match(/^([+-])(\d{1,2}):(\d{2})$/);
-  if (!m) return `Add or subtract ${data.abbr}'s UTC offset (${data.utcLabel}) to get the UTC time.`;
-  const sign = m[1] === '+' ? 1 : -1;
-  const mins = parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
-  if (mins === 0) return `${data.abbr} has the same time as UTC (${data.utcLabel}), so no conversion is needed.`;
-  const h = parseInt(m[2], 10), mm = parseInt(m[3], 10);
-  const amount = `${h} hour${h === 1 ? '' : 's'}${mm ? ` ${mm} minutes` : ''}`;
-  const utc = (((12 * 60 - sign * mins) % 1440) + 1440) % 1440;
+function utcConversionAnswer(data, facts) {
+  const mins = facts.currentOffset;
+  if (mins === 0) return `${data.abbr} has the same time as UTC (${facts.currentLabel}), so no conversion is needed.`;
+  const amount = formatDuration(mins);
+  const utc = (((12 * 60 - mins) % 1440) + 1440) % 1440;
   const fmt = `${String(Math.floor(utc / 60)).padStart(2, '0')}:${String(utc % 60).padStart(2, '0')}`;
-  return sign > 0
-    ? `${data.abbr} is ${amount} ahead of UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
-    : `${data.abbr} is ${amount} behind UTC (${data.utcLabel}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
+  return mins > 0
+    ? `${data.abbr} is ${amount} ahead of UTC (${facts.currentLabel}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
+    : `${data.abbr} is ${amount} behind UTC (${facts.currentLabel}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
 }
 
 function LiveClock({ ianaTz }) {
@@ -54,25 +50,26 @@ export default function DynamicTimezonePage() {
 
   if (!data) return <Navigate to="/404" replace />;
 
+  const facts = getZoneFacts(data.ianaTz);
   const existingRelatedTz = (data.relatedTimezones || []).filter(k => !!getTimezoneData(k));
 
   const faqsRaw = [
     ...data.faqs.map(f => ({ question: f.q, answer: f.a })),
     {
       question: `What does ${data.abbr} stand for?`,
-      answer: `${data.abbr} stands for ${data.fullName}. It is ${data.utcLabel}.`,
+      answer: `${data.abbr} stands for ${data.fullName}. It is ${facts.currentLabel}.`,
     },
     {
       question: `What time is it in ${data.abbr} now?`,
-      answer: `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}). ${data.abbr} is ${data.utcLabel}.`,
+      answer: `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}). ${data.abbr} is ${facts.currentLabel}.`,
     },
     ...(data.abbr === 'UTC' ? [] : [{
       question: `How do I convert ${data.abbr} to UTC?`,
-      answer: utcConversionAnswer(data),
+      answer: utcConversionAnswer(data, facts),
     }]),
     {
       question: `How do I convert ${data.abbr} to another timezone?`,
-      answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${data.utcLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
+      answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${facts.currentLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
     },
   ];
   const seenQuestions = new Set();
@@ -84,7 +81,8 @@ export default function DynamicTimezonePage() {
   });
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
   // Keep the timezone and offset visible while leaving room for the snippet to display.
-  const { abbr, fullName, utcLabel } = data;
+  const { abbr, fullName } = data;
+  const utcLabel = facts.currentLabel;
   const titleOptions = [
     `${abbr} Time Now — ${utcLabel} | MyZoneTime`,
     `${abbr} Time Zone — ${utcLabel} | MyZoneTime`,
@@ -118,7 +116,7 @@ export default function DynamicTimezonePage() {
         '@type': 'DefinedTerm',
         '@id': canonicalUrl + '#timezone',
         name: data.abbr,
-        description: `${data.fullName} (${data.abbr}) is a time zone at ${data.utcLabel}.`,
+        description: `${data.fullName} (${data.abbr}) is a time zone at ${facts.currentLabel}.`,
         url: canonicalUrl,
         inDefinedTermSet: {
           '@type': 'DefinedTermSet',
@@ -126,7 +124,7 @@ export default function DynamicTimezonePage() {
           url: 'https://www.iana.org/time-zones',
         },
         additionalProperty: [
-          { '@type': 'PropertyValue', name: 'UTC Offset', value: data.utcLabel },
+          { '@type': 'PropertyValue', name: 'UTC Offset', value: facts.currentLabel },
           { '@type': 'PropertyValue', name: 'Full Name', value: data.fullName },
         ],
       },
@@ -179,14 +177,14 @@ export default function DynamicTimezonePage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-3xl bg-primary/10 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
           <div className="container relative z-10 max-w-4xl mx-auto text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-              Time Zone · {data.utcLabel} · {data.dst ? 'DST Observed' : 'No DST'}
+              Time Zone · {facts.currentLabel} · {facts.observesDst ? 'DST Observed' : 'No DST'}
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">{data.abbr}</h1>
             <p className="text-xl text-muted-foreground">{data.fullName}</p>
             <div className="text-4xl font-mono font-bold text-primary tabular-nums">
               <LiveClock ianaTz={data.ianaTz} />
             </div>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">{data.utcLabel} — {data.dst ? 'Observes daylight saving time' : 'No daylight saving time'}</p>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">{facts.currentLabel} — {facts.observesDst ? 'Observes daylight saving time' : 'No daylight saving time'}</p>
           </div>
         </section>
 
@@ -196,9 +194,9 @@ export default function DynamicTimezonePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { label: 'Abbreviation', value: data.abbr },
-              { label: 'UTC Offset', value: data.utcLabel },
+              { label: 'UTC Offset', value: facts.currentLabel },
               { label: 'Full Name', value: data.fullName },
-              { label: 'DST', value: data.dst ? 'Yes' : 'No' },
+              { label: 'DST', value: facts.observesDst ? 'Yes' : 'No' },
             ].map(item => (
               <div key={item.label} className="rounded-xl bg-card border border-border/50 p-4 text-center">
                 <p className="text-xs text-muted-foreground mb-1">{item.label}</p>
@@ -254,17 +252,13 @@ export default function DynamicTimezonePage() {
                 <thead>
                   <tr className="bg-muted/40">
                     <th className="text-left px-4 py-3 font-semibold">UTC Time</th>
-                    <th className="text-left px-4 py-3 font-semibold">{data.abbr} ({data.utcLabel})</th>
+                    <th className="text-left px-4 py-3 font-semibold">{data.abbr} ({facts.currentLabel})</th>
                   </tr>
                 </thead>
                 <tbody>
                   {['00:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'].map((utcTime, i) => {
                     const [h, m] = utcTime.split(':').map(Number);
-                    const offsetMatch = data.offset.match(/([+-])(\d+):(\d+)/);
-                    const sign = offsetMatch?.[1] === '+' ? 1 : -1;
-                    const oh = parseInt(offsetMatch?.[2] || 0);
-                    const om = parseInt(offsetMatch?.[3] || 0);
-                    const totalMin = h * 60 + m + sign * (oh * 60 + om);
+                    const totalMin = h * 60 + m + facts.currentOffset;
                     const normMin = ((totalMin % 1440) + 1440) % 1440;
                     const lh = String(Math.floor(normMin / 60)).padStart(2, '0');
                     const lm = String(normMin % 60).padStart(2, '0');
@@ -323,7 +317,7 @@ export default function DynamicTimezonePage() {
               data={{
                 abbr: data.abbr,
                 fullName: data.name,
-                utcOffset: data.utcLabel || data.offset,
+                utcOffset: facts.currentLabel,
                 countries: data.countries || [],
               }}
             />

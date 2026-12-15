@@ -31,6 +31,7 @@ const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citi
 const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
 const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
+const { getZoneFacts, getZoneGapRange } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
 console.log('Dataset: supported cities and meeting planner date handling');
@@ -51,7 +52,7 @@ console.log('Dataset: cities');
 const inbound = {}; const faqSeen = new Map();
 const note = (k, who) => { (inbound[k] ||= new Set()).add(who); };
 for (const [slug, c] of Object.entries(C)) {
-  for (const f of ['name','country','countryCode','region','timezone','utcOffset','utcLabel','tzName','tzAbbr','lat','lon','currency','callingCode','heroDescription','overview'])
+  for (const f of ['name','country','countryCode','region','timezone','tzName','tzAbbr','lat','lon','currency','callingCode','heroDescription','overview'])
     if (c[f] === undefined || c[f] === '') err(`${slug}: missing ${f}`);
   if (words(c.overview || '') < 60) err(`${slug}: overview < 60 words`);
   if ((c.faqs || []).length < 5) warn(`${slug}: fewer than 5 FAQs`);
@@ -62,10 +63,11 @@ for (const [slug, c] of Object.entries(C)) {
   }
   for (const r of c.relatedCities || []) { if (!C[r] && !HAND_BUILT.has(r)) warn(`${slug}: relatedCities → "${r}" has no page (link is hidden)`); else note(r, slug); }
   for (const r of c.relatedTimezones || []) if (!T[r]) warn(`${slug}: relatedTimezones → "${r}" has no page (link is hidden)`); else note('tz:' + r, slug);
+  getZoneFacts(c.timezone);
 }
 console.log('Dataset: time zones');
 for (const [k, t] of Object.entries(T)) {
-  for (const f of ['abbr','fullName','offset','utcLabel','ianaTz','description'])
+  for (const f of ['abbr','fullName','ianaTz','description'])
     if (!t[f]) err(`tz ${k}: missing ${f}`);
   if (words(t.description || '') < 60) err(`tz ${k}: description < 60 words`);
   if ((t.faqs || []).length < 4) warn(`tz ${k}: fewer than 4 FAQs`);
@@ -78,6 +80,48 @@ for (const [k, t] of Object.entries(T)) {
 }
 for (const slug of Object.keys(C)) if (!HAND_BUILT.has(slug) && !inbound[slug]) warn(`${slug}: no other page links to it (orphan) — add it to a relatedCities list`);
 for (const k of Object.keys(T)) if (!inbound['tz:' + k]) warn(`tz ${k}: no other page links to it (orphan)`);
+
+const bannedPhrases = [
+  ['UAE 30 minutes behind India', /UAE.{0,80}30 minutes behind India/i],
+  ['India never observed DST', /India (?:has )?never observed (?:daylight saving|DST)/i],
+  ['UAE Sunday–Thursday workweek', /UAE.{0,80}Sunday(?:\s|–|-)Thursday/i],
+  ['500+ cities', /500\+\s*cities/i],
+  ['always accurate', /\balways accurate\b/i],
+  ['no tracking', /\bno tracking\b/i],
+];
+const sourceText = JSON.stringify({ cities: C, timezones: T });
+for (const [label, pattern] of bannedPhrases) {
+  if (pattern.test(sourceText)) err(`banned phrase detected: ${label}`);
+}
+
+function parseDuration(text) {
+  const hours = /(\d+)\s*(?:hours?|hrs?)/i.exec(text);
+  const minutes = /(\d+)\s*minutes?/i.exec(text);
+  return (Number(hours?.[1] || 0) * 60) + Number(minutes?.[1] || 0);
+}
+
+const knownPairClaims = [
+  ['Dubai', 'Asia/Dubai', 'India', 'Asia/Kolkata'],
+  ['New York', 'America/New_York', 'London', 'Europe/London'],
+  ['London', 'Europe/London', 'New York', 'America/New_York'],
+  ['Tehran', 'Asia/Tehran', 'London', 'Europe/London'],
+  ['Cairo', 'Africa/Cairo', 'London', 'Europe/London'],
+];
+
+function validatePairClaims(html, page) {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const [leftName, leftZone, rightName, rightZone] of knownPairClaims) {
+    const duration = `(?:\\d+\\s*(?:hours?|hrs?)(?:\\s*(?:and\\s*)?\\d+\\s*minutes?)?|\\d+\\s*minutes?)`;
+    const pattern = new RegExp(`\\b${leftName}\\b(?:\\s*\\([^)]*\\))?\\s+(?:is|runs)\\s+(${duration})\\s+(ahead of|behind)\\s+${rightName}\\b`, 'gi');
+    for (const match of text.matchAll(pattern)) {
+      const claimedMinutes = parseDuration(match[1]) * (match[2] === 'ahead of' ? -1 : 1);
+      const validRange = getZoneGapRange(leftZone, rightZone);
+      if (!validRange.includes(claimedMinutes)) {
+        err(`${page}: ${leftName}/${rightName} claim ${match[1]} ${match[2]} is outside IANA gap range ${validRange.join(', ')}`);
+      }
+    }
+  }
+}
 
 // ── Built-page checks ───────────────────────────────────────────────────────
 console.log('Built pages');
@@ -113,6 +157,7 @@ const titles = new Map(), descs = new Map();
 const pairInbound = new Map();
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
+  validatePairClaims(html, p);
   const organizationCount = (html.match(/"@type":"Organization"/g) || []).length;
   const websiteCount = (html.match(/"@type":"WebSite"/g) || []).length;
   if (organizationCount !== 1) err(`${p}: expected one Organization entity, found ${organizationCount}`);

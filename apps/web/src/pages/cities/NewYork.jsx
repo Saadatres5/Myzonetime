@@ -20,7 +20,7 @@ export default function NewYork() {
     { question: 'What time zone is New York in?', answer: 'New York City is in the Eastern Time Zone. It uses Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) in summer.' },
     { question: 'When does New York change clocks?', answer: 'New York clocks spring forward at 2:00 AM on the second Sunday of March and fall back at 2:00 AM on the first Sunday of November.' },
     { question: 'What are NYSE trading hours?', answer: 'The New York Stock Exchange (NYSE) and Nasdaq are open Monday through Friday from 9:30 AM to 4:00 PM Eastern Time. Pre-market trading runs 4:00–9:30 AM and after-hours trading 4:00–8:00 PM ET.' },
-    { question: 'What is the time difference between New York and London?', answer: 'New York is 5 hours behind London in winter (EST vs GMT) and 4 hours behind in summer (EDT vs BST). The gap briefly differs in late March and early November when the two countries switch clocks on different dates.' },
+    { question: 'What is the time difference between New York and London?', answer: 'New York is 5 hours behind London when London is on GMT and New York is on EST, and 4 hours behind when London is on BST and New York is on EDT. Transition weeks can briefly differ.' },
     { question: 'What is the time difference between New York and Los Angeles?', answer: 'New York (ET) is always 3 hours ahead of Los Angeles (PT), regardless of daylight saving time, because both cities observe DST on the same schedule.' },
     { question: 'What is the time difference between New York and Dubai?', answer: 'Dubai (UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4).' },
     { question: 'What is EST vs EDT?', answer: 'EST (Eastern Standard Time) is UTC−5, observed from November to March. EDT (Eastern Daylight Time) is UTC−4, observed from March to November. Collectively they are referred to as Eastern Time (ET).' },
@@ -145,9 +145,9 @@ export default function NewYork() {
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">London</td><td className="py-2 pr-4">GMT/BST</td><td className="py-2">+5 hrs (winter) / +4 hrs (summer)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">London</td><td className="py-2 pr-4">GMT/BST</td><td className="py-2">+5 hrs (EST/GMT) / +4 hrs (EDT/BST)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Dubai</td><td className="py-2 pr-4">GST</td><td className="py-2">+9 hrs (winter) / +8 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Paris / Berlin</td><td className="py-2 pr-4">CET/CEST</td><td className="py-2">+6 hrs (winter) / +5 hrs (summer)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Paris / Berlin</td><td className="py-2 pr-4">CET/CEST</td><td className="py-2">+6 hrs (EST/CET) / +5 hrs (EDT/CEST)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai</td><td className="py-2 pr-4">IST</td><td className="py-2">+10:30 hrs (winter) / +9:30 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore</td><td className="py-2 pr-4">SGT</td><td className="py-2">+13 hrs (winter) / +12 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Los Angeles</td><td className="py-2 pr-4">PST/PDT</td><td className="py-2">−3 hrs (always)</td></tr>
@@ -180,7 +180,7 @@ export default function NewYork() {
         </section>
 
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'New York', timezone: 'America/New_York', dst: true, tzAbbr: 'EST/EDT' }} />
+          <LiveZoneStatus city={{ name: 'New York', timezone: 'America/New_York' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="New York" relatedCity="London" />

@@ -5,6 +5,7 @@ import BestTimeToCallSection from '@/components/BestTimeToCallSection.jsx';
 import DailyInfoCards from '@/components/DailyInfoCards.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { getCityPageMeta, getCitySlugByName } from '@/seo/cityMetadata.js';
+import { getZoneFacts } from '@/lib/zoneFacts.js';
 
 /**
  * CityPage owns shared city title/description metadata; canonical and schema stay in the wrappers.
@@ -24,16 +25,7 @@ export default function CityPage({ city, country, region, currency, timezone, la
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
   }, []);
 
-  // UTC offset computed once per timezone (not every second)
-  const utcOffset = useMemo(() => {
-    try {
-      const now = new Date();
-      const utc = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
-      const local = new Date(now.toLocaleString('en-US', { timeZone: timezone }));
-      const diff = (local - utc) / 3_600_000;
-      return `UTC${diff >= 0 ? '+' : ''}${diff}`;
-    } catch { return 'UTC'; }
-  }, [timezone]);
+  const utcOffset = useMemo(() => getZoneFacts(timezone, time).currentLabel, [timezone, time]);
 
   const timeString = time.toLocaleTimeString('en-US', { timeZone: timezone, hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h12' });
   const dateString = time.toLocaleDateString('en-US', { timeZone: timezone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });

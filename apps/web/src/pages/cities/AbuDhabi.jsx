@@ -23,7 +23,7 @@ export default function AbuDhabi() {
     { question: 'What is the difference between Abu Dhabi time and Dubai time?', answer: 'There is no difference. Abu Dhabi and Dubai are both in the same UAE timezone, Gulf Standard Time (GST, UTC+4). They always display exactly the same time, 24 hours a day, 365 days a year.' },
     { question: 'What is the time difference between Abu Dhabi and London?', answer: 'Abu Dhabi (GST, UTC+4) is 4 hours ahead of London in winter (GMT, UTC+0) and 3 hours ahead when London is on British Summer Time (BST, UTC+1) from late March to late October. Abu Dhabi\'s clock never changes.' },
     { question: 'What is the time difference between Abu Dhabi and New York?', answer: 'Abu Dhabi (GST, UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4). The variation is due entirely to New York\'s daylight saving schedule.' },
-    { question: 'What is the time difference between Abu Dhabi and India?', answer: 'Abu Dhabi (GST, UTC+4) is 30 minutes behind India (IST, UTC+5:30). For example, when it is 9:00 AM in Abu Dhabi, it is 9:30 AM in Mumbai, New Delhi and Kolkata. Both countries have fixed offsets, so this 30-minute gap never changes.' },
+    { question: 'What is the time difference between Abu Dhabi and India?', answer: 'Abu Dhabi (GST, UTC+4) is 1 hour 30 minutes behind India (IST, UTC+5:30). For example, when it is 9:00 AM in Abu Dhabi, it is 10:30 AM in Mumbai, New Delhi and Kolkata. Both countries have fixed offsets, so this 1-hour-30-minute gap never changes.' },
     { question: 'What is the best time to call Abu Dhabi from the US?', answer: 'From New York, the best time to call Abu Dhabi is 8:00 PM–11:00 PM EST (which is 9:00 AM–12:00 PM the next day in Abu Dhabi). From Los Angeles (PST, UTC−8), call 5:00 PM–8:00 PM to reach Abu Dhabi at the start of its business day.' },
     { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Abu Dhabi time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
   ];
@@ -123,7 +123,7 @@ export default function AbuDhabi() {
                 Abu Dhabi and the entire UAE use Gulf Standard Time (GST), which is UTC+4 year-round. The UAE does not observe daylight saving time, so the offset is permanently fixed at 4 hours ahead of UTC. This makes Abu Dhabi and Dubai the same time always — there is no difference between the two cities' clocks, despite Abu Dhabi being the capital and Dubai being the commercial hub.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                GST is also used by Oman (Muscat). Saudi Arabia, Qatar, Kuwait, and Bahrain — geographically close — are one hour behind at UTC+3 (Arabia Standard Time). India is just 30 minutes ahead at UTC+5:30, making Abu Dhabi a useful scheduling bridge between the Gulf and the Indian subcontinent.
+                GST is also used by Oman (Muscat). Saudi Arabia, Qatar, Kuwait, and Bahrain — geographically close — are one hour behind at UTC+3 (Arabia Standard Time). India is 1 hour 30 minutes ahead at UTC+5:30, making Abu Dhabi a useful scheduling bridge between the Gulf and the Indian subcontinent.
               </p>
             </div>
             <div>
@@ -160,7 +160,7 @@ export default function AbuDhabi() {
           </div>
         </section>
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'Abu Dhabi', timezone: 'Asia/Dubai', dst: false, tzAbbr: 'GST' }} />
+          <LiveZoneStatus city={{ name: 'Abu Dhabi', timezone: 'Asia/Dubai' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="Abu Dhabi" relatedCity="Dubai" />

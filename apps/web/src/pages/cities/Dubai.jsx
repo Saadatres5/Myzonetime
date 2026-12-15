@@ -19,10 +19,10 @@ export default function Dubai() {
   const faqs = [
     { question: 'What time zone is Dubai in?', answer: 'Dubai is in the Gulf Standard Time (GST) zone, which is UTC+4. It is 4 hours ahead of Coordinated Universal Time (UTC) and does not shift for any season.' },
     { question: 'Does Dubai observe daylight saving time?', answer: 'No. Dubai does not observe daylight saving time. The UAE permanently stays on GST (UTC+4) year-round, so the offset never changes regardless of the season.' },
-    { question: 'What are standard business hours in Dubai?', answer: 'Standard business hours in Dubai are Sunday to Thursday, 9:00 AM to 6:00 PM GST. Friday and Saturday form the UAE weekend. Many international businesses also operate Monday to Friday.' },
+    { question: 'What are standard business hours in Dubai?', answer: 'The UAE workweek is Monday to Friday, with Friday treated as a half-day for federal employees since 2022. Private-sector hours vary, and many international businesses operate 9:00 AM to 6:00 PM GST.' },
     { question: 'What is the time difference between Dubai and London?', answer: 'Dubai (UTC+4) is 4 hours ahead of London in winter (when London is on GMT, UTC+0), and 3 hours ahead in summer when the UK observes British Summer Time (BST, UTC+1).' },
     { question: 'What is the time difference between Dubai and New York?', answer: 'Dubai (UTC+4) is 9 hours ahead of New York in winter (when New York is on EST, UTC−5) and 8 hours ahead in summer when New York observes EDT (UTC−4).' },
-    { question: 'What is the time difference between Dubai and India?', answer: 'Dubai (UTC+4) is 30 minutes behind India Standard Time (IST, UTC+5:30). For example, when it is 12:00 PM in Dubai, it is 12:30 PM in Mumbai or Delhi.' },
+    { question: 'What is the time difference between Dubai and India?', answer: 'Dubai (UTC+4) is 1 hour 30 minutes behind India Standard Time (IST, UTC+5:30). For example, when it is 12:00 PM in Dubai, it is 1:30 PM in Mumbai or Delhi.' },
     { question: 'Is Dubai a good location for international business calls?', answer: 'Yes. Dubai\'s UTC+4 position overlaps with European afternoons and Asian mornings, making 9 AM–12 PM Dubai time an excellent window for calls with both London (5–8 AM GMT) and Mumbai (10:30 AM–1:30 PM IST).' },
     { question: 'How do I convert Dubai time to my local time?', answer: 'Add or subtract from UTC+4. For Los Angeles (UTC−8), subtract 12 hours. For Paris (UTC+1 in winter), subtract 3 hours. Use MyZoneTime\'s free time zone converter for an instant, DST-aware result.' },
     { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Dubai time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
@@ -125,14 +125,14 @@ export default function Dubai() {
                 Dubai operates on Gulf Standard Time (GST), which is UTC+4 — meaning it is always 4 hours ahead of Coordinated Universal Time. Unlike most major financial hubs, Dubai does not observe daylight saving time. The UAE made this permanent decision decades ago, giving businesses and residents a consistent, predictable clock year-round. This stability makes Dubai particularly reliable for international scheduling: you never need to recalculate offsets in March or November.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                The Gulf Standard Time zone is shared by the UAE and Oman. Other neighbouring countries use slightly different offsets: Saudi Arabia is on AST (UTC+3), Qatar on AST (UTC+3), and Bahrain also on AST (UTC+3) — all one hour behind Dubai. India, just across the Arabian Sea, uses IST (UTC+5:30), making Dubai 30 minutes behind Mumbai and Delhi despite being geographically close.
+                The Gulf Standard Time zone is shared by the UAE and Oman. Other neighbouring countries use slightly different offsets: Saudi Arabia is on AST (UTC+3), Qatar on AST (UTC+3), and Bahrain also on AST (UTC+3) — all one hour behind Dubai. India, just across the Arabian Sea, uses IST (UTC+5:30), making Dubai 1 hour 30 minutes behind Mumbai and Delhi despite being geographically close.
               </p>
             </div>
 
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Dubai Business Hours and the Working Week</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                The standard UAE working week runs Sunday through Thursday, with Friday and Saturday as the official weekend. Standard business hours are 9:00 AM to 6:00 PM GST, though many companies in the financial and technology sectors operate 8:00 AM to 5:00 PM or 9:00 AM to 5:00 PM Monday through Friday to align with Western counterparts.
+                The UAE workweek is Monday through Friday, with Friday treated as a half-day for federal employees since 2022. Standard private-sector business hours are commonly 9:00 AM to 6:00 PM GST, though many companies operate 8:00 AM to 5:00 PM or 9:00 AM to 5:00 PM to align with international partners.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 The Dubai International Financial Centre (DIFC) and Abu Dhabi Global Market (ADGM) shifted to a Monday–Friday working week in January 2022, following a government reform. Many multinational companies operating out of Dubai now follow this schedule to better overlap with European and American markets.
@@ -156,7 +156,7 @@ export default function Dubai() {
                   <tbody className="text-muted-foreground">
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">London</td><td className="py-2 pr-4">GMT/BST</td><td className="py-2">−4 hrs (winter) / −3 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">New York</td><td className="py-2 pr-4">EST/EDT</td><td className="py-2">−9 hrs (winter) / −8 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai / Delhi</td><td className="py-2 pr-4">IST</td><td className="py-2">+0:30 hrs (always)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai / Delhi</td><td className="py-2 pr-4">IST</td><td className="py-2">+1:30 hrs (always)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore</td><td className="py-2 pr-4">SGT</td><td className="py-2">+4 hrs (always)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Tokyo</td><td className="py-2 pr-4">JST</td><td className="py-2">+5 hrs (always)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Sydney</td><td className="py-2 pr-4">AEST/AEDT</td><td className="py-2">+6 hrs (winter) / +7 hrs (summer)</td></tr>
@@ -192,7 +192,7 @@ export default function Dubai() {
         </section>
 
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'Dubai', timezone: 'Asia/Dubai', dst: false, tzAbbr: 'GST' }} />
+          <LiveZoneStatus city={{ name: 'Dubai', timezone: 'Asia/Dubai' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="Dubai" relatedCity="London" />

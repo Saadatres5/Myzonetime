@@ -320,7 +320,7 @@ export default function Istanbul() {
 
       {/* ── FAQ ── */}
       <div className="container max-w-3xl mx-auto px-4 pb-6">
-        <LiveZoneStatus city={{ name: 'Istanbul', timezone: 'Europe/Istanbul', dst: false, tzAbbr: 'TRT' }} />
+        <LiveZoneStatus city={{ name: 'Istanbul', timezone: 'Europe/Istanbul' }} />
       </div>
       <FAQSection faqs={faqs} />
 

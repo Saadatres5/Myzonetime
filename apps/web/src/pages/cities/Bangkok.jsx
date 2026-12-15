@@ -242,7 +242,7 @@ export default function Bangkok() {
       </div>
 
       <div className="container max-w-3xl mx-auto px-4 pb-6">
-        <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok', dst: false, tzAbbr: 'ICT' }} />
+        <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok' }} />
       </div>
       <FAQSection faqs={faqs} />
 

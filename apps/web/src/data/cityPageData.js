@@ -3,6 +3,7 @@
  * Comprehensive SEO data for all city pages.
  * Each entry provides unique metadata, descriptions, FAQs, and schema content.
  */
+import { getZoneFacts } from '../lib/zoneFacts.js';
 
 // Core geo/tz data for all routable cities
 export const CITY_SEO_DATA = {
@@ -11,8 +12,8 @@ export const CITY_SEO_DATA = {
 
   dubai: {
     name: 'Dubai', country: 'United Arab Emirates', countryCode: 'AE', region: 'Middle East',
-    timezone: 'Asia/Dubai', utcOffset: '+4:00', utcLabel: 'UTC+4',
-    tzName: 'Gulf Standard Time', tzAbbr: 'GST', dst: false,
+    timezone: 'Asia/Dubai',
+    tzName: 'Gulf Standard Time', tzAbbr: 'GST',
     lat: 25.2048, lon: 55.2708, geoRegion: 'AE-DU',
     currency: 'AED', callingCode: '+971',
     heroDescription: 'Dubai runs on Gulf Standard Time (GST, UTC+4) year-round with no daylight saving adjustments. As the commercial heart of the UAE and a global aviation hub, it bridges Asian mornings with European afternoons—making it one of the world\'s most strategically timed cities for international business.',
@@ -20,10 +21,10 @@ export const CITY_SEO_DATA = {
     faqs: [
       { q: 'What time zone is Dubai in?', a: 'Dubai is in the Gulf Standard Time (GST) zone, which is UTC+4. It is 4 hours ahead of Coordinated Universal Time and does not shift for any season.' },
       { q: 'Does Dubai observe daylight saving time?', a: 'No. Dubai does not observe daylight saving time. The UAE permanently stays on GST (UTC+4) year-round, so the offset never changes regardless of the season.' },
-      { q: 'What are standard business hours in Dubai?', a: 'Standard business hours in Dubai are Sunday to Thursday, 9:00 AM to 6:00 PM GST. Friday and Saturday form the UAE weekend. Many international businesses also operate Monday to Friday.' },
+      { q: 'What are standard business hours in Dubai?', a: 'The UAE workweek is Monday to Friday, with Friday treated as a half-day for federal employees since 2022. Private-sector hours vary, and many international businesses operate 9:00 AM to 6:00 PM GST.' },
       { q: 'What is the time difference between Dubai and London?', a: 'Dubai (UTC+4) is 4 hours ahead of London in winter (GMT, UTC+0), and 3 hours ahead in summer when the UK observes British Summer Time (BST, UTC+1).' },
       { q: 'What is the time difference between Dubai and New York?', a: 'Dubai (UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer when New York observes EDT (UTC−4).' },
-      { q: 'What is the time difference between Dubai and India?', a: 'Dubai (UTC+4) is 30 minutes behind India Standard Time (IST, UTC+5:30). When it is 12:00 PM in Dubai, it is 12:30 PM in Mumbai or Delhi.' },
+      { q: 'What is the time difference between Dubai and India?', a: 'Dubai (UTC+4) is 1 hour 30 minutes behind India Standard Time (IST, UTC+5:30). When it is 12:00 PM in Dubai, it is 1:30 PM in Mumbai or Delhi.' },
       { q: 'What is the best time to call Dubai from Europe?', a: 'The best window to call Dubai from Europe is 9:00 AM–12:00 PM CET (Central European Time). At that time it is 12:00 PM–3:00 PM in Dubai, which is during standard Dubai business hours.' },
       { q: 'How do I convert Dubai time to my local time?', a: 'Add or subtract from UTC+4. For Los Angeles (UTC−8), subtract 12 hours. For Paris (UTC+1 in winter), subtract 3 hours. Use MyZoneTime\'s free time zone converter for an instant, DST-aware result.' },
     ],
@@ -33,8 +34,8 @@ export const CITY_SEO_DATA = {
 
   'abu-dhabi': {
     name: 'Abu Dhabi', country: 'United Arab Emirates', countryCode: 'AE', region: 'Middle East',
-    timezone: 'Asia/Dubai', utcOffset: '+4:00', utcLabel: 'UTC+4',
-    tzName: 'Gulf Standard Time', tzAbbr: 'GST', dst: false,
+    timezone: 'Asia/Dubai',
+    tzName: 'Gulf Standard Time', tzAbbr: 'GST',
     lat: 24.4539, lon: 54.3773, geoRegion: 'AE-AZ',
     currency: 'AED', callingCode: '+971',
     heroDescription: 'Abu Dhabi, the UAE capital, operates on Gulf Standard Time (GST, UTC+4) with no daylight saving changes. Home to the federal government and major sovereign wealth funds, it shares its time zone with Dubai and the entire UAE.',
@@ -43,7 +44,7 @@ export const CITY_SEO_DATA = {
       { q: 'What time zone is Abu Dhabi in?', a: 'Abu Dhabi is in the Gulf Standard Time (GST) zone at UTC+4, the same as Dubai and the rest of the UAE.' },
       { q: 'Does Abu Dhabi observe daylight saving time?', a: 'No. The UAE does not observe daylight saving time. Abu Dhabi stays at UTC+4 year-round.' },
       { q: 'What is the difference between Abu Dhabi time and London time?', a: 'Abu Dhabi (UTC+4) is 4 hours ahead of London in winter (GMT) and 3 hours ahead in summer (BST).' },
-      { q: 'What are Abu Dhabi business hours?', a: 'Government offices in Abu Dhabi operate Sunday to Thursday, 7:30 AM to 3:30 PM GST. Private businesses typically run Sunday to Thursday, 9:00 AM to 6:00 PM.' },
+      { q: 'What are Abu Dhabi business hours?', a: 'The UAE workweek is Monday to Friday, with Friday treated as a half-day for federal employees since 2022. Private businesses commonly operate Monday to Friday, 9:00 AM to 6:00 PM GST.' },
       { q: 'Is Abu Dhabi time the same as Dubai time?', a: 'Yes. Both Abu Dhabi and Dubai use Gulf Standard Time (GST, UTC+4). There is no time difference between the two cities.' },
     ],
     relatedCities: ['dubai', 'sharjah', 'riyadh', 'doha', 'london'],
@@ -52,8 +53,8 @@ export const CITY_SEO_DATA = {
 
   riyadh: {
     name: 'Riyadh', country: 'Saudi Arabia', countryCode: 'SA', region: 'Middle East',
-    timezone: 'Asia/Riyadh', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'Arabia Standard Time', tzAbbr: 'AST', dst: false,
+    timezone: 'Asia/Riyadh',
+    tzName: 'Arabia Standard Time', tzAbbr: 'AST',
     lat: 24.6877, lon: 46.7219, geoRegion: 'SA-01',
     currency: 'SAR', callingCode: '+966',
     heroDescription: 'Riyadh uses Arabia Standard Time (AST, UTC+3) year-round with no daylight saving. As Saudi Arabia\'s capital and the region\'s largest economic hub, it is 3 hours ahead of UTC with a consistent, predictable offset.',
@@ -72,8 +73,8 @@ export const CITY_SEO_DATA = {
 
   doha: {
     name: 'Doha', country: 'Qatar', countryCode: 'QA', region: 'Middle East',
-    timezone: 'Asia/Qatar', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'Arabia Standard Time', tzAbbr: 'AST', dst: false,
+    timezone: 'Asia/Qatar',
+    tzName: 'Arabia Standard Time', tzAbbr: 'AST',
     lat: 25.2854, lon: 51.5310, geoRegion: 'QA-DA',
     currency: 'QAR', callingCode: '+974',
     heroDescription: 'Doha runs on Arabia Standard Time (AST, UTC+3) permanently. Qatar does not observe daylight saving time, keeping Doha\'s offset stable year-round—ideal for scheduling international media events and financial meetings.',
@@ -91,8 +92,8 @@ export const CITY_SEO_DATA = {
 
   muscat: {
     name: 'Muscat', country: 'Oman', countryCode: 'OM', region: 'Middle East',
-    timezone: 'Asia/Muscat', utcOffset: '+4:00', utcLabel: 'UTC+4',
-    tzName: 'Gulf Standard Time', tzAbbr: 'GST', dst: false,
+    timezone: 'Asia/Muscat',
+    tzName: 'Gulf Standard Time', tzAbbr: 'GST',
     lat: 23.5880, lon: 58.3829, geoRegion: 'OM-MA',
     currency: 'OMR', callingCode: '+968',
     heroDescription: 'Muscat uses Gulf Standard Time (GST, UTC+4)—the same as Dubai—year-round with no daylight saving. Oman\'s capital is a growing hub for regional finance and tourism in the Arabian Sea.',
@@ -109,8 +110,8 @@ export const CITY_SEO_DATA = {
 
   'kuwait-city': {
     name: 'Kuwait City', country: 'Kuwait', countryCode: 'KW', region: 'Middle East',
-    timezone: 'Asia/Kuwait', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'Arabia Standard Time', tzAbbr: 'AST', dst: false,
+    timezone: 'Asia/Kuwait',
+    tzName: 'Arabia Standard Time', tzAbbr: 'AST',
     lat: 29.3759, lon: 47.9774, geoRegion: 'KW-KU',
     currency: 'KWD', callingCode: '+965',
     heroDescription: 'Kuwait City operates on Arabia Standard Time (UTC+3) with no daylight saving. As the Gulf state capital with one of the world\'s highest-value currencies, it keeps a stable 3-hour lead over UTC.',
@@ -129,8 +130,8 @@ export const CITY_SEO_DATA = {
 
   mumbai: {
     name: 'Mumbai', country: 'India', countryCode: 'IN', region: 'Asia',
-    timezone: 'Asia/Kolkata', utcOffset: '+5:30', utcLabel: 'UTC+5:30',
-    tzName: 'India Standard Time', tzAbbr: 'IST', dst: false,
+    timezone: 'Asia/Kolkata',
+    tzName: 'India Standard Time', tzAbbr: 'IST',
     lat: 19.0760, lon: 72.8777, geoRegion: 'IN-MH',
     currency: 'INR', callingCode: '+91',
     heroDescription: 'Mumbai runs on India Standard Time (IST, UTC+5:30) year-round—one of the few time zones with a half-hour offset. As India\'s financial capital and home to the BSE and NSE stock exchanges, it\'s the commercial heartbeat of the world\'s most populous nation.',
@@ -149,8 +150,8 @@ export const CITY_SEO_DATA = {
 
   delhi: {
     name: 'New Delhi', country: 'India', countryCode: 'IN', region: 'Asia',
-    timezone: 'Asia/Kolkata', utcOffset: '+5:30', utcLabel: 'UTC+5:30',
-    tzName: 'India Standard Time', tzAbbr: 'IST', dst: false,
+    timezone: 'Asia/Kolkata',
+    tzName: 'India Standard Time', tzAbbr: 'IST',
     lat: 28.6139, lon: 77.2090, geoRegion: 'IN-DL',
     currency: 'INR', callingCode: '+91',
     heroDescription: 'New Delhi, India\'s capital, uses India Standard Time (IST, UTC+5:30) year-round. As the seat of government and home to over 32 million people in the NCR, it is the political and administrative center of the world\'s largest democracy.',
@@ -168,8 +169,8 @@ export const CITY_SEO_DATA = {
 
   karachi: {
     name: 'Karachi', country: 'Pakistan', countryCode: 'PK', region: 'Asia',
-    timezone: 'Asia/Karachi', utcOffset: '+5:00', utcLabel: 'UTC+5',
-    tzName: 'Pakistan Standard Time', tzAbbr: 'PKT', dst: false,
+    timezone: 'Asia/Karachi',
+    tzName: 'Pakistan Standard Time', tzAbbr: 'PKT',
     lat: 24.8607, lon: 67.0011, geoRegion: 'PK-SD',
     currency: 'PKR', callingCode: '+92',
     heroDescription: 'Karachi operates on Pakistan Standard Time (PKT, UTC+5) year-round. As Pakistan\'s largest city and economic hub with a population of over 16 million, it is the country\'s financial center, home to the Karachi Stock Exchange and major port facilities.',
@@ -187,8 +188,8 @@ export const CITY_SEO_DATA = {
 
   lahore: {
     name: 'Lahore', country: 'Pakistan', countryCode: 'PK', region: 'Asia',
-    timezone: 'Asia/Karachi', utcOffset: '+5:00', utcLabel: 'UTC+5',
-    tzName: 'Pakistan Standard Time', tzAbbr: 'PKT', dst: false,
+    timezone: 'Asia/Karachi',
+    tzName: 'Pakistan Standard Time', tzAbbr: 'PKT',
     lat: 31.5497, lon: 74.3436, geoRegion: 'PK-PB',
     currency: 'PKR', callingCode: '+92',
     heroDescription: 'Lahore runs on Pakistan Standard Time (PKT, UTC+5) year-round. Pakistan\'s second-largest city and cultural capital, Lahore is the heart of Punjab province and a major center for education, arts, and technology.',
@@ -205,8 +206,8 @@ export const CITY_SEO_DATA = {
 
   singapore: {
     name: 'Singapore', country: 'Singapore', countryCode: 'SG', region: 'Asia',
-    timezone: 'Asia/Singapore', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'Singapore Standard Time', tzAbbr: 'SGT', dst: false,
+    timezone: 'Asia/Singapore',
+    tzName: 'Singapore Standard Time', tzAbbr: 'SGT',
     lat: 1.3521, lon: 103.8198, geoRegion: 'SG-01',
     currency: 'SGD', callingCode: '+65',
     heroDescription: 'Singapore uses Singapore Standard Time (SGT, UTC+8) year-round. As one of the world\'s most important financial centers and trading hubs, it shares UTC+8 with Hong Kong and Beijing—placing it at the center of Asian business.',
@@ -225,8 +226,8 @@ export const CITY_SEO_DATA = {
 
   tokyo: {
     name: 'Tokyo', country: 'Japan', countryCode: 'JP', region: 'Asia',
-    timezone: 'Asia/Tokyo', utcOffset: '+9:00', utcLabel: 'UTC+9',
-    tzName: 'Japan Standard Time', tzAbbr: 'JST', dst: false,
+    timezone: 'Asia/Tokyo',
+    tzName: 'Japan Standard Time', tzAbbr: 'JST',
     lat: 35.6762, lon: 139.6503, geoRegion: 'JP-13',
     currency: 'JPY', callingCode: '+81',
     heroDescription: 'Tokyo runs on Japan Standard Time (JST, UTC+9) year-round. As the world\'s most populous metropolitan area and a leading financial hub, Japan never observes daylight saving time—keeping its UTC+9 offset permanently stable.',
@@ -247,8 +248,8 @@ export const CITY_SEO_DATA = {
 
   'hong-kong': {
     name: 'Hong Kong', country: 'Hong Kong SAR', countryCode: 'HK', region: 'Asia',
-    timezone: 'Asia/Hong_Kong', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'Hong Kong Time', tzAbbr: 'HKT', dst: false,
+    timezone: 'Asia/Hong_Kong',
+    tzName: 'Hong Kong Time', tzAbbr: 'HKT',
     lat: 22.3193, lon: 114.1694, geoRegion: 'HK',
     currency: 'HKD', callingCode: '+852',
     heroDescription: 'Hong Kong uses Hong Kong Time (HKT, UTC+8) permanently. A global financial powerhouse, it shares its UTC+8 offset with Singapore and Beijing, placing it at the center of Asian market hours.',
@@ -265,8 +266,8 @@ export const CITY_SEO_DATA = {
 
   seoul: {
     name: 'Seoul', country: 'South Korea', countryCode: 'KR', region: 'Asia',
-    timezone: 'Asia/Seoul', utcOffset: '+9:00', utcLabel: 'UTC+9',
-    tzName: 'Korea Standard Time', tzAbbr: 'KST', dst: false,
+    timezone: 'Asia/Seoul',
+    tzName: 'Korea Standard Time', tzAbbr: 'KST',
     lat: 37.5665, lon: 126.9780, geoRegion: 'KR-11',
     currency: 'KRW', callingCode: '+82',
     heroDescription: 'Seoul runs on Korea Standard Time (KST, UTC+9) permanently. South Korea\'s dynamic capital—home to Samsung, Hyundai, and the Korea Exchange—shares its JST offset with Tokyo, making coordination between the two cities effortless.',
@@ -285,8 +286,8 @@ export const CITY_SEO_DATA = {
 
   beijing: {
     name: 'Beijing', country: 'China', countryCode: 'CN', region: 'Asia',
-    timezone: 'Asia/Shanghai', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'China Standard Time', tzAbbr: 'CST', dst: false,
+    timezone: 'Asia/Shanghai',
+    tzName: 'China Standard Time', tzAbbr: 'CST',
     lat: 39.9042, lon: 116.4074, geoRegion: 'CN-11',
     currency: 'CNY', callingCode: '+86',
     heroDescription: 'Beijing uses China Standard Time (CST, UTC+8) year-round. Despite China\'s vast east-west span, the entire country operates on a single time zone—making Beijing time the reference point for over 1.4 billion people.',
@@ -306,8 +307,8 @@ export const CITY_SEO_DATA = {
 
   london: {
     name: 'London', country: 'United Kingdom', countryCode: 'GB', region: 'Europe',
-    timezone: 'Europe/London', utcOffset: '+0:00 / +1:00', utcLabel: 'UTC+0 / UTC+1 (BST)',
-    tzName: 'Greenwich Mean Time / British Summer Time', tzAbbr: 'GMT/BST', dst: true,
+    timezone: 'Europe/London',
+    tzName: 'Greenwich Mean Time / British Summer Time', tzAbbr: 'GMT/BST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 51.5074, lon: -0.1278, geoRegion: 'GB-ENG',
     currency: 'GBP', callingCode: '+44',
@@ -332,8 +333,8 @@ export const CITY_SEO_DATA = {
 
   paris: {
     name: 'Paris', country: 'France', countryCode: 'FR', region: 'Europe',
-    timezone: 'Europe/Paris', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Paris',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 48.8566, lon: 2.3522, geoRegion: 'FR-75',
     currency: 'EUR', callingCode: '+33',
@@ -352,8 +353,8 @@ export const CITY_SEO_DATA = {
 
   berlin: {
     name: 'Berlin', country: 'Germany', countryCode: 'DE', region: 'Europe',
-    timezone: 'Europe/Berlin', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Berlin',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 52.5200, lon: 13.4050, geoRegion: 'DE-BE',
     currency: 'EUR', callingCode: '+49',
@@ -373,8 +374,8 @@ export const CITY_SEO_DATA = {
 
   rome: {
     name: 'Rome', country: 'Italy', countryCode: 'IT', region: 'Europe',
-    timezone: 'Europe/Rome', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Rome',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 41.9028, lon: 12.4964, geoRegion: 'IT-RM',
     currency: 'EUR', callingCode: '+39',
@@ -392,8 +393,8 @@ export const CITY_SEO_DATA = {
 
   madrid: {
     name: 'Madrid', country: 'Spain', countryCode: 'ES', region: 'Europe',
-    timezone: 'Europe/Madrid', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Madrid',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 40.4168, lon: -3.7038, geoRegion: 'ES-MD',
     currency: 'EUR', callingCode: '+34',
@@ -411,8 +412,8 @@ export const CITY_SEO_DATA = {
 
   amsterdam: {
     name: 'Amsterdam', country: 'Netherlands', countryCode: 'NL', region: 'Europe',
-    timezone: 'Europe/Amsterdam', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Amsterdam',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 52.3676, lon: 4.9041, geoRegion: 'NL-NH',
     currency: 'EUR', callingCode: '+31',
@@ -429,8 +430,8 @@ export const CITY_SEO_DATA = {
 
   istanbul: {
     name: 'Istanbul', country: 'Turkey', countryCode: 'TR', region: 'Europe',
-    timezone: 'Europe/Istanbul', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'Turkey Time', tzAbbr: 'TRT', dst: false,
+    timezone: 'Europe/Istanbul',
+    tzName: 'Turkey Time', tzAbbr: 'TRT',
     lat: 41.0082, lon: 28.9784, geoRegion: 'TR-34',
     currency: 'TRY', callingCode: '+90',
     heroDescription: 'Istanbul uses Turkey Time (TRT, UTC+3) year-round since 2016, when Turkey permanently adopted summer time and stopped changing clocks. Straddling Europe and Asia, Istanbul is uniquely positioned to bridge both continents.',
@@ -448,8 +449,8 @@ export const CITY_SEO_DATA = {
 
   oslo: {
     name: 'Oslo', country: 'Norway', countryCode: 'NO', region: 'Europe',
-    timezone: 'Europe/Oslo', utcOffset: '+1:00 / +2:00', utcLabel: 'UTC+1 / UTC+2 (CEST)',
-    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Oslo',
+    tzName: 'Central European Time / Central European Summer Time', tzAbbr: 'CET/CEST',
     dstStart: 'Last Sunday in March', dstEnd: 'Last Sunday in October',
     lat: 59.9139, lon: 10.7522, geoRegion: 'NO-03',
     currency: 'NOK', callingCode: '+47',
@@ -469,8 +470,8 @@ export const CITY_SEO_DATA = {
 
   'new-york': {
     name: 'New York', country: 'United States', countryCode: 'US', region: 'Americas',
-    timezone: 'America/New_York', utcOffset: '-5:00 / -4:00', utcLabel: 'UTC−5 / UTC−4 (EDT)',
-    tzName: 'Eastern Standard Time / Eastern Daylight Time', tzAbbr: 'EST/EDT', dst: true,
+    timezone: 'America/New_York',
+    tzName: 'Eastern Standard Time / Eastern Daylight Time', tzAbbr: 'EST/EDT',
     dstStart: 'Second Sunday in March', dstEnd: 'First Sunday in November',
     lat: 40.7128, lon: -74.0060, geoRegion: 'US-NY',
     currency: 'USD', callingCode: '+1',
@@ -490,8 +491,8 @@ export const CITY_SEO_DATA = {
 
   'los-angeles': {
     name: 'Los Angeles', country: 'United States', countryCode: 'US', region: 'Americas',
-    timezone: 'America/Los_Angeles', utcOffset: '-8:00 / -7:00', utcLabel: 'UTC−8 / UTC−7 (PDT)',
-    tzName: 'Pacific Standard Time / Pacific Daylight Time', tzAbbr: 'PST/PDT', dst: true,
+    timezone: 'America/Los_Angeles',
+    tzName: 'Pacific Standard Time / Pacific Daylight Time', tzAbbr: 'PST/PDT',
     dstStart: 'Second Sunday in March', dstEnd: 'First Sunday in November',
     lat: 34.0522, lon: -118.2437, geoRegion: 'US-CA',
     currency: 'USD', callingCode: '+1',
@@ -509,8 +510,8 @@ export const CITY_SEO_DATA = {
 
   chicago: {
     name: 'Chicago', country: 'United States', countryCode: 'US', region: 'Americas',
-    timezone: 'America/Chicago', utcOffset: '-6:00 / -5:00', utcLabel: 'UTC−6 / UTC−5 (CDT)',
-    tzName: 'Central Standard Time / Central Daylight Time', tzAbbr: 'CST/CDT', dst: true,
+    timezone: 'America/Chicago',
+    tzName: 'Central Standard Time / Central Daylight Time', tzAbbr: 'CST/CDT',
     dstStart: 'Second Sunday in March', dstEnd: 'First Sunday in November',
     lat: 41.8781, lon: -87.6298, geoRegion: 'US-IL',
     currency: 'USD', callingCode: '+1',
@@ -528,8 +529,8 @@ export const CITY_SEO_DATA = {
 
   toronto: {
     name: 'Toronto', country: 'Canada', countryCode: 'CA', region: 'Americas',
-    timezone: 'America/Toronto', utcOffset: '-5:00 / -4:00', utcLabel: 'UTC−5 / UTC−4 (EDT)',
-    tzName: 'Eastern Standard Time / Eastern Daylight Time', tzAbbr: 'EST/EDT', dst: true,
+    timezone: 'America/Toronto',
+    tzName: 'Eastern Standard Time / Eastern Daylight Time', tzAbbr: 'EST/EDT',
     dstStart: 'Second Sunday in March', dstEnd: 'First Sunday in November',
     lat: 43.6510, lon: -79.3470, geoRegion: 'CA-ON',
     currency: 'CAD', callingCode: '+1',
@@ -549,8 +550,8 @@ export const CITY_SEO_DATA = {
 
   sydney: {
     name: 'Sydney', country: 'Australia', countryCode: 'AU', region: 'Pacific',
-    timezone: 'Australia/Sydney', utcOffset: '+10:00 / +11:00', utcLabel: 'UTC+10 / UTC+11 (AEDT)',
-    tzName: 'Australian Eastern Standard Time / Australian Eastern Daylight Time', tzAbbr: 'AEST/AEDT', dst: true,
+    timezone: 'Australia/Sydney',
+    tzName: 'Australian Eastern Standard Time / Australian Eastern Daylight Time', tzAbbr: 'AEST/AEDT',
     dstStart: 'First Sunday in October', dstEnd: 'First Sunday in April',
     lat: -33.8688, lon: 151.2093, geoRegion: 'AU-NSW',
     currency: 'AUD', callingCode: '+61',
@@ -574,15 +575,15 @@ export const CITY_SEO_DATA = {
 
   cairo: {
     name: 'Cairo', country: 'Egypt', countryCode: 'EG', region: 'Africa',
-    timezone: 'Africa/Cairo', utcOffset: '+2:00', utcLabel: 'UTC+2',
-    tzName: 'Eastern European Time', tzAbbr: 'EET', dst: false,
+    timezone: 'Africa/Cairo',
+    tzName: 'Eastern European Time', tzAbbr: 'EET',
     lat: 30.0444, lon: 31.2357, geoRegion: 'EG-C',
     currency: 'EGP', callingCode: '+20',
-    heroDescription: 'Cairo permanently uses Eastern European Time (EET, UTC+2). Egypt abandoned daylight saving time in 2011, keeping Cairo at a stable UTC+2 offset. Africa\'s largest city is 2 hours ahead of London in winter and a key hub for regional trade and finance.',
-    overview: 'Cairo is the capital of Egypt and the largest city in Africa and the Arab world, with a metropolitan population exceeding 20 million. Egypt abandoned daylight saving time in 2011, and Cairo now permanently operates at UTC+2 (Eastern European Time). This stable offset is shared with Athens, Bucharest, and Kyiv (when not in summer time). Cairo is 2 hours ahead of London in winter (1 hour ahead in London\'s summer), 4 hours behind Dubai, and 7 hours ahead of New York in winter.',
+    heroDescription: 'Cairo uses Eastern European Time (EET, UTC+2) in winter and Eastern European Summer Time (EEST, UTC+3) in summer. Egypt reinstated daylight saving in 2023.',
+    overview: 'Cairo is the capital of Egypt and the largest city in Africa and the Arab world, with a metropolitan population exceeding 20 million. Egypt reinstated daylight saving time in 2023, so Cairo operates at UTC+2 in winter and UTC+3 in summer. Cairo is 2 hours ahead of London in winter and 1 hour ahead when London observes summer time, while its gap with Dubai changes from 2 hours to 1 hour during Egyptian summer time.',
     faqs: [
-      { q: 'What time zone is Cairo in?', a: 'Cairo permanently uses Eastern European Time (EET), which is UTC+2. Egypt no longer observes daylight saving time since 2011.' },
-      { q: 'Does Egypt observe daylight saving time?', a: 'No. Egypt abandoned daylight saving time in 2011. Cairo remains at UTC+2 throughout the entire year.' },
+      { q: 'What time zone is Cairo in?', a: 'Cairo uses Eastern European Time (EET, UTC+2) in winter and Eastern European Summer Time (EEST, UTC+3) in summer.' },
+      { q: 'Does Egypt observe daylight saving time?', a: 'Yes. Egypt reinstated daylight saving time in 2023. Cairo changes between UTC+2 and UTC+3.' },
       { q: 'What is the time difference between Cairo and London?', a: 'Cairo (UTC+2) is 2 hours ahead of London in winter (GMT) and 1 hour ahead in summer (BST). Cairo\'s offset stays fixed while London changes.' },
       { q: 'What is the time difference between Cairo and Dubai?', a: 'Cairo (UTC+2) is 2 hours behind Dubai (UTC+4).' },
     ],
@@ -592,8 +593,8 @@ export const CITY_SEO_DATA = {
 
   nairobi: {
     name: 'Nairobi', country: 'Kenya', countryCode: 'KE', region: 'Africa',
-    timezone: 'Africa/Nairobi', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'East Africa Time', tzAbbr: 'EAT', dst: false,
+    timezone: 'Africa/Nairobi',
+    tzName: 'East Africa Time', tzAbbr: 'EAT',
     lat: -1.2921, lon: 36.8219, geoRegion: 'KE-110',
     currency: 'KES', callingCode: '+254',
     heroDescription: 'Nairobi operates on East Africa Time (EAT, UTC+3) year-round. Kenya\'s capital is East Africa\'s primary financial and tech hub—often called the "Silicon Savannah"—with no daylight saving adjustments.',
@@ -609,8 +610,8 @@ export const CITY_SEO_DATA = {
 
   johannesburg: {
     name: 'Johannesburg', country: 'South Africa', countryCode: 'ZA', region: 'Africa',
-    timezone: 'Africa/Johannesburg', utcOffset: '+2:00', utcLabel: 'UTC+2',
-    tzName: 'South Africa Standard Time', tzAbbr: 'SAST', dst: false,
+    timezone: 'Africa/Johannesburg',
+    tzName: 'South Africa Standard Time', tzAbbr: 'SAST',
     lat: -26.2041, lon: 28.0473, geoRegion: 'ZA-GT',
     currency: 'ZAR', callingCode: '+27',
     heroDescription: 'Johannesburg uses South Africa Standard Time (SAST, UTC+2) year-round. Africa\'s financial capital and home to the Johannesburg Stock Exchange (JSE)—Africa\'s largest—maintains a stable UTC+2 offset with no seasonal changes.',
@@ -629,8 +630,8 @@ export const CITY_SEO_DATA = {
 
   bangkok: {
     name: 'Bangkok', country: 'Thailand', countryCode: 'TH', region: 'Asia',
-    timezone: 'Asia/Bangkok', utcOffset: '+7:00', utcLabel: 'UTC+7',
-    tzName: 'Indochina Time', tzAbbr: 'ICT', dst: false,
+    timezone: 'Asia/Bangkok',
+    tzName: 'Indochina Time', tzAbbr: 'ICT',
     lat: 13.7563, lon: 100.5018, geoRegion: 'TH-10',
     currency: 'THB', callingCode: '+66',
     heroDescription: 'Bangkok uses Indochina Time (ICT, UTC+7) year-round. Thailand\'s capital—Southeast Asia\'s most visited city—operates on a stable, no-DST schedule 7 hours ahead of UTC.',
@@ -647,8 +648,8 @@ export const CITY_SEO_DATA = {
 
   'kuala-lumpur': {
     name: 'Kuala Lumpur', country: 'Malaysia', countryCode: 'MY', region: 'Asia',
-    timezone: 'Asia/Kuala_Lumpur', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'Malaysia Time', tzAbbr: 'MYT', dst: false,
+    timezone: 'Asia/Kuala_Lumpur',
+    tzName: 'Malaysia Time', tzAbbr: 'MYT',
     lat: 3.1390, lon: 101.6869, geoRegion: 'MY-14',
     currency: 'MYR', callingCode: '+60',
     heroDescription: 'Kuala Lumpur uses Malaysia Time (MYT, UTC+8) year-round. Malaysia\'s capital shares its UTC+8 offset with Singapore, making cross-border business between the two neighbors completely time-seamless.',
@@ -667,8 +668,8 @@ export const CITY_SEO_DATA = {
 
   'moscow': {
     name: 'Moscow', country: 'Russia', countryCode: 'RU', region: 'Europe',
-    timezone: 'Europe/Moscow', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'Moscow Standard Time', tzAbbr: 'MSK', dst: false,
+    timezone: 'Europe/Moscow',
+    tzName: 'Moscow Standard Time', tzAbbr: 'MSK',
     lat: 55.7558, lon: 37.6173, geoRegion: 'RU-MOW',
     currency: 'RUB', callingCode: '+7',
     heroDescription: 'Moscow uses Moscow Standard Time (MSK, UTC+3) year-round. Russia abolished daylight saving time in 2014.',
@@ -685,8 +686,8 @@ export const CITY_SEO_DATA = {
 
   'zurich': {
     name: 'Zurich', country: 'Switzerland', countryCode: 'CH', region: 'Europe',
-    timezone: 'Europe/Zurich', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Zurich',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 47.3769, lon: 8.5417, geoRegion: 'CH-ZH',
     currency: 'CHF', callingCode: '+41',
     heroDescription: 'Zurich uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Switzerland\'s financial capital is home to major banks and the SIX Swiss Exchange.',
@@ -703,8 +704,8 @@ export const CITY_SEO_DATA = {
 
   'vienna': {
     name: 'Vienna', country: 'Austria', countryCode: 'AT', region: 'Europe',
-    timezone: 'Europe/Vienna', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Vienna',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 48.2082, lon: 16.3738, geoRegion: 'AT-9',
     currency: 'EUR', callingCode: '+43',
     heroDescription: 'Vienna uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Austria\'s capital is a major European financial hub.',
@@ -721,8 +722,8 @@ export const CITY_SEO_DATA = {
 
   'stockholm': {
     name: 'Stockholm', country: 'Sweden', countryCode: 'SE', region: 'Europe',
-    timezone: 'Europe/Stockholm', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Stockholm',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 59.3293, lon: 18.0686, geoRegion: 'SE-AB',
     currency: 'SEK', callingCode: '+46',
     heroDescription: 'Stockholm uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Sweden\'s capital has very long summer days.',
@@ -739,8 +740,8 @@ export const CITY_SEO_DATA = {
 
   'brussels': {
     name: 'Brussels', country: 'Belgium', countryCode: 'BE', region: 'Europe',
-    timezone: 'Europe/Brussels', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Brussels',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 50.8503, lon: 4.3517, geoRegion: 'BE-BRU',
     currency: 'EUR', callingCode: '+32',
     heroDescription: 'Brussels uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Home to EU institutions and NATO headquarters.',
@@ -757,8 +758,8 @@ export const CITY_SEO_DATA = {
 
   'lisbon': {
     name: 'Lisbon', country: 'Portugal', countryCode: 'PT', region: 'Europe',
-    timezone: 'Europe/Lisbon', utcOffset: '+0:00', utcLabel: 'UTC+0',
-    tzName: 'Western European Time', tzAbbr: 'WET/WEST', dst: true,
+    timezone: 'Europe/Lisbon',
+    tzName: 'Western European Time', tzAbbr: 'WET/WEST',
     lat: 38.7169, lon: -9.1399, geoRegion: 'PT-11',
     currency: 'EUR', callingCode: '+351',
     heroDescription: 'Lisbon uses WET (UTC+0) in winter and WEST (UTC+1) in summer, same winter timezone as London.',
@@ -775,8 +776,8 @@ export const CITY_SEO_DATA = {
 
   'athens': {
     name: 'Athens', country: 'Greece', countryCode: 'GR', region: 'Europe',
-    timezone: 'Europe/Athens', utcOffset: '+2:00', utcLabel: 'UTC+2',
-    tzName: 'Eastern European Time', tzAbbr: 'EET/EEST', dst: true,
+    timezone: 'Europe/Athens',
+    tzName: 'Eastern European Time', tzAbbr: 'EET/EEST',
     lat: 37.9838, lon: 23.7275, geoRegion: 'GR-I',
     currency: 'EUR', callingCode: '+30',
     heroDescription: 'Athens uses EET (UTC+2) in winter and EEST (UTC+3) in summer, 2 hours ahead of London in winter.',
@@ -793,8 +794,8 @@ export const CITY_SEO_DATA = {
 
   'warsaw': {
     name: 'Warsaw', country: 'Poland', countryCode: 'PL', region: 'Europe',
-    timezone: 'Europe/Warsaw', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Warsaw',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 52.2297, lon: 21.0122, geoRegion: 'PL-MZ',
     currency: 'PLN', callingCode: '+48',
     heroDescription: 'Warsaw uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Central Europe\'s largest city.',
@@ -811,8 +812,8 @@ export const CITY_SEO_DATA = {
 
   'prague': {
     name: 'Prague', country: 'Czech Republic', countryCode: 'CZ', region: 'Europe',
-    timezone: 'Europe/Prague', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Prague',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 50.0755, lon: 14.4378, geoRegion: 'CZ-PR',
     currency: 'CZK', callingCode: '+420',
     heroDescription: 'Prague uses CET (UTC+1) in winter and CEST (UTC+2) in summer. Major European tourism and tech hub.',
@@ -829,8 +830,8 @@ export const CITY_SEO_DATA = {
 
   'budapest': {
     name: 'Budapest', country: 'Hungary', countryCode: 'HU', region: 'Europe',
-    timezone: 'Europe/Budapest', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Central European Time', tzAbbr: 'CET/CEST', dst: true,
+    timezone: 'Europe/Budapest',
+    tzName: 'Central European Time', tzAbbr: 'CET/CEST',
     lat: 47.4979, lon: 19.0402, geoRegion: 'HU-BU',
     currency: 'HUF', callingCode: '+36',
     heroDescription: 'Budapest uses CET (UTC+1) in winter and CEST (UTC+2) in summer.',
@@ -847,17 +848,17 @@ export const CITY_SEO_DATA = {
 
   'tehran': {
     name: 'Tehran', country: 'Iran', countryCode: 'IR', region: 'Middle East',
-    timezone: 'Asia/Tehran', utcOffset: '+3:30', utcLabel: 'UTC+3:30',
-    tzName: 'Iran Standard Time', tzAbbr: 'IRST/IRDT', dst: true,
+    timezone: 'Asia/Tehran',
+    tzName: 'Iran Standard Time', tzAbbr: 'IRST',
     lat: 35.6892, lon: 51.3890, geoRegion: 'IR-23',
     currency: 'IRR', callingCode: '+98',
-    heroDescription: 'Tehran uses Iran Standard Time (IRST, UTC+3:30) in winter and IRDT (UTC+4:30) in summer.',
-    overview: 'Tehran is the capital of Iran and one of the largest cities in the Middle East, using one of the world\'s few 30-minute UTC offsets. It runs on Iran Standard Time (IRST, UTC+3:30) in winter and Iran Daylight Time (IRDT, UTC+4:30) in summer. Because the half-hour offset differs from neighbouring Gulf states that use whole-hour zones, scheduling calls with Tehran requires extra care to avoid the common mistake of rounding to the nearest hour.',
+    heroDescription: 'Tehran uses Iran Standard Time (IRST, UTC+3:30) throughout the year. Iran abolished daylight saving in 2022.',
+    overview: 'Tehran is the capital of Iran and one of the largest cities in the Middle East, using one of the world\'s few 30-minute UTC offsets. Iran abolished daylight saving time in 2022, so Tehran remains on IRST (UTC+3:30) throughout the year. Because this offset differs from neighbouring Gulf states that use whole-hour zones, scheduling calls with Tehran requires extra care.',
     faqs: [
-      { q: 'What time zone is Tehran in?', a: 'Tehran uses IRST (UTC+3:30) in winter and IRDT (UTC+4:30) in summer.' },
-      { q: 'What is the time difference between Tehran and Dubai?', a: 'In winter, Tehran is 30 minutes behind Dubai (UTC+4). In summer, Tehran shifts ahead and is 30 minutes ahead of Dubai.' },
+      { q: 'What time zone is Tehran in?', a: 'Tehran uses IRST (UTC+3:30) throughout the year.' },
+      { q: 'What is the time difference between Tehran and Dubai?', a: 'Tehran is 30 minutes behind Dubai (UTC+4) throughout the year.' },
       { q: 'Why does Iran use a 30-minute offset?', a: 'Iran Standard Time is set at UTC+3:30 rather than a whole-hour offset, a choice tied to the country\'s geographic longitude and historical solar time conventions.' },
-      { q: 'What is the time difference between Tehran and London?', a: 'Tehran is 3 hours 30 minutes ahead of London in winter and 3 hours 30 minutes ahead in summer, since both regions observe seasonal clock changes.' },
+      { q: 'What is the time difference between Tehran and London?', a: 'Tehran is 3 hours 30 minutes ahead of London in winter and 2 hours 30 minutes ahead when London observes British Summer Time.' },
     ],
     relatedCities: ['dubai', 'riyadh', 'istanbul', 'mumbai', 'london'],
     relatedTimezones: ['gst', 'ast'],
@@ -865,8 +866,8 @@ export const CITY_SEO_DATA = {
 
   'jakarta': {
     name: 'Jakarta', country: 'Indonesia', countryCode: 'ID', region: 'Asia',
-    timezone: 'Asia/Jakarta', utcOffset: '+7:00', utcLabel: 'UTC+7',
-    tzName: 'Western Indonesia Time', tzAbbr: 'WIB', dst: false,
+    timezone: 'Asia/Jakarta',
+    tzName: 'Western Indonesia Time', tzAbbr: 'WIB',
     lat: -6.2088, lon: 106.8456, geoRegion: 'ID-JK',
     currency: 'IDR', callingCode: '+62',
     heroDescription: 'Jakarta uses Western Indonesia Time (WIB, UTC+7) year-round.',
@@ -883,8 +884,8 @@ export const CITY_SEO_DATA = {
 
   'manila': {
     name: 'Manila', country: 'Philippines', countryCode: 'PH', region: 'Asia',
-    timezone: 'Asia/Manila', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'Philippine Standard Time', tzAbbr: 'PST', dst: false,
+    timezone: 'Asia/Manila',
+    tzName: 'Philippine Standard Time', tzAbbr: 'PST',
     lat: 14.5995, lon: 120.9842, geoRegion: 'PH-00',
     currency: 'PHP', callingCode: '+63',
     heroDescription: 'Manila uses Philippine Standard Time (PST, UTC+8) year-round.',
@@ -903,8 +904,8 @@ export const CITY_SEO_DATA = {
 
   'dhaka': {
     name: 'Dhaka', country: 'Bangladesh', countryCode: 'BD', region: 'Asia',
-    timezone: 'Asia/Dhaka', utcOffset: '+6:00', utcLabel: 'UTC+6',
-    tzName: 'Bangladesh Standard Time', tzAbbr: 'BST', dst: false,
+    timezone: 'Asia/Dhaka',
+    tzName: 'Bangladesh Standard Time', tzAbbr: 'BST',
     lat: 23.8103, lon: 90.4125, geoRegion: 'BD-C',
     currency: 'BDT', callingCode: '+880',
     heroDescription: 'Dhaka uses Bangladesh Standard Time (BST, UTC+6) year-round.',
@@ -921,8 +922,8 @@ export const CITY_SEO_DATA = {
 
   'colombo': {
     name: 'Colombo', country: 'Sri Lanka', countryCode: 'LK', region: 'Asia',
-    timezone: 'Asia/Colombo', utcOffset: '+5:30', utcLabel: 'UTC+5:30',
-    tzName: 'India Standard Time', tzAbbr: 'IST', dst: false,
+    timezone: 'Asia/Colombo',
+    tzName: 'India Standard Time', tzAbbr: 'IST',
     lat: 6.9271, lon: 79.8612, geoRegion: 'LK-1',
     currency: 'LKR', callingCode: '+94',
     heroDescription: 'Colombo uses UTC+5:30 year-round — same offset as India.',
@@ -939,8 +940,8 @@ export const CITY_SEO_DATA = {
 
   'kathmandu': {
     name: 'Kathmandu', country: 'Nepal', countryCode: 'NP', region: 'Asia',
-    timezone: 'Asia/Kathmandu', utcOffset: '+5:45', utcLabel: 'UTC+5:45',
-    tzName: 'Nepal Standard Time', tzAbbr: 'NPT', dst: false,
+    timezone: 'Asia/Kathmandu',
+    tzName: 'Nepal Standard Time', tzAbbr: 'NPT',
     lat: 27.7172, lon: 85.3240, geoRegion: 'NP-BA',
     currency: 'NPR', callingCode: '+977',
     heroDescription: 'Kathmandu uses Nepal Standard Time (NPT, UTC+5:45) — a rare 45-minute offset.',
@@ -957,8 +958,8 @@ export const CITY_SEO_DATA = {
 
   'lagos': {
     name: 'Lagos', country: 'Nigeria', countryCode: 'NG', region: 'Africa',
-    timezone: 'Africa/Lagos', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'West Africa Time', tzAbbr: 'WAT', dst: false,
+    timezone: 'Africa/Lagos',
+    tzName: 'West Africa Time', tzAbbr: 'WAT',
     lat: 6.5244, lon: 3.3792, geoRegion: 'NG-LA',
     currency: 'NGN', callingCode: '+234',
     heroDescription: 'Lagos uses West Africa Time (WAT, UTC+1) year-round.',
@@ -975,8 +976,8 @@ export const CITY_SEO_DATA = {
 
   'accra': {
     name: 'Accra', country: 'Ghana', countryCode: 'GH', region: 'Africa',
-    timezone: 'Africa/Accra', utcOffset: '+0:00', utcLabel: 'UTC+0',
-    tzName: 'Greenwich Mean Time', tzAbbr: 'GMT', dst: false,
+    timezone: 'Africa/Accra',
+    tzName: 'Greenwich Mean Time', tzAbbr: 'GMT',
     lat: 5.6037, lon: -0.1870, geoRegion: 'GH-AA',
     currency: 'GHS', callingCode: '+233',
     heroDescription: 'Accra uses GMT (UTC+0) year-round with no DST.',
@@ -993,8 +994,8 @@ export const CITY_SEO_DATA = {
 
   'addis-ababa': {
     name: 'Addis Ababa', country: 'Ethiopia', countryCode: 'ET', region: 'Africa',
-    timezone: 'Africa/Addis_Ababa', utcOffset: '+3:00', utcLabel: 'UTC+3',
-    tzName: 'East Africa Time', tzAbbr: 'EAT', dst: false,
+    timezone: 'Africa/Addis_Ababa',
+    tzName: 'East Africa Time', tzAbbr: 'EAT',
     lat: 9.0320, lon: 38.7469, geoRegion: 'ET-AA',
     currency: 'ETB', callingCode: '+251',
     heroDescription: 'Addis Ababa uses East Africa Time (EAT, UTC+3) year-round, seat of the African Union.',
@@ -1011,14 +1012,14 @@ export const CITY_SEO_DATA = {
 
   'casablanca': {
     name: 'Casablanca', country: 'Morocco', countryCode: 'MA', region: 'Africa',
-    timezone: 'Africa/Casablanca', utcOffset: '+1:00', utcLabel: 'UTC+1',
-    tzName: 'Western European Time', tzAbbr: 'WET/WEST', dst: true,
+    timezone: 'Africa/Casablanca',
+    tzName: 'Western European Time', tzAbbr: 'WET',
     lat: 33.5731, lon: -7.5898, geoRegion: 'MA-CAS',
     currency: 'MAD', callingCode: '+212',
-    heroDescription: 'Casablanca normally UTC+1, but suspends DST during Ramadan.',
-    overview: 'Casablanca is Morocco\'s largest city and its main economic and financial centre, home to the Casablanca Stock Exchange. Its time zone follows one of the world\'s more unusual daylight saving schedules: normally on Western European Time (WET/WEST, UTC+1), Morocco reverts its clocks to UTC+0 for the duration of Ramadan each year before returning to UTC+1 afterward. This adjustment is made so that Iftar, the evening meal breaking the day\'s fast, falls earlier in the clock day.',
+    heroDescription: 'Casablanca uses Western European Time (UTC+1), with Morocco temporarily reverting to UTC+0 during Ramadan.',
+    overview: 'Casablanca is Morocco\'s largest city and its main economic and financial centre, home to the Casablanca Stock Exchange. Morocco uses UTC+1 for most of the year and temporarily reverts to UTC+0 during Ramadan, which changes the local clock for a limited period rather than following a conventional winter/summer DST schedule. This adjustment is made so that Iftar, the evening meal breaking the day\'s fast, falls earlier in the clock day and remains predictable for residents and international partners.',
     faqs: [
-      { q: 'What time zone is Casablanca in?', a: 'Casablanca is normally on UTC+1 year-round, but Morocco temporarily reverts to UTC+0 for the duration of Ramadan each year.' },
+      { q: 'What time zone is Casablanca in?', a: 'Casablanca is normally on UTC+1, but Morocco temporarily reverts to UTC+0 during Ramadan.' },
       { q: 'Why does Morocco suspend its normal time during Ramadan?', a: 'Shifting the clocks back by an hour during Ramadan means sunset — and the Iftar meal that breaks the daily fast — occurs earlier in the clock day.' },
       { q: 'Is Casablanca time the same as London?', a: 'Outside of Ramadan, Casablanca (UTC+1) is 1 hour ahead of London in winter and level with London in summer.' },
       { q: 'What is the time difference between Casablanca and Dubai?', a: 'Outside Ramadan, Casablanca is 3 hours behind Dubai (UTC+4) year-round.' },
@@ -1029,8 +1030,8 @@ export const CITY_SEO_DATA = {
 
   'sao-paulo': {
     name: 'São Paulo', country: 'Brazil', countryCode: 'BR', region: 'Americas',
-    timezone: 'America/Sao_Paulo', utcOffset: '-3:00', utcLabel: 'UTC−3',
-    tzName: 'Brasília Time', tzAbbr: 'BRT', dst: false,
+    timezone: 'America/Sao_Paulo',
+    tzName: 'Brasília Time', tzAbbr: 'BRT',
     lat: -23.5505, lon: -46.6333, geoRegion: 'BR-SP',
     currency: 'BRL', callingCode: '+55',
     heroDescription: 'São Paulo uses Brasília Time (BRT, UTC−3) year-round since Brazil abolished DST in 2019.',
@@ -1047,8 +1048,8 @@ export const CITY_SEO_DATA = {
 
   'buenos-aires': {
     name: 'Buenos Aires', country: 'Argentina', countryCode: 'AR', region: 'Americas',
-    timezone: 'America/Argentina/Buenos_Aires', utcOffset: '-3:00', utcLabel: 'UTC−3',
-    tzName: 'Argentina Time', tzAbbr: 'ART', dst: false,
+    timezone: 'America/Argentina/Buenos_Aires',
+    tzName: 'Argentina Time', tzAbbr: 'ART',
     lat: -34.6037, lon: -58.3816, geoRegion: 'AR-C',
     currency: 'ARS', callingCode: '+54',
     heroDescription: 'Buenos Aires uses Argentina Time (ART, UTC−3) year-round since 1999.',
@@ -1065,15 +1066,15 @@ export const CITY_SEO_DATA = {
 
   'mexico-city': {
     name: 'Mexico City', country: 'Mexico', countryCode: 'MX', region: 'Americas',
-    timezone: 'America/Mexico_City', utcOffset: '-6:00', utcLabel: 'UTC−6',
-    tzName: 'Central Standard Time', tzAbbr: 'CST/CDT', dst: true,
+    timezone: 'America/Mexico_City',
+    tzName: 'Central Standard Time', tzAbbr: 'CST',
     lat: 19.4326, lon: -99.1332, geoRegion: 'MX-CMX',
     currency: 'MXN', callingCode: '+52',
-    heroDescription: 'Mexico City uses CST (UTC−6) in winter and CDT (UTC−5) in summer.',
-    overview: 'Mexico City is the capital of Mexico and one of the largest metropolitan areas in the world, with over 21 million people in its greater urban area. It runs on Central Standard Time (CST, UTC−6) in winter and Central Daylight Time (CDT, UTC−5) in summer, placing it in step with Chicago for most of the year. As the political, financial, and cultural center of Mexico, it serves as the primary hub connecting Latin American business hours with both North American and, in the evening, European markets.',
+    heroDescription: 'Mexico City uses Central Standard Time (CST, UTC−6) throughout the year.',
+    overview: 'Mexico City is the capital of Mexico and one of the largest metropolitan areas in the world, with over 21 million people in its greater urban area. Mexico abolished daylight saving time in most of the country in 2022, so Mexico City remains on Central Standard Time (CST, UTC−6) throughout the year. As the political, financial, and cultural center of Mexico, it connects Latin American business hours with North American and European markets.',
     faqs: [
-      { q: 'What time zone is Mexico City in?', a: 'Mexico City uses Central Standard Time (CST, UTC−6) in winter and Central Daylight Time (CDT, UTC−5) in summer.' },
-      { q: 'What is the time difference between Mexico City and New York?', a: 'New York is 1 hour ahead of Mexico City year-round, since both regions observe daylight saving on similar schedules.' },
+      { q: 'What time zone is Mexico City in?', a: 'Mexico City uses Central Standard Time (CST, UTC−6) throughout the year.' },
+      { q: 'What is the time difference between Mexico City and New York?', a: 'New York is 1 hour ahead of Mexico City in winter and 2 hours ahead when New York observes daylight saving time.' },
       { q: 'Is Mexico City time the same as Chicago?', a: 'Yes, Mexico City and Chicago share the same UTC offset year-round.' },
       { q: 'What are standard business hours in Mexico City?', a: 'Most offices operate Monday to Friday, 9:00 AM to 6:00 PM CST/CDT, often with a longer midday break than in the U.S.' },
     ],
@@ -1083,8 +1084,8 @@ export const CITY_SEO_DATA = {
 
   'bogota': {
     name: 'Bogotá', country: 'Colombia', countryCode: 'CO', region: 'Americas',
-    timezone: 'America/Bogota', utcOffset: '-5:00', utcLabel: 'UTC−5',
-    tzName: 'Colombia Time', tzAbbr: 'COT', dst: false,
+    timezone: 'America/Bogota',
+    tzName: 'Colombia Time', tzAbbr: 'COT',
     lat: 4.7110, lon: -74.0721, geoRegion: 'CO-DC',
     currency: 'COP', callingCode: '+57',
     heroDescription: 'Bogotá uses Colombia Time (COT, UTC−5) year-round.',
@@ -1102,8 +1103,8 @@ export const CITY_SEO_DATA = {
 
   'san-jose': {
     name: 'San José', country: 'Costa Rica', countryCode: 'CR', region: 'Americas',
-    timezone: 'America/Costa_Rica', utcOffset: '-6:00', utcLabel: 'UTC−6',
-    tzName: 'Central Standard Time', tzAbbr: 'CST', dst: false,
+    timezone: 'America/Costa_Rica',
+    tzName: 'Central Standard Time', tzAbbr: 'CST',
     lat: 9.9281, lon: -84.0907, geoRegion: 'CR-SJ',
     currency: 'CRC', callingCode: '+506',
     heroDescription: 'San José uses Costa Rica Time (UTC−6) year-round with no daylight saving time.',
@@ -1121,8 +1122,8 @@ export const CITY_SEO_DATA = {
 
   'lima': {
     name: 'Lima', country: 'Peru', countryCode: 'PE', region: 'Americas',
-    timezone: 'America/Lima', utcOffset: '-5:00', utcLabel: 'UTC−5',
-    tzName: 'Peru Time', tzAbbr: 'PET', dst: false,
+    timezone: 'America/Lima',
+    tzName: 'Peru Time', tzAbbr: 'PET',
     lat: -12.0464, lon: -77.0428, geoRegion: 'PE-LIM',
     currency: 'PEN', callingCode: '+51',
     heroDescription: 'Lima uses Peru Time (PET, UTC−5) year-round.',
@@ -1139,8 +1140,8 @@ export const CITY_SEO_DATA = {
 
   'miami': {
     name: 'Miami', country: 'United States', countryCode: 'US', region: 'Americas',
-    timezone: 'America/New_York', utcOffset: '-5:00', utcLabel: 'UTC−5',
-    tzName: 'Eastern Time', tzAbbr: 'EST/EDT', dst: true,
+    timezone: 'America/New_York',
+    tzName: 'Eastern Time', tzAbbr: 'EST/EDT',
     lat: 25.7617, lon: -80.1918, geoRegion: 'US-FL',
     currency: 'USD', callingCode: '+1',
     heroDescription: 'Miami uses Eastern Time, same as New York. "Gateway to the Americas."',
@@ -1157,8 +1158,8 @@ export const CITY_SEO_DATA = {
 
   'vancouver': {
     name: 'Vancouver', country: 'Canada', countryCode: 'CA', region: 'Americas',
-    timezone: 'America/Vancouver', utcOffset: '-8:00', utcLabel: 'UTC−8',
-    tzName: 'Pacific Time', tzAbbr: 'PST/PDT', dst: true,
+    timezone: 'America/Vancouver',
+    tzName: 'Pacific Time', tzAbbr: 'PST/PDT',
     lat: 49.2827, lon: -123.1207, geoRegion: 'CA-BC',
     currency: 'CAD', callingCode: '+1',
     heroDescription: 'Vancouver uses Pacific Time, same as Los Angeles.',
@@ -1175,8 +1176,8 @@ export const CITY_SEO_DATA = {
 
   'auckland': {
     name: 'Auckland', country: 'New Zealand', countryCode: 'NZ', region: 'Oceania',
-    timezone: 'Pacific/Auckland', utcOffset: '+12:00', utcLabel: 'UTC+12',
-    tzName: 'New Zealand Standard Time', tzAbbr: 'NZST/NZDT', dst: true,
+    timezone: 'Pacific/Auckland',
+    tzName: 'New Zealand Standard Time', tzAbbr: 'NZST/NZDT',
     lat: -36.8485, lon: 174.7633, geoRegion: 'NZ-AUK',
     currency: 'NZD', callingCode: '+64',
     heroDescription: 'Auckland uses NZST (UTC+12) in winter and NZDT (UTC+13) in summer.',
@@ -1193,8 +1194,8 @@ export const CITY_SEO_DATA = {
 
   'melbourne': {
     name: 'Melbourne', country: 'Australia', countryCode: 'AU', region: 'Oceania',
-    timezone: 'Australia/Melbourne', utcOffset: '+10:00', utcLabel: 'UTC+10',
-    tzName: 'Australian Eastern Time', tzAbbr: 'AEST/AEDT', dst: true,
+    timezone: 'Australia/Melbourne',
+    tzName: 'Australian Eastern Time', tzAbbr: 'AEST/AEDT',
     lat: -37.8136, lon: 144.9631, geoRegion: 'AU-VIC',
     currency: 'AUD', callingCode: '+61',
     heroDescription: 'Melbourne uses AEST/AEDT, same as Sydney.',
@@ -1211,8 +1212,8 @@ export const CITY_SEO_DATA = {
 
   'perth': {
     name: 'Perth', country: 'Australia', countryCode: 'AU', region: 'Oceania',
-    timezone: 'Australia/Perth', utcOffset: '+8:00', utcLabel: 'UTC+8',
-    tzName: 'Australian Western Standard Time', tzAbbr: 'AWST', dst: false,
+    timezone: 'Australia/Perth',
+    tzName: 'Australian Western Standard Time', tzAbbr: 'AWST',
     lat: -31.9505, lon: 115.8605, geoRegion: 'AU-WA',
     currency: 'AUD', callingCode: '+61',
     heroDescription: 'Perth uses AWST (UTC+8) year-round, same as Singapore.',
@@ -1231,8 +1232,8 @@ export const CITY_SEO_DATA = {
 
   baghdad: {
     name: "Baghdad", country: "Iraq", countryCode: "IQ", region: "Middle East",
-    timezone: "Asia/Baghdad", utcOffset: "+3:00", utcLabel: "UTC+3",
-    tzName: "Arabia Standard Time", tzAbbr: "AST", dst: false,
+    timezone: "Asia/Baghdad",
+    tzName: "Arabia Standard Time", tzAbbr: "AST",
     lat: 33.3152, lon: 44.3661, geoRegion: "IQ-BG",
     currency: "IQD", callingCode: "+964",
     heroDescription: "Baghdad runs on Arabia Standard Time (AST, UTC+3) all year. Iraq stopped using daylight saving time in 2008, so the offset to London, Dubai and Istanbul stays predictable.",
@@ -1251,8 +1252,8 @@ export const CITY_SEO_DATA = {
 
   islamabad: {
     name: "Islamabad", country: "Pakistan", countryCode: "PK", region: "Asia",
-    timezone: "Asia/Karachi", utcOffset: "+5:00", utcLabel: "UTC+5",
-    tzName: "Pakistan Standard Time", tzAbbr: "PKT", dst: false,
+    timezone: "Asia/Karachi",
+    tzName: "Pakistan Standard Time", tzAbbr: "PKT",
     lat: 33.6844, lon: 73.0479, geoRegion: "PK-IS",
     currency: "PKR", callingCode: "+92",
     heroDescription: "Islamabad uses Pakistan Standard Time (PKT, UTC+5) year-round. It is one hour ahead of Dubai and 30 minutes behind India.",
@@ -1271,8 +1272,8 @@ export const CITY_SEO_DATA = {
 
   frankfurt: {
     name: "Frankfurt", country: "Germany", countryCode: "DE", region: "Europe",
-    timezone: "Europe/Berlin", utcOffset: "+1:00", utcLabel: "UTC+1",
-    tzName: "Central European Time", tzAbbr: "CET", dst: true,
+    timezone: "Europe/Berlin",
+    tzName: "Central European Time", tzAbbr: "CET",
     lat: 50.1109, lon: 8.6821, geoRegion: "DE-HE",
     currency: "EUR", callingCode: "+49",
     heroDescription: "Frankfurt uses Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) from late March to late October, the same as Berlin.",
@@ -1291,8 +1292,8 @@ export const CITY_SEO_DATA = {
 
   seattle: {
     name: "Seattle", country: "United States", countryCode: "US", region: "Americas",
-    timezone: "America/Los_Angeles", utcOffset: "-8:00", utcLabel: "UTC−8",
-    tzName: "Pacific Standard Time", tzAbbr: "PST", dst: true,
+    timezone: "America/Los_Angeles",
+    tzName: "Pacific Standard Time", tzAbbr: "PST",
     lat: 47.6062, lon: -122.3321, geoRegion: "US-WA",
     currency: "USD", callingCode: "+1",
     heroDescription: "Seattle uses Pacific Standard Time (PST, UTC−8) in winter and Pacific Daylight Time (PDT, UTC−7) from the second Sunday in March to the first Sunday in November.",
@@ -1311,8 +1312,8 @@ export const CITY_SEO_DATA = {
 
   dallas: {
     name: "Dallas", country: "United States", countryCode: "US", region: "Americas",
-    timezone: "America/Chicago", utcOffset: "-6:00", utcLabel: "UTC−6",
-    tzName: "Central Standard Time", tzAbbr: "CST", dst: true,
+    timezone: "America/Chicago",
+    tzName: "Central Standard Time", tzAbbr: "CST",
     lat: 32.7767, lon: -96.797, geoRegion: "US-TX",
     currency: "USD", callingCode: "+1",
     heroDescription: "Dallas uses Central Standard Time (CST, UTC−6) in winter and Central Daylight Time (CDT, UTC−5) from the second Sunday in March to the first Sunday in November.",
@@ -1331,8 +1332,8 @@ export const CITY_SEO_DATA = {
 
   montreal: {
     name: "Montreal", country: "Canada", countryCode: "CA", region: "Americas",
-    timezone: "America/Toronto", utcOffset: "-5:00", utcLabel: "UTC−5",
-    tzName: "Eastern Standard Time", tzAbbr: "EST", dst: true,
+    timezone: "America/Toronto",
+    tzName: "Eastern Standard Time", tzAbbr: "EST",
     lat: 45.5019, lon: -73.5674, geoRegion: "CA-QC",
     currency: "CAD", callingCode: "+1",
     heroDescription: "Montreal uses Eastern Standard Time (EST, UTC−5) in winter and Eastern Daylight Time (EDT, UTC−4) from the second Sunday in March to the first Sunday in November.",
@@ -1363,6 +1364,7 @@ const cityFaqAnswersSeen = new Set();
 
 for (const [slug, city] of Object.entries(CITY_SEO_DATA)) {
   city.faqs = Array.isArray(city.faqs) ? [...city.faqs] : [];
+  const facts = getZoneFacts(city.timezone);
 
   const generatedFaqs = [
     {
@@ -1371,9 +1373,9 @@ for (const [slug, city] of Object.entries(CITY_SEO_DATA)) {
     },
     {
       q: `Does ${city.name} observe daylight saving time?`,
-      a: city.dst
+      a: facts.observesDst
         ? `Yes. ${city.name} follows daylight saving time in the appropriate season. Its UTC offset changes when the clocks move forward and back.`
-        : `No. ${city.name} remains on ${city.utcLabel} without seasonal daylight saving clock changes.`,
+        : `No. ${city.name} remains on ${facts.currentLabel} without seasonal daylight saving clock changes.`,
     },
     {
       q: `How do I convert ${city.name} time to another timezone?`,

@@ -6,10 +6,13 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import { useIslamicDate } from '@/hooks/useIslamicDate.js';
+import { gregorianToHijri, formatHijriDate } from '@/utils/islamicDateConverter.js';
 
 export default function HijriCalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { hijriDate, formattedHijri, formattedGregorian } = useIslamicDate(currentDate);
+  const [converterDate, setConverterDate] = useState('2026-12-15');
+  const convertedHijri = gregorianToHijri(new Date(`${converterDate}T12:00:00Z`));
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentDate(new Date()), 1000 * 60 * 60); // Update every hour
@@ -52,16 +55,8 @@ export default function HijriCalendarPage() {
       answer: `Today's Hijri date is displayed at the top of the page. The Hijri calendar is a lunar calendar used in Islamic tradition. Today's date in the Islamic calendar is ${formattedHijri || 'loading...'}. The Gregorian date is shown alongside it.`
     },
     {
-      question: "How do I find the Islamic date today?",
-      answer: "The Hijri date card at the top of this page shows today's Islamic date, including the current Hijri month and year, alongside the Gregorian date. The start of a month can differ by a day depending on local moon sighting.",
-    },
-    {
       question: "What is the Hijri era?",
       answer: "The Hijri era is the dating system of the Islamic calendar. It counts years from the Hijra, the Prophet Muhammad's migration from Mecca to Medina in 622 CE, which is year 1 AH (Anno Hegirae). A Hijri year has 12 lunar months and is about 354 or 355 days, roughly 11 days shorter than a Gregorian year, so Islamic dates move earlier through the seasons each year.",
-    },
-    {
-      question: "What year is it in the Islamic calendar?",
-      answer: `The current Islamic year is ${hijriDate?.year || 'loading...'}. The Islamic calendar started in 622 CE (Common Era) with the Hijra (migration of Prophet Muhammad from Mecca to Medina). Each Islamic year is approximately 354-355 days long, making it about 11 days shorter than the Gregorian year.`
     },
     {
       question: "When does Ramadan start?",
@@ -187,12 +182,38 @@ export default function HijriCalendarPage() {
                     <td className="py-4 px-4 text-primary font-medium">{row.hijri}</td>
                     <td className="py-4 px-4 font-medium">{row.number}</td>
                     <td className="py-4 px-4 text-muted-foreground">{row.days}</td>
-                    <td className="py-4 px-4 text-muted-foreground">{row.approx}</td>
+                    <td className="py-4 px-4 text-muted-foreground">{row.greg}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section className="premium-card p-8 space-y-4">
+          <h2 className="text-2xl font-bold">Gregorian to Hijri Converter</h2>
+          <p className="text-muted-foreground">
+            Convert a Gregorian date with the Umm al-Qura calendar. This tool provides a one-way Gregorian-to-Hijri conversion; it does not estimate a reverse Hijri-to-Gregorian date.
+          </p>
+          <label className="flex flex-col gap-2 text-sm font-medium">
+            Gregorian date
+            <input
+              type="date"
+              value={converterDate}
+              onChange={event => setConverterDate(event.target.value)}
+              className="max-w-sm rounded-lg border border-border bg-background px-3 py-2"
+            />
+          </label>
+          <p className="text-lg font-semibold text-primary">
+            {convertedHijri ? formatHijriDate(convertedHijri) : 'Select a valid date'}
+          </p>
+        </section>
+
+        <section className="prose prose-neutral dark:prose-invert max-w-none">
+          <h2 className="text-2xl font-bold">Hijri Calendar Methodology</h2>
+          <p className="text-muted-foreground">
+            Dates are calculated using the Umm al-Qura calendar. Local moon sighting may differ by one day, so religious observances should follow the relevant local authority.
+          </p>
         </section>
 
       </div>

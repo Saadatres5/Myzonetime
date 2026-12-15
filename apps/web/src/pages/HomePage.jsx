@@ -430,7 +430,7 @@ export default function HomePage() {
               { icon: ArrowRightLeft, title: 'Time Zone Converter', desc: 'Compare any two cities side-by-side with exact hour differences and share links.', path: '/timezone-converter' },
               { icon: Calendar, title: 'Meeting Planner', desc: 'Compare up to 10 cities with date-specific overlap and configurable work hours per city.', path: '/meeting-planner' },
               { icon: Moon, title: 'Hijri Calendar', desc: "Today's Islamic date with full Gregorian comparison and month guide.", path: '/hijri-calendar' },
-              { icon: Timer, title: 'Time Difference', desc: 'Calculate exact hours between any two cities, DST-aware and always accurate.', path: '/time-difference-calculator' },
+              { icon: Timer, title: 'Time Difference', desc: 'Calculate exact hours between any two cities using IANA timezone rules.', path: '/time-difference-calculator' },
               { icon: MapPin, title: 'City Pages', desc: 'Check live local time, IANA time zone, UTC offset, daylight-saving status, weather where available, and city comparisons.', path: '/world-clock' },
               { icon: Calendar, title: 'US Holiday Calendar', desc: 'Check US federal holiday dates by year and see whether today is a listed holiday.', path: '/holidays' },
             ].map(({ icon: Icon, title, desc, path }) => (
@@ -537,7 +537,7 @@ export default function HomePage() {
             <li>Sunrise and sunset times for 12 major cities</li>
             <li>ISO week number calendar for the full year</li>
             <li>Unix/Epoch timestamp converter for developers</li>
-            <li>No signup, no ads popup, no tracking walls</li>
+            <li>No signup; advertising and analytics use consent-managed cookies where applicable</li>
             <li>Embeddable world clock widget for your own website</li>
           </ul>
         </div>

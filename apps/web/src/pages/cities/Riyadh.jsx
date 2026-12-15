@@ -160,7 +160,7 @@ export default function Riyadh() {
           </div>
         </section>
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'Riyadh', timezone: 'Asia/Riyadh', dst: false, tzAbbr: 'AST' }} />
+          <LiveZoneStatus city={{ name: 'Riyadh', timezone: 'Asia/Riyadh' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="Riyadh" relatedCity="Dubai" />

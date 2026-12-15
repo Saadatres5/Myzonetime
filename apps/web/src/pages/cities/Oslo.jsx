@@ -247,7 +247,7 @@ export default function Oslo() {
       </div>
 
       <div className="container max-w-3xl mx-auto px-4 pb-6">
-        <LiveZoneStatus city={{ name: 'Oslo', timezone: 'Europe/Oslo', dst: true, tzAbbr: 'CET/CEST' }} />
+        <LiveZoneStatus city={{ name: 'Oslo', timezone: 'Europe/Oslo' }} />
       </div>
       <FAQSection faqs={faqs} />
 

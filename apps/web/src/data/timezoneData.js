@@ -5,8 +5,8 @@
 
 export const TIMEZONE_DATA = {
   utc: {
-    abbr: 'UTC', fullName: 'Coordinated Universal Time', offset: '+0:00', utcLabel: 'UTC+0',
-    ianaTz: 'UTC', dst: false,
+    abbr: 'UTC', fullName: 'Coordinated Universal Time',
+    ianaTz: 'UTC',
     countries: ['Used worldwide as the international time standard'],
     cities: ['Reykjavik', 'Accra', 'Dakar', 'Monrovia', 'Abidjan'],
     description: 'Coordinated Universal Time (UTC) is the primary time standard by which the world regulates clocks and time. It is maintained by a network of over 400 atomic clocks in 70 national laboratories worldwide, coordinated by the International Bureau of Weights and Measures (BIPM). UTC replaced Greenwich Mean Time (GMT) as the world standard in 1972 and serves as the reference point from which all other time zones are calculated. UTC+0 is observed as a local time in Iceland, Ghana, and several West African nations, and is used universally in aviation, maritime navigation, computing, and international broadcasting.',
@@ -21,8 +21,8 @@ export const TIMEZONE_DATA = {
   },
 
   gmt: {
-    abbr: 'GMT', fullName: 'Greenwich Mean Time', offset: '+0:00', utcLabel: 'UTC+0',
-    ianaTz: 'Europe/London', dst: false,
+    abbr: 'GMT', fullName: 'Greenwich Mean Time',
+    ianaTz: 'Europe/London',
     countries: ['United Kingdom (winter)', 'Ireland (winter)', 'Portugal (winter)', 'Ghana', 'Iceland'],
     cities: ['London', 'Dublin', 'Lisbon', 'Reykjavik', 'Accra', 'Dakar'],
     description: 'Greenwich Mean Time (GMT) is the time zone at UTC+0, historically defined by the mean solar time at the Royal Observatory in Greenwich, London. It is the time standard from which all other world time zones are offset. In winter, the United Kingdom, Ireland, and Portugal observe GMT. In summer, these countries switch to daylight saving time (BST, WEST respectively). GMT itself does not change—it remains at UTC+0 year-round. Some countries (like Ghana and Iceland) use GMT as a permanent local time without seasonal adjustments.',
@@ -37,8 +37,8 @@ export const TIMEZONE_DATA = {
   },
 
   est: {
-    abbr: 'EST', fullName: 'Eastern Standard Time', offset: '-5:00', utcLabel: 'UTC−5',
-    ianaTz: 'America/New_York', dst: false,
+    abbr: 'EST', fullName: 'Eastern Standard Time',
+    ianaTz: 'America/New_York',
     countries: ['United States (eastern states, winter)', 'Canada (Ontario, Quebec, winter)', 'Jamaica', 'Panama'],
     cities: ['New York', 'Toronto', 'Boston', 'Miami', 'Washington DC', 'Atlanta', 'Philadelphia', 'Kingston', 'Panama City'],
     description: 'Eastern Standard Time (EST) is the time zone at UTC−5, observed in the eastern United States and Canada during the winter months (November to March). EST covers the US East Coast—including New York, Boston, Washington DC, Miami, and Toronto—the most economically significant time zone in the Western Hemisphere. During daylight saving time (second Sunday in March to first Sunday in November), most EST regions switch to Eastern Daylight Time (EDT, UTC−4). EST is home to the New York Stock Exchange and NASDAQ, making it the financial time zone of the Americas.',
@@ -54,8 +54,8 @@ export const TIMEZONE_DATA = {
   },
 
   edt: {
-    abbr: 'EDT', fullName: 'Eastern Daylight Time', offset: '-4:00', utcLabel: 'UTC−4',
-    ianaTz: 'America/New_York', dst: true,
+    abbr: 'EDT', fullName: 'Eastern Daylight Time',
+    ianaTz: 'America/New_York',
     countries: ['United States (eastern states, summer)', 'Canada (Ontario, Quebec, summer)'],
     cities: ['New York', 'Toronto', 'Boston', 'Miami', 'Washington DC', 'Atlanta', 'Philadelphia'],
     description: 'Eastern Daylight Time (EDT) is the daylight saving time zone at UTC−4, observed in the eastern United States and Canada from the second Sunday in March to the first Sunday in November. During EDT, clocks are set 1 hour ahead of Eastern Standard Time (EST, UTC−5) to extend evening daylight. EDT is active for approximately 7–8 months of the year—longer than EST—making it the dominant offset for eastern North America for most of the calendar year.',
@@ -71,8 +71,8 @@ export const TIMEZONE_DATA = {
   },
 
   cst: {
-    abbr: 'CST', fullName: 'Central Standard Time', offset: '-6:00', utcLabel: 'UTC−6',
-    ianaTz: 'America/Chicago', dst: false,
+    abbr: 'CST', fullName: 'Central Standard Time',
+    ianaTz: 'America/Chicago',
     countries: ['United States (central states, winter)', 'Canada (Manitoba, Saskatchewan)', 'Mexico (most regions)', 'Costa Rica', 'Guatemala', 'Honduras', 'El Salvador', 'Nicaragua', 'Belize'],
     cities: ['Chicago', 'Houston', 'Dallas', 'Minneapolis', 'Kansas City', 'Mexico City', 'Monterrey', 'San Jose (CR)', 'Guatemala City'],
     description: 'Central Standard Time (CST) is the time zone at UTC−6, observed in the central United States and much of Central America. During winter months, CST covers Chicago, Houston, Dallas, and Minneapolis. Chicago is home to CME Group—the world\'s largest futures and derivatives exchange. During daylight saving time (second Sunday in March to first Sunday in November), most CST regions switch to CDT (UTC−5). Mexico City and most of Mexico observe CST in winter and CDT in summer. Some Central American countries (Costa Rica, Guatemala, Nicaragua) use CST permanently without DST.',
@@ -88,8 +88,8 @@ export const TIMEZONE_DATA = {
   },
 
   pst: {
-    abbr: 'PST', fullName: 'Pacific Standard Time', offset: '-8:00', utcLabel: 'UTC−8',
-    ianaTz: 'America/Los_Angeles', dst: false,
+    abbr: 'PST', fullName: 'Pacific Standard Time',
+    ianaTz: 'America/Los_Angeles',
     countries: ['United States (western coast, winter)', 'Canada (British Columbia, winter)'],
     cities: ['Los Angeles', 'San Francisco', 'Seattle', 'Portland', 'Las Vegas', 'Vancouver'],
     description: 'Pacific Standard Time (PST) is UTC−8, the standard time for the US West Coast during winter months. Los Angeles, San Francisco, Seattle, and Las Vegas all use PST in winter. Silicon Valley—home to Apple, Google, Meta, and hundreds of major tech companies—operates on PST/PDT, making it the tech industry\'s home time zone. PST is active from the first Sunday in November to the second Sunday in March, when it switches to PDT (UTC−7).',
@@ -105,8 +105,8 @@ export const TIMEZONE_DATA = {
   },
 
   ist: {
-    abbr: 'IST', fullName: 'India Standard Time', offset: '+5:30', utcLabel: 'UTC+5:30',
-    ianaTz: 'Asia/Kolkata', dst: false,
+    abbr: 'IST', fullName: 'India Standard Time',
+    ianaTz: 'Asia/Kolkata',
     countries: ['India', 'Sri Lanka'],
     cities: ['Mumbai', 'New Delhi', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata', 'Colombo'],
     description: 'India Standard Time (IST) is UTC+5:30, one of the most unusual time zones in the world due to its half-hour offset from the full-hour UTC grid. India uses a single time zone for the entire country despite spanning approximately 30 degrees of longitude—equivalent to two natural time zones. IST was established in 1905 as a compromise between Bombay Time and Calcutta Time. India does not observe daylight saving time. With over 1.4 billion people, IST is the time zone of the world\'s most populous country, covering the Bombay Stock Exchange (BSE), the National Stock Exchange (NSE), and a massive IT industry based in Bengaluru.',
@@ -123,8 +123,8 @@ export const TIMEZONE_DATA = {
   },
 
   gst: {
-    abbr: 'GST', fullName: 'Gulf Standard Time', offset: '+4:00', utcLabel: 'UTC+4',
-    ianaTz: 'Asia/Dubai', dst: false,
+    abbr: 'GST', fullName: 'Gulf Standard Time',
+    ianaTz: 'Asia/Dubai',
     countries: ['United Arab Emirates', 'Oman'],
     cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Muscat', 'Salalah'],
     description: 'Gulf Standard Time (GST) is UTC+4, the permanent time zone for the United Arab Emirates and Oman. No daylight saving time is ever observed in these countries, making GST one of the world\'s most stable and predictable offsets. Dubai—the UAE\'s largest city—uses GST and serves as a major global aviation, finance, and logistics hub. GST places the Gulf between the time zones of Europe (CET, UTC+1 to UTC+2) and South Asia (IST, UTC+5:30), giving it a natural position as a bridge between Western and Eastern business hours.',
@@ -139,8 +139,8 @@ export const TIMEZONE_DATA = {
   },
 
   cet: {
-    abbr: 'CET', fullName: 'Central European Time', offset: '+1:00', utcLabel: 'UTC+1',
-    ianaTz: 'Europe/Paris', dst: false,
+    abbr: 'CET', fullName: 'Central European Time',
+    ianaTz: 'Europe/Paris',
     countries: ['Germany', 'France', 'Italy', 'Spain', 'Poland', 'Netherlands', 'Belgium', 'Austria', 'Switzerland', 'Czech Republic', 'Hungary', 'Sweden', 'Norway', 'Denmark', 'Croatia', 'Serbia', 'and more'],
     cities: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Amsterdam', 'Brussels', 'Vienna', 'Warsaw', 'Stockholm', 'Oslo', 'Copenhagen', 'Zurich'],
     description: 'Central European Time (CET) is UTC+1, the standard time for most of Central and Western Europe during winter months. It is one of the most widely used time zones in the world by number of countries, covering over 20 European nations. In summer, CET regions switch to Central European Summer Time (CEST, UTC+2) from the last Sunday in March to the last Sunday in October. CET is home to major European stock exchanges including Frankfurt (Deutsche Börse), Paris (Euronext), Amsterdam (Euronext), and Milan (Borsa Italiana).',
@@ -155,16 +155,16 @@ export const TIMEZONE_DATA = {
   },
 
   eet: {
-    abbr: 'EET', fullName: 'Eastern European Time', offset: '+2:00', utcLabel: 'UTC+2',
-    ianaTz: 'Europe/Athens', dst: false,
+    abbr: 'EET', fullName: 'Eastern European Time',
+    ianaTz: 'Africa/Cairo',
     countries: ['Greece', 'Romania', 'Bulgaria', 'Ukraine', 'Finland', 'Estonia', 'Latvia', 'Lithuania', 'Egypt', 'Jordan', 'Israel', 'Lebanon', 'South Africa'],
     cities: ['Athens', 'Bucharest', 'Sofia', 'Kyiv', 'Helsinki', 'Tallinn', 'Riga', 'Vilnius', 'Cairo', 'Johannesburg'],
-    description: 'Eastern European Time (EET) is UTC+2, used by eastern European countries in winter and by some countries in the Middle East and Africa permanently. In Europe, EET regions switch to Eastern European Summer Time (EEST, UTC+3) from the last Sunday in March to the last Sunday in October. Egypt and South Africa use UTC+2 permanently without seasonal adjustments. EET is the home time zone of the Athens Stock Exchange, Bucharest Stock Exchange, and Tel Aviv Stock Exchange.',
+    description: 'Eastern European Time (EET) is UTC+2 in winter and UTC+3 during Egypt’s daylight-saving period. Egypt reinstated daylight saving time in 2023, so Cairo changes between EET and Eastern European Summer Time (EEST). Other countries using the EET label may follow different rules, including fixed offsets and separate European transition dates. Use the IANA zone for exact dates and transition weeks when planning international calls.',
     faqs: [
-      { q: 'What is Eastern European Time (EET)?', a: 'EET is UTC+2. European countries using EET switch to EEST (UTC+3) in summer. Countries like Egypt and South Africa use UTC+2 permanently.' },
-      { q: 'Which countries use EET?', a: 'European EET countries include Greece, Romania, Bulgaria, Ukraine, Finland, Estonia, Latvia, Lithuania, Cyprus, and Lebanon. Egypt, South Africa, and Jordan use UTC+2 permanently.' },
+      { q: 'What is Eastern European Time (EET)?', a: 'EET is UTC+2 in winter. Egypt observes EEST (UTC+3) in summer after reinstating daylight saving time in 2023.' },
+      { q: 'Which countries use EET?', a: 'The EET label is used by several countries with different DST rules. Cairo uses UTC+2/UTC+3; other countries may remain fixed or follow separate European transition dates.' },
       { q: 'What is the difference between EET and CET?', a: 'EET (UTC+2) is 1 hour ahead of CET (UTC+1). Both are European winter time zones.' },
-      { q: 'Does every country in EET observe daylight saving time?', a: 'No. Egypt and South Africa generally remain on UTC+2 year-round, while European countries in EET use EEST in summer. Check the specific IANA timezone rather than assuming all countries follow the same DST rules.' },
+      { q: 'Does every country in EET observe daylight saving time?', a: 'No. Egypt observes DST after 2023, while South Africa remains fixed at UTC+2 and European EET regions follow their own transition dates. Check the specific IANA timezone rather than assuming all countries follow the same rules.' },
       { q: 'What is EEST and how does it differ from EET?', a: 'EEST is Eastern European Summer Time at UTC+3. EET is the standard offset at UTC+2. Most European EET regions advance one hour for summer.' },
     ],
     relatedTimezones: ['cet', 'msk', 'gmt', 'ast'],
@@ -172,8 +172,8 @@ export const TIMEZONE_DATA = {
   },
 
   jst: {
-    abbr: 'JST', fullName: 'Japan Standard Time', offset: '+9:00', utcLabel: 'UTC+9',
-    ianaTz: 'Asia/Tokyo', dst: false,
+    abbr: 'JST', fullName: 'Japan Standard Time',
+    ianaTz: 'Asia/Tokyo',
     countries: ['Japan', 'South Korea (KST, same offset)'],
     cities: ['Tokyo', 'Osaka', 'Yokohama', 'Sapporo', 'Fukuoka', 'Seoul', 'Busan'],
     description: 'Japan Standard Time (JST) is UTC+9, the permanent time zone of Japan. Japan has not observed daylight saving time since 1952. JST is shared by South Korea, whose Korea Standard Time (KST) has the same UTC+9 offset. JST is 9 hours ahead of UTC, 9 hours ahead of London in winter, and 14 hours ahead of New York in winter. The Tokyo Stock Exchange—the third largest in the world by market capitalization—operates on JST, and trading hours are 9:00 AM to 3:30 PM JST.',
@@ -188,8 +188,8 @@ export const TIMEZONE_DATA = {
   },
 
   sgt: {
-    abbr: 'SGT', fullName: 'Singapore Standard Time', offset: '+8:00', utcLabel: 'UTC+8',
-    ianaTz: 'Asia/Singapore', dst: false,
+    abbr: 'SGT', fullName: 'Singapore Standard Time',
+    ianaTz: 'Asia/Singapore',
     countries: ['Singapore', 'Malaysia (MYT, same offset)', 'Brunei', 'Philippines', 'China (CST)', 'Hong Kong', 'Taiwan', 'Western Australia (AWST)'],
     cities: ['Singapore', 'Kuala Lumpur', 'Hong Kong', 'Beijing', 'Shanghai', 'Taipei', 'Manila', 'Perth'],
     description: 'Singapore Standard Time (SGT) is UTC+8, a highly significant time zone shared by Singapore, Malaysia, Hong Kong, China, Taipei, Manila, and Perth. UTC+8 covers some of the world\'s most economically dynamic cities and is the time zone for a combined GDP that rivals any other regional bloc. Singapore, Hong Kong, and Shanghai are all major global financial centers operating on UTC+8. No country or territory using UTC+8 as a primary time zone currently observes daylight saving time.',
@@ -204,8 +204,8 @@ export const TIMEZONE_DATA = {
   },
 
   aest: {
-    abbr: 'AEST', fullName: 'Australian Eastern Standard Time', offset: '+10:00', utcLabel: 'UTC+10',
-    ianaTz: 'Australia/Sydney', dst: false,
+    abbr: 'AEST', fullName: 'Australian Eastern Standard Time',
+    ianaTz: 'Australia/Sydney',
     countries: ['Australia (Queensland, New South Wales, Victoria, ACT, Tasmania in winter)'],
     cities: ['Sydney (winter)', 'Melbourne (winter)', 'Brisbane', 'Canberra (winter)', 'Hobart (winter)'],
     description: 'Australian Eastern Standard Time (AEST) is UTC+10, the standard time for eastern Australia. Queensland uses AEST year-round with no daylight saving time. New South Wales, Victoria, ACT, and Tasmania use AEST in winter (April to October) and switch to AEDT (UTC+11) in summer. The Australian Securities Exchange (ASX) in Sydney operates on AEST/AEDT. Brisbane (Queensland) is notable for using AEST permanently—it never observes daylight saving time.',
@@ -221,8 +221,8 @@ export const TIMEZONE_DATA = {
   },
 
   hkt: {
-    abbr: 'HKT', fullName: 'Hong Kong Time', offset: '+8:00', utcLabel: 'UTC+8',
-    ianaTz: 'Asia/Hong_Kong', dst: false,
+    abbr: 'HKT', fullName: 'Hong Kong Time',
+    ianaTz: 'Asia/Hong_Kong',
     countries: ['Hong Kong'],
     cities: ['Hong Kong'],
     description: 'Hong Kong Time (HKT) is the permanent UTC+8 time zone of Hong Kong. Hong Kong does not observe daylight saving time, so its UTC offset remains constant throughout the year. HKT is shared by Singapore, China, Malaysia, and several major Asia-Pacific financial centers. The Hong Kong Stock Exchange trades on HKT, with a morning and afternoon session separated by a lunch break.',
@@ -237,8 +237,8 @@ export const TIMEZONE_DATA = {
   },
 
   wet: {
-    abbr: 'WET', fullName: 'Western European Time', offset: '+0:00', utcLabel: 'UTC+0',
-    ianaTz: 'Europe/Lisbon', dst: false,
+    abbr: 'WET', fullName: 'Western European Time',
+    ianaTz: 'Europe/Lisbon',
     countries: ['Portugal (winter)', 'United Kingdom territories', 'West Africa'],
     cities: ['Lisbon', 'Funchal', 'Casablanca'],
     description: 'Western European Time (WET) is UTC+0 and is used by parts of Western Europe in winter and by several Atlantic and West African locations year-round. Portugal observes WET in winter and Western European Summer Time (WEST, UTC+1) during the summer period. WET shares the same UTC offset as GMT, although the abbreviations describe different regional usage. It is commonly relevant for Lisbon, the Madeira and Azores islands, and international rail, aviation, and broadcasting schedules.',
@@ -253,8 +253,8 @@ export const TIMEZONE_DATA = {
   },
 
   trt: {
-    abbr: 'TRT', fullName: 'Turkey Time', offset: '+3:00', utcLabel: 'UTC+3',
-    ianaTz: 'Europe/Istanbul', dst: false,
+    abbr: 'TRT', fullName: 'Turkey Time',
+    ianaTz: 'Europe/Istanbul',
     countries: ['Turkiye'],
     cities: ['Istanbul', 'Ankara', 'Izmir'],
     description: 'Turkey Time (TRT) is the permanent UTC+3 time zone of Turkiye. The country stopped changing clocks for daylight saving time in 2016 and now remains at UTC+3 throughout the year. Istanbul, Ankara, and Izmir therefore have a stable offset for international calls and travel planning. TRT is also 3 hours ahead of UTC and 1 hour ahead of Central European Time in winter, with that relationship remaining consistent because Turkiye does not make a seasonal clock change.',
@@ -269,8 +269,8 @@ export const TIMEZONE_DATA = {
   },
 
   ict: {
-    abbr: 'ICT', fullName: 'Indochina Time', offset: '+7:00', utcLabel: 'UTC+7',
-    ianaTz: 'Asia/Bangkok', dst: false,
+    abbr: 'ICT', fullName: 'Indochina Time',
+    ianaTz: 'Asia/Bangkok',
     countries: ['Thailand', 'Vietnam', 'Cambodia', 'Laos', 'Parts of Indonesia'],
     cities: ['Bangkok', 'Ho Chi Minh City', 'Hanoi', 'Phnom Penh', 'Vientiane', 'Jakarta'],
     description: 'Indochina Time (ICT) is UTC+7 and is used by Thailand, Vietnam, Cambodia, Laos, and western Indonesian areas. ICT does not observe daylight saving time, so Bangkok, Hanoi, Phnom Penh, and Vientiane remain on UTC+7 throughout the year. The region is 7 hours ahead of Coordinated Universal Time and provides a stable bridge between South Asian and East Asian working hours for multinational teams and international flights.',
@@ -285,8 +285,8 @@ export const TIMEZONE_DATA = {
   },
 
   myt: {
-    abbr: 'MYT', fullName: 'Malaysia Time', offset: '+8:00', utcLabel: 'UTC+8',
-    ianaTz: 'Asia/Kuala_Lumpur', dst: false,
+    abbr: 'MYT', fullName: 'Malaysia Time',
+    ianaTz: 'Asia/Kuala_Lumpur',
     countries: ['Malaysia'],
     cities: ['Kuala Lumpur', 'Johor Bahru', 'George Town'],
     description: 'Malaysia Time (MYT) is UTC+8 throughout Malaysia. It is permanent and has no daylight saving time, so Kuala Lumpur and other Malaysian cities use the same offset on every date. MYT shares its UTC offset with Singapore, Hong Kong, Beijing, Manila, and Perth. This consistent alignment makes it an important standard for Southeast Asian finance, travel, manufacturing, and remote-team scheduling.',
@@ -301,8 +301,8 @@ export const TIMEZONE_DATA = {
   },
 
   eat: {
-    abbr: 'EAT', fullName: 'East Africa Time', offset: '+3:00', utcLabel: 'UTC+3',
-    ianaTz: 'Africa/Nairobi', dst: false,
+    abbr: 'EAT', fullName: 'East Africa Time',
+    ianaTz: 'Africa/Nairobi',
     countries: ['Kenya', 'Uganda', 'Tanzania', 'Somalia', 'Comoros', 'Djibouti', 'Madagascar'],
     cities: ['Nairobi', 'Addis Ababa', 'Kampala', 'Dar es Salaam', 'Mogadishu'],
     description: 'East Africa Time (EAT) is UTC+3 and is used in Kenya, Uganda, Tanzania, Somalia, and several nearby countries. EAT does not observe daylight saving time, so Nairobi, Kampala, Dar es Salaam, and Mogadishu maintain a stable year-round offset. EAT is 3 hours ahead of Coordinated Universal Time and provides predictable scheduling for East African government, finance, aviation, logistics, telecommunications, and technology services. It is also important for international teams coordinating between Europe, the Gulf, and South Asia, because EAT never changes seasonally.',
@@ -317,8 +317,8 @@ export const TIMEZONE_DATA = {
   },
 
   sast: {
-    abbr: 'SAST', fullName: 'South Africa Standard Time', offset: '+2:00', utcLabel: 'UTC+2',
-    ianaTz: 'Africa/Johannesburg', dst: false,
+    abbr: 'SAST', fullName: 'South Africa Standard Time',
+    ianaTz: 'Africa/Johannesburg',
     countries: ['South Africa', 'Zimbabwe', 'Lesotho', 'Eswatini', 'Botswana', 'Namibia'],
     cities: ['Johannesburg', 'Cape Town', 'Pretoria', 'Durban'],
     description: 'South Africa Standard Time (SAST) is UTC+2 and is used throughout South Africa without daylight saving time. Johannesburg, Cape Town, Pretoria, and Durban share the same offset year-round. SAST is 2 hours ahead of UTC and is also used by neighboring countries including Lesotho, Eswatini, Zimbabwe, Botswana, and Namibia. This stable, no-DST arrangement makes South African business and travel scheduling consistent across the entire calendar.',
@@ -333,8 +333,8 @@ export const TIMEZONE_DATA = {
   },
 
   msk: {
-    abbr: 'MSK', fullName: 'Moscow Standard Time', offset: '+3:00', utcLabel: 'UTC+3',
-    ianaTz: 'Europe/Moscow', dst: false,
+    abbr: 'MSK', fullName: 'Moscow Standard Time',
+    ianaTz: 'Europe/Moscow',
     countries: ['Russia (western regions)', 'Belarus', 'Turkey (TRT, same offset)'],
     cities: ['Moscow', 'Saint Petersburg', 'Istanbul', 'Ankara', 'Minsk', 'Kazan', 'Nizhny Novgorod'],
     description: 'Moscow Standard Time (MSK) is UTC+3, the time zone for western Russia including Moscow, Saint Petersburg, and Kazan. Russia abolished daylight saving time in 2014, and MSK is now permanent year-round. Turkey adopted the same UTC+3 offset permanently in 2016. MSK is shared with Istanbul, making it the time zone of the two countries that bridge Europe and Asia. MSK is 3 hours ahead of London in winter, 1 hour ahead of Dubai, and 2 hours behind Singapore.',
@@ -351,8 +351,8 @@ export const TIMEZONE_DATA = {
   // ── BATCH 1 (2026-11) ────────────────────────────────────────────────────
 
   aedt: {
-    abbr: "AEDT", fullName: "Australian Eastern Daylight Time", offset: "+11:00", utcLabel: "UTC+11",
-    ianaTz: "Australia/Sydney", dst: true,
+    abbr: "AEDT", fullName: "Australian Eastern Daylight Time",
+    ianaTz: "Australia/Sydney",
     countries: ["Australia (New South Wales, Victoria, ACT, Tasmania — summer only)"],
     cities: ["Sydney", "Melbourne", "Canberra", "Hobart"],
     description: "Australian Eastern Daylight Time (AEDT) is UTC+11, the daylight saving time used by New South Wales, Victoria, the Australian Capital Territory and Tasmania. Clocks go forward one hour at 2:00 AM on the first Sunday in October and back at 3:00 AM on the first Sunday in April, so AEDT runs through the Southern Hemisphere summer. Queensland, the Northern Territory and Western Australia never use it, which means the gap between Sydney and Brisbane grows to one hour for six months of the year. South Australia and Broken Hill follow a separate half-hour zone, Australian Central Daylight Time (UTC+10:30).",
@@ -368,8 +368,8 @@ export const TIMEZONE_DATA = {
   },
 
   ast: {
-    abbr: "AST", fullName: "Arabia Standard Time", offset: "+3:00", utcLabel: "UTC+3",
-    ianaTz: "Asia/Riyadh", dst: false,
+    abbr: "AST", fullName: "Arabia Standard Time",
+    ianaTz: "Asia/Riyadh",
     countries: ["Saudi Arabia", "Iraq", "Kuwait", "Qatar", "Bahrain", "Yemen"],
     cities: ["Riyadh", "Jeddah", "Mecca", "Baghdad", "Kuwait City", "Doha", "Manama"],
     description: "Arabia Standard Time (AST) is UTC+3, the permanent time zone of the Arabian Peninsula's western and central states and Iraq. None of these countries observes daylight saving time, so the offset to UTC never changes. It sits one hour behind the Gulf Standard Time used in the UAE and Oman (UTC+4) and the same distance ahead of Eastern European Time in winter. Note that on this site AST means Arabia Standard Time; in North America the same letters usually mean Atlantic Standard Time (UTC−4), used in Puerto Rico and parts of Atlantic Canada.",
@@ -385,8 +385,8 @@ export const TIMEZONE_DATA = {
   },
 
   bst: {
-    abbr: "BST", fullName: "British Summer Time", offset: "+1:00", utcLabel: "UTC+1",
-    ianaTz: "Europe/London", dst: true,
+    abbr: "BST", fullName: "British Summer Time",
+    ianaTz: "Europe/London",
     countries: ["United Kingdom (summer only)"],
     cities: ["London", "Manchester", "Edinburgh", "Cardiff", "Belfast", "Birmingham"],
     description: "British Summer Time (BST) is UTC+1, the daylight saving time of the United Kingdom. Clocks go forward at 1:00 AM GMT on the last Sunday in March and back at 2:00 AM BST on the last Sunday in October, giving lighter evenings through spring and summer. Between those dates London is one hour ahead of Greenwich Mean Time and level with Central European Time in winter. The UK has experimented with other arrangements: from 1968 to 1971 it kept British Standard Time (UTC+1) all year, and during the Second World War it used Double Summer Time (UTC+2). The abbreviation BST can also mean Bangladesh Standard Time (UTC+6), so check the context.",
@@ -402,8 +402,8 @@ export const TIMEZONE_DATA = {
   },
 
   cdt: {
-    abbr: "CDT", fullName: "Central Daylight Time", offset: "-5:00", utcLabel: "UTC−5",
-    ianaTz: "America/Chicago", dst: true,
+    abbr: "CDT", fullName: "Central Daylight Time",
+    ianaTz: "America/Chicago",
     countries: ["United States (central states, summer)", "Canada (Manitoba and parts of Ontario, Saskatchewan border areas, summer)"],
     cities: ["Chicago", "Dallas", "Houston", "Austin", "Minneapolis", "New Orleans", "Kansas City", "Winnipeg"],
     description: "Central Daylight Time (CDT) is UTC−5, the summer clock for the central United States and parts of Canada. It runs from the second Sunday in March to the first Sunday in November, when clocks move one hour ahead of Central Standard Time (CST, UTC−6). The Central zone includes Chicago, Dallas, Houston and the Mississippi valley, and it is home to major commodity and futures trading at the CME Group. Mexico, which once followed the same schedule, ended nationwide daylight saving time in 2022, so Mexico City now stays on CST all year and is an hour behind Chicago in summer.",
@@ -419,8 +419,8 @@ export const TIMEZONE_DATA = {
   },
 
   cest: {
-    abbr: "CEST", fullName: "Central European Summer Time", offset: "+2:00", utcLabel: "UTC+2",
-    ianaTz: "Europe/Berlin", dst: true,
+    abbr: "CEST", fullName: "Central European Summer Time",
+    ianaTz: "Europe/Berlin",
     countries: ["Germany", "France", "Italy", "Spain", "Netherlands", "Belgium", "Switzerland", "Austria", "Poland", "Czechia", "Hungary", "Norway", "Sweden", "Denmark"],
     cities: ["Berlin", "Paris", "Rome", "Madrid", "Amsterdam", "Vienna", "Zurich", "Stockholm", "Oslo", "Warsaw", "Prague", "Budapest", "Brussels"],
     description: "Central European Summer Time (CEST) is UTC+2, the daylight saving time of most of continental Europe. Across the European Union, clocks move forward at 01:00 UTC on the last Sunday in March and back at 01:00 UTC on the last Sunday in October, so every country changes at the same instant. CEST places Berlin, Paris, Rome and Madrid two hours ahead of UTC and one hour ahead of London, which is on British Summer Time. Spain follows Central European Time even though most of it lies in the geographic range of UTC+0 or UTC−1, which gives Madrid unusually late sunsets in summer.",
@@ -436,8 +436,8 @@ export const TIMEZONE_DATA = {
   },
 
   kst: {
-    abbr: "KST", fullName: "Korea Standard Time", offset: "+9:00", utcLabel: "UTC+9",
-    ianaTz: "Asia/Seoul", dst: false,
+    abbr: "KST", fullName: "Korea Standard Time",
+    ianaTz: "Asia/Seoul",
     countries: ["South Korea", "North Korea"],
     cities: ["Seoul", "Busan", "Incheon", "Daegu", "Daejeon", "Pyongyang"],
     description: "Korea Standard Time (KST) is UTC+9, the single time zone of South Korea and, since 2018, North Korea. South Korea does not use daylight saving time today, although it ran it briefly in 1987 and 1988 around the Seoul Olympics. KST has the same offset as Japan Standard Time, so Seoul and Tokyo always show the same clock time. North Korea moved its clocks 30 minutes back to UTC+8:30 in 2015 and returned to UTC+9 in May 2018 after the inter-Korean summit. For business, KST is 5 hours ahead of Dubai and 9 hours ahead of London in winter.",
@@ -453,8 +453,8 @@ export const TIMEZONE_DATA = {
   },
 
   mst: {
-    abbr: "MST", fullName: "Mountain Standard Time", offset: "-7:00", utcLabel: "UTC−7",
-    ianaTz: "America/Denver", dst: false,
+    abbr: "MST", fullName: "Mountain Standard Time",
+    ianaTz: "America/Denver",
     countries: ["United States (Mountain states, winter; Arizona all year)", "Canada (Alberta, eastern British Columbia, winter)", "Mexico (Sonora)"],
     cities: ["Denver", "Salt Lake City", "Phoenix", "Albuquerque", "Boise", "Calgary", "Edmonton"],
     description: "Mountain Standard Time (MST) is UTC−7, the winter time of the Rocky Mountain region of the United States and Canada. Most Mountain-zone places switch to Mountain Daylight Time (MDT, UTC−6) from the second Sunday in March to the first Sunday in November. Arizona is the major exception: apart from the Navajo Nation, the state stays on MST all year, so in summer Phoenix has the same clock time as Los Angeles rather than Denver. Sonora in Mexico also keeps UTC−7 permanently. MST sits one hour behind Central time and one hour ahead of Pacific time.",
@@ -470,8 +470,8 @@ export const TIMEZONE_DATA = {
   },
 
   nzst: {
-    abbr: "NZST", fullName: "New Zealand Standard Time", offset: "+12:00", utcLabel: "UTC+12",
-    ianaTz: "Pacific/Auckland", dst: false,
+    abbr: "NZST", fullName: "New Zealand Standard Time",
+    ianaTz: "Pacific/Auckland",
     countries: ["New Zealand", "Antarctica (Ross Dependency)"],
     cities: ["Auckland", "Wellington", "Christchurch", "Hamilton", "Dunedin"],
     description: "New Zealand Standard Time (NZST) is UTC+12, used in winter by New Zealand. From the last Sunday in September to the first Sunday in April the country moves to New Zealand Daylight Time (NZDT, UTC+13), which is why Auckland is one of the first major cities in the world to start each new day. The Chatham Islands keep their own zone, 45 minutes ahead of the mainland (UTC+12:45 standard, UTC+13:45 in summer). NZST is two hours ahead of Sydney's winter time and about 12 hours ahead of London in winter, so calls between New Zealand and Europe or the Americas fall at the edge of the working day.",
@@ -487,8 +487,8 @@ export const TIMEZONE_DATA = {
   },
 
   pdt: {
-    abbr: "PDT", fullName: "Pacific Daylight Time", offset: "-7:00", utcLabel: "UTC−7",
-    ianaTz: "America/Los_Angeles", dst: true,
+    abbr: "PDT", fullName: "Pacific Daylight Time",
+    ianaTz: "America/Los_Angeles",
     countries: ["United States (California, Oregon, Washington, Nevada — summer)", "Canada (British Columbia — summer)"],
     cities: ["Los Angeles", "San Francisco", "Seattle", "San Diego", "Portland", "Las Vegas", "Vancouver"],
     description: "Pacific Daylight Time (PDT) is UTC−7, the summer time of the US and Canadian west coast. It starts on the second Sunday in March, when clocks jump from 2:00 AM to 3:00 AM, and ends on the first Sunday in November, when they fall back to PST (UTC−8). The Pacific zone covers Hollywood and Silicon Valley, so many film, technology and gaming announcements are timed to 9:00 or 10:00 AM PDT. During PDT, Los Angeles is 3 hours behind New York, 8 hours behind London on BST and 15 hours behind Tokyo.",
@@ -504,8 +504,8 @@ export const TIMEZONE_DATA = {
   },
 
   pkt: {
-    abbr: "PKT", fullName: "Pakistan Standard Time", offset: "+5:00", utcLabel: "UTC+5",
-    ianaTz: "Asia/Karachi", dst: false,
+    abbr: "PKT", fullName: "Pakistan Standard Time",
+    ianaTz: "Asia/Karachi",
     countries: ["Pakistan"],
     cities: ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Peshawar", "Quetta"],
     description: "Pakistan Standard Time (PKT) is UTC+5, the single time zone covering the whole of Pakistan. Daylight saving time was tried briefly in 2002 and again in 2008 and 2009 but has not been used since, so Karachi, Lahore and Islamabad keep the same clock all year. PKT is one hour ahead of Dubai and 30 minutes behind India Standard Time (UTC+5:30), an unusual half-hour offset that catches many schedulers out. Pakistan's federal government works Monday to Friday, with a shortened Friday for congregational prayers, which shapes the best times to call.",

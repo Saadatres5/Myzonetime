@@ -20,7 +20,7 @@ export default function London() {
     { question: 'What time zone is London in?', answer: 'London uses GMT (Greenwich Mean Time, UTC+0) in winter and BST (British Summer Time, UTC+1) in summer. Clocks go forward in late March and back in late October.' },
     { question: 'When does London change clocks?', answer: 'London clocks go forward by 1 hour at 1:00 AM on the last Sunday of March (start of BST) and go back at 2:00 AM on the last Sunday of October (return to GMT).' },
     { question: 'What are business hours in London?', answer: 'Standard London business hours are Monday to Friday, 9:00 AM to 5:30 PM GMT/BST. The London Stock Exchange (LSE) operates from 8:00 AM to 4:30 PM GMT.' },
-    { question: 'What is the time difference between London and New York?', answer: 'London is 5 hours ahead of New York in winter (GMT vs EST) and 4 hours ahead in summer (BST vs EDT). The gap can be 4 or 5 hours depending on when each country switches clocks.' },
+    { question: 'What is the time difference between London and New York?', answer: 'London is 5 hours ahead of New York when London is on GMT and New York is on EST, and 4 hours ahead when London is on BST and New York is on EDT. Transition weeks can briefly differ.' },
     { question: 'What is the time difference between London and Dubai?', answer: 'Dubai (UTC+4) is 4 hours ahead of London in winter (GMT) and 3 hours ahead in summer (BST, UTC+1).' },
     { question: 'What is the time difference between London and Sydney?', answer: 'Sydney is typically 10–11 hours ahead of London, depending on whether the UK and Australia are both observing summer time. The gap varies between 9 and 11 hours throughout the year.' },
     { question: 'Does London observe daylight saving time?', answer: 'Yes. The UK observes British Summer Time (BST, UTC+1) from the last Sunday of March to the last Sunday of October each year.' },
@@ -137,13 +137,13 @@ export default function London() {
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">New York</td><td className="py-2 pr-4">EST/EDT</td><td className="py-2">−5 hrs (winter) / −4 hrs (summer)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4">New York</td><td className="py-2 pr-4">EST/EDT</td><td className="py-2">−5 hrs (GMT/EST) / −4 hrs (BST/EDT)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Dubai</td><td className="py-2 pr-4">GST</td><td className="py-2">+4 hrs (winter) / +3 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai / Delhi</td><td className="py-2 pr-4">IST</td><td className="py-2">+5:30 hrs (winter) / +4:30 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore</td><td className="py-2 pr-4">SGT</td><td className="py-2">+8 hrs (winter) / +7 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Tokyo</td><td className="py-2 pr-4">JST</td><td className="py-2">+9 hrs (winter) / +8 hrs (summer)</td></tr>
                     <tr className="border-b border-border/50"><td className="py-2 pr-4">Sydney</td><td className="py-2 pr-4">AEST/AEDT</td><td className="py-2">+10–11 hrs (varies)</td></tr>
-                    <tr><td className="py-2 pr-4">Los Angeles</td><td className="py-2 pr-4">PST/PDT</td><td className="py-2">−8 hrs (winter) / −7 hrs (summer)</td></tr>
+                    <tr><td className="py-2 pr-4">Los Angeles</td><td className="py-2 pr-4">PST/PDT</td><td className="py-2">−8 hrs (GMT/PST) / −7 hrs (BST/PDT)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -172,7 +172,7 @@ export default function London() {
         </section>
 
         <div className="container max-w-3xl mx-auto px-4 pb-6">
-          <LiveZoneStatus city={{ name: 'London', timezone: 'Europe/London', dst: true, tzAbbr: 'GMT/BST' }} />
+          <LiveZoneStatus city={{ name: 'London', timezone: 'Europe/London' }} />
         </div>
         <FAQSection faqs={faqs} />
         <RelatedTools city="London" relatedCity="New York" />

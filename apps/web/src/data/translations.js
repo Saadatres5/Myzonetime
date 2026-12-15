@@ -4,6 +4,8 @@
  * Used by multilingual landing pages targeting non-English search traffic.
  */
 
+import { SUPPORTED_CITY_COUNT } from './cityCount.js';
+
 export const TRANSLATIONS = {
   ar: {
     lang: 'ar',
@@ -13,10 +15,10 @@ export const TRANSLATIONS = {
     flag: '🇦🇪',
     // Meta
     homeTitle: 'ساعة عالمية ومحول المناطق الزمنية — مجاني | MyZoneTime',
-    homeDesc: 'ساعة عالمية مجانية لأكثر من 500 مدينة. تحويل المناطق الزمنية، تخطيط الاجتماعات، التقويم الهجري. بدون تسجيل.',
+    homeDesc: `ساعة عالمية مجانية لأكثر من ${SUPPORTED_CITY_COUNT} مدينة. تحويل المناطق الزمنية، تخطيط الاجتماعات، التقويم الهجري. بدون تسجيل.`,
     // Hero
     heroTitle: 'الساعة العالمية ومحول المناطق الزمنية',
-    heroSubtitle: 'أداة مجانية لمعرفة الوقت الحالي في أكثر من 500 مدينة حول العالم',
+    heroSubtitle: `أداة مجانية لمعرفة الوقت الحالي في أكثر من ${SUPPORTED_CITY_COUNT} مدينة حول العالم`,
     // Tools
     tools: 'الأدوات',
     worldClock: 'الساعة العالمية',
@@ -35,10 +37,10 @@ export const TRANSLATIONS = {
     about: 'حول الموقع',
     // Content
     whyUseTitle: 'لماذا تستخدم MyZoneTime؟',
-    whyUseText: 'MyZoneTime أداة مجانية بالكامل لا تحتاج إلى تسجيل. نوفر أدوات دقيقة لتحويل المناطق الزمنية، والتقويم الهجري، ووقت الشروق والغروب لأكثر من 500 مدينة حول العالم. مثالية للفرق العالمية والمسافرين ومستخدمي منطقة الخليج العربي.',
+    whyUseText: `MyZoneTime أداة مجانية بالكامل لا تحتاج إلى تسجيل. نوفر أدوات دقيقة لتحويل المناطق الزمنية، والتقويم الهجري، ووقت الشروق والغروب لأكثر من ${SUPPORTED_CITY_COUNT} مدينة حول العالم. مثالية للفرق العالمية والمسافرين ومستخدمي منطقة الخليج العربي.`,
     features: [
       'تحديث الوقت كل ثانية — دقيق دائمًا',
-      'أكثر من 500 مدينة في كل قارة',
+      `أكثر من ${SUPPORTED_CITY_COUNT} مدينة في كل قارة`,
       'التقويم الهجري الإسلامي مدمج',
       'حساب أوقات الصلاة وتوقيت الشروق والغروب',
       'بدون تسجيل، بدون إعلانات مزعجة',
@@ -120,7 +122,7 @@ export const TRANSLATIONS = {
     homeTitle: 'Reloj Mundial y Conversor Horario | MyZoneTime',
     homeDesc: 'Reloj mundial gratuito para 363 ciudades. Convierte zonas horarias, planifica reuniones, verifica fechas. Sin registro.',
     heroTitle: 'Reloj Mundial y Convertidor de Zonas Horarias',
-    heroSubtitle: 'La hora exacta en más de 500 ciudades del mundo — gratis y sin registro',
+    heroSubtitle: `La hora exacta en más de ${SUPPORTED_CITY_COUNT} ciudades del mundo — gratis y sin registro`,
     tools: 'Herramientas',
     worldClock: 'Reloj Mundial',
     timezoneConverter: 'Convertidor de Zona Horaria',
@@ -135,7 +137,7 @@ export const TRANSLATIONS = {
     home: 'Inicio',
     about: 'Acerca de',
     whyUseTitle: '¿Por qué usar MyZoneTime?',
-    whyUseText: 'MyZoneTime es completamente gratuito y no requiere registro. Ofrecemos herramientas precisas para convertir zonas horarias, planificar reuniones internacionales y consultar la hora actual en más de 500 ciudades. Ideal para equipos remotos, viajeros y profesionales que trabajan con múltiples zonas horarias.',
+    whyUseText: `MyZoneTime es completamente gratuito y no requiere registro. Ofrecemos herramientas precisas para convertir zonas horarias, planificar reuniones internacionales y consultar la hora actual en más de ${SUPPORTED_CITY_COUNT} ciudades. Ideal para equipos remotos, viajeros y profesionales que trabajan con múltiples zonas horarias.`,
     features: [
       'Actualizaciones de tiempo en tiempo real — siempre preciso',
       '363 ciudades en todos los continentes',

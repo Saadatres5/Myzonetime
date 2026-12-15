@@ -15,6 +15,7 @@ import {
   Globe, Clock, CalendarCheck, Users, Lightbulb,
   ArrowRight, BookOpen, Wifi, MapPin, Shield
 } from 'lucide-react';
+import { getZoneFacts } from '@/lib/zoneFacts.js';
 
 // ─── helpers ───────────────────────────────────────────────────────────────
 
@@ -27,6 +28,13 @@ function toTitleCase(str = '') {
 function CityContent({ cityName, timezone, utcOffset, country }) {
   const name = cityName || 'this city';
   const tz   = timezone || '';
+  const facts = tz ? getZoneFacts(tz) : null;
+  const currentOffset = facts?.currentLabel || utcOffset;
+  const workWeek = country === 'United Arab Emirates'
+    ? 'The UAE workweek is Monday–Friday, with Friday treated as a half-day for federal employees since 2022.'
+    : country === 'Saudi Arabia' || country === 'Iraq'
+      ? 'The workweek is Sunday–Thursday.'
+      : 'The local workweek varies by employer and country.';
 
   return (
     <div className="space-y-12 py-10">
@@ -38,7 +46,7 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
           {name} uses the <strong className="text-foreground">{tz}</strong> time zone
-          {utcOffset ? `, currently at ${utcOffset} from Coordinated Universal Time (UTC)` : ''}.
+          {currentOffset ? `, currently at ${currentOffset} from Coordinated Universal Time (UTC)` : ''}.
           All times on this page are sourced from the IANA Time Zone Database — the same standard used by
           every major operating system, browser, and programming language — so you can rely on them for
           scheduling, development, and travel planning.
@@ -100,7 +108,7 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
             {
               icon: Lightbulb,
               title: 'Account for cultural working weeks',
-              body: 'The Middle East (UAE, Saudi Arabia) traditionally uses a Sunday–Thursday work week, while most of the world uses Monday–Friday. This affects which days overlap for cross-regional meetings.'
+              body: workWeek
             },
             {
               icon: Users,
@@ -155,6 +163,10 @@ function CityContent({ cityName, timezone, utcOffset, country }) {
 function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, city1Tz, city2Tz }) {
   const c1 = city1Name || 'City 1';
   const c2 = city2Name || 'City 2';
+  const facts = city1Tz && city2Tz
+    ? [getZoneFacts(city1Tz), getZoneFacts(city2Tz)]
+    : null;
+  const hasDst = facts?.some(fact => fact.observesDst);
 
   return (
     <div className="space-y-12 py-10">
@@ -182,16 +194,14 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
         </p>
       </section>
 
-      {/* ── Why DST matters ── */}
-      <section className="rounded-2xl border border-border/50 bg-card/40 p-6 space-y-4">
-        <h2 className="text-lg font-bold">Why DST Changes This Number</h2>
-        <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-          <p>
-            The time difference between {c1} and {c2} can shift by 1 hour — or even 2 hours in rare cases
-            — during daylight saving time transitions. This happens because DST is not observed everywhere:
-            most of the Middle East, Africa, Asia, and parts of South America stay on a fixed UTC offset
-            year-round, while North America, Europe, and Australasia adjust their clocks seasonally.
-          </p>
+      {hasDst && (
+        <section className="rounded-2xl border border-border/50 bg-card/40 p-6 space-y-4">
+          <h2 className="text-lg font-bold">Why DST Changes This Number</h2>
+          <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+            <p>
+              The time difference between {c1} and {c2} can change when either zone enters or leaves daylight saving time.
+              The exact range is calculated from the IANA rules for the selected zones rather than assumed from a fixed offset.
+            </p>
           <p>
             Even within DST-observing regions, transitions happen on different dates: the United States and
             Canada switch clocks on the second Sunday in March and first Sunday in November, while most of
@@ -207,8 +217,9 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
             <Link to="/meeting-planner" className="text-primary hover:underline">Meeting Planner</Link>{' '}
             which shows the grid for any date you choose.
           </p>
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* ── Practical scheduling guide ── */}
       <section className="space-y-4">
@@ -364,8 +375,8 @@ function ToolContent({ toolName, description }) {
         {[
           {
             icon: Shield,
-            title: 'Always accurate',
-            body: 'Powered by the IANA Time Zone Database — the same standard used by your operating system, browser, and every major programming language. DST transitions are handled automatically.'
+            title: 'IANA-based calculations',
+            body: 'Powered by the IANA Time Zone Database — the same standard used by your operating system, browser, and major programming languages. DST transitions are handled from the selected date.'
           },
           {
             icon: Wifi,

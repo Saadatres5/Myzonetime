@@ -241,7 +241,7 @@ export default function IndiaTimePage() {
               The unusual half-hour offset exists because India spans approximately 30 degrees of longitude — wide enough to naturally justify two separate time zones. Rather than splitting the country, India adopted a single compromise time in 1947, balancing the needs of the easternmost region (closer to UTC+6) and the westernmost region (closer to UTC+5).
             </p>
             <p>
-              India has never observed daylight saving time. This means IST remains fixed at UTC+5:30 throughout the entire calendar year — a useful, predictable reference point when scheduling meetings or calls with Indian colleagues, clients, or family.
+              India has not observed daylight saving time since 1945. IST remains fixed at UTC+5:30 throughout the calendar year, providing a predictable reference point when scheduling calls with Indian colleagues, clients, or family.
             </p>
           </div>
         </section>
