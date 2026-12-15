@@ -1,4 +1,5 @@
 import PrivacySettingsButton from './PrivacySettingsButton.jsx';
+import { BUSINESS } from '../data/businessInfo.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Globe, ArrowRightLeft, Calendar, Timer, Moon, Mail, Facebook, Instagram } from 'lucide-react';
@@ -142,7 +143,14 @@ export default function Footer() {
 
         {/* ── Bottom bar ── */}
         <div className="border-t border-border/50 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>© {currentYear} MyZoneTime. All rights reserved.</p>
+          <div>
+            <p>© {currentYear} MyZoneTime. All rights reserved.</p>
+            <p className="mt-1">
+              <a href={`mailto:${BUSINESS.email}`} className="hover:text-primary transition-colors">{BUSINESS.email}</a>
+              {' · '}
+              <a href={`tel:${BUSINESS.telephone}`} className="hover:text-primary transition-colors">{BUSINESS.telephone}</a>
+            </p>
+          </div>
           <a
             href="https://queststack.io/"
             title="Featured on QuestStack"

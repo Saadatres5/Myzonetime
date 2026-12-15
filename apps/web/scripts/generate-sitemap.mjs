@@ -13,6 +13,11 @@ import { getSitemapRoutes } from '../src/seo/routeRegistry.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://myzonetime.com';
+// Honest lastmod: date of the last substantive sitewide change
+// (2026-12-15: Phases 1-5 — titles, content, footer, schema changed
+// across effectively every page). Bump ONLY when page content
+// substantively changes; never set it to the build date.
+const SITE_LAST_MODIFIED = '2026-12-15';
 const LANGUAGE_HOME_PAGES = {
   '/': 'en',
   '/ar': 'ar',
@@ -28,6 +33,7 @@ function urlEntry({ url }) {
     : '';
   return `  <url>
     <loc>${SITE}${url}</loc>
+    <lastmod>${SITE_LAST_MODIFIED}</lastmod>
 ${alternates ? `${alternates}\n` : ''}  </url>`;
 }
 

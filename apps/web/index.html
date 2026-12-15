@@ -89,6 +89,72 @@
     });
   </script>
 
+  <!-- WebMCP: register agent tools immediately at parse time, before the
+       main app bundle downloads/executes (checkers/agents may look early).
+       Keep names/schemas in sync with src/lib/timeTools.js TOOL_DEFS;
+       execute() delegates to the site's own /mcp endpoint. The bundle's
+       registerWebMcpToolsWithRetry() is a deduped fallback. -->
+  <script>
+    (function () {
+      var done = window.__myzonetimeWebMcpTools || (window.__myzonetimeWebMcpTools = new Set());
+      var zone = function (d) { return { type: 'string', description: d }; };
+      var tools = [
+        { name: 'get_current_time',
+          description: 'Get the current local date and time in a city or IANA time zone, with its UTC offset (daylight-saving aware).',
+          inputSchema: { type: 'object', properties: { timezone: zone('City or country (e.g. "Dubai", "India") or IANA zone (e.g. "Asia/Dubai").') }, required: ['timezone'] } },
+        { name: 'convert_time',
+          description: 'Convert a clock time from one city / time zone to another, applying daylight saving rules for that date.',
+          inputSchema: { type: 'object', properties: {
+            time: { type: 'string', description: 'Time to convert, in from_timezone: "14:30", "2:30 PM" (today) or "2026-03-15 14:30".' },
+            from_timezone: zone('Source city or IANA zone, e.g. "New York".'),
+            to_timezone: zone('Target city or IANA zone, e.g. "Dubai".') },
+            required: ['time', 'from_timezone', 'to_timezone'] } },
+        { name: 'time_difference',
+          description: 'Get the current time difference in hours between two cities or time zones.',
+          inputSchema: { type: 'object', properties: {
+            from_timezone: zone('First city or IANA zone, e.g. "London".'),
+            to_timezone: zone('Second city or IANA zone, e.g. "Dubai".') },
+            required: ['from_timezone', 'to_timezone'] } }
+      ];
+      function register() {
+        var mc;
+        try { mc = navigator.modelContext; } catch (e) { return false; }
+        if (!mc || typeof mc.registerTool !== 'function') return false;
+        tools.forEach(function (tool) {
+          if (done.has(tool.name)) return;
+          try {
+            mc.registerTool({
+              name: tool.name,
+              description: tool.description,
+              inputSchema: tool.inputSchema,
+              annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+              execute: function (input) {
+                return fetch('/mcp', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call',
+                    params: { name: tool.name, arguments: input || {} } })
+                }).then(function (r) { return r.json(); })
+                  .then(function (j) { return j.result; });
+              }
+            });
+            done.add(tool.name);
+          } catch (e) { /* already registered or unsupported: ignore */ }
+        });
+        return done.size >= tools.length;
+      }
+      if (!register()) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          if (register() || tries >= 40) clearInterval(timer);
+        }, 250);
+        document.addEventListener('DOMContentLoaded', register);
+        window.addEventListener('load', register);
+      }
+    })();
+  </script>
+
   <!--app-head-->
 </head>
 <body>
