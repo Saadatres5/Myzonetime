@@ -15,7 +15,7 @@ const BASE = 'https://myzonetime.com';
 
 const TOOLS = [
   { name: 'World Clock', path: '/world-clock', desc: `Live time in ${SUPPORTED_CITY_COUNT} cities` },
-  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Compare up to 10 cities with per-city work hours' },
+  { name: 'Meeting Planner', path: '/meeting-planner', desc: 'Compare up to 7 cities with per-city work hours' },
   { name: 'AI Meeting Planner', path: '/ai-meeting-planner', desc: 'Natural language scheduling' },
   { name: 'Time Zone Converter', path: '/timezone-converter', desc: 'DST-aware conversion' },
   { name: 'Hijri Calendar', path: '/hijri-calendar', desc: 'Today’s Islamic date and Hijri era' },
@@ -150,8 +150,8 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
               {[
                 { value: String(SUPPORTED_CITY_COUNT), label: 'Cities covered' },
-                { value: '14', label: 'Time zone pages' },
-                { value: '528+', label: 'City pair comparisons' },
+                { value: '13', label: 'Hub city pages' },
+                { value: '104', label: 'City pair comparisons' },
                 { value: '100%', label: 'Free, always' },
               ].map(s => (
                 <div key={s.label} className="premium-card p-5">
@@ -159,6 +159,60 @@ export default function AboutPage() {
                   <div className="text-xs text-muted-foreground">{s.label}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Founder */}
+        <section id="founder" className="py-16 bg-muted/10 border-b border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl font-bold mb-6">About the Founder</h2>
+            <div className="space-y-4 text-muted-foreground">
+              <p>
+                <strong className="text-foreground">Saadat Ali</strong> is the founder and editor of MyZoneTime. Based in the United Arab Emirates, Saadat has over a decade of experience in accounting, business operations, administration, and coordinating people and activities across multiple locations and time zones.
+              </p>
+              <p>
+                The idea for MyZoneTime came from daily experience coordinating work across the Gulf, UK, and India — dealing with the same time zone confusion that remote teams worldwide face. Existing tools either required accounts, charged subscription fees, or treated Gulf and South Asian cities as afterthoughts. MyZoneTime was built to be free, fast, accurate, and genuinely global — with first-class support for the cities and regions that Western-centric tools often overlook.
+              </p>
+              <p>
+                Saadat personally maintains the time zone data and editorial content on MyZoneTime, ensuring accuracy through the IANA Time Zone Database and regular reviews of DST rule changes worldwide.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Methodology */}
+        <section id="methodology" className="py-16 border-b border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 sm:px-6 space-y-5 text-muted-foreground">
+            <h2 className="text-2xl font-bold text-foreground">Our Methodology</h2>
+            <p>
+              All time zone data on MyZoneTime follows the <strong className="text-foreground">IANA Time Zone Database</strong> — the authoritative standard maintained by the Internet Assigned Numbers Authority and used by operating systems, browsers, and programming languages worldwide. We never hardcode offsets or assume fixed values.
+            </p>
+            <div className="space-y-3">
+              <div>
+                <h3 className="font-semibold text-foreground mb-1">How we calculate time differences</h3>
+                <p>
+                  For any pair of cities, we calculate the UTC offset difference at the exact date and time in question. For annual range displays (e.g., "3 or 4 hours depending on season"), we sample the offset difference weekly throughout the year to capture DST transition weeks accurately — including the brief periods when US and European cities change clocks on different dates and the gap temporarily shifts by one hour.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-1">Daylight Saving Time handling</h3>
+                <p>
+                  DST status is determined programmatically by comparing a zone's UTC offset in January versus July. If they differ, the zone observes DST. Current DST status (e.g., GMT vs BST, EST vs EDT) is calculated from the IANA database for the specific date being viewed, ensuring accuracy around transition days.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-1">Hijri calendar</h3>
+                <p>
+                  The Hijri date shown on MyZoneTime uses arithmetic calculation (Kuwaiti algorithm) to convert between Gregorian and Hijri calendars. Note that actual Islamic dates may vary by 1–2 days depending on local moon-sighting practices and regional authorities. We present the calculated date and note this variation for dates tied to religious observance.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-1">Data updates</h3>
+                <p>
+                  We monitor IANA database releases and incorporate updates when countries change their DST rules or UTC offsets. Historical exceptions (such as Samoa's 2011 dateline jump or Turkey's 2016 permanent DST adoption) are preserved in the database, ensuring accuracy for past dates as well as future scheduling.
+                </p>
+              </div>
             </div>
           </div>
         </section>

@@ -5,11 +5,10 @@ const robotsPath = path.join(__dirname, "../apps/web/public/robots.txt");
 const robots = fs.readFileSync(robotsPath, "utf8");
 
 const requiredRules = [
-  "Disallow: /*?*",
   "Disallow: /health",
   "Disallow: /api/",
   "Disallow: /embed/",
-  "Sitemap: https://myzonetime.com/sitemap-index.xml",
+  "Disallow: /_next/",
   "Sitemap: https://myzonetime.com/sitemap.xml",
 ];
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
@@ -19,11 +19,11 @@ const COMPARE_CITIES = [
   { name: 'Paris / Berlin', tz: 'Europe/Paris', label: 'CET/CEST' },
 ];
 
-function DiffRow({ city, tz, label }) {
-  const sentence = formatGapSentence('Asia/Dubai', tz, 'Dubai', city);
+function DiffRow({ name, tz, label }) {
+  const sentence = formatGapSentence('Asia/Dubai', tz, 'Dubai', name);
   return (
     <tr className="border-b border-border/50">
-      <td className="py-2 pr-4">{city}</td>
+      <td className="py-2 pr-4">{name}</td>
       <td className="py-2 pr-4">{label}</td>
       <td className="py-2">{sentence}</td>
     </tr>
@@ -31,14 +31,6 @@ function DiffRow({ city, tz, label }) {
 }
 
 export default function Dubai() {
-  const [timeStr, setTimeStr] = useState('');
-  useEffect(() => {
-    const update = () => setTimeStr(new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Dubai', hour12: true, hour: 'numeric', minute: '2-digit' }));
-    update();
-    const t = setInterval(update, 60000);
-    return () => clearInterval(t);
-  }, []);
-
   const indiaCallWindow = getCallWindow('Asia/Dubai', 'Asia/Kolkata');
   const faqs = [
     { question: 'What time zone is Dubai in?', answer: 'Dubai is in the Gulf Standard Time (GST) zone, which is UTC+4. It is 4 hours ahead of Coordinated Universal Time (UTC) and does not shift for any season.' },
@@ -122,24 +114,14 @@ export default function Dubai() {
       </Helmet>
       <StructuredData schemas={[schema]} />
 
-      <CityPage>
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">Dubai Time</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Live clock showing current time in Dubai, UAE. Gulf Standard Time (GST, UTC+4) all year. No DST. Includes business hours, Ramadan schedule, and time differences to major cities worldwide.</p>
-        </div>
-
-        <section className="mb-10">
-          <div className="premium-card p-8 text-center space-y-4">
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">United Arab Emirates</div>
-            <div className="text-3xl font-bold">Dubai</div>
-            <div className="text-5xl md:text-6xl font-mono font-semibold text-primary tabular-nums">{timeStr}</div>
-            <div className="text-lg text-muted-foreground">
-              {new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Dubai', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-            </div>
-            <LiveZoneStatus city={{ name: 'Dubai', timezone: 'Asia/Dubai' }} />
-          </div>
-        </section>
-
+      <CityPage
+        city="Dubai"
+        country="United Arab Emirates"
+        timezone="Asia/Dubai"
+        title="Dubai Time — Live Clock, GST UTC+4 | MyZoneTime"
+        description="Current local time in Dubai, UAE. Gulf Standard Time (GST, UTC+4). No daylight saving. Business hours, time differences to London, New York and India."
+        heroDescription="Live clock showing current time in Dubai, UAE. Gulf Standard Time (GST, UTC+4) all year. No DST. Includes business hours, Ramadan schedule, and time differences to major cities worldwide."
+      >
         <section className="py-10 border-t border-border/40">
           <div className="container max-w-3xl mx-auto space-y-8">
             <div>

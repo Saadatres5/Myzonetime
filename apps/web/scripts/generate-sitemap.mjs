@@ -54,6 +54,7 @@ Allow: /
 Disallow: /api/
 Disallow: /embed/
 Disallow: /health
+Disallow: /_next/
 
 Sitemap: ${SITE}/sitemap.xml
 `;

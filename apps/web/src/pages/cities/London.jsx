@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
@@ -6,7 +6,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import RelatedTools from '@/components/RelatedTools.jsx';
-import { formatGapSentence } from '@/lib/zoneFacts.js';
+import { formatGapSentence, formatGap } from '@/lib/zoneFacts.js';
 
 const COMPARE_CITIES = [
   { name: 'New York', tz: 'America/New_York', label: 'EST/EDT' },
@@ -19,11 +19,11 @@ const COMPARE_CITIES = [
   { name: 'Paris / Berlin', tz: 'Europe/Paris', label: 'CET/CEST' },
 ];
 
-function DiffRow({ city, tz, label }) {
-  const sentence = formatGapSentence('Europe/London', tz, 'London', city);
+function DiffRow({ name, tz, label }) {
+  const sentence = formatGapSentence('Europe/London', tz, 'London', name);
   return (
     <tr className="border-b border-border/50">
-      <td className="py-2 pr-4">{city}</td>
+      <td className="py-2 pr-4">{name}</td>
       <td className="py-2 pr-4">{label}</td>
       <td className="py-2">{sentence}</td>
     </tr>
@@ -31,14 +31,6 @@ function DiffRow({ city, tz, label }) {
 }
 
 export default function London() {
-  const [timeStr, setTimeStr] = useState('');
-  useEffect(() => {
-    const update = () => setTimeStr(new Date().toLocaleTimeString('en-US', { timeZone: 'Europe/London', hour12: true, hour: 'numeric', minute: '2-digit' }));
-    update();
-    const t = setInterval(update, 60000);
-    return () => clearInterval(t);
-  }, []);
-
   const faqs = [
     { question: 'What time zone is London in?', answer: 'London uses GMT (Greenwich Mean Time, UTC+0) in winter and BST (British Summer Time, UTC+1) in summer. Clocks go forward in late March and back in late October.' },
     { question: 'When does London change clocks?', answer: 'London clocks go forward by 1 hour at 1:00 AM on the last Sunday of March (start of BST) and go back at 2:00 AM on the last Sunday of October (return to GMT).' },
@@ -113,24 +105,14 @@ export default function London() {
       </Helmet>
       <StructuredData schemas={[schema]} />
 
-      <CityPage>
-        <div className="text-center mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">London Time</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Live clock showing current time in London, UK. GMT in winter, BST in summer. Includes DST dates, business hours, and time differences to major cities worldwide.</p>
-        </div>
-
-        <section className="mb-10">
-          <div className="premium-card p-8 text-center space-y-4">
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">United Kingdom</div>
-            <div className="text-3xl font-bold">London</div>
-            <div className="text-5xl md:text-6xl font-mono font-semibold text-primary tabular-nums">{timeStr}</div>
-            <div className="text-lg text-muted-foreground">
-              {new Date().toLocaleDateString('en-US', { timeZone: 'Europe/London', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-            </div>
-            <LiveZoneStatus city={{ name: 'London', timezone: 'Europe/London' }} />
-          </div>
-        </section>
-
+      <CityPage
+        city="London"
+        country="United Kingdom"
+        timezone="Europe/London"
+        title="London Time — Live Clock, GMT/BST | MyZoneTime"
+        description="Current local time in London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. DST dates, business hours, time differences."
+        heroDescription="Live clock showing current time in London, UK. GMT in winter, BST in summer. Includes DST dates, business hours, and time differences to major cities worldwide."
+      >
         <section className="py-10 border-t border-border/40">
           <div className="container max-w-3xl mx-auto space-y-8">
             <div>
@@ -157,6 +139,9 @@ export default function London() {
 
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Time Differences: London to Major World Cities</h2>
+              <p>
+                London is {formatGap('Europe/London', 'America/New_York')} to New York and {formatGap('Europe/London', 'America/Los_Angeles')} to Los Angeles.
+              </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>

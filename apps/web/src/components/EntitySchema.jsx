@@ -30,7 +30,12 @@ const entityGraph = {
       name: 'Saadat Ali',
       jobTitle: 'Founder & Editor',
       description: 'Based in the UAE; over a decade in accounting, business operations, administration, and coordinating people and activities across locations.',
+      url: `${BASE}/about#founder`,
       worksFor: { '@id': `${BASE}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'AE',
+      },
     },
     {
       '@type': 'WebSite',
