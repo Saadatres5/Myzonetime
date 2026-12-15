@@ -10,3 +10,4 @@ Changed:
 - apps/web/src/pages/AboutPage.jsx — planner up to 10 cities; removed "under 2 seconds" and "collect no personal data" claims (consent-managed cookies wording); pair count computed from INDEXABLE_PAIRS; Hijri methodology corrected to Umm al-Qura (was Kuwaiti algorithm, contradicting the tool); device-clock basis disclosed.
 - apps/web/src/pages/HomePage.jsx — "load instantly" -> "load fast"; "every continent" -> "worldwide".
 - apps/web/src/components/Footer.jsx — Methodology link added.
+- apps/web/src/seo/cityMetadata.js — getPairPageMeta no longer throws for valid pairs whose cities lack SEO pages (berlin-and-warsaw etc. were HTTP 500 in Hostinger logs); returns generic pair meta. Fixes the 500s on /time-difference/* non-indexable pairs.

@@ -57,7 +57,18 @@ export function getCityPlannerUrl(slug, preferredPartnerSlug) {
 export function getPairPageMeta(slug1, slug2, date = new Date()) {
   const city1 = CITY_SEO_DATA[slug1];
   const city2 = CITY_SEO_DATA[slug2];
-  if (!city1 || !city2) throw new RangeError(`Unknown city pair metadata: ${slug1}, ${slug2}`);
+  if (!city1 || !city2) {
+    // Valid pair of supported cities without SEO city pages (e.g.
+    // berlin-and-warsaw): generic meta instead of throwing, which
+    // previously turned these requests into HTTP 500s in server.js.
+    const formatSlug = s => s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    const name1 = city1?.name || formatSlug(slug1);
+    const name2 = city2?.name || formatSlug(slug2);
+    return {
+      title: `Time Difference Between ${name1} and ${name2} | MyZoneTime`,
+      description: `Compare the current time in ${name1} and ${name2}, the hour difference between them, and how daylight saving affects meeting times.`,
+    };
+  }
 
   const difference = getOffsetMinutes(city2.timezone, date) - getOffsetMinutes(city1.timezone, date);
   const absolute = Math.abs(difference);
