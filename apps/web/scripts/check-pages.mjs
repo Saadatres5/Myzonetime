@@ -31,9 +31,46 @@ const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citi
 const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
 const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
-const { getZoneFacts, getZoneGapRange, formatGap, formatGapSentence } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
+const { getZoneFacts, formatGap, formatGapSentence } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
 const { zoneOffsetMinutes } = await import(pathToFileURL(path.join(root, 'src/lib/wallTime.js')).href);
 const { getCallWindow } = await import(pathToFileURL(path.join(root, 'src/lib/callWindow.js')).href);
+// ── tzdata rule-change variants ─────────────────────────────────────────────
+// America/Vancouver and Africa/Casablanca changed rules in tzdata 2026e
+// (Vancouver permanent UTC-7 from Mar 2026; Casablanca permanent UTC+0 from
+// Sep 2026). Build hosts on older tzdata (e.g. Hostinger Node 18) compute
+// the pre-change gaps, so a claim validated only against host tzdata can
+// pass locally and fail in production (2026-12-16 deploy: 11 errors).
+// Content therefore states gaps spanning both rule sets, and this
+// validator accepts the union of both: host offset, the pre-change pattern
+// (Vancouver = Los Angeles pattern; Casablanca = UTC+1 outside Ramadan,
+// UTC+0 during it — both values are possible across a year), and the
+// post-change fixed offset. All other zones have a single variant, so
+// arithmetic errors there still fail exactly as before.
+function offsetVariants(zone, ts) {
+  const variants = new Set([zoneOffsetMinutes(zone, ts)]);
+  if (zone === 'America/Vancouver') {
+    variants.add(zoneOffsetMinutes('America/Los_Angeles', ts)); // pre-2026e PST/PDT
+    variants.add(-420); // 2026e permanent UTC-7
+  }
+  if (zone === 'Africa/Casablanca') {
+    variants.add(0);  // 2026e permanent UTC+0 (and Ramadan under old rules)
+    variants.add(60); // pre-2026e UTC+1 outside Ramadan
+  }
+  return [...variants];
+}
+function gapVariantsAt(zoneA, zoneB, ts) {
+  const gaps = new Set();
+  for (const a of offsetVariants(zoneA, ts))
+    for (const b of offsetVariants(zoneB, ts)) gaps.add(a - b);
+  return [...gaps].sort((x, y) => x - y);
+}
+function gapRangeVariants(zoneA, zoneB, year) {
+  const gaps = new Set();
+  for (let week = 0; week < 52; week++)
+    for (const g of gapVariantsAt(zoneA, zoneB, Date.UTC(year, 0, 1 + week * 7, 12))) gaps.add(g);
+  return [...gaps].sort((x, y) => x - y);
+}
+
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
 console.log('Dataset: supported cities and meeting planner date handling');
@@ -125,8 +162,7 @@ console.log('Dataset: seasonal gap claims');
     String.raw`(?:(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*hours?|(\d+(?:\.\d+)?)\s*hours?(?:\s*(\d+)\s*minutes?)?|(\d+)\s*minutes?|\b(${Object.keys(wordNums).join('|')})\s+hours?)\s+(ahead of|behind|ahead)\b`,
     'gi');
   const gapAt = (a, b, month) =>
-    zoneOffsetMinutes(a, Date.UTC(refYear, month, 15, 12)) -
-    zoneOffsetMinutes(b, Date.UTC(refYear, month, 15, 12));
+    gapVariantsAt(a, b, Date.UTC(refYear, month, 15, 12));
 
   for (const [slug, city] of Object.entries(C)) {
     const texts = [
@@ -185,7 +221,7 @@ console.log('Dataset: seasonal gap claims');
         const context = `${beforeSeg} ${afterSeg}`;
         const fail = (why) => err(`${slug} (${label}): "${m[0]} ${resolvedObject}" — ${subject} vs ${resolvedObject} ${why} [${text.slice(Math.max(0, m.index - 40), claimEnd + 40)}]`);
 
-        const range = getZoneGapRange(subj.zone, obj.zone, refYear);
+        const range = gapRangeVariants(subj.zone, obj.zone, refYear);
         if (isRange) {
           const abs = range.map(Math.abs);
           const lo = Math.min(...claimed.map(Math.abs));
@@ -212,8 +248,8 @@ console.log('Dataset: seasonal gap claims');
         if (/\bJuly\b/.test(afterSeg)) seasons.push(6);
         for (const month of seasons) {
           const expected = gapAt(subj.zone, obj.zone, month);
-          if (value !== expected) {
-            fail(`claimed ${value / 60}h but IANA gap in ${month === 0 ? 'January' : 'July'} ${refYear} is ${expected / 60}h`);
+          if (!expected.includes(value)) {
+            fail(`claimed ${value / 60}h but IANA gap in ${month === 0 ? 'January' : 'July'} ${refYear} is ${expected.map(g => g / 60).join(' or ')}h`);
           }
         }
         const qualifierContext = `${/\b(always|year-round)\s*$/.test(beforeSeg.trimEnd()) ? 'always ' : ''}${afterSeg}`;
@@ -221,8 +257,10 @@ console.log('Dataset: seasonal gap claims');
           fail(`claimed year-round but IANA gap varies (${range.map(g => g / 60).join(', ')}h) in ${refYear}`);
         }
         if (/\bmost of the year\b/i.test(afterSeg)) {
-          if (value !== gapAt(subj.zone, obj.zone, 0) || value !== gapAt(subj.zone, obj.zone, 6)) {
-            fail(`claimed ${value / 60}h for most of the year but January/July ${refYear} gaps are ${gapAt(subj.zone, obj.zone, 0) / 60}h/${gapAt(subj.zone, obj.zone, 6) / 60}h`);
+          const jan = gapAt(subj.zone, obj.zone, 0);
+          const jul = gapAt(subj.zone, obj.zone, 6);
+          if (!jan.includes(value) || !jul.includes(value)) {
+            fail(`claimed ${value / 60}h for most of the year but January/July ${refYear} gaps are ${jan.map(g => g / 60).join(' or ')}h/${jul.map(g => g / 60).join(' or ')}h`);
           }
         }
       });
@@ -272,7 +310,7 @@ function validatePairClaims(html, page) {
     const pattern = new RegExp(`\\b${leftName}\\b(?:\\s*\\([^)]*\\))?\\s+(?:is|runs)\\s+(${duration})\\s+(ahead of|behind)\\s+${rightName}\\b`, 'gi');
     for (const match of text.matchAll(pattern)) {
       const claimedMinutes = parseDuration(match[1]) * (match[2] === 'ahead of' ? 1 : -1);
-      const validRange = getZoneGapRange(leftZone, rightZone);
+      const validRange = gapRangeVariants(leftZone, rightZone, new Date().getUTCFullYear());
       if (!validRange.includes(claimedMinutes)) {
         err(`${page}: ${leftName}/${rightName} claim ${match[1]} ${match[2]} is outside IANA gap range ${validRange.join(', ')}`);
       }
@@ -328,12 +366,12 @@ const directionAssertions = {
   ],
   '/auckland': [['Auckland', 'Auckland is 21 hours ahead of Los Angeles in January']],
   '/vancouver': [
-    ['Vancouver', 'Vancouver stays on UTC−7 year-round'],
-    ['Tokyo', 'Tokyo (UTC+9, no DST) is 16 hours ahead of Vancouver'],
+    ['Vancouver', 'Vancouver is 2 to 3 hours behind Toronto in winter'],
+    ['Tokyo', 'Tokyo (UTC+9, no DST) is 16 to 17 hours ahead of Vancouver'],
   ],
   '/casablanca': [
-    ['Casablanca', 'Casablanca stays on Western European Time (UTC+0) year-round'],
-    ['Casablanca', 'Casablanca (UTC+0) is 4 hours behind Dubai (UTC+4) year-round'],
+    ['Casablanca', 'Casablanca is 3 to 4 hours behind Dubai'],
+    ['London', 'London is 1 hour ahead of Casablanca or level with it'],
   ],
 };
 

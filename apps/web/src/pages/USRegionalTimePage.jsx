@@ -45,7 +45,7 @@ const REGIONS = {
     standard: 'Pacific Standard Time (PST, UTC−8)',
     daylight: 'Pacific Daylight Time (PDT, UTC−7)',
     examples: 'Los Angeles, San Francisco, Seattle, and Portland',
-    description: 'Pacific Time covers the US West Coast. It is PST in winter and PDT during daylight saving time. Based on current time zone rules, Vancouver stays on UTC−7 year-round instead of switching seasonally.',
+    description: 'Pacific Time covers the US West Coast. It is PST in winter and PDT during daylight saving time. Vancouver has traditionally switched seasonally with the US Pacific zone, although the newest time zone rules keep it on UTC−7 year-round.',
     faq: [
       { question: 'What time is it in Pacific Time now?', answer: 'The live clock above shows current Pacific Time using America/Los_Angeles. It switches between PST (UTC−8) and PDT (UTC−7) according to daylight-saving rules.' },
       { question: 'What is PST time now?', answer: 'PST is Pacific Standard Time (UTC−8), used in winter. During daylight saving time, most of the same region uses PDT (UTC−7); the live clock shows the correct local time for today.' },
