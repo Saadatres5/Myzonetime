@@ -7,6 +7,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { citiesData } from '@/data/citiesData.js';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 // ─── Default 8 cities (matching screenshot order) ─────────────────────────
 const DEFAULT_CITY_IDS = ['dxb', 'auh', 'shj', 'ruh', 'jed', 'dmm', 'mcc', 'med'];
@@ -148,8 +149,8 @@ export default function WorldClockPage() {
 
   // Tick every second
   useEffect(() => {
-    setTime(new Date());
-    const t = setInterval(() => setTime(new Date()), 1000);
+    setTime(correctedNow());
+    const t = setInterval(() => setTime(correctedNow()), 1000);
     return () => clearInterval(t);
   }, []);
 
@@ -252,7 +253,7 @@ export default function WorldClockPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home',        item: 'https://myzonetime.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home',        item: 'https://myzonetime.com/' },
       { '@type': 'ListItem', position: 2, name: 'World Clock', item: 'https://myzonetime.com/world-clock' },
     ],
   };

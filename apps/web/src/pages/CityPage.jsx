@@ -2,16 +2,18 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import WeatherCard from '@/components/WeatherCard.jsx';
 import BestTimeToCallSection from '@/components/BestTimeToCallSection.jsx';
+import QuickFactsCard from '@/components/QuickFactsCard.jsx';
 import DailyInfoCards from '@/components/DailyInfoCards.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { getCityPageMeta, getCitySlugByName } from '@/seo/cityMetadata.js';
 import { getZoneFacts } from '@/lib/zoneFacts.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 /**
  * CityPage owns shared city title/description metadata; canonical and schema stay in the wrappers.
  */
 export default function CityPage({ city, country, region, currency, timezone, lat, lon, title, description, heroDescription, children }) {
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState(() => correctedNow());
   const citySlug = useMemo(() => getCitySlugByName(city, timezone), [city, timezone]);
   const cityMeta = useMemo(() => getCityPageMeta(citySlug), [citySlug]);
   const pageTitle = title || cityMeta.title;
@@ -19,13 +21,14 @@ export default function CityPage({ city, country, region, currency, timezone, la
 
   // Pause ticking when tab is hidden — saves CPU
   useEffect(() => {
-    const tick = () => { if (!document.hidden) setTime(new Date()); };
+    const tick = () => { if (!document.hidden) setTime(correctedNow()); };
     const timer = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
   }, []);
 
   const utcOffset = useMemo(() => getZoneFacts(timezone, time).currentLabel, [timezone, time]);
+  const zoneFacts = useMemo(() => getZoneFacts(timezone), [timezone]);
 
   const timeString = time.toLocaleTimeString('en-US', { timeZone: timezone, hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h12' });
   const dateString = time.toLocaleDateString('en-US', { timeZone: timezone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -73,6 +76,17 @@ export default function CityPage({ city, country, region, currency, timezone, la
       {/* Info cards */}
       <section className="container max-w-6xl mx-auto px-4 py-12 space-y-12">
         <DailyInfoCards timezone={timezone} utcOffset={utcOffset} currency={currency} />
+
+        <div className="max-w-3xl mx-auto">
+          <QuickFactsCard
+            utcOffset={utcOffset}
+            country={country}
+            region={region}
+            currency={currency}
+            timezone={timezone}
+            observesDst={zoneFacts.observesDst}
+          />
+        </div>
 
         {lat && lon && <WeatherCard lat={lat} lon={lon} city={city} />}
 

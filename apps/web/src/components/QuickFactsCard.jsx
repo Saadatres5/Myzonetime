@@ -1,14 +1,16 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, Map, Clock, Coins } from 'lucide-react';
+import { Globe, Map, Clock, Coins, Globe2, Sun } from 'lucide-react';
 
-export default function QuickFactsCard({ utcOffset, country, region, currency }) {
+export default function QuickFactsCard({ utcOffset, country, region, currency, timezone, observesDst }) {
   // Omit facts we don't have instead of rendering empty/"N/A" values.
   const facts = [
     { label: 'Country', value: country, icon: Globe },
     { label: 'Region', value: region, icon: Map },
     { label: 'UTC Offset', value: utcOffset, icon: Clock },
     { label: 'Currency', value: currency, icon: Coins },
+    { label: 'Time zone', value: timezone, icon: Globe2 },
+    { label: 'Daylight saving', value: observesDst === undefined ? undefined : (observesDst ? 'Yes — clocks change seasonally' : 'No — same offset year-round'), icon: Sun },
   ].filter((fact) => fact.value && fact.value !== 'N/A');
 
   if (!facts.length) return null;

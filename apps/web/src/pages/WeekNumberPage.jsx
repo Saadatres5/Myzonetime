@@ -84,7 +84,7 @@ export default function WeekNumberPage() {
     <>
       <Helmet>
         <title>ISO Week Number Today — Current Week of the Year</title>
-        <meta name="description" content={`Current ISO week number is Week ${currentWeek} of ${currentYear}. Full ${viewYear} week number calendar with dates. ISO 8601 standard.`} />
+        <meta name="description" content={`Current ISO week number is Week ${currentWeek} of ${currentYear}. See the full ${viewYear} week number calendar with start and end dates for every ISO 8601 week.`} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content={`Week Number ${currentWeek} — ${currentYear}`} />
         <meta property="og:description" content={`It is currently Week ${currentWeek} of ${currentYear}. Browse the full year week calendar and find any week number by date.`} />

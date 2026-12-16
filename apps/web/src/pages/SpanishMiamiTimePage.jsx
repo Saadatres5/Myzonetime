@@ -5,6 +5,7 @@ import { Clock, Globe2 } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { correctedNow } from '@/lib/serverTime.js';
 
 const CITIES = [
   { name: 'Miami', country: 'Estados Unidos', timezone: 'America/New_York', zone: 'Hora del Este (EST/EDT)' },
@@ -23,7 +24,7 @@ export default function SpanishMiamiTimePage() {
   const [now, setNow] = useState(null);
 
   useEffect(() => {
-    const update = () => setNow(new Date());
+    const update = () => setNow(correctedNow());
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
@@ -54,6 +55,9 @@ export default function SpanishMiamiTimePage() {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://myzonetime.com/es/hora-miami" />
+        <link rel="alternate" hrefLang="es" href="https://myzonetime.com/es/hora-miami" />
+        <link rel="alternate" hrefLang="en" href="https://myzonetime.com/miami" />
+        <link rel="alternate" hrefLang="x-default" href="https://myzonetime.com/miami" />
       </Helmet>
       <CanonicalTag pathname="/es/hora-miami" />
       <StructuredData schemas={[schema, breadcrumb]} />

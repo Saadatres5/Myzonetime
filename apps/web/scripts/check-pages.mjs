@@ -6,7 +6,7 @@
  *
  * Checks (per page, on the pre-rendered HTML in dist/):
  *   one canonical = its own URL · indexable robots · unique <title> (30-60 chars) ·
- *   unique meta description (70-155 chars) · image dimensions · exactly one <h1> · >= 250 words of body text ·
+ *   unique meta description (120-155 chars) · image dimensions · exactly one <h1> · >= 250 words of body text ·
  *   JSON-LD present · >= 3 internal links out
  * Dataset checks (cities + time zones):
  *   required fields · overview >= 60 words · >= 5 FAQs · FAQ answers not duplicated across
@@ -463,9 +463,10 @@ for (const p of pages) {
   if (gtmIdOccurrences !== 1) err(`${p}: expected exactly one GTM container tag`);
   const tag = (re) => (html.match(re) || [])[1];
   const canon = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/g)].map(m => m[1]);
-  const want = p === '/' ? BASE : BASE + p;
+  // Homepage canonical is the slash form, matching sitemap/og/hreflang.
+  const want = p === '/' ? BASE + '/' : BASE + p;
   if (canon.length !== 1) err(`${p}: ${canon.length} canonical tags`);
-  else if (canon[0].replace(/\/$/, '') !== want) err(`${p}: canonical is ${canon[0]}`);
+  else if (canon[0] !== want) err(`${p}: canonical is ${canon[0]}, want ${want}`);
   const robots = tag(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/);
   if (!robots) err(`${p}: robots meta is missing`);
   else if (!/index,\s*follow,\s*max-snippet:-1,\s*max-image-preview:large/i.test(robots)) {
@@ -475,7 +476,7 @@ for (const p of pages) {
   if (title.length < 30 || title.length > 60) warn(`${p}: title length ${title.length}`);
   if (titles.has(title)) err(`${p}: duplicate title with ${titles.get(title)}`); else titles.set(title, p);
   const desc = tag(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || '';
-  if (desc.length < 70 || desc.length > 155) warn(`${p}: description length ${desc.length}`);
+  if (desc.length < 120 || desc.length > 155) warn(`${p}: description length ${desc.length}`);
   if (descs.has(desc)) err(`${p}: duplicate description with ${descs.get(desc)}`); else descs.set(desc, p);
   if (/name="keywords"/i.test(html)) err(`${p}: meta keywords are forbidden`);
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
@@ -492,6 +493,9 @@ for (const p of pages) {
   const wc = words(body);
   if (wc < 250) err(`${p}: only ${wc} words of body text (thin)`); else if (wc < 400) warn(`${p}: ${wc} words — consider adding more unique content`);
   if (!/application\/ld\+json/.test(html)) warn(`${p}: no JSON-LD`);
+  for (const langPath of ['/ar', '/es', '/hi']) {
+    if (!html.includes(`href="${langPath}"`)) err(`${p}: footer language switcher missing ${langPath} link`);
+  }
   const links = new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)].map(m => m[1]));
   if (links.size < 3) warn(`${p}: only ${links.size} internal links`);
 }
@@ -506,6 +510,8 @@ for (const pair of INDEXABLE_PAIRS) {
   const route = `/time-difference/${pair}`;
   if (!pages.includes(route)) err(`${route}: indexable pair was not prerendered`);
 }
+const lastmods = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]));
+if (lastmods.size !== 1) err(`sitemap lastmod values are not uniform: ${[...lastmods].join(', ')}`);
 const orphans = indexablePages.filter(p => p !== '/' && inboundLinks.get(p).size === 0);
 for (const orphan of orphans) {
   err(`${orphan}: orphan page — no inbound internal links from other prerendered pages`);

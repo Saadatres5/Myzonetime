@@ -8,6 +8,9 @@
  * so the query parameter cannot inject markup.
  */
 import { resolveEmbedCities, formatEmbedTime, formatEmbedDate } from './lib/embedCities.js';
+import { correctedNow, syncServerTime } from './lib/serverTime.js';
+
+syncServerTime();
 
 const cities = resolveEmbedCities(window.location.search);
 const root = document.getElementById('root');
@@ -61,7 +64,7 @@ footer.appendChild(link);
 wrap.appendChild(footer);
 
 function tick() {
-  const now = new Date();
+  const now = correctedNow();
   for (const { city, date, time } of rows) {
     date.textContent = formatEmbedDate(now, city.timezone);
     time.textContent = formatEmbedTime(now, city.timezone);

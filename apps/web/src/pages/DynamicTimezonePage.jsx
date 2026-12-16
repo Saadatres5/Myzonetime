@@ -14,6 +14,7 @@ import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import { getZoneFacts, formatDuration } from '@/lib/zoneFacts.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 function utcConversionAnswer(data, facts) {
   const mins = facts.currentOffset;
@@ -33,7 +34,7 @@ function LiveClock({ ianaTz }) {
       try {
         setTime(new Intl.DateTimeFormat('en-US', {
           timeZone: ianaTz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
-        }).format(new Date()));
+        }).format(correctedNow()));
       } catch { setTime('--:--:--'); }
     };
     update();
@@ -92,13 +93,16 @@ export default function DynamicTimezonePage() {
     `${abbr} Time Now | MyZoneTime`,
   ];
   const title = titleOptions[0];
-  const descOptions = abbr === 'UTC' ? [
-    `UTC is ${fullName} (${utcLabel}). Check the live UTC clock, countries using UTC, and conversions to other time zones.`,
+  const descCandidates = abbr === 'UTC' ? [
+    `UTC is ${fullName} (${utcLabel}), the global time reference. Live UTC clock with seconds, places using UTC, and conversions to other zones.`,
   ] : [
-    `${abbr} is ${fullName} (${utcLabel}). Check the current time, DST rules, and conversion to UTC.`,
-    `${fullName} (${abbr}, ${utcLabel}): see the current time, DST rules, and UTC conversion.`,
+    `${abbr} is ${fullName} (${utcLabel}). Check the current ${abbr} time with live seconds, daylight saving rules, example cities, and conversion to UTC and other zones.`,
+    `${abbr} is ${fullName} (${utcLabel}). Check the current time with live seconds, daylight saving rules, and conversion to UTC and other time zones.`,
+    `${fullName} (${abbr}, ${utcLabel}): current time with live seconds, daylight saving rules, and UTC conversion.`,
   ];
-  const description = descOptions[0];
+  const description = descCandidates.find(c => c.length >= 120 && c.length <= 155)
+    || descCandidates.find(c => c.length <= 155)
+    || descCandidates.at(-1);
 
   const BASE = 'https://myzonetime.com';
   const lastModified = getPageLastModified('/timezone');
@@ -145,7 +149,7 @@ export default function DynamicTimezonePage() {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Time Zones', item: BASE + '/timezone' },
             { '@type': 'ListItem', position: 3, name: data.abbr, item: canonicalUrl },
           ],

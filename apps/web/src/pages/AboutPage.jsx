@@ -49,7 +49,7 @@ export default function AboutPage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: 'About', item: `${BASE}/about` },
       ],
     },
@@ -60,7 +60,7 @@ export default function AboutPage() {
       <CanonicalTag pathname="/about" />
       <Helmet>
         <title>About MyZoneTime — Free World Clock Tools</title>
-        <meta name="description" content={`Learn about MyZoneTime's free world clock and time-zone tools for ${SUPPORTED_CITY_COUNT} supported cities worldwide.`} />
+        <meta name="description" content={`Learn about MyZoneTime and its founder: free world clock, time-zone converter, meeting planner and Hijri tools for ${SUPPORTED_CITY_COUNT} supported cities.`} />
         <meta property="og:title" content="About MyZoneTime — Free Global Time Intelligence Platform" />
         <meta property="og:description" content={`Free world clocks, time-zone tools, meeting planners, and Hijri date information for ${SUPPORTED_CITY_COUNT} supported cities.`} />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />

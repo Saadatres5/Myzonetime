@@ -29,7 +29,7 @@ export default function Riyadh() {
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
+  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
 
   const schema = {
     '@context': 'https://schema.org',
@@ -61,7 +61,7 @@ export default function Riyadh() {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Riyadh Time', item: BASE + '/riyadh' },
           ],
         },

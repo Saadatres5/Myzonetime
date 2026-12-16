@@ -387,7 +387,7 @@ export default function TimeDifferencePairPage() {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Time Difference Calculator', item: BASE + '/time-difference-calculator' },
             { '@type': 'ListItem', position: 3, name: `${city1.name} and ${city2.name}`, item: canonicalUrl },
           ],

@@ -219,7 +219,17 @@ export const TOOL_DEFS = [
       required: ['from_timezone', 'to_timezone'],
     },
   },
-].map((t) => ({ ...t, annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false } }));
+].map((t) => ({
+  ...t,
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    // convert_time is a pure function of its arguments; the other two
+    // read the current time, so repeating them gives a different result.
+    idempotentHint: t.name === 'convert_time',
+    openWorldHint: false,
+  },
+}));
 
 /** Run a tool. Returns MCP-style { content:[{type:'text',text}], isError? }. Never throws. */
 export function runTool(name, args) {

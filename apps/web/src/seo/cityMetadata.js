@@ -16,11 +16,24 @@ export function getCityPageMeta(slug) {
     ? `${facts.standardLabel} / ${facts.daylightLabel} (${facts.daylightName})`
     : facts.currentLabel;
 
+  const dstPhrase = facts.observesDst ? 'seasonal DST' : 'no daylight saving';
+  // Richest candidate that fits the 120-155 char snippet range; long
+  // city/country/zone names fall back to shorter truthful variants.
+  const candidates = [
+    `Current time in ${city.name}, ${city.country} with live seconds — ${city.timezone} (${offsetDescription}), ${dstPhrase}, time differences to major cities and best time to call.`,
+    `Current time in ${city.name} with live seconds — ${city.timezone} (${offsetDescription}), ${dstPhrase}, time differences to major cities and best time to call.`,
+    `Current time in ${city.name} — ${city.timezone} (${offsetDescription}), ${dstPhrase}, with time differences to major cities and best time to call.`,
+    `Current time in ${city.name} with live seconds, ${city.timezone} (${offsetDescription}), ${dstPhrase}, and time differences to major cities.`,
+  ];
+  const description = candidates.find(c => c.length >= 120 && c.length <= 155)
+    || candidates.find(c => c.length <= 155)
+    || candidates.at(-1);
+
   return {
     title: AMBIGUOUS_CITY_SLUGS.has(slug)
       ? `${city.name}, ${city.country} Time Now – Live Clock & Time Zone`
       : `${city.name} Time Now – Live Clock & Time Zone`,
-    description: `Current time in ${city.name} with live seconds, ${city.timezone} (${offsetDescription}), ${facts.observesDst ? 'seasonal DST' : 'no DST'}, and time differences to major cities.`,
+    description,
   };
 }
 
@@ -70,9 +83,21 @@ export function getPairPageMeta(slug1, slug2, date = new Date()) {
     const name2 = city2?.name || formatSlug(slug2);
     return {
       title: pairTitle(name1, name2),
-      description: `Compare the current time in ${name1} and ${name2}, the hour difference between them, and how daylight saving affects meeting times.`,
+      description: `Compare the current time in ${name1} and ${name2}, the hour difference between them, and how daylight saving time affects meeting and call times across the year.`,
     };
   }
+
+  // Pad the annual sentence into the 120-155 char snippet range with a
+  // truthful description of what the pair page contains.
+  const withSuffix = (base) => {
+    const suffixes = [
+      ' Compare live clocks, daylight saving dates and overlapping work hours for meetings and calls.',
+      ' Compare live clocks and the best overlapping work hours for a call.',
+      ' Compare live clocks and meeting times.',
+    ];
+    const suffix = suffixes.find(sfx => base.length + sfx.length <= 155) || suffixes.at(-1);
+    return base + suffix;
+  };
 
   // Seasonally qualified annual sentence, not a frozen "currently" gap:
   // prerendered meta descriptions must stay correct across DST transitions.
@@ -81,6 +106,6 @@ export function getPairPageMeta(slug1, slug2, date = new Date()) {
 
   return {
     title: pairTitle(city1.name, city2.name),
-    description: `${annualDifference} Compare live clocks and meeting times.`,
+    description: withSuffix(annualDifference),
   };
 }

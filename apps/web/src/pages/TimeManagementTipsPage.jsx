@@ -85,7 +85,7 @@ const TM_FAQS = [
 
 export default function TimeManagementTipsPage() {
   const PUBLISHED_DATE = '2026-12-07';
-  const MODIFIED_DATE = '2026-12-07';
+  const MODIFIED_DATE = '2026-12-16';
 
   const articleSchema = {
     '@type': 'Article',
@@ -112,7 +112,7 @@ export default function TimeManagementTipsPage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: 'Time Management Tips', item: `${BASE}/time-management-tips` },
       ],
     },

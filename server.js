@@ -282,7 +282,7 @@ const MCP_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const MCP_INFO = { name: "myzonetime", title: "MyZoneTime", version: "1.0.0" };
 const MCP_INSTRUCTIONS =
   "Read-only time zone tools. Use city names (e.g. 'Dubai') or IANA zones (e.g. 'Asia/Dubai'). " +
-  "Results are daylight-saving aware. Pages on " + BASE + " are also available as Markdown via 'Accept: text/markdown'.";
+  "Results are daylight-saving aware. Indexable pages on " + BASE + " are also available as Markdown via 'Accept: text/markdown'.";
 
 function agentCors(res) {
   res.set("Access-Control-Allow-Origin", "*");
@@ -305,10 +305,35 @@ function prefersMarkdown(accept) {
   return md > 0 && md >= html;
 }
 
+// Routes that have a generated Markdown twin (dist/<route>/index.md).
+// Scanned once at startup; only indexable prerendered pages get one, so
+// the alternate header below is never advertised for embed/404/noindex
+// pair URLs.
+const MARKDOWN_ROUTES = new Set();
+(function scanMarkdownRoutes() {
+  try {
+    if (fs.existsSync(path.join(DIST, "index.md"))) MARKDOWN_ROUTES.add("/");
+    const walk = (dir, rel) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (!e.isDirectory() || e.name === "assets" || e.name === "server") continue;
+        const sub = path.join(dir, e.name), r = `${rel}/${e.name}`;
+        if (!r.startsWith("/embed") && fs.existsSync(path.join(sub, "index.md"))) MARKDOWN_ROUTES.add(r);
+        walk(sub, r);
+      }
+    };
+    if (fs.existsSync(DIST)) walk(DIST, "");
+  } catch (e) { console.error("markdown route scan failed:", e.message); }
+})();
+
 app.use((req, res, next) => {
-  if ((req.method === "GET" || req.method === "HEAD") && req.path === "/") {
-    res.append("Link", `<${BASE.replace(/\/+$/, "")}/>; rel="alternate"; type="text/markdown"`);
-    res.append("Link", `<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
+  if (req.method === "GET" || req.method === "HEAD") {
+    const p = req.path.replace(/\/+$/, "") || "/";
+    if (MARKDOWN_ROUTES.has(p)) {
+      res.append("Link", `<${BASE.replace(/\/+$/, "")}${p}>; rel="alternate"; type="text/markdown"`);
+    }
+    if (p === "/") {
+      res.append("Link", `<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
+    }
   }
   next();
 });
@@ -355,10 +380,36 @@ function mcpHandle(msg) {
   }
 }
 
-app.options(["/mcp", "/.well-known/mcp/server-card.json"], (req, res) => { agentCors(res); res.status(204).end(); });
+// Origin validation (MCP DNS-rebinding guidance). The endpoint is public,
+// read-only and unauthenticated, so by default any well-formed http(s)
+// Origin is accepted (browser-based MCP clients included) and requests
+// without an Origin (non-browser agents) are allowed. Operators can lock
+// it down with MCP_ALLOWED_ORIGINS=https://example.com,https://app.example
+// — same-origin requests always pass.
+function mcpOriginAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  let parsed;
+  try { parsed = new URL(origin); } catch { return false; }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+  const allowlist = (process.env.MCP_ALLOWED_ORIGINS || "")
+    .split(",").map(o => o.trim().replace(/\/+$/, "")).filter(Boolean);
+  if (!allowlist.length) return true;
+  if (parsed.host === req.headers.host) return true;
+  return allowlist.includes(origin.replace(/\/+$/, ""));
+}
+
+app.options(["/mcp", "/.well-known/mcp/server-card.json"], (req, res) => {
+  agentCors(res);
+  if (!mcpOriginAllowed(req)) return res.status(403).json({ error: "Origin not allowed" });
+  res.status(204).end();
+});
 
 app.post("/mcp", (req, res) => {
   agentCors(res);
+  if (!mcpOriginAllowed(req)) {
+    return res.status(403).json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Origin not allowed" } });
+  }
   res.set("Cache-Control", "no-store");
   const body = req.body;
   if (body === undefined || body === null || typeof body !== "object" || (Array.isArray(body) && body.length === 0)) {
@@ -420,6 +471,16 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", uptime: process.uptime() });
 });
 
+// Server clock for client-side offset correction: browsers compare this
+// timestamp with their own clock (accounting for round-trip time) so the
+// live clocks stay right even when the visitor's device clock is wrong.
+// Read-only, no-store; the /api/ prefix already carries X-Robots-Tag.
+app.get("/api/server-time", (req, res) => {
+  const now = Date.now();
+  res.set("Cache-Control", "no-store");
+  res.json({ serverTimeMs: now, iso: new Date(now).toISOString() });
+});
+
 // ─── 11. Per-route SEO metadata map ────────────────────────────────────────
 const SITE_NAME = "MyZoneTime";
 
@@ -456,7 +517,7 @@ const META = {
   },
   "/time-difference-calculator": {
     title: "Time Difference Calculator — Hours Between Cities",
-    description: "Calculate the exact time difference between any two cities or time zones. Ideal for international travel and remote work.",
+    description: "Find the time difference in hours between any two cities or countries. See who is ahead or behind, DST included, plus the best call times. Free.",
     canonical: `${BASE}/time-difference-calculator`,
     h1: "Time Difference Calculator",
   },
@@ -480,58 +541,58 @@ const META = {
   },
   "/about": {
     title: "About MyZoneTime — Free World Clock Tools",
-    description: "Learn about MyZoneTime's free world clock and time-zone tools for 363 supported cities worldwide.",
+    description: "Learn about MyZoneTime and its founder: free world clock, time-zone converter, meeting planner and Hijri tools for 363 supported cities.",
     canonical: `${BASE}/about`,
     h1: "About MyZoneTime",
   },
   "/stopwatch": {
     title: "Online Stopwatch — Free Accurate Timer with Laps",
-    description: "Free online stopwatch with millisecond precision and lap recording. Works in your browser, no download needed.",
+    description: "Free online stopwatch with millisecond precision and lap recording. Perfect for timing workouts, races, study sessions and productivity sprints.",
     canonical: `${BASE}/stopwatch`,
     h1: "Online Stopwatch",
   },
   "/timer": {
     title: "Online Timer — Set a Timer with Alarm",
-    description: "Free online countdown timer. Set hours, minutes, and seconds with an audible alert when it reaches zero.",
+    description: "Free online countdown timer with an audible alarm. Set hours, minutes and seconds for workouts, cooking, studying, presentations and more.",
     canonical: `${BASE}/timer`,
     h1: "Online Timer",
   },
   "/countdown": {
     title: "Countdown Timer to a Date — Days Until Any Event",
-    description: "Count down the days, hours, minutes, and seconds to any upcoming event or date.",
+    description: "Free countdown timer to a date. Set an event, holiday or deadline and see the days, hours and minutes left until it. Track how many days are left.",
     canonical: `${BASE}/countdown`,
     h1: "Event Countdown",
   },
   "/date-calculator": {
     title: "Date Calculator: Days Between Two Dates",
-    description: "Count inclusive calendar days, weeks, and weekdays between two dates, with business-day totals.",
+    description: "Free date calculator to count calendar days, weeks, weekdays, and business days between any two dates. Both selected dates are included.",
     canonical: `${BASE}/date-calculator`,
     h1: "Date Calculator",
   },
   "/work-hours-calculator": {
     title: "Work Hours Calculator & Timesheet",
-    description: "Calculate total work hours from clock-in/clock-out times. Free timesheet calculator for payroll and billing.",
+    description: "Calculate work hours, clock-in time and breaks with this free timesheet calculator. Find daily and weekly working hours for payroll or billable time.",
     canonical: `${BASE}/work-hours-calculator`,
     h1: "Work Hours Calculator",
   },
   // City pages — unique titles/descriptions per city (SEO FIX: prevents duplicate content)
   "/dubai": {
-    title: "Current Time in Dubai — Dubai Clock, UTC+4 | MyZoneTime",
-    description: "What time is it in Dubai right now? Live clock for Dubai, UAE (UTC+4, GST). Convert Dubai time to any city.",
+    title: "Dubai Time — Live Clock, GST UTC+4 | MyZoneTime",
+    description: "Current local time in Dubai, UAE. Gulf Standard Time (GST, UTC+4). No daylight saving. Business hours, time differences to London, New York and India.",
     canonical: `${BASE}/dubai`,
     h1: "Current Time in Dubai",
     schema: citySchema("Dubai", "Dubai, UAE", "Asia/Dubai", "UAE"),
   },
   "/london": {
-    title: "Current Time in London — London Clock, GMT/BST | MyZoneTime",
-    description: "What time is it in London right now? Live clock for London, UK (GMT/BST). Convert London time to any city.",
+    title: "London Time — Live Clock, GMT/BST | MyZoneTime",
+    description: "Current local time in London, UK. GMT (UTC+0) in winter, BST (UTC+1) in summer. DST dates, business hours, time differences.",
     canonical: `${BASE}/london`,
     h1: "Current Time in London",
     schema: citySchema("London", "London, UK", "Europe/London", "UK"),
   },
   "/new-york": {
-    title: "Current Time in New York — New York Clock, EST/EDT | MyZoneTime",
-    description: "What time is it in New York right now? Live clock for New York, USA (ET). Convert NYC time to any city.",
+    title: "New York Time Now — Live Clock | MyZoneTime",
+    description: "Live time in New York: EST in winter and EDT in summer. Check the current clock, daylight saving, and local comparisons.",
     canonical: `${BASE}/new-york`,
     h1: "Current Time in New York",
     schema: citySchema("New York", "New York, USA", "America/New_York", "USA"),
@@ -545,28 +606,28 @@ const META = {
   },
   "/singapore": {
     title: "Singapore Time Now — Live SGT Clock | MyZoneTime",
-    description: "Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.",
+    description: "Check current time in Singapore with live seconds. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving.",
     canonical: `${BASE}/singapore`,
     h1: "Current Time in Singapore",
     schema: citySchema("Singapore", "Singapore", "Asia/Singapore", "Singapore"),
   },
   "/sydney": {
-    title: "Current Time in Sydney — Sydney Clock, AEST/AEDT | MyZoneTime",
-    description: "What time is it in Sydney right now? Live clock for Sydney, Australia (AEST/AEDT). Convert Sydney time to any city.",
+    title: "Sydney Time Now — Live Clock, AEST/AEDT UTC+10/+11",
+    description: "Current time in Sydney. AEST (UTC+10) winter, AEDT (UTC+11) summer. ASX hours, DST dates, time differences to London and New York.",
     canonical: `${BASE}/sydney`,
     h1: "Current Time in Sydney",
     schema: citySchema("Sydney", "Sydney, Australia", "Australia/Sydney", "Australia"),
   },
   "/riyadh": {
-    title: "Current Time in Riyadh — Riyadh Clock, AST UTC+3 | MyZoneTime",
-    description: "What time is it in Riyadh right now? Live clock for Riyadh, Saudi Arabia (AST, UTC+3). Convert Riyadh time instantly.",
+    title: "Riyadh Time Now — Live Saudi Arabia Clock | AST",
+    description: "Check Riyadh time now live. Arabia Standard Time (AST, UTC+3) does not change for DST. Compare Riyadh time with Dubai, London and New York.",
     canonical: `${BASE}/riyadh`,
     h1: "Current Time in Riyadh",
     schema: citySchema("Riyadh", "Riyadh, Saudi Arabia", "Asia/Riyadh", "Saudi Arabia"),
   },
   "/abu-dhabi": {
-    title: "Current Time in Abu Dhabi — Abu Dhabi Clock, GST UTC+4 | MyZoneTime",
-    description: "What time is it in Abu Dhabi right now? Live clock for Abu Dhabi, UAE (GST, UTC+4). Convert Abu Dhabi time instantly.",
+    title: "Abu Dhabi Time Now — Live Clock | MyZoneTime",
+    description: "Current time in Abu Dhabi, UAE. Gulf Standard Time (GST, UTC+4), no DST. ADX hours, time differences to London and New York.",
     canonical: `${BASE}/abu-dhabi`,
     h1: "Current Time in Abu Dhabi",
     schema: citySchema("Abu Dhabi", "Abu Dhabi, UAE", "Asia/Dubai", "UAE"),
@@ -593,33 +654,33 @@ const META = {
     schema: citySchema("Kuala Lumpur", "Kuala Lumpur, Malaysia", "Asia/Kuala_Lumpur", "Malaysia"),
   },
   "/chicago": {
-    title: "Chicago Time Now — Live Clock | MyZoneTime",
-    description: "What time is it in Chicago right now? Live CST/CDT clock (UTC−6 / UTC−5), daylight saving dates and time differences to major cities.",
+    title: "Chicago Time Now – Live Clock & Time Zone",
+    description: "Current time in Chicago with live seconds — America/Chicago (UTC−6 / UTC−5 (CDT)), seasonal DST, time differences to major cities and best time to call.",
     canonical: `${BASE}/chicago`,
     h1: "Current Time in Chicago",
     schema: citySchema("Chicago", "Chicago, USA", "America/Chicago", "USA"),
   },
   "/privacy-policy": {
-    title: "Privacy Policy | MyZoneTime",
-    description: "Read MyZoneTime's privacy policy to understand how we collect, use, and protect your data.",
+    title: "Privacy Policy & Data Practices | MyZoneTime",
+    description: "Learn how MyZoneTime collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information.",
     canonical: `${BASE}/privacy-policy`,
     noindex: false,
   },
   "/terms-of-service": {
-    title: "Terms of Service | MyZoneTime",
-    description: "MyZoneTime terms of service and usage conditions.",
+    title: "Terms of Service & Use | MyZoneTime",
+    description: "Read the terms and conditions for using MyZoneTime world clock and time zone tools, including acceptable use, accuracy limits and your responsibilities.",
     canonical: `${BASE}/terms-of-service`,
     noindex: false,
   },
   "/contact-us": {
-    title: "Contact Us | MyZoneTime",
-    description: "Get in touch with the MyZoneTime team. We'd love to hear from you.",
+    title: "Contact Us — Queries & Suggestions | MyZoneTime",
+    description: "Have a question, suggestion or found a bug? Contact the MyZoneTime team. We read every message and reply within 48 hours.",
     canonical: `${BASE}/contact-us`,
     noindex: false,
   },
   "/world-clock-widget": {
     title: "Embed a World Clock Widget Free on Your Website",
-    description: "Free embeddable world clock widget for your website. Shows live time in multiple cities. Easy iframe embed, no signup required.",
+    description: "Free embeddable world clock for your site. Show live time for multiple cities with a simple copy-paste snippet. No coding needed.",
     canonical: `${BASE}/world-clock-widget`,
     noindex: false,
   },
@@ -658,6 +719,50 @@ function stripDefaultHead(html) {
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "");
 }
 
+// Entity graph for non-prerendered fallback responses, mirroring
+// src/components/EntitySchema.jsx (prerendered pages already carry it).
+// Keep the two in sync: Organization / Person / WebSite, slash-form URL.
+const ENTITY_JSONLD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${BASE}/#organization`,
+      name: "MyZoneTime",
+      url: `${BASE}/`,
+      logo: { "@type": "ImageObject", "@id": `${BASE}/#logo`, url: `${BASE}/logo.png`, width: 512, height: 512 },
+      founder: { "@id": `${BASE}/#founder` },
+      email: "info@myzonetime.com",
+      telephone: "+971561500773",
+      address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+      contactPoint: { "@type": "ContactPoint", email: "info@myzonetime.com", telephone: "+971561500773", contactType: "customer support", url: `${BASE}/contact-us` },
+      sameAs: ["https://www.facebook.com/myzonetime", "https://www.instagram.com/myzonetime"],
+    },
+    {
+      "@type": "Person",
+      "@id": `${BASE}/#founder`,
+      name: "Saadat Ali",
+      jobTitle: "Founder & Editor",
+      description: "Based in the UAE; over a decade in accounting, business operations, administration, and coordinating people and activities across locations.",
+      url: `${BASE}/about#founder`,
+      worksFor: { "@id": `${BASE}/#organization` },
+      address: { "@type": "PostalAddress", addressCountry: "AE" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${BASE}/#website`,
+      name: "MyZoneTime",
+      url: `${BASE}/`,
+      publisher: { "@id": `${BASE}/#organization` },
+      inLanguage: ["en", "ar", "hi", "es"],
+    },
+  ],
+});
+
+const escapeAttr = (v) => String(v)
+  .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+  .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function renderHtml(routePath, opts = {}) {
   if (!fs.existsSync(INDEX_HTML_PATH) && !fs.existsSync(SHELL_HTML_PATH)) {
     return "<html><body><h1>Build not found. Run npm run build.</h1></body></html>";
@@ -682,7 +787,11 @@ function renderHtml(routePath, opts = {}) {
       const tail = routePath.replace('/time-difference/', '');
       const parts = tail.split('-and-');
       if (parts.length === 2) {
-        Object.assign(meta, CITY_META.getPairPageMeta(parts[0], parts[1]));
+        try {
+          if (CITY_META && typeof CITY_META.getPairPageMeta === "function") {
+            Object.assign(meta, CITY_META.getPairPageMeta(parts[0], parts[1]));
+          }
+        } catch (e) { console.error("pair meta failed:", e.message); }
         meta.canonical = `${BASE}${routePath}`;
       }
     } else if (routePath.startsWith('/timezone/')) {
@@ -709,9 +818,13 @@ function renderHtml(routePath, opts = {}) {
   }
 
   const citySlug = routePath.replace(/^\//, '');
-  if (!opts.notFound && !citySlug.includes('/') && CITY_META.isCityPageSlug(citySlug)) {
-    Object.assign(meta, CITY_META.getCityPageMeta(citySlug));
-  }
+  try {
+    if (!opts.notFound && !citySlug.includes('/') &&
+        CITY_META && typeof CITY_META.isCityPageSlug === "function" &&
+        CITY_META.isCityPageSlug(citySlug)) {
+      Object.assign(meta, CITY_META.getCityPageMeta(citySlug));
+    }
+  } catch (e) { console.error("city meta failed:", e.message); }
 
   if (opts.noindex) meta.noindex = true;
   const ogImage = `${BASE}/og-image.png`;
@@ -719,24 +832,23 @@ function renderHtml(routePath, opts = {}) {
     ? `<meta name="robots" content="noindex, follow" />`
     : `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />`;
 
-  const schemaTag = meta.schema
-    ? `<script type="application/ld+json">${meta.schema}</script>`
-    : "";
+  const schemaTag = `<script type="application/ld+json">${ENTITY_JSONLD}</script>` +
+    (meta.schema ? `\n    <script type="application/ld+json">${meta.schema}</script>` : "");
 
   const injected = `
-    <title>${meta.title}</title>
-    <meta name="description" content="${meta.description}" />
-    ${meta.canonical ? `<link rel="canonical" href="${meta.canonical}" />` : ""}
+    <title>${escapeAttr(meta.title)}</title>
+    <meta name="description" content="${escapeAttr(meta.description)}" />
+    ${meta.canonical ? `<link rel="canonical" href="${escapeAttr(meta.canonical)}" />` : ""}
     ${robotsMeta}
-    <meta property="og:title" content="${meta.title}" />
-    <meta property="og:description" content="${meta.description}" />
-    ${meta.canonical ? `<meta property="og:url" content="${meta.canonical}" />` : ""}
+    <meta property="og:title" content="${escapeAttr(meta.title)}" />
+    <meta property="og:description" content="${escapeAttr(meta.description)}" />
+    ${meta.canonical ? `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />` : ""}
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${meta.title}" />
-    <meta name="twitter:description" content="${meta.description}" />
+    <meta name="twitter:title" content="${escapeAttr(meta.title)}" />
+    <meta name="twitter:description" content="${escapeAttr(meta.description)}" />
     <meta name="twitter:image" content="${ogImage}" />
     ${schemaTag}`;
 
@@ -755,6 +867,45 @@ function renderHtml(routePath, opts = {}) {
   }
   return html;
 }
+
+// ─── 12b. Duplicate static-file URLs ──────────────────────────────────────
+// The prerendered files also exist on disk as /<route>/index.html and
+// /<route>/index.md; serving them at those URLs creates duplicates of
+// every page. Redirect to the canonical URL instead. Direct .md hits
+// keep content negotiation: clients that accept Markdown get the file,
+// everyone else is redirected to the HTML page. /_shell.html is the
+// blank SPA shell and must never be indexable.
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+  const lower = req.path.toLowerCase();
+  if (lower === "/_shell.html") {
+    res.set("X-Robots-Tag", "noindex, nofollow");
+    res.set("Cache-Control", "no-store");
+    return res.status(404).type("text/plain").send("Not found");
+  }
+  if (lower === "/index.html") return res.redirect(301, "/" + qs);
+  let m = lower.match(/^(.+)\/index\.html$/);
+  if (m) return res.redirect(301, m[1] + qs);
+  if (lower === "/index.md" || (m = lower.match(/^(.+)\/index\.md$/))) {
+    const route = lower === "/index.md" ? "/" : m[1];
+    if (prefersMarkdown(req.headers.accept) && MARKDOWN_ROUTES.has(route)) {
+      const file = route === "/" ? path.join(DIST, "index.md")
+        : path.join(DIST, route.slice(1), "index.md");
+      if (fs.existsSync(file)) {
+        const md = fs.readFileSync(file, "utf8");
+        res.vary("Accept");
+        res.set("Content-Type", "text/markdown; charset=utf-8");
+        res.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=86400");
+        res.set("x-markdown-tokens", String(Math.ceil(md.length / 4)));
+        res.set("Link", `<${BASE.replace(/\/+$/, "")}${route}>; rel="canonical"`);
+        return res.send(md);
+      }
+    }
+    return res.redirect(301, route + qs);
+  }
+  next();
+});
 
 // ─── 13. Static files from dist/ ──────────────────────────────────────────
 app.use(express.static(DIST, {
@@ -854,14 +1005,26 @@ app.get("*", (req, res) => {
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
 Promise.all([PAIRS_READY, CITY_META_READY, ROUTE_REGISTRY_READY, TT_READY]).then(() => {
-  CORE_ROUTES = ROUTE_REGISTRY.STATIC_ROUTES.filter(route => route.kind === 'core').map(route => ({ path: route.path }));
-  const corePaths = new Set(CORE_ROUTES.map(route => route.path));
-  ROUTES = [
-    ...CORE_ROUTES,
-    ...ROUTE_REGISTRY.getKnownRoutes()
-      .filter(path => !corePaths.has(path))
-      .map(path => ({ path })),
-  ];
+  // If routeRegistry.js failed to import, fall back to the prerendered
+  // routes scanned from dist/ above instead of crashing before listen.
+  try {
+    if (ROUTE_REGISTRY && Array.isArray(ROUTE_REGISTRY.STATIC_ROUTES) &&
+        typeof ROUTE_REGISTRY.getKnownRoutes === "function") {
+      CORE_ROUTES = ROUTE_REGISTRY.STATIC_ROUTES.filter(route => route.kind === 'core').map(route => ({ path: route.path }));
+      const corePaths = new Set(CORE_ROUTES.map(route => route.path));
+      ROUTES = [
+        ...CORE_ROUTES,
+        ...ROUTE_REGISTRY.getKnownRoutes()
+          .filter(path => !corePaths.has(path))
+          .map(path => ({ path })),
+      ];
+    } else {
+      console.error("routeRegistry unavailable; serving prerendered routes only");
+    }
+  } catch (e) {
+    console.error("route registry setup failed:", e.message);
+    CORE_ROUTES = []; ROUTES = [];
+  }
   for (const route of ROUTES) KNOWN_ROUTES.add(route.path);
   KNOWN_ROUTES.add('/embed/world-clock');
   app.listen(PORT, "0.0.0.0", () => {

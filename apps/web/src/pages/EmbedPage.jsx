@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { resolveEmbedCities, formatEmbedTime, formatEmbedDate } from '../lib/embedCities.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 /**
  * EmbedPage — chrome-less world-clock widget for iframing on other sites.
@@ -69,10 +70,10 @@ const styles = {
 export default function EmbedPage() {
   const [cities] = useState(() =>
     resolveEmbedCities(typeof window !== 'undefined' ? window.location.search : ''));
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(() => correctedNow());
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000);
+    const timer = setInterval(() => setNow(correctedNow()), 1000);
     return () => clearInterval(timer);
   }, []);
 

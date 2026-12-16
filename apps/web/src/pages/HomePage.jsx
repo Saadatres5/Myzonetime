@@ -10,6 +10,7 @@ import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { useGeolocation } from '@/hooks/useGeolocation.js';
 import { useWeather } from '@/hooks/useWeather.js';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 function unsplashUrl(url, width = 400, quality = 40) {
   try {
@@ -66,7 +67,7 @@ export default function HomePage() {
   }, [citiesData.length]);
 
   useEffect(() => {
-    const tick = () => { if (!document.hidden) setLocalTime(new Date()); };
+    const tick = () => { if (!document.hidden) setLocalTime(correctedNow()); };
     tick();
     const timer = setInterval(tick, 1000);
     document.addEventListener('visibilitychange', tick);
@@ -137,16 +138,17 @@ export default function HomePage() {
   const homePageSchema = {
     '@type': 'WebPage',
     '@id': `${BASE}/#webpage`,
-    url: BASE,
+    url: `${BASE}/`,
     name: 'World Clock Online — Exact Time Now | MyZoneTime',
     description: `Exact time now in ${SUPPORTED_CITY_COUNT} cities, free time zone converter and international meeting planner for global teams. DST-aware, no signup.`,
     isPartOf: { '@id': `${BASE}/#website` },
     about: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
     inLanguage: 'en',
+    dateModified: '2026-12-16',
     breadcrumb: {
       '@type': 'BreadcrumbList',
-      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }],
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` }],
     },
     significantLink: [
       `${BASE}/world-clock`,
@@ -161,7 +163,7 @@ export default function HomePage() {
     '@type': 'WebApplication',
     '@id': `${BASE}/#webapp`,
     name: 'MyZoneTime — Global Time Intelligence Platform',
-    url: BASE,
+    url: `${BASE}/`,
     description: `Free world clock and time zone tools for global teams, with live city times across ${SUPPORTED_CITY_COUNT} supported cities.`,
     applicationCategory: 'UtilitiesApplication',
     applicationSubCategory: 'Time & Clock Tools',

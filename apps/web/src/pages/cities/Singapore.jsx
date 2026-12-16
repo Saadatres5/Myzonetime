@@ -20,7 +20,7 @@ export default function Singapore() {
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = new Date().toISOString().split('T')[0];
+  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
 
   const schema = {
     '@context': 'https://schema.org',
@@ -52,7 +52,7 @@ export default function Singapore() {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Singapore Time', item: BASE + '/singapore' },
           ],
         },
@@ -102,7 +102,7 @@ export default function Singapore() {
         lat={1.3521} lon={103.8198}
         pathname="/singapore"
         title="Singapore Time Now — Live SGT Clock | MyZoneTime"
-        description="Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving."
+        description="Check current time in Singapore with live seconds. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving."
         heroDescription="Singapore operates on Singapore Standard Time (SGT, UTC+8) year-round with no daylight saving. As Southeast Asia's premier financial hub and one of the world's busiest ports, Singapore's fixed clock makes it a reliable anchor for cross-timezone scheduling between European, Middle Eastern and Asia-Pacific business partners."
       >
         <section className="py-10 border-t border-border/40">

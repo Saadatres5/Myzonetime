@@ -11,7 +11,7 @@ const entityGraph = {
       '@type': 'Organization',
       '@id': `${BASE}/#organization`,
       name: 'MyZoneTime',
-      url: BASE,
+      url: `${BASE}/`,
       logo: {
         '@type': 'ImageObject',
         '@id': `${BASE}/#logo`,
@@ -51,7 +51,7 @@ const entityGraph = {
       '@type': 'WebSite',
       '@id': `${BASE}/#website`,
       name: 'MyZoneTime',
-      url: BASE,
+      url: `${BASE}/`,
       publisher: { '@id': `${BASE}/#organization` },
       inLanguage: ['en', 'ar', 'hi', 'es'],
     },

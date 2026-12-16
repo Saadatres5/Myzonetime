@@ -28,7 +28,7 @@ Time zone data follows the IANA time zone database and is daylight-saving aware.
 
 ## For agents
 - [MCP server card](https://myzonetime.com/.well-known/mcp/server-card.json): read-only MCP server with tools get_current_time, convert_time, time_difference
-- Every page is also available as Markdown: request it with the header `Accept: text/markdown`
+- Indexable pages (the URLs in the sitemap) are also available as Markdown: request the page URL with the header `Accept: text/markdown`. Non-indexable variants (embed widget, tool-state URLs, comparison pairs outside the sitemap) are HTML-only.
 - Browser agents: the same three tools are registered through WebMCP (navigator.modelContext)
 - [Contact](https://myzonetime.com/contact-us): info@myzonetime.com
 - [About MyZoneTime](https://myzonetime.com/about): editorial and site information

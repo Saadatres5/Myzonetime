@@ -309,7 +309,7 @@ export default function MeetingPlannerPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://myzonetime.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://myzonetime.com/' },
       { '@type': 'ListItem', position: 2, name: 'Meeting Planner', item: 'https://myzonetime.com/meeting-planner' },
     ],
   };

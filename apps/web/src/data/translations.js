@@ -15,7 +15,7 @@ export const TRANSLATIONS = {
     flag: '🇦🇪',
     // Meta
     homeTitle: 'ساعة عالمية ومحول المناطق الزمنية — مجاني | MyZoneTime',
-    homeDesc: `ساعة عالمية مجانية لأكثر من ${SUPPORTED_CITY_COUNT} مدينة. تحويل المناطق الزمنية، تخطيط الاجتماعات، التقويم الهجري. بدون تسجيل.`,
+    homeDesc: `ساعة عالمية مجانية لـ${SUPPORTED_CITY_COUNT} مدينة: اعرف الوقت الآن في دبي والرياض ولندن ونيويورك، حوّل المناطق الزمنية وخطط الاجتماعات والتقويم الهجري. بدون تسجيل.`,
     // Hero
     heroTitle: 'الساعة العالمية ومحول المناطق الزمنية',
     heroSubtitle: `أداة مجانية لمعرفة الوقت الحالي في أكثر من ${SUPPORTED_CITY_COUNT} مدينة حول العالم`,
@@ -71,7 +71,7 @@ export const TRANSLATIONS = {
     langName: 'हिन्दी',
     flag: '🇮🇳',
     homeTitle: 'विश्व घड़ी और टाइम ज़ोन कनवर्टर — मुफ़्त | MyZoneTime',
-    homeDesc: '363 शहरों के लिए मुफ़्त विश्व घड़ी। टाइम ज़ोन बदलें, मीटिंग प्लान करें, हिजरी कैलेंडर देखें। कोई साइनअप नहीं।',
+    homeDesc: `${SUPPORTED_CITY_COUNT} शहरों के लिए मुफ़्त विश्व घड़ी: मुंबई, दिल्ली, दुबई और लंदन का मौजूदा समय देखें, टाइम ज़ोन बदलें और मीटिंग प्लान करें। कोई साइनअप नहीं।`,
     heroTitle: 'विश्व घड़ी और टाइम ज़ोन कनवर्टर',
     heroSubtitle: '363 शहरों में मौजूदा समय जानने का मुफ़्त टूल',
     tools: 'टूल्स',
@@ -120,7 +120,7 @@ export const TRANSLATIONS = {
     langName: 'Español',
     flag: '🇪🇸',
     homeTitle: 'Reloj Mundial y Conversor Horario | MyZoneTime',
-    homeDesc: 'Reloj mundial gratuito para 363 ciudades. Convierte zonas horarias, planifica reuniones, verifica fechas. Sin registro.',
+    homeDesc: `Reloj mundial gratuito para ${SUPPORTED_CITY_COUNT} ciudades: hora actual en Madrid, Miami y Ciudad de México, conversor de zonas horarias y planificador de reuniones.`,
     heroTitle: 'Reloj Mundial y Convertidor de Zonas Horarias',
     heroSubtitle: `La hora exacta en más de ${SUPPORTED_CITY_COUNT} ciudades del mundo — gratis y sin registro`,
     tools: 'Herramientas',

@@ -14,10 +14,12 @@ import { getSitemapRoutes } from '../src/seo/routeRegistry.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://myzonetime.com';
 // Honest lastmod: date of the last substantive sitewide change
-// (2026-12-15: Phases 1-5 — titles, content, footer, schema changed
-// across effectively every page). Bump ONLY when page content
+// (2026-12-16: Phases 6-7 plus audit-fix batches 1-3 — meta
+// descriptions, footer language switcher, internal linking, embed,
+// content expansions and schema dateModified changed across
+// effectively every page). Bump ONLY when page content
 // substantively changes; never set it to the build date.
-const SITE_LAST_MODIFIED = '2026-12-15';
+const SITE_LAST_MODIFIED = '2026-12-16';
 const LANGUAGE_HOME_PAGES = {
   '/': 'en',
   '/ar': 'ar',

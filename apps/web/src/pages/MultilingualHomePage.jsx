@@ -5,7 +5,7 @@
  *
  * Strategy: Each language page targets non-English search queries
  * like "الوقت الآن في دبي", "दुबई में अभी क्या समय है", "hora en Dubai ahora".
- * time.is gets ~80% of traffic from non-English speakers — this closes that gap.
+ * Each language page is a localised entry point to the same tools.
  */
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -15,6 +15,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { TRANSLATIONS } from '@/data/translations.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 // Live clocks for popular cities per language
 const CITY_CLOCKS = {
@@ -50,7 +51,7 @@ function CityCard({ city, t }) {
 
   useEffect(() => {
     const update = () => {
-      const now = new Date();
+      const now = correctedNow();
       setTime(now.toLocaleTimeString('en-US', {
         timeZone: city.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
       }));
@@ -98,6 +99,36 @@ const TOOL_PATHS = {
   unixTime: '/unix-time',
 };
 
+
+// Short factual guide per language: UTC offsets, daylight saving and
+// how to pick a meeting time. Same facts as the English methodology.
+const GUIDE = {
+  ar: {
+    title: 'كيف تعمل المناطق الزمنية والتوقيت الصيفي؟',
+    paragraphs: [
+      'كل مدينة في العالم تتبع منطقة زمنية لها إزاحة محددة عن التوقيت العالمي المنسق (UTC). فمثلاً دبي على UTC+4 طوال العام دون أي تغيير، بينما لندن على UTC+0 في الشتاء وUTC+1 في الصيف بسبب التوقيت الصيفي البريطاني. لذلك يتغير فرق التوقيت بين دبي ولندن من أربع ساعات في الشتاء إلى ثلاث ساعات في الصيف، رغم أن ساعة دبي نفسها لا تتغير أبداً.',
+      'تغيّر دول كثيرة ساعاتها مرتين في السنة، لكن ليس في التاريخ نفسه: أمريكا الشمالية تبدأ التوقيت الصيفي قبل أوروبا بأسابيع، وأستراليا ونيوزيلندا تغيّران في الاتجاه المعاكس لأن فصولهما معكوسة. لهذا السبب قد يكون فرق التوقيت الذي حفظته في يناير غير صحيح في أبريل. تعتمد أدوات MyZoneTime على قاعدة بيانات IANA للمناطق الزمنية، وهي المرجع نفسه الذي تستخدمه أنظمة التشغيل والمتصفحات، فتحسب الإزاحة الصحيحة للتاريخ الذي تختاره تحديداً.',
+      'عند جدولة اجتماع دولي، لا تعتمد على فرق ثابت. اختر المدن في مخطط الاجتماعات وسيعرض لك ساعات العمل المتداخلة لكل مدينة في التاريخ المطلوب، مع تطبيق قواعد التوقيت الصيفي تلقائياً. وإذا كنت تحوّل وقتاً واحداً فقط، فاستخدم محول المناطق الزمنية وحدّد التاريخ، لأن النتيجة قد تختلف بساعة كاملة بين الشتاء والصيف.',
+    ],
+  },
+  hi: {
+    title: 'टाइम ज़ोन और डेलाइट सेविंग कैसे काम करते हैं?',
+    paragraphs: [
+      'हर शहर का समय UTC (समन्वित सार्वभौमिक समय) से एक निश्चित अंतर पर होता है। भारत पूरे साल UTC+5:30 पर रहता है और कभी घड़ी नहीं बदलता, जबकि लंदन सर्दियों में UTC+0 और गर्मियों में UTC+1 पर होता है। इसलिए भारत और लंदन का अंतर सर्दियों में साढ़े पाँच घंटे और गर्मियों में साढ़े चार घंटे होता है, भले ही भारतीय समय कभी न बदले।',
+      'कई देश साल में दो बार घड़ियाँ बदलते हैं, लेकिन एक ही तारीख़ को नहीं: उत्तरी अमेरिका यूरोप से कुछ हफ़्ते पहले बदलता है, और ऑस्ट्रेलिया व न्यूज़ीलैंड उल्टी दिशा में बदलते हैं क्योंकि वहाँ मौसम उल्टे होते हैं। MyZoneTime के टूल IANA टाइम ज़ोन डेटाबेस पर आधारित हैं — वही मानक जो ऑपरेटिंग सिस्टम और ब्राउज़र इस्तेमाल करते हैं — इसलिए चुनी गई तारीख़ के लिए सही अंतर अपने आप लागू हो जाता है।',
+      'अंतरराष्ट्रीय मीटिंग तय करते समय किसी स्थिर अंतर पर भरोसा न करें। मीटिंग प्लानर में शहर चुनें और यह हर शहर के काम के घंटों का ओवरलैप दिखाएगा। किसी एक समय को बदलने के लिए टाइम ज़ोन कनवर्टर में तारीख़ ज़रूर चुनें, क्योंकि सर्दी और गर्मी के बीच नतीजा पूरे एक घंटे से बदल सकता है।',
+    ],
+  },
+  es: {
+    title: '¿Cómo funcionan las zonas horarias y el horario de verano?',
+    paragraphs: [
+      'Cada ciudad sigue una zona horaria con una diferencia fija respecto a UTC. Madrid, por ejemplo, usa CET (UTC+1) en invierno y CEST (UTC+2) en verano, mientras que Bogotá se mantiene en UTC−5 todo el año y Ciudad de México ya no cambia la hora. Por eso la diferencia entre Madrid y Bogotá es de seis horas en invierno y de siete en verano, aunque el reloj de Bogotá nunca se mueva.',
+      'Muchos países adelantan o atrasan el reloj dos veces al año, pero no en la misma fecha: Norteamérica cambia semanas antes que Europa, y Australia y Nueva Zelanda cambian en sentido contrario porque sus estaciones son opuestas. Las herramientas de MyZoneTime usan la base de datos de zonas horarias de IANA, la misma referencia que usan los sistemas operativos y navegadores, así que la diferencia se calcula para la fecha exacta que elijas.',
+      'Al programar una reunión internacional no confíes en una diferencia memorizada. Elige las ciudades en el planificador de reuniones para ver las horas laborables que se solapan, o usa el conversor de zonas horarias indicando siempre la fecha: entre invierno y verano el resultado puede variar una hora completa.',
+    ],
+  },
+};
+
 export default function MultilingualHomePage({ lang }) {
   const t = TRANSLATIONS[lang];
   if (!t) return null;
@@ -108,7 +139,7 @@ export default function MultilingualHomePage({ lang }) {
 
   const BASE = 'https://myzonetime.com';
 
-  const schema = {
+  const schema = [{
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': `${BASE}/${lang}#webpage`,
@@ -121,11 +152,21 @@ export default function MultilingualHomePage({ lang }) {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: t.langName, item: `${BASE}/${lang}` },
       ],
     },
-  };
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${BASE}/${lang}#faq`,
+    inLanguage: t.lang,
+    mainEntity: t.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  }];
 
   const tools = ['worldClock','timezoneConverter','meetingPlanner','hijriCalendar','timeDifference','sunriseSunset','weekNumber','unixTime'];
 
@@ -142,14 +183,14 @@ export default function MultilingualHomePage({ lang }) {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${BASE}/${lang}`} />
         {/* hreflang signals */}
-        <link rel="alternate" hrefLang="en" href={BASE} />
+        <link rel="alternate" hrefLang="en" href={`${BASE}/`} />
         <link rel="alternate" hrefLang="ar" href={`${BASE}/ar`} />
         <link rel="alternate" hrefLang="hi" href={`${BASE}/hi`} />
         <link rel="alternate" hrefLang="es" href={`${BASE}/es`} />
-        <link rel="alternate" hrefLang="x-default" href={BASE} />
+        <link rel="alternate" hrefLang="x-default" href={`${BASE}/`} />
       </Helmet>
       <CanonicalTag pathname={pathname} />
-      <StructuredData schema={schema} />
+      <StructuredData schemas={schema} />
 
       <main
         className="flex-1 w-full bg-background text-foreground"
@@ -268,6 +309,16 @@ export default function MultilingualHomePage({ lang }) {
           </div>
         </section>
 
+        {/* Guide: how offsets and DST work, in this language */}
+        <section className="py-14 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">{GUIDE[lang].title}</h2>
+            {GUIDE[lang].paragraphs.map((paragraph, i) => (
+              <p key={i} className="text-muted-foreground leading-relaxed">{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="py-14 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4">
@@ -294,7 +345,7 @@ export default function MultilingualHomePage({ lang }) {
             <div className="flex justify-center gap-3 flex-wrap">
               <Link to="/"   className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">English</Link>
               {lang !== 'ar' && <Link to="/ar" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">العربية</Link>}
-              {lang !== 'hi' && <Link to="/hi" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">🇮🇳 हिन्दी</Link>}
+              {lang !== 'hi' && <Link to="/hi" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">हिन्दी</Link>}
               {lang !== 'es' && <Link to="/es" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">Español</Link>}
             </div>
           </div>

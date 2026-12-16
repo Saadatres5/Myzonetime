@@ -60,9 +60,9 @@ export default function StopwatchPage() {
     <main className="flex-1 flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Online Stopwatch — Free Accurate Timer with Laps</title>
-        <meta name="description" content="Free online stopwatch with millisecond precision. Perfect for timing workouts, races, and productivity sessions." />
+        <meta name="description" content="Free online stopwatch with millisecond precision and lap recording. Perfect for timing workouts, races, study sessions and productivity sprints." />
         <meta property="og:title" content="Online Stopwatch — Free Accurate Timer with Laps" />
-        <meta property="og:description" content="Free online stopwatch with millisecond precision. Perfect for timing workouts, races, and productivity sessions." />
+        <meta property="og:description" content="Free online stopwatch with millisecond precision and lap recording. Perfect for timing workouts, races, study sessions and productivity sprints." />
         <meta property="og:image" content="https://myzonetime.com/og-image.png" />
         
         {/* Twitter Card Meta Tags */}

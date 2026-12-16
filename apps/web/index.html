@@ -143,7 +143,7 @@
               name: tool.name,
               description: tool.description,
               inputSchema: tool.inputSchema,
-              annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+              annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: tool.name === 'convert_time', openWorldHint: false },
               execute: function (input) {
                 return fetch('/mcp', {
                   method: 'POST',

@@ -43,7 +43,7 @@ function buildSchema(city, slug, faqs, meta) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://myzonetime.com' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://myzonetime.com/' },
           { '@type': 'ListItem', position: 2, name: `${city.name} Time`, item: `https://myzonetime.com/${slug}` },
         ],
       },
@@ -57,7 +57,7 @@ function buildSchema(city, slug, faqs, meta) {
         publisher: { '@id': 'https://myzonetime.com/#organization' },
         about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'Country', name: city.country } },
         inLanguage: 'en',
-        dateModified: '2026-12-07',
+        dateModified: '2026-12-16',
       },
       {
         '@type': 'WebApplication',
@@ -146,6 +146,13 @@ export default function DynamicCityPage() {
         <meta name="twitter:title" content={cityMeta.title} />
         <meta name="twitter:description" content={cityMeta.description} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
+        {citySlug === 'miami' && (
+          <>
+            <link rel="alternate" hrefLang="en" href="https://myzonetime.com/miami" />
+            <link rel="alternate" hrefLang="es" href="https://myzonetime.com/es/hora-miami" />
+            <link rel="alternate" hrefLang="x-default" href="https://myzonetime.com/miami" />
+          </>
+        )}
       </Helmet>
       <CanonicalTag pathname={`/${citySlug}`} />
       <StructuredData schema={schema} />
@@ -156,8 +163,9 @@ export default function DynamicCityPage() {
         lat={city.lat}
         lon={city.lon}
         currency={city.currency}
+        region={city.region}
         pathname={`/${citySlug}`}
-        description={city.heroDescription}
+        heroDescription={city.heroDescription}
       >
         {/* City overview */}
         <section className="py-10 border-t border-border/40">
@@ -165,24 +173,6 @@ export default function DynamicCityPage() {
             <h2 className="text-2xl font-bold tracking-tight">About {city.name} Time Zone</h2>
             <p className="text-muted-foreground leading-relaxed">{city.overview}</p>
             <LiveZoneStatus city={city} />
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-              <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
-                <p className="text-xs text-muted-foreground mb-1">UTC Offset</p>
-                <p className="font-bold text-primary">{zoneFacts.currentLabel}</p>
-              </div>
-              <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
-                <p className="text-xs text-muted-foreground mb-1">Timezone</p>
-                <p className="font-bold">{zoneFacts.currentName}</p>
-              </div>
-              <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
-                <p className="text-xs text-muted-foreground mb-1">DST</p>
-                <p className="font-bold">{zoneFacts.observesDst ? 'Yes' : 'No'}</p>
-              </div>
-              <div className="rounded-xl bg-card border border-border/50 p-4 text-center">
-                <p className="text-xs text-muted-foreground mb-1">Currency</p>
-                <p className="font-bold">{city.currency}</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -261,25 +251,43 @@ export default function DynamicCityPage() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Time Zone and Daylight Saving in {city.name}</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                {city.name} is in the <strong className="text-foreground">{city.timezone}</strong> time zone. The current UTC offset is displayed at the top of this page and updates automatically to reflect any daylight saving time changes. All times shown are sourced from the IANA Time Zone Database — the same standard used by operating systems, browsers, and programming languages worldwide — ensuring accuracy for every city, every day of the year.
+                {city.name}, {city.country} keeps time in the <strong className="text-foreground">{city.timezone}</strong> zone
+                ({city.tzName}, {city.tzAbbr}).{' '}
+                {zoneFacts.observesDst
+                  ? <>Its offset moves between {zoneFacts.standardLabel} ({zoneFacts.standardName}) in standard time and {zoneFacts.daylightLabel} ({zoneFacts.daylightName}) during daylight saving, so the gap between {city.name} and any city that does not change its clocks shifts by an hour twice a year.{city.lat < 0 ? ' Because ' + city.name + ' is in the southern hemisphere, its daylight saving season runs over the northern winter — roughly October to April — which is the opposite of Europe and North America.' : ''}</>
+                  : <>{city.name} does not observe daylight saving time: it stays on {zoneFacts.currentLabel} in every month. That makes its own clock predictable, but the gap to cities that do change their clocks — such as London or New York — still shifts by an hour when those cities spring forward or fall back.</>}
+                {Math.abs(zoneFacts.currentOffset) % 60 !== 0
+                  ? <> Note the {Math.abs(zoneFacts.currentOffset) % 60}-minute component in the offset: meetings with {city.name} rarely start on the hour in whole-hour zones, so check the minutes, not just the hour.</>
+                  : null}
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Use the tools above to convert {city.name} time to any other city, plan meetings across time zones, or compare {city.name} alongside other cities on the world clock. All tools are free, require no signup, and work directly in your browser.
+                All offsets on this page are calculated from the IANA Time Zone Database for the relevant date — the same
+                standard operating systems and browsers use — rather than from a fixed table, so a government rule change
+                is reflected as soon as the database updates. The currency in {city.name} is the {city.currency} and the
+                international calling code is {city.callingCode}, which helps when you are scheduling calls or travel
+                alongside the time conversion.
               </p>
             </div>
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">Scheduling Across Time Zones</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">Scheduling Calls with {city.name}</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Working across time zones requires knowing not just the current offset, but also whether daylight saving time applies and when transitions occur. A city might be UTC+1 in winter and UTC+2 in summer — meaning the gap between it and a non-DST city changes by an hour twice a year. This is why it's important to use a DST-aware tool like MyZoneTime rather than relying on a fixed offset.
+                {zoneFacts.observesDst
+                  ? <>The practical trap with {city.name} is the transition weeks: North America, Europe and the southern hemisphere all change clocks on different Sundays, so for a few weeks each spring and autumn the usual gap is an hour out. A recurring meeting anchored in {city.name} will land an hour earlier or later for participants elsewhere during those windows.</>
+                  : <>Because {city.name} never moves its clocks, any change in the gap to another city comes from the other end. Recurring meetings anchored in {city.name} stay put locally, but participants in daylight-saving cities will see them shift by an hour in March/April and again in October/November.</>}
+                {' '}The safest habit is to convert for the specific date of the meeting, not from today&apos;s offset.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                For international teams, the most practical approach is to identify the overlapping business hours between your locations. Our Meeting Planner does exactly this — enter up to ten cities and it highlights the hours when everyone is within their standard working day, making it easy to find a time that works for all participants without anyone having to join a call at an unusual hour.
+                {existingRelated.length > 0
+                  ? <>People comparing {city.name} most often also check {existingRelated.slice(0, 3).map(slug => getCityData(slug)?.name || slug.replace(/-/g, ' ')).join(', ')} — the related city clocks and time-difference pages above cover those pairings, and the meeting planner can line up {city.name} against up to nine other cities to find the overlapping work hours.</>
+                  : <>The meeting planner can line up {city.name} against up to nine other cities to find the overlapping work hours, applying daylight saving rules for the date you choose.</>}
               </p>
             </div>
             <div>
-              <h2 className="text-2xl font-bold tracking-tight mb-4">How to Read UTC Offsets</h2>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">How to Read {city.name}&apos;s UTC Offset</h2>
               <p className="text-muted-foreground leading-relaxed">
-                A UTC offset like UTC+4 means the local time is 4 hours ahead of Coordinated Universal Time. UTC−5 means the local time is 5 hours behind UTC. When comparing two cities, subtract one offset from the other to get the time difference. For example, UTC+4 (Dubai) vs UTC−5 (New York) gives a difference of 9 hours — Dubai is 9 hours ahead of New York in winter. During summer, when New York moves to EDT (UTC−4), the gap shrinks to 8 hours. Always check whether DST is currently active before assuming a fixed offset applies.
+                {zoneFacts.standardOffset === 0
+                  ? <>{city.name} is on UTC+0 in standard time, exactly aligned with Coordinated Universal Time. When another city is UTC+4, it is four hours ahead of {city.name}; when it is UTC−5, it is five hours behind.</>
+                  : <>An offset of {zoneFacts.standardLabel} means {city.name} is {Math.abs(zoneFacts.standardOffset) / 60 % 1 === 0 ? `${Math.abs(zoneFacts.standardOffset) / 60} hours` : `${Math.floor(Math.abs(zoneFacts.standardOffset) / 60)} hours ${Math.abs(zoneFacts.standardOffset) % 60} minutes`} {zoneFacts.standardOffset > 0 ? 'ahead of' : 'behind'} Coordinated Universal Time. To compare {city.name} with another city, subtract the two offsets for the same date — for example, against a city on UTC+0 the difference is exactly {city.name}&apos;s offset — then check whether either place is in daylight saving on that date before trusting the result.</>}
               </p>
             </div>
           </div>

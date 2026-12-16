@@ -36,6 +36,8 @@ const FAQS = [
   { question: 'What is the moon phase today?', answer: 'Choose today’s date or another date in the selector. The calculator estimates the lunar phase and illuminated fraction; the Moon’s phase is effectively the same worldwide at a given moment.' },
   { question: 'When is the next full moon?', answer: 'The page estimates the next full moon from the average synodic month. Because the lunar orbit is not perfectly uniform, treat the displayed date as an estimate rather than an official astronomical ephemeris.' },
   { question: 'How often does the Moon have a full phase?', answer: 'A complete cycle from one new moon to the next averages about 29.53 days. The full moon occurs approximately halfway through that cycle.' },
+  { question: 'Is the moon phase the same everywhere in the world?', answer: 'Yes — at any given moment the Moon shows the same phase to everyone on Earth. What changes with location is the orientation: observers in the southern hemisphere see the lit portion mirrored compared with the northern hemisphere, and moonrise and moonset clock times differ by time zone.' },
+  { question: 'What is the difference between waxing and waning?', answer: 'Waxing means the illuminated portion is growing, from new moon toward full moon. Waning means it is shrinking, from full moon back toward new. Crescent phases are less than half lit; gibbous phases are more than half lit.' },
   { question: 'Why is the moon phase date approximate?', answer: 'This lightweight browser calculator uses the average synodic month, not a high-precision astronomical model. Actual phase times vary with the Moon’s orbit, so dates near a phase boundary can differ by about a day.' },
 ];
 
@@ -93,6 +95,36 @@ export default function MoonPhasePage() {
               <Sun className="w-4 h-4 text-primary" aria-hidden="true" />
               Estimated next full moon: {new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(details.nextFullMoon)}
             </div>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-3">The eight phases of the Moon</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              The phase you see depends on the angle between the Sun, Earth and Moon. As the Moon orbits Earth over about 29.53 days, the sunlit half we can see grows (waxing) from new moon to full moon, then shrinks (waning) back to new. The four primary phases — new, first quarter, full and last quarter — are each about a week apart; the crescent and gibbous phases fill the weeks between them.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border/60 text-left">
+                    <th className="py-2 pr-4 font-semibold">Phase</th>
+                    <th className="py-2 pr-4 font-semibold">Approx. age</th>
+                    <th className="py-2 font-semibold">What you see</th>
+                  </tr>
+                </thead>
+                <tbody className="text-muted-foreground">
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">New Moon</td><td className="py-2 pr-4">0 days</td><td className="py-2">The dark side faces Earth; the Moon is lost in the Sun&apos;s glare.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">Waxing Crescent</td><td className="py-2 pr-4">1–6 days</td><td className="py-2">A thin sliver appears in the evening sky, lit on the side facing the setting Sun.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">First Quarter</td><td className="py-2 pr-4">~7 days</td><td className="py-2">Half the face is lit; the Moon is high in the sky at sunset.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">Waxing Gibbous</td><td className="py-2 pr-4">8–13 days</td><td className="py-2">More than half lit and growing toward full.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">Full Moon</td><td className="py-2 pr-4">~15 days</td><td className="py-2">The whole face is lit; the Moon rises around sunset and sets around sunrise.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">Waning Gibbous</td><td className="py-2 pr-4">16–21 days</td><td className="py-2">Still mostly lit, but the lit portion is shrinking.</td></tr>
+                  <tr className="border-b border-border/40"><td className="py-2 pr-4">Last Quarter</td><td className="py-2 pr-4">~22 days</td><td className="py-2">Half lit again, on the opposite side; high in the sky at sunrise.</td></tr>
+                  <tr><td className="py-2 pr-4">Waning Crescent</td><td className="py-2 pr-4">23–28 days</td><td className="py-2">A thinning sliver in the dawn sky before the next new moon.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-muted-foreground leading-relaxed mt-4">
+              Two things surprise many people. First, the phase is the same everywhere on Earth at a given moment — only the viewing angle changes, so in the southern hemisphere the lit side appears mirrored compared with the north. Second, moonrise shifts by roughly 50 minutes later each day, which is why a full moon (opposite the Sun) rises near sunset while a first-quarter moon is already up in the afternoon. The Hijri calendar is built on this same cycle: each Islamic month begins near the new moon, which is why its dates move about 11 days earlier each Gregorian year. See the <Link to="/hijri-calendar" className="text-primary hover:underline">Hijri calendar</Link> for today&apos;s Islamic date.
+            </p>
           </div>
           <div>
             <h2 className="text-2xl font-bold mb-3">How the Moon phase is estimated</h2>

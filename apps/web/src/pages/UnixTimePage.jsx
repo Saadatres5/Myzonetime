@@ -73,7 +73,7 @@ export default function UnixTimePage() {
     <>
       <Helmet>
         <title>Unix Time Now — Epoch Time Now & Timestamp Converter</title>
-        <meta name="description" content="Current Unix timestamp in seconds and milliseconds. Convert epoch time to a UTC date or turn a date into a timestamp." />
+        <meta name="description" content="Current Unix timestamp in seconds and milliseconds, updating live. Convert epoch time to a UTC or local date, or turn any date into a Unix timestamp." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content="Unix Time & Epoch Timestamp Converter | MyZoneTime" />
         <meta property="og:description" content="Live Unix timestamp + instant epoch to date converter. Convert seconds, milliseconds to readable dates in any timezone." />

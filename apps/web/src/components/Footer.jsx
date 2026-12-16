@@ -171,6 +171,13 @@ export default function Footer() {
               className="h-auto w-[226px]"
             />
           </a>
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Language">
+            <span className="text-xs uppercase tracking-[0.18em]">Language</span>
+            <Link to="/" lang="en" className="hover:text-primary transition-colors">English</Link>
+            <Link to="/ar" lang="ar" className="hover:text-primary transition-colors">العربية</Link>
+            <Link to="/es" lang="es" className="hover:text-primary transition-colors">Español</Link>
+            <Link to="/hi" lang="hi" className="hover:text-primary transition-colors">हिन्दी</Link>
+          </nav>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Legal links">
             <Link to="/about"             className="hover:text-primary transition-colors">About</Link>
             <Link to="/about#methodology" className="hover:text-primary transition-colors">Methodology</Link>

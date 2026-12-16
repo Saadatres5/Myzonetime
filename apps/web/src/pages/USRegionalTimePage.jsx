@@ -5,6 +5,7 @@ import { Clock, Globe2 } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import { correctedNow } from '@/lib/serverTime.js';
 
 const REGIONS = {
   eastern: {
@@ -65,7 +66,7 @@ export default function USRegionalTimePage({ region }) {
   const [now, setNow] = useState(null);
 
   useEffect(() => {
-    const update = () => setNow(new Date());
+    const update = () => setNow(correctedNow());
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);

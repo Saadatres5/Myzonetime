@@ -2,6 +2,15 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Send, CheckCircle, AlertCircle, Mail, MessageSquare, Lightbulb, Bug, HelpCircle } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
+import FAQSection from '@/components/FAQSection.jsx';
+import { BUSINESS } from '@/data/businessInfo.js';
+
+const CONTACT_FAQS = [
+  { question: 'How do I report a wrong time or time zone?', answer: 'Send the page URL, the city or time zone involved, and the date you checked. MyZoneTime calculates offsets from the IANA time zone database, so most disagreements turn out to be a daylight saving transition week or a recent government rule change — including the date lets us verify against the database and correct the page if it is wrong.' },
+  { question: 'Can I request a new city or tool?', answer: 'Yes. Tell us the city and country, or describe the tool and how you would use it. City pages are added when there is genuine search demand and reliable IANA zone data for the location.' },
+  { question: 'Do you accept guest posts or paid links?', answer: 'No. We do not sell links, publish paid guest posts, or add sponsored placements. Messages offering paid links are ignored; genuine editorial corrections and collaboration proposals are welcome.' },
+  { question: 'How fast will I get a reply?', answer: 'We read every message and aim to reply within 48 hours. Bug reports that include the page URL, your device and browser, and what you expected to see get resolved fastest.' },
+];
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  Web3Forms — free service, forwards to your email. Your address is NEVER
@@ -343,6 +352,35 @@ export default function ContactPage() {
 
           </form>
         )}
+
+        {/* Direct contact + corrections policy */}
+        <section className="rounded-2xl border border-border/60 bg-card px-6 py-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <h2 className="text-base font-semibold text-foreground">Email, phone and corrections</h2>
+          <p>
+            Prefer email? Write to{' '}
+            <a href={`mailto:${BUSINESS.email}`} className="text-primary hover:underline">{BUSINESS.email}</a>
+            {' '}or call{' '}
+            <a href={`tel:${BUSINESS.telephone}`} className="text-primary hover:underline">{BUSINESS.telephone}</a>.
+            MyZoneTime is edited by Saadat Ali, Founder &amp; Editor, based in Dubai, UAE — see the{' '}
+            <a href="/about" className="text-primary hover:underline">About page</a> for who runs the site and how its time data is calculated.
+          </p>
+          <p>
+            Accuracy corrections are the messages we value most. Every clock, offset and daylight saving date on
+            MyZoneTime is generated from the IANA time zone database rather than typed by hand, but governments
+            occasionally change their rules at short notice, and a page can lag a rule change. If you spot a
+            wrong offset, a stale daylight saving date or a Hijri date that disagrees with your local calendar,
+            tell us the page and the date you checked: we verify against the database, fix the source, and the
+            correction then applies to every page that uses it.
+          </p>
+          <p>
+            For privacy questions, please read the{' '}
+            <a href="/privacy-policy" className="text-primary hover:underline">privacy policy</a> first — it explains
+            what data the site collects, how advertising and analytics cookies work, and how to control them.
+            If your question is not answered there, use the form above and choose the closest topic.
+          </p>
+        </section>
+
+        <FAQSection faqs={CONTACT_FAQS} title="Contact — Frequently Asked Questions" alwaysVisible />
 
         {/* Info cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border">

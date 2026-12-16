@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
+import { correctedNow } from '@/lib/serverTime.js';
 
 export function useLocalTime(timezone) {
-  const [time, setTime] = useState(new Date());
+  const [time, setTime] = useState(() => correctedNow());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(new Date());
+      setTime(correctedNow());
     }, 1000);
     return () => clearInterval(timer);
   }, []);

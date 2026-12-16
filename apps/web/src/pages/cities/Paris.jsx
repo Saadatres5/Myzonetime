@@ -70,7 +70,7 @@ const faqs = [
 ];
 
 const BASE = 'https://myzonetime.com';
-const TODAY = new Date().toISOString().split('T')[0];
+const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
 
 const schema = {
   '@context': 'https://schema.org',
@@ -103,7 +103,7 @@ const schema = {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
           { '@type': 'ListItem', position: 2, name: 'Paris Time', item: BASE + '/paris' },
         ],
       },
@@ -128,7 +128,7 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home',        item: 'https://myzonetime.com' },
+    { '@type': 'ListItem', position: 1, name: 'Home',        item: 'https://myzonetime.com/' },
     { '@type': 'ListItem', position: 2, name: 'World Clock', item: 'https://myzonetime.com/world-clock' },
     { '@type': 'ListItem', position: 3, name: 'Paris',       item: 'https://myzonetime.com/paris' },
   ],

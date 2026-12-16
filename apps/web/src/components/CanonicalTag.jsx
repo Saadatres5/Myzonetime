@@ -6,7 +6,9 @@ export default function CanonicalTag({ pathname }) {
   const location = useLocation();
   const currentPath = pathname || location.pathname;
   const safePath = currentPath.startsWith('/') ? currentPath : `/${currentPath}`;
-  const cleanPath = safePath === '/' ? '' : safePath.replace(/\/$/, '');
+  // Homepage canonical uses the trailing-slash form, matching sitemap,
+  // og:url and hreflang (https://myzonetime.com/).
+  const cleanPath = safePath === '/' ? '/' : safePath.replace(/\/$/, '');
   const canonicalUrl = `https://myzonetime.com${cleanPath}`;
 
   return (

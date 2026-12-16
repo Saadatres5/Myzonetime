@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',           item: 'https://myzonetime.com' },
+        { '@type': 'ListItem', position: 1, name: 'Home',           item: 'https://myzonetime.com/' },
         { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://myzonetime.com/privacy-policy' },
       ],
     },
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
       {/* Helmet — only real HTML tags allowed as children */}
       <Helmet>
         <title>Privacy Policy &amp; Data Practices | MyZoneTime</title>
-        <meta name="description" content="Learn how MyZoneTime collects, uses, and protects your data. Read our comprehensive privacy policy." />
+        <meta name="description" content="Learn how MyZoneTime collects, uses and protects your data, including cookies, analytics and advertising, and the choices you have over your information." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       </Helmet>
 

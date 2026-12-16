@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',             item: 'https://myzonetime.com' },
+        { '@type': 'ListItem', position: 1, name: 'Home',             item: 'https://myzonetime.com/' },
         { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: 'https://myzonetime.com/terms-of-service' },
       ],
     },
@@ -25,7 +25,7 @@ export default function TermsOfServicePage() {
       {/* Helmet — only real HTML tags allowed as children */}
       <Helmet>
         <title>Terms of Service &amp; Use | MyZoneTime</title>
-        <meta name="description" content="Read the terms and conditions for using MyZoneTime. Understand your rights and responsibilities as a user." />
+        <meta name="description" content="Read the terms and conditions for using MyZoneTime world clock and time zone tools, including acceptable use, accuracy limits and your responsibilities." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
       </Helmet>
 

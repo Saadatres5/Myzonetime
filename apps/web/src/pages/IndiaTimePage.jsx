@@ -12,6 +12,7 @@ import { getPageLastModified } from '@/data/pageDates.js';
 import FAQSection from '@/components/FAQSection.jsx';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 import { formatGapRange, formatGapSentence } from '@/lib/zoneFacts.js';
+import { correctedNow } from '@/lib/serverTime.js';
 
 const BASE = 'https://myzonetime.com';
 const INDIA_TITLE = 'India Time Now – Live IST Clock & Time Difference';
@@ -36,7 +37,7 @@ function useISTClock() {
   useEffect(() => {
     const update = () => {
       try {
-        const now = new Date();
+        const now = correctedNow();
         setTime(new Intl.DateTimeFormat('en-IN', {
           timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
         }).format(now));
@@ -104,7 +105,7 @@ export default function IndiaTimePage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: 'India Time', item: `${BASE}/india-time` },
       ],
     },

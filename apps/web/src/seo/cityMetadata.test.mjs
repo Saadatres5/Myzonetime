@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getCityPageMeta, getCityPlannerUrl, getPairPageMeta } from './cityMetadata.js';
 import { INDEXABLE_PAIRS } from './timeDiffPairs.js';
+import { CITY_SEO_DATA } from '../data/cityPageData.js';
 
 test('city metadata uses the IANA timezone and maintained offset data', () => {
   const london = getCityPageMeta('london');
@@ -28,7 +29,7 @@ test('indexable city-pair metadata stays within title and description length tar
     for (const date of dates) {
       const { title, description } = getPairPageMeta(slug1, slug2, date);
       assert.ok(title.length >= 30 && title.length <= 60, `${pair} title length ${title.length}`);
-      assert.ok(description.length >= 70 && description.length <= 155, `${pair} description length ${description.length}`);
+      assert.ok(description.length >= 120 && description.length <= 155, `${pair} description length ${description.length}`);
     }
   }
 });
@@ -56,4 +57,15 @@ test('city planner links preload the city and up to two related cities', () => {
 
   assert.equal(cities.length, 3);
   assert.equal(cities[0], 'lon');
+});
+
+test('every city meta description lands in the 120-155 char range and is unique', () => {
+  const seen = new Set();
+  for (const slug of Object.keys(CITY_SEO_DATA)) {
+    const { description } = getCityPageMeta(slug);
+    assert.ok(description.length >= 120 && description.length <= 155,
+      `${slug} description length ${description.length}`);
+    assert.ok(!seen.has(description), `${slug} duplicate description`);
+    seen.add(description);
+  }
 });

@@ -151,7 +151,7 @@ export default function TimeCalculatorPage() {
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: 'Time Calculator', item: `${BASE}/time-calculator` },
       ],
     },

@@ -190,7 +190,7 @@ export default function TimeZoneConverterPage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home',                item: 'https://myzonetime.com' },
+      { '@type': 'ListItem', position: 1, name: 'Home',                item: 'https://myzonetime.com/' },
       { '@type': 'ListItem', position: 2, name: 'Time Zone Converter', item: 'https://myzonetime.com/timezone-converter' },
     ],
   };
