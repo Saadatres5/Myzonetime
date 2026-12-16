@@ -14,21 +14,20 @@ import React, { useEffect, useRef, useState } from 'react';
 const PUBLISHER_ID = 'ca-pub-5444446255342320';
 
 // ── Ad slot IDs ────────────────────────────────────────────────────────────
-// All placements intentionally share the single ad unit (2897255833) that
-// exists in the AdSense dashboard. Distinct slot IDs per placement would
-// improve reporting/RPM, but they must be created by the account owner in
-// AdSense first — inventing IDs here would break ad serving. When new units
-// exist, assign them per key below; no call-site changes needed.
+// Units verified in AdSense 2026-12-16: ADS3/Ad2/AD1 are responsive display
+// units; ADS4 (2897255833) is a custom in-feed native unit and is NOT used
+// for banner/rectangle/auto placements (format mismatch). Placements map to
+// display units by type for clean reporting:
 export const AD_SLOTS = {
-  HOME_BANNER:         '2897255833',
-  CITY_RECTANGLE:      '2897255833',
-  TOOL_INLINE:         '2897255833',
-  WORLD_CLOCK_BANNER:  '2897255833',
-  FOOTER_LEADERBOARD:  '2897255833',
-  TIME_DIFF_INLINE:    '2897255833',
-  TIMEZONE_PAGE:       '2897255833',
-  CITY_BANNER:         '2897255833',
-  CONVERTER_BANNER:    '2897255833',
+  HOME_BANNER:         '2466398037', // ADS3 display responsive
+  CITY_RECTANGLE:      '4199289981', // Ad2 display responsive
+  TOOL_INLINE:         '9578619497', // AD1 display responsive
+  WORLD_CLOCK_BANNER:  '2466398037',
+  FOOTER_LEADERBOARD:  '2466398037',
+  TIME_DIFF_INLINE:    '9578619497',
+  TIMEZONE_PAGE:       '9578619497',
+  CITY_BANNER:         '2466398037',
+  CONVERTER_BANNER:    '2466398037',
 };
 
 export default function AdSenseAd({
