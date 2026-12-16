@@ -91,6 +91,9 @@ export default function HijriCalendarPage() {
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=800&h=450&auto=format&q=30&fit=crop&fm=webp"
+            srcSet="https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=480&h=270&auto=format&q=30&fit=crop&fm=webp 480w, https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=800&h=450&auto=format&q=30&fit=crop&fm=webp 800w, https://images.unsplash.com/photo-1696697386326-687ee5e69bdd?w=1280&h=720&auto=format&q=30&fit=crop&fm=webp 1280w"
+            sizes="100vw"
+            fetchPriority="high"
             alt="Islamic architecture" 
             title="Islamic architecture"
             className="w-full h-full object-cover opacity-30" 

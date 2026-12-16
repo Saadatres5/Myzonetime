@@ -1,11 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N637W5GD"></script>
+  <!-- Google Tag Manager — container deferred to load/idle (like AdSense)
+       to keep it out of the initial blocking path. dataLayer/gtag stub
+       stays inline so early events queue and consent defaults set by the
+       container still apply when it loads. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    (function () {
+      var loaded = false;
+      function loadGtm() {
+        if (loaded) return;
+        loaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N637W5GD';
+        document.head.appendChild(s);
+      }
+      if (document.readyState === 'complete') {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+        else setTimeout(loadGtm, 0);
+      } else {
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 2000 });
+          else loadGtm();
+        }, { once: true });
+      }
+    })();
   </script>
 
   <meta charset="UTF-8" />
@@ -61,6 +85,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="dns-prefetch" href="//api.open-meteo.com" />
   <link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />
   <link rel="dns-prefetch" href="//adservice.google.com" />

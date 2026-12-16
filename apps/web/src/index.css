@@ -22,6 +22,12 @@
   left: 16px;
 }
 
+/* Visible keyboard focus everywhere, using the theme ring token */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
 @layer base {
   :root {
     --background: 217 28% 8%;
@@ -83,7 +89,7 @@
     --secondary: 214 100% 45%;
     --secondary-foreground: 0 0% 100%;
     --muted: 206 18% 88%;
-    --muted-foreground: 217 25% 45%;
+    --muted-foreground: 217 25% 40%; /* AA: 4.84:1 on --muted, 6.09:1 on --background */
     --accent: 189 95% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 348 90% 62%;

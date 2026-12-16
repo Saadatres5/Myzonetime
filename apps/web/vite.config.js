@@ -66,10 +66,6 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('node_modules/react-helmet-async')) {
             return 'vendor-helmet';
           }
-          // Charts — only loaded on pages that use them
-          if (id.includes('node_modules/recharts')) {
-            return 'vendor-charts';
-          }
           // UI primitives
           if (
             id.includes('@radix-ui') ||
@@ -78,10 +74,6 @@ export default defineConfig(({ mode }) => ({
             id.includes('tailwind-merge')
           ) {
             return 'vendor-ui';
-          }
-          // date-fns — moderate size
-          if (id.includes('node_modules/date-fns')) {
-            return 'vendor-dates';
           }
           // Large data files — lazy-loaded on demand
           if (id.includes('src/data/cityPageData')) return 'data-cities-seo';
@@ -96,7 +88,7 @@ export default defineConfig(({ mode }) => ({
       },
     },
 
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 500,
 
     // ── Reporting ─────────────────────────────────────────────────────────
     reportCompressedSize: true,

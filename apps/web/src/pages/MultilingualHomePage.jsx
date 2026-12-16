@@ -292,10 +292,10 @@ export default function MultilingualHomePage({ lang }) {
               {lang === 'ar' ? 'اقرأ بلغة أخرى' : lang === 'hi' ? 'अन्य भाषा में पढ़ें' : 'Leer en otro idioma'}
             </p>
             <div className="flex justify-center gap-3 flex-wrap">
-              <Link to="/"   className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">🇺🇸 English</Link>
-              {lang !== 'ar' && <Link to="/ar" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">🇦🇪 العربية</Link>}
+              <Link to="/"   className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">English</Link>
+              {lang !== 'ar' && <Link to="/ar" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">العربية</Link>}
               {lang !== 'hi' && <Link to="/hi" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">🇮🇳 हिन्दी</Link>}
-              {lang !== 'es' && <Link to="/es" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">🇪🇸 Español</Link>}
+              {lang !== 'es' && <Link to="/es" className="px-4 py-2 rounded-lg bg-card border border-border text-sm hover:border-primary/40 transition-colors">Español</Link>}
             </div>
           </div>
         </section>
