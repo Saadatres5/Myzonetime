@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Users, Globe, X, Search, Share2, Check, Calendar, ChevronLeft, ChevronRight, Clock, Zap, Shield } from 'lucide-react';
+import { Users, Globe, X, Search, Share2, Check, Calendar, CalendarPlus, Download, ChevronLeft, ChevronRight, Clock, Zap, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { citiesData } from '@/data/citiesData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
@@ -15,6 +15,7 @@ import {
   MAX_MEETING_CITIES as MAX_CITIES,
   rankMeetingHours,
 } from '@/utils/meetingSlots.js';
+import { buildIcs, googleCalendarUrl, buildPlannerExport } from '@/lib/calendarExport.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -138,6 +139,10 @@ const MEETING_FAQS = [
     answer: 'When no slot falls inside everyone\'s work hours, rotate who takes the early or late call instead of fixing one city with the inconvenient time every week. Alternate between a slot that favours the easternmost city and one that favours the westernmost, and use the planner\'s ranked alternatives to pick the least-bad option for each rotation. Sharing the planner link for each date lets every participant check their own local time before the invite goes out.',
   },
   {
+    question: 'Can I add the meeting to my calendar?',
+    answer: 'Yes. In the Add to calendar section, pick a start hour (shared overlap hours are listed first) and duration, then download an .ics file for Outlook, Apple Calendar or any calendar app, or open the pre-filled Google Calendar event. The event is stored in UTC and its description lists the local start time in every selected city.',
+  },
+  {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
     answer: `Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to ${MAX_CITIES} cities, configure each city's work hours, see the overlap for your date, and copy a share link so your team opens the same grid.`,
   },
@@ -149,6 +154,8 @@ export default function MeetingPlannerPage() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [hoveredHour, setHoveredHour] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [exportHour, setExportHour] = useState(null);
+  const [exportDuration, setExportDuration] = useState(60);
   const [selectedDate, setSelectedDate] = useState('');
   const [cityWorkHours, setCityWorkHours] = useState({});
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -282,6 +289,33 @@ export default function MeetingPlannerPage() {
     ? rankMeetingHours({ cities: selectedCities, date: selectedDate, workHours: cityWorkHours })
     : [];
 
+  // ── Calendar export (.ics download + Google Calendar) ──
+  const exportCandidateHours = overlapHours.length
+    ? overlapHours
+    : rankedHours.slice(0, 5).map(r => r.hour);
+  const chosenExportHour = exportCandidateHours.includes(exportHour)
+    ? exportHour
+    : exportCandidateHours[0];
+  const buildExport = () => buildPlannerExport({
+    cities: selectedCities,
+    date: selectedDate,
+    startHourUtc: chosenExportHour,
+    durationMinutes: exportDuration,
+    overlapHoursUtc: overlapHours,
+    plannerUrl: `https://myzonetime.com/meeting-planner?cities=${selectedCities.map(c => c.id).join(',')}&date=${selectedDate}`,
+  });
+  const handleDownloadIcs = () => {
+    const payload = buildExport();
+    const blob = new Blob([buildIcs(payload)], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `myzonetime-meeting-${selectedDate}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+
   // ── Structured data (client-side supplement to server-side SSR) ──
   const webAppSchema = {
     '@type': 'WebApplication',
@@ -302,7 +336,8 @@ export default function MeetingPlannerPage() {
       { '@type': 'HowToStep', position: 2, name: 'Pick your meeting date', text: 'Select the date of the planned meeting. The grid automatically adjusts for daylight saving time.' },
       { '@type': 'HowToStep', position: 3, name: 'Read the colour grid', text: 'Green = business hours. Yellow = early/late. Red = off hours. Look for columns where all rows are green.' },
       { '@type': 'HowToStep', position: 4, name: 'Use the overlap summary', text: 'The Best Times to Meet section lists all shared work-hour slots, or ranks alternatives by fewest red cells and then fewest yellow cells when there is no full overlap.' },
-      { '@type': 'HowToStep', position: 5, name: 'Share with your team', text: 'Click Share to copy a URL pre-loaded with your city selection.' },
+      { '@type': 'HowToStep', position: 5, name: 'Add to calendar', text: 'Choose a start hour and duration in the Add to calendar section, then download the .ics file or open the Google Calendar event.' },
+      { '@type': 'HowToStep', position: 6, name: 'Share with your team', text: 'Click Share to copy a URL pre-loaded with your city selection.' },
     ]
   };
   const breadcrumbSchema = {
@@ -695,6 +730,69 @@ export default function MeetingPlannerPage() {
             </section>
           )}
 
+          {/* ── Add to calendar ── */}
+          {selectedCities.length >= 2 && exportCandidateHours.length > 0 && isISODate(selectedDate) && (
+            <section aria-labelledby="calendar-export-heading" className="premium-card p-6">
+              <h2 id="calendar-export-heading" className="text-xl font-bold mb-2 flex items-center gap-2">
+                <CalendarPlus className="w-5 h-5 text-primary" aria-hidden="true" />
+                Add to calendar
+              </h2>
+              <p className="text-sm text-muted-foreground mb-4">
+                Export the chosen slot as a calendar event. Times are converted to UTC, and the
+                event description lists the local start time in every selected city plus the
+                shared overlap window for {selectedDate}.
+              </p>
+              <div className="flex flex-wrap items-end gap-3">
+                <label className="flex flex-col gap-1 text-sm font-medium">
+                  Start (UTC)
+                  <select
+                    value={chosenExportHour}
+                    onChange={event => setExportHour(Number(event.target.value))}
+                    className="rounded-lg border border-border bg-background px-3 py-2"
+                    aria-label="Meeting start hour in UTC"
+                  >
+                    {exportCandidateHours.map(h => (
+                      <option key={h} value={h}>
+                        {String(h).padStart(2, '0')}:00 UTC{overlapHours.includes(h) ? ' (overlap)' : ' (ranked alternative)'}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="flex flex-col gap-1 text-sm font-medium">
+                  Duration
+                  <select
+                    value={exportDuration}
+                    onChange={event => setExportDuration(Number(event.target.value))}
+                    className="rounded-lg border border-border bg-background px-3 py-2"
+                    aria-label="Meeting duration"
+                  >
+                    {[30, 45, 60, 90, 120].map(mins => (
+                      <option key={mins} value={mins}>{mins} minutes</option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  onClick={handleDownloadIcs}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-btn-primary text-primary-foreground text-sm font-semibold hover:brightness-110 transition-colors"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" /> Download .ics
+                </button>
+                <a
+                  href={googleCalendarUrl(buildExport())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-muted/50 transition-colors"
+                >
+                  <CalendarPlus className="w-4 h-4" aria-hidden="true" /> Google Calendar
+                </a>
+              </div>
+              <p className="text-xs text-muted-foreground mt-3">
+                {selectedCities.map(city => `${city.name}: ${formatHour(getLocalHourForUtcDate(chosenExportHour, city.timezone, selectedDate))}`).join(' · ')}
+              </p>
+            </section>
+          )}
+
           {/* ── City detail cards ── */}
           {selectedCities.length >= 1 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -829,6 +927,12 @@ export default function MeetingPlannerPage() {
             </div>
             <Link to="/timezone-converter" className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
               Open Time Zone Converter →
+            </Link>
+            <Link to="/global-meeting-overlap-index" className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+              Global Meeting Overlap Index →
+            </Link>
+            <Link to="/daylight-saving-time" className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+              DST Transition Calendar 2027 →
             </Link>
           </section>
 

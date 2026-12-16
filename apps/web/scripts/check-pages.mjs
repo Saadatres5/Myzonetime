@@ -554,6 +554,58 @@ const orphans = indexablePages.filter(p => p !== '/' && inboundLinks.get(p).size
 for (const orphan of orphans) {
   err(`${orphan}: orphan page — no inbound internal links from other prerendered pages`);
 }
+// ── Flagship assets: Overlap Index + DST calendar ─────────────────────────
+// Published numbers must match values re-derived here from IANA offsets.
+{
+  const { rankedPairs, rankedTriples, indexRow, formatWindowUtc } =
+    await import(pathToFileURL(path.join(root, 'src/lib/overlapIndex.js')).href);
+  const { getZoneTransitions, transitionLocalDate } =
+    await import(pathToFileURL(path.join(root, 'src/lib/dstTransitions.js')).href);
+  const readPage = route => {
+    const file = path.join(dist, route.replace(/^\//, ''), 'index.html');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/<!-- -->/g, '') : '';
+  };
+  const overlapHtml = readPage('/global-meeting-overlap-index');
+  if (!overlapHtml) err('/global-meeting-overlap-index: not prerendered');
+  if (!sitemap.includes(`${BASE}/global-meeting-overlap-index`)) {
+    err('/global-meeting-overlap-index: missing from sitemap.xml');
+  }
+  const fmtH = h => (Number.isInteger(h) ? `${h}` : h.toFixed(2).replace(/0$/, ''));
+  const sampledRows = [
+    rankedPairs()[0],
+    rankedTriples()[0],
+    rankedPairs().at(-1),
+  ];
+  // London–New York is cited in the FAQ with generated values.
+  const lonNyc = indexRow(['lon', 'nyc']);
+  if (!overlapHtml.includes(`${fmtH(lonNyc.meanHours)} hours on average`)) {
+    err(`overlap index: London-New York FAQ mean ${fmtH(lonNyc.meanHours)} hours not in page`);
+  }
+  for (const row of sampledRows) {
+    if (!overlapHtml.includes(row.label)) err(`overlap index: missing row "${row.label}"`);
+    if (!overlapHtml.includes(`${fmtH(row.meanHours)} hrs`)) {
+      err(`overlap index: ${row.label} mean ${fmtH(row.meanHours)} hrs not in page`);
+    }
+    const janWindow = formatWindowUtc(row.january.windowUtc);
+    if (!overlapHtml.includes(janWindow)) {
+      err(`overlap index: ${row.label} January window "${janWindow}" not in page`);
+    }
+  }
+  if (!overlapHtml.includes('"@type":"Dataset"') && !overlapHtml.includes('"@type": "Dataset"')) {
+    err('overlap index: Dataset schema missing');
+  }
+  const dstHtml = readPage('/daylight-saving-time');
+  for (const zone of ['America/New_York', 'Europe/London', 'Europe/Berlin', 'America/Toronto', 'Australia/Sydney', 'Pacific/Auckland', 'Asia/Jerusalem', 'America/Santiago']) {
+    for (const tr of getZoneTransitions(zone, 2027)) {
+      const date = transitionLocalDate(zone, tr.instantMs);
+      if (!dstHtml.includes(date)) err(`/daylight-saving-time: 2027 ${zone} transition "${date}" missing from calendar table`);
+    }
+  }
+  if (!dstHtml.includes('DST Transition Calendar 2027')) {
+    err('/daylight-saving-time: 2027 calendar heading missing');
+  }
+}
+
 console.log(`Orphan pages: ${orphans.length} of ${indexablePages.length}`);
 
 console.log(`\n${indexablePages.length} pages checked (+ embed widget) — ${errors} error(s), ${warns} warning(s)`);
