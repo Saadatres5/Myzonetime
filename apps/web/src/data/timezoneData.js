@@ -32,7 +32,7 @@ export const TIMEZONE_DATA = {
       { q: 'Which countries are in GMT?', a: 'The UK and Ireland use GMT in winter (switching to BST in summer). Portugal uses WET (Western European Time, also UTC+0) in winter. Iceland and Ghana use UTC+0 year-round.' },
       { q: 'What countries are currently on GMT year-round?', a: 'Iceland uses UTC+0 permanently. Most West African countries (Ghana, Ivory Coast, Senegal, Gambia, Togo, Burkina Faso, Guinea, Sierra Leone, Liberia) observe UTC+0 without DST.' },
     ],
-    relatedTimezones: ['utc', 'bst', 'cet', 'est'],
+    relatedTimezones: ['utc', 'bst', 'cet', 'est', 'wat'],
     relatedCities: ['london', 'dublin', 'lisbon'],
   },
 
@@ -100,7 +100,7 @@ export const TIMEZONE_DATA = {
       { q: 'When does PST become PDT?', a: 'PST switches to PDT (UTC−7) on the second Sunday in March and remains on PDT until the first Sunday in November.' },
       { q: 'How do I convert PST to GMT or UTC?', a: 'PST is 8 hours behind UTC and GMT at UTC+0, so 9:00 AM PST is 5:00 PM UTC. During PDT, add only 7 hours.' },
     ],
-    relatedTimezones: ['pdt', 'mst', 'est', 'jst'],
+    relatedTimezones: ['pdt', 'mst', 'est', 'jst', 'akst'],
     relatedCities: ['los-angeles', 'seattle', 'san-francisco', 'vancouver'],
   },
 
@@ -118,7 +118,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between IST and EST?', a: 'IST (UTC+5:30) is 10 hours 30 minutes ahead of EST (UTC−5) in winter, and 9 hours 30 minutes ahead of EDT (UTC−4) in summer.' },
       { q: 'What is the time difference between IST and GST (Dubai)?', a: 'IST (UTC+5:30) is 1 hour 30 minutes ahead of GST/Dubai time (UTC+4). When it is 10:00 AM in Dubai, it is 11:30 AM in India.' },
     ],
-    relatedTimezones: ['pkt', 'gst', 'sgt', 'gmt'],
+    relatedTimezones: ['pkt', 'gst', 'sgt', 'gmt', 'npt'],
     relatedCities: ['mumbai', 'delhi', 'bangalore', 'colombo'],
   },
 
@@ -150,7 +150,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the difference between CET and GMT?', a: 'CET (UTC+1) is 1 hour ahead of GMT (UTC+0). In summer, CEST (UTC+2) is 2 hours ahead of GMT.' },
       { q: 'What is the difference between CET and EST?', a: 'CET (UTC+1) is 6 hours ahead of EST (UTC−5). In summer, CEST (UTC+2) is 6 hours ahead of EDT (UTC−4).' },
     ],
-    relatedTimezones: ['cest', 'gmt', 'est', 'eet'],
+    relatedTimezones: ['cest', 'gmt', 'est', 'eet', 'wat'],
     relatedCities: ['paris', 'berlin', 'rome', 'madrid', 'amsterdam'],
   },
 
@@ -199,7 +199,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between SGT and GMT?', a: 'SGT (UTC+8) is 8 hours ahead of GMT (UTC+0).' },
       { q: 'What is the time difference between SGT and EST?', a: 'SGT (UTC+8) is 13 hours ahead of EST (UTC−5) in winter and 12 hours ahead of EDT (UTC−4) in summer.' },
     ],
-    relatedTimezones: ['jst', 'cst', 'ist', 'aest'],
+    relatedTimezones: ['jst', 'cst', 'ist', 'aest', 'awst'],
     relatedCities: ['singapore', 'hong-kong', 'kuala-lumpur', 'beijing'],
   },
 
@@ -216,7 +216,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between AEST and Sydney?', a: 'Sydney is on AEST at UTC+10 during Australian winter and AEDT at UTC+11 during Australian summer.' },
       { q: 'How do I convert AEST to UTC?', a: 'AEST is 10 hours ahead of UTC. For example, 9:00 AM AEST is 11:00 PM UTC on the previous date.' },
     ],
-    relatedTimezones: ['aedt', 'jst', 'sgt', 'nzst'],
+    relatedTimezones: ['aedt', 'jst', 'sgt', 'nzst', 'acst'],
     relatedCities: ['sydney', 'melbourne', 'brisbane'],
   },
 
@@ -280,7 +280,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between Bangkok and Singapore?', a: 'Singapore is 1 hour ahead of Bangkok; Singapore uses UTC+8 and Bangkok uses UTC+7.' },
       { q: 'What is the time difference between ICT and India?', a: 'ICT at UTC+7 is 1 hour 30 minutes ahead of India Standard Time at UTC+5:30.' },
     ],
-    relatedTimezones: ['sgt', 'myt', 'ist'],
+    relatedTimezones: ['sgt', 'myt', 'ist', 'wib'],
     relatedCities: ['bangkok', 'jakarta'],
   },
 
@@ -296,7 +296,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between Kuala Lumpur and London?', a: 'Kuala Lumpur is 8 hours ahead of London in winter and 7 hours ahead in summer.' },
       { q: 'What is the time difference between MYT and JST?', a: 'MYT at UTC+8 is 1 hour behind Japan Standard Time at UTC+9.' },
     ],
-    relatedTimezones: ['sgt', 'hkt', 'ict'],
+    relatedTimezones: ['sgt', 'hkt', 'ict', 'pht'],
     relatedCities: ['kuala-lumpur', 'singapore'],
   },
 
@@ -312,7 +312,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between Nairobi and Dubai?', a: 'Nairobi is 1 hour behind Dubai. Nairobi is UTC+3 while Dubai is UTC+4.' },
       { q: 'What is the time difference between EAT and London?', a: 'EAT at UTC+3 is 3 hours ahead of London in winter and 2 hours ahead during UK summer time.' },
     ],
-    relatedTimezones: ['ast', 'gst', 'msk'],
+    relatedTimezones: ['ast', 'gst', 'msk', 'cat'],
     relatedCities: ['nairobi', 'addis-ababa'],
   },
 
@@ -328,7 +328,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is the time difference between Johannesburg and London?', a: 'Johannesburg is 2 hours ahead of London in winter and 1 hour ahead in summer.' },
       { q: 'What is the time difference between SAST and Dubai?', a: 'Dubai at UTC+4 is 2 hours ahead of Johannesburg at UTC+2 throughout the year.' },
     ],
-    relatedTimezones: ['eet', 'gmt', 'eat'],
+    relatedTimezones: ['eet', 'gmt', 'eat', 'cat'],
     relatedCities: ['johannesburg', 'cape-town'],
   },
 
@@ -465,7 +465,7 @@ export const TIMEZONE_DATA = {
       { q: "What is the time difference between MST and London?", a: "MST is 7 hours behind London in winter (GMT). In summer, Denver on MDT is 7 hours behind London on BST, while Phoenix on MST is 8 hours behind." },
       { q: "What is the time difference between MST and New York?", a: "MST is 2 hours behind Eastern Standard Time. Over the summer, Denver is 2 hours behind New York, while Phoenix is 3 hours behind." },
     ],
-    relatedTimezones: ["cst", "pst", "pdt", "est"],
+    relatedTimezones: ["cst", "pst", "pdt", "est", "mdt"],
     relatedCities: ["los-angeles", "chicago", "vancouver"],
   },
 
@@ -482,7 +482,7 @@ export const TIMEZONE_DATA = {
       { q: "What is the time difference between NZST and London?", a: "NZST is 12 hours ahead of London in winter (GMT). When New Zealand is on NZDT and the UK on GMT the gap is 13 hours; when both are on daylight saving at different times it can be 11 or 12." },
       { q: "Does the Chatham Islands use NZST?", a: "No. The Chatham Islands use Chatham Standard Time, UTC+12:45, which is 45 minutes ahead of mainland New Zealand." },
     ],
-    relatedTimezones: ["aedt", "aest", "jst", "sgt"],
+    relatedTimezones: ["aedt", "aest", "jst", "sgt", "nzdt", "sst"],
     relatedCities: ["auckland", "sydney", "melbourne"],
   },
 
@@ -499,7 +499,7 @@ export const TIMEZONE_DATA = {
       { q: "What is the time difference between PDT and Dubai?", a: "Dubai (UTC+4) is 11 hours ahead of PDT. When PST is in effect in winter, Dubai is 12 hours ahead." },
       { q: "Which cities use Pacific time?", a: "Los Angeles, San Francisco, San Diego, Seattle, Portland, Las Vegas, along with most of California, Oregon, Washington and Nevada. Vancouver also uses Pacific time, and sits at UTC−7 year-round under the newest time zone rules." },
     ],
-    relatedTimezones: ["pst", "mst", "cdt", "edt"],
+    relatedTimezones: ["pst", "mst", "cdt", "edt", "hst"],
     relatedCities: ["los-angeles", "seattle", "vancouver"],
   },
 
@@ -518,6 +518,212 @@ export const TIMEZONE_DATA = {
     ],
     relatedTimezones: ["ist", "gst", "ast", "sgt"],
     relatedCities: ["karachi", "lahore", "islamabad", "dubai"],
+  },
+
+  // ── Keyword expansion batch 1 (2026-12-16) ─────────────────────────────
+
+  mdt: {
+    abbr: "MDT", fullName: "Mountain Daylight Time",
+    ianaTz: "America/Denver",
+    countries: ["United States (Mountain states, summer)", "Canada (Alberta, eastern British Columbia, summer)"],
+    cities: ["Denver", "Salt Lake City", "Albuquerque", "Boise", "Calgary", "Edmonton"],
+    description: "Mountain Daylight Time (MDT) is UTC−6, the daylight saving time of the Rocky Mountain region of the United States and Canada. It runs from the second Sunday in March to the first Sunday in November, when Denver, Salt Lake City, Albuquerque, Boise, Calgary and Edmonton move one hour ahead of Mountain Standard Time (MST, UTC−7). Most of Arizona is the famous exception: Phoenix stays on MST all year, so in summer it matches Los Angeles rather than Denver, although the Navajo Nation in north-eastern Arizona does observe daylight saving time. Yukon also keeps UTC−7 permanently.",
+    faqs: [
+      { q: "What is Mountain Daylight Time (MDT)?", a: "MDT is UTC−6, the summer clock for the US and Canadian Mountain time zone, used from the second Sunday in March to the first Sunday in November." },
+      { q: "What is the difference between MDT and MST?", a: "MST (Mountain Standard Time) is UTC−7 and is used in winter. MDT is UTC−6 and is used in summer, one hour later. Denver switches between the two; Phoenix stays on MST all year." },
+      { q: "Does Arizona use MDT?", a: "Most of Arizona does not. Phoenix remains on MST (UTC−7) year-round, so during MDT Denver is 1 hour ahead of Phoenix. The Navajo Nation is the exception and does observe daylight saving time." },
+      { q: "What is the time difference between MDT and London?", a: "Denver on MDT (UTC−6) is 7 hours behind London while the UK is on British Summer Time (UTC+1). In the March and late-October transition weeks, when London is still or again on GMT, Denver is 6 hours behind London." },
+      { q: "What is the time difference between MDT and New York?", a: "Denver on MDT is 2 hours behind New York on Eastern Daylight Time (UTC−4), because both regions change clocks on the same US dates." },
+    ],
+    relatedTimezones: ["mst", "cdt", "pdt", "cst"],
+    relatedCities: ["chicago", "los-angeles", "vancouver"],
+  },
+
+  akst: {
+    abbr: "AKST", fullName: "Alaska Standard Time",
+    ianaTz: "America/Anchorage",
+    countries: ["United States (Alaska, winter)"],
+    cities: ["Anchorage", "Juneau", "Fairbanks", "Sitka", "Ketchikan"],
+    description: "Alaska Standard Time (AKST) is UTC−9, the winter time for most of Alaska, including Anchorage, Juneau and Fairbanks. From the second Sunday in March to the first Sunday in November the state moves to Alaska Daylight Time (AKDT, UTC−8). The Aleutian Islands west of 169°30′W are the exception, keeping Hawaii–Aleutian Time one hour further behind. Alaska consolidated into a single time zone in 1983; before that the state spanned four zones, which made even in-state scheduling complicated. AKST sits one hour behind Pacific time and four hours behind Eastern time throughout the year.",
+    faqs: [
+      { q: "What is Alaska Standard Time (AKST)?", a: "AKST is UTC−9, the standard time for most of Alaska, including Anchorage, Juneau and Fairbanks, used from early November to mid-March." },
+      { q: "Does Alaska observe daylight saving time?", a: "Yes. Alaska switches to Alaska Daylight Time (AKDT, UTC−8) on the second Sunday in March and returns to AKST on the first Sunday in November, on the same dates as the rest of the United States." },
+      { q: "What is the time difference between Anchorage and Seattle?", a: "Anchorage is 1 hour behind Seattle throughout the year: AKST (UTC−9) against PST (UTC−8) in winter, and AKDT (UTC−8) against PDT (UTC−7) in summer." },
+      { q: "What is the time difference between AKST and Hawaii?", a: "Anchorage on AKST (UTC−9) is 1 hour ahead of Honolulu on Hawaii Standard Time (UTC−10) in winter. In summer Anchorage moves to AKDT (UTC−8) while Hawaii does not change, so Anchorage is 2 hours ahead of Honolulu." },
+      { q: "Which part of Alaska is not on AKST?", a: "The Aleutian Islands west of 169°30′W use Hawaii–Aleutian Time, one hour behind the rest of Alaska: UTC−10 in winter and UTC−9 in summer." },
+    ],
+    relatedTimezones: ["hst", "pst", "pdt", "mst"],
+    relatedCities: ["seattle", "vancouver", "los-angeles"],
+  },
+
+  hst: {
+    abbr: "HST", fullName: "Hawaii Standard Time",
+    ianaTz: "Pacific/Honolulu",
+    countries: ["United States (Hawaii)", "United States (Aleutian Islands, winter)"],
+    cities: ["Honolulu", "Hilo", "Kailua-Kona", "Lihue", "Adak"],
+    description: "Hawaii Standard Time (HST) is UTC−10, the permanent time zone of Hawaii. The state does not observe daylight saving time and has not done so since 1947, so Honolulu, Hilo and the other islands keep the same clock all year. The Aleutian Islands of Alaska share the HST offset in winter but move to Hawaii–Aleutian Daylight Time (UTC−9) in summer, which Hawaii never does. Because the mainland United States changes clocks and Hawaii does not, the gap between Honolulu and the West Coast grows by an hour every March and shrinks again in November.",
+    faqs: [
+      { q: "What is Hawaii Standard Time (HST)?", a: "HST is UTC−10, the permanent time zone of Hawaii. It is used all year with no daylight saving time." },
+      { q: "Does Hawaii observe daylight saving time?", a: "No. Hawaii last observed daylight saving time in 1947 and stays on HST (UTC−10) throughout the year." },
+      { q: "What is the time difference between Hawaii and Los Angeles?", a: "Honolulu is 2 hours behind Los Angeles in winter, when California is on PST (UTC−8), and 3 hours behind Los Angeles in summer, when California moves to PDT (UTC−7) and Hawaii does not change." },
+      { q: "What is the time difference between HST and New York?", a: "Honolulu (UTC−10) is 5 hours behind New York in winter (EST, UTC−5) and 6 hours behind New York in summer (EDT, UTC−4)." },
+      { q: "What is the time difference between HST and Tokyo?", a: "Tokyo (JST, UTC+9) is 19 hours ahead of Honolulu (UTC−10), so when it is noon on Monday in Tokyo it is still 5:00 PM on Sunday in Honolulu." },
+    ],
+    relatedTimezones: ["akst", "pst", "sst", "pdt"],
+    relatedCities: ["los-angeles", "auckland", "tokyo"],
+  },
+
+  acst: {
+    abbr: "ACST", fullName: "Australian Central Standard Time",
+    ianaTz: "Australia/Adelaide",
+    countries: ["Australia (South Australia in winter, Northern Territory year-round)", "Australia (Broken Hill, New South Wales, in winter)"],
+    cities: ["Adelaide", "Darwin", "Alice Springs", "Broken Hill", "Port Augusta"],
+    description: "Australian Central Standard Time (ACST) is UTC+9:30, the half-hour time zone of South Australia and the Northern Territory. Adelaide moves to Australian Central Daylight Time (ACDT, UTC+10:30) from the first Sunday in October to the first Sunday in April, but the Northern Territory never changes its clocks, so Darwin stays on ACST all year. Broken Hill, although in New South Wales, also follows central time. The half-hour offset puts Adelaide exactly 30 minutes behind Sydney in every season, an arrangement dating from 1899, when South Australia moved its clocks back half an hour from eastern time.",
+    faqs: [
+      { q: "What is Australian Central Standard Time (ACST)?", a: "ACST is UTC+9:30, used by South Australia in winter and by the Northern Territory all year. Adelaide and Darwin are its main cities." },
+      { q: "Does Adelaide observe daylight saving time?", a: "Yes. Adelaide moves to ACDT (UTC+10:30) on the first Sunday in October and returns to ACST on the first Sunday in April. Darwin and the Northern Territory stay on ACST year-round." },
+      { q: "What is the time difference between Adelaide and Sydney?", a: "Adelaide is 30 minutes behind Sydney throughout the year, because both cities change clocks on the same dates: ACST (UTC+9:30) against AEST (UTC+10) in winter, and ACDT (UTC+10:30) against AEDT (UTC+11) in summer." },
+      { q: "What is the time difference between Darwin and Sydney?", a: "Darwin stays on ACST (UTC+9:30), so Darwin is 30 minutes behind Sydney in winter and 1 hour 30 minutes behind Sydney in summer, when Sydney is on AEDT (UTC+11)." },
+      { q: "What is the time difference between ACST and Perth?", a: "ACST (UTC+9:30) is 1 hour 30 minutes ahead of Perth on AWST (UTC+8). In summer Adelaide on ACDT (UTC+10:30) is 2 hours 30 minutes ahead of Perth, while Darwin remains 1 hour 30 minutes ahead." },
+    ],
+    relatedTimezones: ["aest", "aedt", "awst", "nzst"],
+    relatedCities: ["sydney", "melbourne", "perth"],
+  },
+
+  awst: {
+    abbr: "AWST", fullName: "Australian Western Standard Time",
+    ianaTz: "Australia/Perth",
+    countries: ["Australia (Western Australia)"],
+    cities: ["Perth", "Fremantle", "Broome", "Bunbury", "Geraldton"],
+    description: "Australian Western Standard Time (AWST) is UTC+8, the permanent time zone of Western Australia, Australia's largest state. Perth, Fremantle and Broome keep the same clock all year: Western Australia trialled daylight saving time from 2006 to 2009, but voters rejected it in a 2009 referendum, the fourth time they had done so. AWST shares its offset with Singapore, Hong Kong, Beijing and Manila, which makes Perth a convenient base for business with East and Southeast Asia. The gap to Sydney widens from two hours to three when the eastern states move to daylight saving time in October.",
+    faqs: [
+      { q: "What is Australian Western Standard Time (AWST)?", a: "AWST is UTC+8, the permanent time zone of Western Australia, including Perth. It does not change during the year." },
+      { q: "Does Perth observe daylight saving time?", a: "No. Western Australia trialled daylight saving time between 2006 and 2009, but a 2009 referendum rejected it, and Perth has stayed on AWST (UTC+8) since." },
+      { q: "Is Perth time the same as Singapore time?", a: "Yes. Perth and Singapore are both at UTC+8 year-round, with no time difference. Hong Kong, Beijing and Manila share the same offset." },
+      { q: "What is the time difference between Perth and Sydney?", a: "Perth is 2 hours behind Sydney in winter, when Sydney is on AEST (UTC+10), and 3 hours behind Sydney in summer, when Sydney moves to AEDT (UTC+11) and Perth does not change." },
+      { q: "What is the time difference between AWST and London?", a: "Perth (UTC+8) is 8 hours ahead of London in winter (GMT) and 7 hours ahead of London in summer (BST)." },
+    ],
+    relatedTimezones: ["sgt", "acst", "aest", "hkt"],
+    relatedCities: ["perth", "singapore", "sydney"],
+  },
+
+  nzdt: {
+    abbr: "NZDT", fullName: "New Zealand Daylight Time",
+    ianaTz: "Pacific/Auckland",
+    countries: ["New Zealand (summer only)", "Antarctica (Ross Dependency, summer only)"],
+    cities: ["Auckland", "Wellington", "Christchurch", "Hamilton", "Dunedin"],
+    description: "New Zealand Daylight Time (NZDT) is UTC+13, the daylight saving time of New Zealand. Clocks go forward at 2:00 AM on the last Sunday in September and back at 3:00 AM on the first Sunday in April, so NZDT covers the Southern Hemisphere summer, including Christmas and New Year. At UTC+13 Auckland is among the first major cities in the world to begin each new day, a full calendar day ahead of places such as Hawaii and American Samoa. The Chatham Islands run 45 minutes further ahead again, at UTC+13:45 during daylight saving time.",
+    faqs: [
+      { q: "What is New Zealand Daylight Time (NZDT)?", a: "NZDT is UTC+13, New Zealand's daylight saving time, used from the last Sunday in September to the first Sunday in April." },
+      { q: "When does NZDT start and end?", a: "NZDT starts at 2:00 AM on the last Sunday in September, when clocks move forward to 3:00 AM, and ends at 3:00 AM on the first Sunday in April, when clocks move back to NZST (UTC+12)." },
+      { q: "What is the time difference between NZDT and Sydney?", a: "Auckland on NZDT (UTC+13) is 2 hours ahead of Sydney on AEDT (UTC+11) for most of the summer. For about a week in late September, after New Zealand has changed clocks but New South Wales has not, Auckland is 3 hours ahead of Sydney." },
+      { q: "What is the time difference between NZDT and London?", a: "Auckland on NZDT is 13 hours ahead of London while the UK is on GMT, as in January. During the brief overlaps when the UK is on British Summer Time (UTC+1), Auckland is 12 hours ahead of London." },
+      { q: "What is the time difference between NZDT and Los Angeles?", a: "Auckland on NZDT (UTC+13) is 21 hours ahead of Los Angeles on PST (UTC−8) and 20 hours ahead of Los Angeles on PDT (UTC−7), so it is usually the next calendar day in New Zealand." },
+    ],
+    relatedTimezones: ["nzst", "aedt", "aest", "sst"],
+    relatedCities: ["auckland", "sydney", "melbourne"],
+  },
+
+  wat: {
+    abbr: "WAT", fullName: "West Africa Time",
+    ianaTz: "Africa/Lagos",
+    countries: ["Nigeria", "Cameroon", "Niger", "Chad", "Benin", "Gabon", "Angola", "Algeria", "Tunisia"],
+    cities: ["Lagos", "Abuja", "Douala", "Yaounde", "Algiers", "Tunis", "Luanda"],
+    description: "West Africa Time (WAT) is UTC+1, the permanent time zone of Nigeria and much of west-central Africa, including Cameroon, Niger, Chad, Benin, Gabon and Angola. Algeria and Tunisia also keep UTC+1 year-round. No WAT country observes daylight saving time, so Lagos and Abuja keep the same offset in every season. WAT matches Central European Time in winter, which makes working hours with Paris and Berlin simple for half the year; when Europe moves to CEST in summer, Lagos falls one hour behind continental Europe and level with London on British Summer Time.",
+    faqs: [
+      { q: "What is West Africa Time (WAT)?", a: "WAT is UTC+1, the standard time of Nigeria, Cameroon, Niger, Chad, Benin, Gabon, Angola, Algeria and Tunisia. It is used all year with no daylight saving time." },
+      { q: "Does Nigeria observe daylight saving time?", a: "No. Lagos, Abuja and the rest of Nigeria stay on WAT (UTC+1) throughout the year." },
+      { q: "What is the time difference between Lagos and London?", a: "Lagos (UTC+1) is 1 hour ahead of London in winter (GMT). In summer, when London moves to British Summer Time (UTC+1), Lagos and London show the same time." },
+      { q: "What is the time difference between WAT and Paris?", a: "Lagos and Paris are level in winter, when Paris is on CET (UTC+1). In summer Paris moves to CEST (UTC+2), so Paris is 1 hour ahead of Lagos." },
+      { q: "What is the time difference between WAT and Dubai?", a: "Dubai (GST, UTC+4) is 3 hours ahead of Lagos (UTC+1) throughout the year, because neither place changes its clocks." },
+    ],
+    relatedTimezones: ["gmt", "cet", "cat", "eat"],
+    relatedCities: ["lagos", "london", "accra"],
+  },
+
+  cat: {
+    abbr: "CAT", fullName: "Central Africa Time",
+    ianaTz: "Africa/Johannesburg",
+    countries: ["Zambia", "Zimbabwe", "Malawi", "Mozambique", "Botswana", "Namibia", "Burundi", "Rwanda"],
+    cities: ["Lusaka", "Harare", "Maputo", "Gaborone", "Windhoek", "Lilongwe", "Kigali", "Johannesburg"],
+    description: "Central Africa Time (CAT) is UTC+2, the permanent time zone of Zambia, Zimbabwe, Malawi, Mozambique, Botswana, Namibia, Burundi and Rwanda, as well as the eastern part of the Democratic Republic of the Congo. No CAT country observes daylight saving time; Namibia, the last to try it, abolished its seasonal clock change in 2017. CAT has exactly the same offset as South Africa Standard Time (SAST): Johannesburg and Lusaka always show the same time, and the two abbreviations simply reflect regional naming — SAST is the label used in South Africa, Lesotho and Eswatini, while CAT is used further north.",
+    faqs: [
+      { q: "What is Central Africa Time (CAT)?", a: "CAT is UTC+2, the standard time of Zambia, Zimbabwe, Malawi, Mozambique, Botswana, Namibia, Burundi and Rwanda. It is used all year with no daylight saving time." },
+      { q: "What is the difference between CAT and SAST?", a: "There is no time difference. Central Africa Time and South Africa Standard Time are both UTC+2 year-round, so Lusaka and Johannesburg always show the same clock time; only the regional name differs." },
+      { q: "Does any CAT country observe daylight saving time?", a: "No. Namibia was the last Central Africa Time country to change clocks seasonally and abolished daylight saving time in 2017." },
+      { q: "What is the time difference between CAT and London?", a: "Lusaka and Harare (UTC+2) are 2 hours ahead of London in winter (GMT) and 1 hour ahead of London in summer (BST)." },
+      { q: "What is the time difference between CAT and Nairobi?", a: "Nairobi uses East Africa Time (UTC+3), so Nairobi is 1 hour ahead of Lusaka and the rest of the CAT zone throughout the year." },
+    ],
+    relatedTimezones: ["sast", "wat", "eat", "eet"],
+    relatedCities: ["johannesburg", "nairobi", "lagos"],
+  },
+
+  wib: {
+    abbr: "WIB", fullName: "Western Indonesian Time",
+    ianaTz: "Asia/Jakarta",
+    countries: ["Indonesia (Java, Sumatra, West and Central Kalimantan)"],
+    cities: ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Palembang"],
+    description: "Western Indonesian Time (WIB, Waktu Indonesia Barat) is UTC+7, the time zone of Java, Sumatra and western Kalimantan, including the capital, Jakarta. Indonesia spans three time zones: WIB in the west, WITA (UTC+8) in Bali and Sulawesi, and WIT (UTC+9) in Papua. None of them observes daylight saving time, so Jakarta keeps the same offset all year. WIB shares its offset with Indochina Time, meaning Jakarta, Bangkok and Hanoi always show the same time, while Singapore and Kuala Lumpur sit one hour ahead — a gap that matters for the region's dense flight and business traffic.",
+    faqs: [
+      { q: "What is Western Indonesian Time (WIB)?", a: "WIB is UTC+7, the time zone of western Indonesia, including Jakarta, Surabaya, Bandung and Medan. It is used all year with no daylight saving time." },
+      { q: "How many time zones does Indonesia have?", a: "Indonesia has three: WIB (UTC+7) in Java and Sumatra, WITA (UTC+8) in Bali, Sulawesi and East Kalimantan, and WIT (UTC+9) in Maluku and Papua." },
+      { q: "What is the time difference between Jakarta and Singapore?", a: "Singapore (UTC+8) is 1 hour ahead of Jakarta (UTC+7) throughout the year." },
+      { q: "Is Jakarta time the same as Bangkok time?", a: "Yes. Jakarta on WIB and Bangkok on Indochina Time are both UTC+7 year-round, with no time difference." },
+      { q: "What is the time difference between WIB and Dubai?", a: "Jakarta (UTC+7) is 3 hours ahead of Dubai (GST, UTC+4) throughout the year, because neither place observes daylight saving time." },
+    ],
+    relatedTimezones: ["ict", "sgt", "myt", "ist"],
+    relatedCities: ["jakarta", "bangkok", "singapore"],
+  },
+
+  pht: {
+    abbr: "PHT", fullName: "Philippine Time",
+    ianaTz: "Asia/Manila",
+    countries: ["Philippines"],
+    cities: ["Manila", "Quezon City", "Cebu City", "Davao City", "Makati"],
+    description: "Philippine Time (PHT) is UTC+8, the single permanent time zone of the Philippines, covering Manila, Quezon City, Cebu and Davao. The country does not observe daylight saving time; a brief experiment in 1978 was never repeated. PHT shares its offset with Singapore, Hong Kong, Beijing, Taipei and Perth, placing Manila in the same working day as most of East and Southeast Asia's financial centres. The Philippines' large overseas workforce and business-process-outsourcing industry make PHT conversions to North American and Gulf time zones some of the most commonly needed in the region.",
+    faqs: [
+      { q: "What is Philippine Time (PHT)?", a: "PHT is UTC+8, the standard time of the whole Philippines, including Manila, Cebu and Davao. It is used all year with no daylight saving time." },
+      { q: "Does the Philippines observe daylight saving time?", a: "No. The Philippines briefly used daylight saving time in 1978 but has kept PHT (UTC+8) unchanged since." },
+      { q: "Is Manila time the same as Singapore time?", a: "Yes. Manila and Singapore are both at UTC+8 year-round, with no time difference. Hong Kong, Beijing and Perth share the same offset." },
+      { q: "What is the time difference between PHT and Tokyo?", a: "Tokyo (JST, UTC+9) is 1 hour ahead of Manila (UTC+8) throughout the year." },
+      { q: "What is the time difference between Manila and Dubai?", a: "Manila (UTC+8) is 4 hours ahead of Dubai (GST, UTC+4) throughout the year, because neither place changes its clocks." },
+    ],
+    relatedTimezones: ["sgt", "myt", "hkt", "wib"],
+    relatedCities: ["manila", "singapore", "hong-kong"],
+  },
+
+  npt: {
+    abbr: "NPT", fullName: "Nepal Time",
+    ianaTz: "Asia/Kathmandu",
+    countries: ["Nepal"],
+    cities: ["Kathmandu", "Pokhara", "Lalitpur", "Biratnagar", "Bhaktapur"],
+    description: "Nepal Time (NPT) is UTC+5:45, one of the world's few quarter-hour time zones and the only one at this offset. Nepal adopted it on 1 January 1986, moving its clocks 15 minutes ahead of India Standard Time to assert a distinct national time. Kathmandu, Pokhara and the rest of the country keep NPT all year; Nepal does not observe daylight saving time. The unusual offset means conversions rarely land on the hour: Nepal is 15 minutes ahead of India, 15 minutes behind Bangladesh, and 1 hour 45 minutes ahead of Dubai, so meeting invitations involving Kathmandu need particular care.",
+    faqs: [
+      { q: "What is Nepal Time (NPT)?", a: "NPT is UTC+5:45, the permanent time zone of Nepal, including Kathmandu and Pokhara. It is one of the world's few quarter-hour offsets." },
+      { q: "Why is Nepal 15 minutes ahead of India?", a: "Nepal moved its clocks from UTC+5:30 to UTC+5:45 on 1 January 1986 to establish a time distinct from India Standard Time. Kathmandu is therefore 15 minutes ahead of Delhi and Mumbai." },
+      { q: "Does Nepal observe daylight saving time?", a: "No. Nepal keeps NPT (UTC+5:45) throughout the year and does not change its clocks seasonally." },
+      { q: "What is the time difference between Kathmandu and Dhaka?", a: "Dhaka uses Bangladesh Standard Time (UTC+6), so Dhaka is 15 minutes ahead of Kathmandu (UTC+5:45) throughout the year." },
+      { q: "What is the time difference between NPT and London?", a: "Kathmandu (UTC+5:45) is 5 hours 45 minutes ahead of London in winter (GMT) and 4 hours 45 minutes ahead of London in summer (BST)." },
+    ],
+    relatedTimezones: ["ist", "pkt", "gst", "sgt"],
+    relatedCities: ["kathmandu", "delhi", "dhaka"],
+  },
+
+  sst: {
+    abbr: "SST", fullName: "Samoa Standard Time",
+    ianaTz: "Pacific/Pago_Pago",
+    countries: ["American Samoa", "Niue (Niue Time, same offset)"],
+    cities: ["Pago Pago", "Tafuna", "Alofi"],
+    description: "Samoa Standard Time (SST) is UTC−11, the permanent time zone of American Samoa, the United States territory whose capital is Pago Pago. Niue keeps the same UTC−11 offset. American Samoa does not observe daylight saving time. SST is easily confused with the time in the independent country of Samoa, just 160 kilometres away: Apia jumped across the International Date Line in December 2011 and now keeps UTC+13 year-round, so Apia and Pago Pago show the same clock time but sit a full calendar day apart. Few neighbouring places on Earth illustrate the date line so sharply.",
+    faqs: [
+      { q: "What is Samoa Standard Time (SST)?", a: "SST is UTC−11, the standard time of American Samoa, including Pago Pago. It is used all year with no daylight saving time." },
+      { q: "Is SST the time in the country of Samoa?", a: "No. SST (UTC−11) is used in American Samoa. The independent country of Samoa, whose capital is Apia, crossed the International Date Line in 2011 and keeps UTC+13 year-round, a full day ahead of Pago Pago." },
+      { q: "What is the time difference between Pago Pago and Apia?", a: "Apia (UTC+13) is 24 hours ahead of Pago Pago (UTC−11), so the two capitals show the same clock time but on different calendar days." },
+      { q: "What is the time difference between SST and Hawaii?", a: "Honolulu (HST, UTC−10) is 1 hour ahead of Pago Pago (UTC−11) throughout the year, because neither place observes daylight saving time." },
+      { q: "What is the time difference between SST and Los Angeles?", a: "Pago Pago (UTC−11) is 3 hours behind Los Angeles in winter (PST, UTC−8) and 4 hours behind Los Angeles in summer (PDT, UTC−7)." },
+    ],
+    relatedTimezones: ["hst", "nzdt", "nzst", "pst"],
+    relatedCities: ["auckland", "los-angeles"],
   },
 
 };

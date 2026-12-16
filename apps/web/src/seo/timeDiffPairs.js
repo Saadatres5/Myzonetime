@@ -206,6 +206,52 @@ const EXTRA_PAIRS = [
   'new-york-and-madrid',
   'new-york-and-mumbai',
   'singapore-and-delhi',
+  // Keyword expansion batch 1 (2026-12-16): pairs below already earned
+  // Search Console impressions at positions 5-10 while non-indexable
+  // (GSC 2026-11-17 to 2026-12-14, impressions/avg position in comments),
+  // so they are promoted into the indexable set.
+  'madrid-and-singapore', // 467 imp, pos 9.6
+  'istanbul-and-doha', // 153, 8.7
+  'doha-and-mumbai', // 117, 8.9
+  'muscat-and-kuala-lumpur', // 83, 6.4
+  'london-and-lahore', // 80, 7.4
+  'madrid-and-johannesburg', // 76, 7.6
+  'amsterdam-and-tokyo', // 75, 8.1
+  'lahore-and-sydney', // 73, 8.6
+  'rome-and-singapore', // 64, 7.6
+  'nairobi-and-bangkok', // 51, 7.2
+  'muscat-and-singapore', // 48, 10
+  'rome-and-nairobi', // 43, 9.4
+  'rome-and-doha', // 43, 9.4
+  'los-angeles-and-johannesburg', // 36, 7.8
+  'madrid-and-dubai', // 34, 8.1
+  'karachi-and-kuala-lumpur', // 24, 7.2
+  'kuwait-city-and-seoul', // 24, 9.5
+  'london-and-berlin', // 23, 6.7
+  'toronto-and-rome', // 23, 7.0
+  'los-angeles-and-rome', // 22, 8.3
+  'lahore-and-kuala-lumpur', // 19, 5.6
+  'berlin-and-hong-kong', // 19, 7.9
+  'madrid-and-cairo', // 18, 6.3
+  'los-angeles-and-hong-kong', // 18, 7.8
+  'toronto-and-mumbai', // 17, 7.5
+  'kuwait-city-and-lahore', // 17, 8.7
+  'rome-and-karachi', // 16, 5.9
+  'toronto-and-muscat', // 14, 5.4
+  'madrid-and-karachi', // 13, 7.2
+  'chicago-and-johannesburg', // 12, 8.3
+  'los-angeles-and-istanbul', // 10, 5.2
+  'dubai-and-hong-kong', // 7, 9.6
+  'new-york-and-karachi', // 6, 5.5
+  'madrid-and-tokyo', // 6, 6.0
+  // Major travel/business corridors (reasoned additions, demand not yet
+  // validated in Search Console).
+  'london-and-toronto',
+  'dubai-and-toronto',
+  'london-and-frankfurt',
+  'dubai-and-manila',
+  'london-and-dhaka',
+  'dubai-and-dhaka',
 ];
 
 const HUB_PAIRS = TIER1_SLUGS.flatMap((a, i) =>
