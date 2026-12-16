@@ -194,7 +194,7 @@ export default function NewYork() {
         <div className="container max-w-3xl mx-auto px-4 pb-6">
           <LiveZoneStatus city={{ name: 'New York', timezone: 'America/New_York' }} />
         </div>
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} alwaysVisible />
         <RelatedTools city="New York" relatedCity="London" />
       </CityPage>
     </>

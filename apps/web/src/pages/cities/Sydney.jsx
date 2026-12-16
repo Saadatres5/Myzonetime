@@ -161,7 +161,7 @@ export default function Sydney() {
         <div className="container max-w-3xl mx-auto px-4 pb-6">
           <LiveZoneStatus city={{ name: 'Sydney', timezone: 'Australia/Sydney' }} />
         </div>
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} alwaysVisible />
         <RelatedTools city="Sydney" relatedCity="London" />
       </CityPage>
     </>

@@ -433,7 +433,7 @@ export default function TimeZoneConverterPage() {
         </section>
 
         {/* FAQ */}
-        <FAQSection faqs={TZ_CONVERTER_FAQS} title="About Time Zone Conversion" />
+        <FAQSection faqs={TZ_CONVERTER_FAQS} title="About Time Zone Conversion" alwaysVisible />
       </div>
     </main>
   );

@@ -163,7 +163,7 @@ export default function Tokyo() {
         <div className="container max-w-3xl mx-auto px-4 pb-6">
           <LiveZoneStatus city={{ name: 'Tokyo', timezone: 'Asia/Tokyo' }} />
         </div>
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} alwaysVisible />
         <RelatedTools city="Tokyo" relatedCity="Singapore" />
       </CityPage>
     </>

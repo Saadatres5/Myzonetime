@@ -415,7 +415,7 @@ export default function TimeCalculatorPage() {
           </div>
         </section>
 
-        <FAQSection faqs={CALC_FAQS} title="Time Calculator — Frequently Asked Questions" />
+        <FAQSection faqs={CALC_FAQS} title="Time Calculator — Frequently Asked Questions" alwaysVisible />
 
 </main>
     </>

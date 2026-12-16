@@ -11,6 +11,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '../dist');
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://myzonetime.com';
+// Date of the last substantive sitewide content change (Phase 6 AEO pass).
+// Bump only on a real content change, never to the build date — same rule
+// as SITE_LAST_MODIFIED in generate-sitemap.mjs.
+const CONTENT_DATE_MODIFIED = '2026-12-16';
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', times: '×', middot: '·', copy: '©' };
 const decode = (s) => s
@@ -33,10 +37,19 @@ function htmlToMarkdown(html) {
   let s = html;
   // Drop non-content
   s = s.replace(/<!--[\s\S]*?-->/g, '');
-  // FAQ questions live inside <button><h3>…</h3></button>: keep the heading, drop other buttons.
-  s = s.replace(/<button\b[^>]*>([\s\S]*?)<\/button>/gi, (_, inner) => (/<h[1-6]\b/i.test(inner) ? inner : ''));
+  // FAQ accordion questions live inside <button data-faq-question><span>…</span></button>:
+  // keep the question as an h3, drop other buttons.
+  s = s.replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi, (_, attrs, inner) =>
+    (/data-faq-question/i.test(attrs) ? `<h3>${inner.replace(/<[^>]+>/g, ' ')}</h3>` : (/<h[1-6]\b/i.test(inner) ? inner : '')));
   s = s.replace(/<(script|style|svg|noscript|template|iframe|canvas|select|textarea|button|ins|nav|form)\b[\s\S]*?<\/\1>/gi, '');
-  s = s.replace(/<(input|img|hr|source|link|meta)\b[^>]*>/gi, (m, t) => (t.toLowerCase() === 'hr' ? '\n\n---\n\n' : ''));
+  // Images: keep alt text (and src) as Markdown image syntax; drop decorative ones.
+  s = s.replace(/<img\b[^>]*>/gi, (tag) => {
+    const alt = attr(tag, 'alt').trim();
+    if (!alt) return '';
+    const src = abs(attr(tag, 'src'));
+    return src ? `\n\n![${alt.replace(/[\[\]]/g, '')}](${src})\n\n` : `\n\n${alt}\n\n`;
+  });
+  s = s.replace(/<(input|hr|source|link|meta)\b[^>]*>/gi, (m, t) => (t.toLowerCase() === 'hr' ? '\n\n---\n\n' : ''));
 
   // Headings, emphasis, links
   s = s.replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, t) => `\n\n${'#'.repeat(+n)} ${t.replace(/<[^>]+>/g, ' ')}\n\n`);
@@ -69,6 +82,15 @@ function htmlToMarkdown(html) {
   s = s.replace(/<[^>]+>/g, '');
   s = decode(s);
 
+  // Strip frozen live-clock readings captured at build time (HH:MM:SS with
+  // optional AM/PM, and the --:--:-- placeholder). Example/conversion times
+  // without seconds (e.g. "9:00 AM") are content and stay. A standalone
+  // weekday date line directly under a removed clock is the build date —
+  // drop it too.
+  s = s.replace(/^[^\S\n]*(?:\d{1,2}:\d{2}:\d{2}(?:\s?[AP]M)?|--:--:--)[^\S\n]*\n(?:\s*\n)?(?:[^\S\n]*(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+\w+\s+\d{1,2},\s+\d{4}[^\S\n]*\n)?/gim, '');
+  s = s.replace(/(?<!\d)\d{1,2}:\d{2}:\d{2}(?:\s?[AP]M)?(?!\d)/g, '');
+  s = s.replace(/--:--:--/g, '');
+
   // Keep consecutive links on separate lines
   s = s.replace(/\)\[/g, ')\n[');
 
@@ -87,9 +109,8 @@ function convertPage(file, route) {
   const body = htmlToMarkdown(mainHtml);
   if (body.length < 200) return null;      // nothing useful: let the server fall back to HTML
   const url = SITE + (route === '/' ? '/' : route);
-  const built = new Date().toISOString();
-  const note = '> Note: clock readings on this page were captured when the site was built and are not live. For the current time use the get_current_time tool of the MyZoneTime MCP server (' + SITE + '/mcp) or open the page in a browser.';
-  return `---\ntitle: ${JSON.stringify(title)}\n${description ? `description: ${JSON.stringify(description)}\n` : ''}url: ${url}\ngenerated: ${built}\n---\n\n${note}\n\n${body}\n`;
+  const note = '> Note: live clock readings are omitted from this Markdown version. For the current time use the get_current_time tool of the MyZoneTime MCP server (' + SITE + '/mcp) or open the source page in a browser.';
+  return `---\ntitle: ${JSON.stringify(title)}\n${description ? `description: ${JSON.stringify(description)}\n` : ''}source: ${url}\ndateModified: ${CONTENT_DATE_MODIFIED}\n---\n\n${note}\n\n${body}\n`;
 }
 
 let count = 0;

@@ -839,6 +839,7 @@ export default function MeetingPlannerPage() {
       <FAQSection
         faqs={MEETING_FAQS}
         title="Global Meeting Planner — Frequently Asked Questions"
+        alwaysVisible
       />
     </>
   );

@@ -415,7 +415,7 @@ export default function WorldClockPage() {
         </div>
       </section>
 
-      <FAQSection faqs={WORLD_CLOCK_FAQS} title="World Clock — Frequently Asked Questions" />
+      <FAQSection faqs={WORLD_CLOCK_FAQS} title="World Clock — Frequently Asked Questions" alwaysVisible />
 
     </main>
   );

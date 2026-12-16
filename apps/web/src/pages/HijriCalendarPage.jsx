@@ -224,6 +224,7 @@ export default function HijriCalendarPage() {
         title="Hijri Calendar FAQs" 
         description="Common questions regarding the Islamic lunar calendar, how it works, and how it compares to the Gregorian calendar." 
         faqs={hijriFaqs} 
+        alwaysVisible
       />
     </main>
   );

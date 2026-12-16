@@ -303,7 +303,7 @@ export default function IndiaTimePage() {
           </div>
         </section>
 
-        <FAQSection faqs={INDIA_FAQS} title="India Time — Frequently Asked Questions" />
+        <FAQSection faqs={INDIA_FAQS} title="India Time — Frequently Asked Questions" alwaysVisible />
 
 </main>
     </>

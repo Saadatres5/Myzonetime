@@ -245,7 +245,7 @@ export default function Bangkok() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok' }} />
       </div>
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">
         <RelatedTools city="Bangkok" relatedCity="London" />

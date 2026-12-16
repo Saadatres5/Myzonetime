@@ -302,7 +302,7 @@ export default function DynamicCityPage() {
           </div>
         )}
 
-        <FAQSection faqs={faqs} includeSchema={false} title={`${city.name} Time Zone — FAQ`} />
+        <FAQSection faqs={faqs} includeSchema={false} title={`${city.name} Time Zone — FAQ`} alwaysVisible />
       </CityPage>
     </>
   );

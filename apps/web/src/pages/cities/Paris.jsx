@@ -256,7 +256,7 @@ export default function Paris() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Paris', timezone: 'Europe/Paris' }} />
       </div>
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">
         <RelatedTools city="Paris" relatedCity="London" />

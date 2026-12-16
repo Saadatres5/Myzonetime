@@ -250,7 +250,7 @@ export default function Oslo() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Oslo', timezone: 'Europe/Oslo' }} />
       </div>
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">
         <RelatedTools city="Oslo" relatedCity="London" />

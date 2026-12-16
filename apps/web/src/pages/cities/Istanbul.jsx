@@ -323,7 +323,7 @@ export default function Istanbul() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Istanbul', timezone: 'Europe/Istanbul' }} />
       </div>
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} alwaysVisible />
 
       {/* ── Internal links ── */}
       <div className="container max-w-4xl mx-auto px-4">

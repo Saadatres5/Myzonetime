@@ -162,7 +162,7 @@ export default function Riyadh() {
         <div className="container max-w-3xl mx-auto px-4 pb-6">
           <LiveZoneStatus city={{ name: 'Riyadh', timezone: 'Asia/Riyadh' }} />
         </div>
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} alwaysVisible />
         <RelatedTools city="Riyadh" relatedCity="Dubai" />
       </CityPage>
     </>

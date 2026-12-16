@@ -37,8 +37,9 @@ export default function FAQSection({ faqs = [], title = 'Frequently Asked Questi
                   aria-expanded={openIndex === i}
                   aria-controls={`faq-answer-${i}`}
                   id={`faq-question-${i}`}
+                  data-faq-question
                 >
-                  <h3 className="font-semibold text-foreground text-base leading-snug">{faq.question}</h3>
+                  <span className="font-semibold text-foreground text-base leading-snug">{faq.question}</span>
                   <ChevronDown className={cn('w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-200', openIndex === i && 'rotate-180')} aria-hidden="true" />
                 </button>
                 <div

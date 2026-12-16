@@ -162,7 +162,7 @@ export default function AbuDhabi() {
         <div className="container max-w-3xl mx-auto px-4 pb-6">
           <LiveZoneStatus city={{ name: 'Abu Dhabi', timezone: 'Asia/Dubai' }} />
         </div>
-        <FAQSection faqs={faqs} />
+        <FAQSection faqs={faqs} alwaysVisible />
         <RelatedTools city="Abu Dhabi" relatedCity="Dubai" />
       </CityPage>
     </>

@@ -255,7 +255,7 @@ export default function KualaLumpur() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Kuala Lumpur', timezone: 'Asia/Kuala_Lumpur' }} />
       </div>
-      <FAQSection faqs={faqs} />
+      <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">
         <RelatedTools city="Kuala Lumpur" relatedCity="Singapore" />
