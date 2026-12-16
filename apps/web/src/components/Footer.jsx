@@ -30,6 +30,9 @@ export default function Footer() {
     { to: '/dubai',       label: 'Dubai Time' },
     { to: '/london',      label: 'London Time' },
     { to: '/new-york',    label: 'New York Time' },
+    { to: '/us/eastern-time', label: 'Eastern Time (ET) Now' },
+    { to: '/us/central-time', label: 'Central Time (CT) Now' },
+    { to: '/us/pacific-time', label: 'Pacific Time (PT) Now' },
     { to: '/tokyo',       label: 'Tokyo Time' },
     { to: '/seoul',       label: 'Seoul Time' },
     { to: '/miami',       label: 'Miami Time' },
@@ -113,7 +116,7 @@ export default function Footer() {
 
           {/* ── City Pages ── */}
           <nav aria-label="City time pages">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground mb-4">City Clocks</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground mb-4">City & US Time Clocks</p>
             <ul className="space-y-2.5 text-sm">
               {cityLinks.map(({ to, label }) => (
                 <li key={to}>

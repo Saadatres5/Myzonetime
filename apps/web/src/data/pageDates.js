@@ -1,13 +1,20 @@
 // Schema dateModified per page family. 2026-12-16: audit-fix batches
 // 1-3 changed templates/content sitewide (meta descriptions, footer
-// language switcher, internal links, prose), so these families were
-// substantively modified on that date. Bump only on a real change.
+// language switcher, internal links, prose), and Push A quick wins the
+// same day substantively changed the meeting planner, time calculator,
+// timezone converter, unix-time, india-time, Paris/Riyadh and US
+// regional pages, plus footer US-time-zone links on every page. Bump
+// only on a real change.
 export const PAGE_LAST_MODIFIED = {
   '/about': '2026-12-16',
   '/india-time': '2026-12-16',
+  '/meeting-planner': '2026-12-16',
   '/time-calculator': '2026-12-16',
   '/time-difference': '2026-12-16',
   '/timezone': '2026-12-16',
+  '/timezone-converter': '2026-12-16',
+  '/unix-time': '2026-12-16',
+  '/us': '2026-12-16',
 };
 
 export function getPageLastModified(pathname) {

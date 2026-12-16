@@ -6,6 +6,7 @@ import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { correctedNow } from '@/lib/serverTime.js';
+import { getPageLastModified } from '@/data/pageDates.js';
 
 const REGIONS = {
   eastern: {
@@ -85,7 +86,13 @@ export default function USRegionalTimePage({ region }) {
     description,
     url: `https://myzonetime.com/us/${region}-time`,
     inLanguage: 'en',
+    dateModified: getPageLastModified(`/us/${region}-time`),
   };
+  const otherRegions = [
+    ['eastern', 'Eastern Time (ET) now'],
+    ['central', 'Central Time (CT) now'],
+    ['pacific', 'Pacific Time (PT) now'],
+  ].filter(([key]) => key !== region);
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -151,6 +158,19 @@ export default function USRegionalTimePage({ region }) {
                 {region === 'eastern' ? 'EDT' : region === 'central' ? 'CDT' : 'PDT'} abbreviation and UTC offset
               </Link>.
             </p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold mb-3">Other US time zones</h2>
+            <p className="text-muted-foreground leading-relaxed mb-3">
+              Compare {data.name} with the other US regional clocks, each with a live,
+              daylight-saving-aware time:
+            </p>
+            <div className="flex flex-wrap gap-4">
+              {otherRegions.map(([key, label]) => (
+                <Link key={key} to={`/us/${key}-time`} className="text-primary hover:underline">{label}</Link>
+              ))}
+              <Link to="/timezone" className="text-primary hover:underline">All time zone abbreviations</Link>
+            </div>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/timezone-converter" className="text-primary hover:underline">Convert {data.name} to another time zone</Link>

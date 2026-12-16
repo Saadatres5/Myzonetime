@@ -83,6 +83,18 @@ const INDIA_FAQS = [
     answer: 'India Standard Time (UTC+5:30) is 1 hour 30 minutes ahead of Gulf Standard Time in Dubai (UTC+4). When it is 10:00 AM in Dubai, it is 11:30 AM in India. This offset stays constant year-round since neither India nor the UAE observes daylight saving time.',
   },
   {
+    question: 'What is the current time in India with seconds?',
+    answer: 'The live clock at the top of this page shows the current time in India with seconds, in hours, minutes, and seconds (HH:MM:SS) on India Standard Time (IST, UTC+5:30), updating every second. Because all of India uses one time zone, that reading is the same in Delhi, Mumbai, Kolkata, Chennai, and every other Indian city.',
+  },
+  {
+    question: 'What is India time in 12-hour format?',
+    answer: 'The clock on this page shows India time in 12-hour format with AM/PM — for example, 5:30 PM IST is 17:30 in 24-hour format, and 12:00 AM IST is midnight (00:00). The instant is identical either way; only the display differs, and IST stays at UTC+5:30 in both formats.',
+  },
+  {
+    question: 'How many time zones are in India?',
+    answer: 'India has exactly one time zone: India Standard Time (IST, UTC+5:30), used across the whole country all year with no daylight saving time. Despite spanning roughly 30 degrees of longitude, India keeps a single national clock, so there is never a time difference between two Indian cities.',
+  },
+  {
     question: 'What time zone do Mumbai and Delhi use?',
     answer: 'Both Mumbai and Delhi use India Standard Time (IST, UTC+5:30) — the single time zone used across all of India. There is no time difference between any two cities within India, regardless of how far apart they are geographically.',
   },

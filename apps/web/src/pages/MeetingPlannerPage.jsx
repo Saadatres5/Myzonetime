@@ -16,6 +16,7 @@ import {
   rankMeetingHours,
 } from '@/utils/meetingSlots.js';
 import { buildIcs, googleCalendarUrl, buildPlannerExport } from '@/lib/calendarExport.js';
+import { getPageLastModified } from '@/data/pageDates.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -141,6 +142,14 @@ const MEETING_FAQS = [
   {
     question: 'Can I add the meeting to my calendar?',
     answer: 'Yes. In the Add to calendar section, pick a start hour (shared overlap hours are listed first) and duration, then download an .ics file for Outlook, Apple Calendar or any calendar app, or open the pre-filled Google Calendar event. The event is stored in UTC and its description lists the local start time in every selected city.',
+  },
+  {
+    question: 'What is a world meeting planner?',
+    answer: `A world meeting planner is the same tool as an international meeting planner: it lines up the local time in every participant's city on one grid so you can spot the hours that fall inside working hours everywhere. This one compares up to ${MAX_CITIES} cities at once, applies each city's daylight saving rules for the date you pick, and ranks the least-bad alternatives when no hour works for everyone.`,
+  },
+  {
+    question: 'What is a time and date meeting planner?',
+    answer: 'A time and date meeting planner plans for a specific calendar date, not just a generic time difference. That matters because daylight saving changes move the gap between cities on set weekends each year, so a slot that works in January can shift by an hour in July. Pick the actual meeting date above and the grid recalculates every city for that day.',
   },
   {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
@@ -325,6 +334,7 @@ export default function MeetingPlannerPage() {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    dateModified: getPageLastModified('/meeting-planner'),
   };
   const howToSchema = {
     '@type': 'HowTo',
@@ -841,9 +851,9 @@ export default function MeetingPlannerPage() {
           </section>
 
           <section aria-labelledby="about-heading" className="prose prose-sm max-w-none text-muted-foreground space-y-4">
-            <h2 id="about-heading" className="text-xl font-semibold text-foreground">About this global meeting planner</h2>
+            <h2 id="about-heading" className="text-xl font-semibold text-foreground">About this world meeting planner</h2>
             <p>
-              Scheduling an international meeting is one of the biggest friction points for remote and distributed teams. The MyZoneTime global meeting planner solves this by displaying the 24-hour day as a colour-coded grid for every city in your team — so you can see at a glance which hours fall within business hours for everyone worldwide, without doing manual time zone arithmetic.
+              Scheduling an international meeting is one of the biggest friction points for remote and distributed teams. The MyZoneTime world meeting planner solves this by displaying the 24-hour day as a colour-coded grid for every city in your team — so you can see at a glance which hours fall within business hours for everyone worldwide, without doing manual time zone arithmetic. As a time and date meeting planner, it plans for the exact calendar date you select, so daylight saving changes are already reflected in the grid.
             </p>
             <p>
               Unlike simple time zone converters, this international meeting planner handles up to {MAX_CITIES} simultaneous cities. It is built for teams that span multiple continents: a company with offices in New York, London, Dubai, Abu Dhabi, and Singapore, for example. Each city's work hours can be customized; green highlights the shared overlap, while yellow marks nearby hours.

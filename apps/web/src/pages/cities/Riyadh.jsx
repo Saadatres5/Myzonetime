@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import CityPage from '../CityPage.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -17,6 +18,8 @@ export default function Riyadh() {
   }, []);
 
   const faqs = [
+    { question: 'What is Riyadh time now?', answer: 'Riyadh time now is shown on the live clock at the top of this page. Riyadh runs on Arabia Standard Time (AST, UTC+3) all year with no daylight saving time, so the offset behind the live reading never changes with the season.' },
+    { question: 'What is the time in Riyadh right now?', answer: 'The time in Riyadh right now is the live clock at the top of this page. All of Saudi Arabia keeps the same time as Riyadh, and Dubai is always exactly 1 hour ahead of Riyadh because neither city observes daylight saving time.' },
     { question: 'What time zone is Riyadh in?', answer: 'Riyadh is in the Arabia Standard Time (AST) zone, which is UTC+3. This is the official timezone for the entire Kingdom of Saudi Arabia.' },
     { question: 'Does Riyadh observe daylight saving time?', answer: 'No. Saudi Arabia does not observe daylight saving time. Riyadh stays on AST (UTC+3) year-round, making it a highly predictable clock for international business and Islamic prayer-time calculations.' },
     { question: 'What are standard business hours in Riyadh?', answer: 'Standard government and public business hours in Riyadh are Sunday to Thursday, 7:30 AM to 3:30 PM AST. Private sector businesses typically operate Sunday to Thursday, 9:00 AM to 6:00 PM AST. Friday and Saturday form the Saudi weekend. Prayer times may cause brief business closures throughout the day.' },
@@ -29,7 +32,7 @@ export default function Riyadh() {
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+  const TODAY = '2026-12-16'; // last substantive change (Push A FAQ/link updates); not the build date
 
   const schema = {
     '@context': 'https://schema.org',
@@ -128,7 +131,7 @@ export default function Riyadh() {
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">Riyadh Business Hours and the Saudi Working Week</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Saudi Arabia officially moved to a Monday–Friday working week for government and most businesses in 2013, aligning with international norms. Standard government and bank hours are 7:30 AM to 3:30 PM AST. Private sector companies typically work 9:00 AM to 6:00 PM, with a midday break in some traditional businesses.
+                Saudi Arabia's working week runs Sunday to Thursday, with Friday and Saturday as the weekend. Standard government and bank hours are 7:30 AM to 3:30 PM AST. Private sector companies typically work 9:00 AM to 6:00 PM, with a midday break in some traditional businesses.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 During Ramadan, working hours are legally shortened. Government employees work 6 hours per day, and many private businesses reduce to a 6-hour day as well. Friday remains a day of special significance — Friday prayers (Jumu'ah) typically take place around midday, and many businesses close or reduce hours on Friday afternoons.
@@ -140,15 +143,22 @@ export default function Riyadh() {
                 <table className="w-full text-sm border-collapse">
                   <thead><tr className="border-b border-border"><th className="text-left py-2 pr-4 font-semibold">City</th><th className="text-left py-2 font-semibold">Difference from Riyadh (AST)</th></tr></thead>
                   <tbody className="text-muted-foreground">
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">London (GMT)</td><td className="py-2">−3 hrs (winter) / −2 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Dubai (GST)</td><td className="py-2">+1 hr (always)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">New York (EST)</td><td className="py-2">−8 hrs (winter) / −7 hrs (summer)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Mumbai (IST)</td><td className="py-2">+2:30 hrs (always)</td></tr>
-                    <tr className="border-b border-border/50"><td className="py-2 pr-4">Singapore (SGT)</td><td className="py-2">+5 hrs (always)</td></tr>
-                    <tr><td className="py-2 pr-4">Cairo (EET)</td><td className="py-2">−1 hr (always)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4"><Link to="/london" className="text-primary hover:underline">London time</Link> (GMT/BST)</td><td className="py-2">−3 hrs (winter) / −2 hrs (summer)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4"><Link to="/dubai" className="text-primary hover:underline">Dubai time</Link> (GST)</td><td className="py-2">+1 hr (always)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4"><Link to="/new-york" className="text-primary hover:underline">New York time</Link> (EST/EDT)</td><td className="py-2">−8 hrs (winter) / −7 hrs (summer)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4"><Link to="/mumbai" className="text-primary hover:underline">Mumbai time</Link> (IST)</td><td className="py-2">+2:30 hrs (always)</td></tr>
+                    <tr className="border-b border-border/50"><td className="py-2 pr-4"><Link to="/singapore" className="text-primary hover:underline">Singapore time</Link> (SGT)</td><td className="py-2">+5 hrs (always)</td></tr>
+                    <tr><td className="py-2 pr-4"><Link to="/cairo" className="text-primary hover:underline">Cairo time</Link> (EET/EEST)</td><td className="py-2">−1 hr (winter) / same time (summer)</td></tr>
                   </tbody>
                 </table>
               </div>
+              <p className="text-muted-foreground leading-relaxed mt-4">
+                Dedicated comparisons with live clocks and conversion tables:{' '}
+                <Link to="/time-difference/london-and-riyadh" className="text-primary hover:underline">London–Riyadh time difference</Link>,{' '}
+                <Link to="/time-difference/dubai-and-riyadh" className="text-primary hover:underline">Dubai–Riyadh time difference</Link>{' '}
+                and{' '}
+                <Link to="/time-difference/new-york-and-riyadh" className="text-primary hover:underline">New York–Riyadh time difference</Link>.
+              </p>
             </div>
             <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">About Riyadh</h2>

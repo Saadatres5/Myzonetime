@@ -155,7 +155,7 @@ export default function GlobalMeetingOverlapIndexPage() {
               Neighbouring time zones dominate the top of the index, but the useful signal is in the
               range column: pairs whose overlap swings across the year are the ones whose recurring
               meetings drift when clocks change. Every row opens in the{' '}
-              <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>{' '}
+              <Link to="/meeting-planner" className="text-primary hover:underline">world meeting planner</Link>{' '}
               pre-loaded with those cities.
             </p>
             <RowTable rows={topPairs} caption={`Top 15 city pairs by mean shared 9–5 work hours in ${INDEX_YEAR}`} />
@@ -221,7 +221,7 @@ export default function GlobalMeetingOverlapIndexPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Link to="/meeting-planner" className="text-primary hover:underline">International meeting planner</Link>
+            <Link to="/meeting-planner" className="text-primary hover:underline">Time and date meeting planner</Link>
             <Link to="/daylight-saving-time" className="text-primary hover:underline">Daylight saving dates {INDEX_YEAR}</Link>
             <Link to="/timezone-converter" className="text-primary hover:underline">Time zone converter</Link>
           </div>

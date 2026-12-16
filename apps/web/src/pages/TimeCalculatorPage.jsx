@@ -58,6 +58,18 @@ const CALC_FAQS = [
     answer: 'Divide the minutes by 60 and add them to the hours. 1 hour 45 minutes is 1.75 hours, 10 hours 30 minutes is 10.5 hours, and 40 minutes is about 0.67 hours. The Multiply or Divide Time calculator shows the decimal-hour result for you.',
   },
   {
+    question: 'What is an hours calculator?',
+    answer: 'An hours calculator works out how many hours sit between two clock times, or adds and subtracts hours and minutes from a starting time. For example, 8:30 to 17:00 is 8 hours 30 minutes (8.5 decimal hours), and adding 2 hours 45 minutes to 9:15 gives 12:00. The calculators on this page do both, including intervals that cross midnight.',
+  },
+  {
+    question: 'How does a time clock calculator work?',
+    answer: 'A time clock calculator subtracts your clock-in time from your clock-out time to give the elapsed shift length, then you subtract any unpaid break. Clocking in at 9:00 AM and out at 5:30 PM is 8 hours 30 minutes elapsed; minus a 30-minute unpaid lunch, that is 8 paid hours. Enter the two times in the duration calculator above, including overnight shifts that cross midnight.',
+  },
+  {
+    question: 'How do you add times together?',
+    answer: 'Add the minutes first, carry every 60 minutes into one extra hour, then add the hours. For example, 2 hours 45 minutes plus 1 hour 30 minutes is 4 hours 15 minutes: 45 + 30 = 75 minutes, which is 1 hour 15 minutes, and 2 + 1 + 1 carried hour = 4 hours. Adding times on this page keeps minutes in base 60, so results never show impossible values like 3 hours 75 minutes.',
+  },
+  {
     question: 'Does this calculator account for daylight saving time?',
     answer: 'This calculator performs clock-time arithmetic and does not convert between DST-aware calendar timestamps. For scheduling across cities or time zones, use the DST-aware timezone converter or meeting planner.',
   },
@@ -122,6 +134,18 @@ export default function TimeCalculatorPage() {
   }, [mdHours, mdMinutes, mdSeconds, mdOp, mdFactor]);
 
   const lastModified = getPageLastModified('/time-calculator');
+
+  // Leap-aware, generated at render/prerender so the visible FAQ, its
+  // schema copy, and the section below always state the same numbers.
+  const currentYear = new Date().getUTCFullYear();
+  const isLeapYear = (currentYear % 4 === 0 && currentYear % 100 !== 0) || currentYear % 400 === 0;
+  const daysInYear = isLeapYear ? 366 : 365;
+  const hoursInYear = daysInYear * 24;
+  const hoursInYearFaq = {
+    question: 'How many hours are in a year?',
+    answer: `A common year has 365 days × 24 hours = 8,760 hours. A leap year has 366 days × 24 hours = 8,784 hours. ${currentYear} is ${isLeapYear ? 'a leap year' : 'not a leap year'}, so ${currentYear} has ${daysInYear} days and ${hoursInYear.toLocaleString('en-US')} hours.`,
+  };
+  const calcFaqs = [...CALC_FAQS, hoursInYearFaq];
 
   const webAppSchema = {
     '@type': 'WebApplication',
@@ -365,6 +389,46 @@ export default function TimeCalculatorPage() {
           </div>
         </section>
 
+        <section className="py-12 border-t border-border/40 bg-muted/10">
+          <div className="container max-w-3xl mx-auto px-4 sm:px-6 prose prose-sm max-w-none text-muted-foreground space-y-4">
+            <h2 className="text-2xl font-bold text-foreground">Hours calculator</h2>
+            <p>
+              Used as an hours calculator, this page answers the two sums people most often need: how many
+              hours lie between two clock times, and what time you get when hours and minutes are added to
+              or subtracted from a starting time. Results are shown in hours and minutes and, where it
+              helps, as decimal hours — the form timesheets and invoices usually want. Eight hours
+              30 minutes is 8.5 decimal hours; 45 minutes is 0.75. Intervals that cross midnight are
+              handled automatically, so 9:00 PM to 6:00 AM reports 9 hours rather than a negative number.
+            </p>
+            <h2 className="text-2xl font-bold text-foreground">Time clock calculator</h2>
+            <p>
+              As a time clock calculator, enter your clock-in time as the start and your clock-out time as
+              the end in the duration calculator above. The result is the elapsed shift length; subtract
+              any unpaid break to get paid hours. Clocking in at 9:00 AM and out at 5:30 PM is 8 hours
+              30 minutes elapsed, or 8 paid hours after a 30-minute unpaid lunch. Overnight shifts work
+              the same way — 10:00 PM to 6:00 AM is 8 hours. For adding up a full week of shifts, use the{' '}
+              <Link to="/work-hours-calculator" className="text-primary hover:underline">work hours calculator</Link>.
+            </p>
+            <h2 className="text-2xl font-bold text-foreground">Adding times together</h2>
+            <p>
+              Adding times together means adding durations, not clock readings: add the minutes, carry
+              every 60 minutes into an extra hour, then add the hours. Two hours 45 minutes plus 1 hour
+              30 minutes is 4 hours 15 minutes, because 45 + 30 = 75 minutes is 1 hour 15 minutes. The
+              same base-60 carrying applies when a duration is added to a clock time — 11:45 plus
+              30 minutes is 12:15, never 11:75. Use the add/subtract calculator for clock times and the
+              multiply/divide calculator to scale a single duration.
+            </p>
+            <h2 className="text-2xl font-bold text-foreground">How many hours in a year?</h2>
+            <p>
+              A common year has 365 days × 24 hours = 8,760 hours. A leap year has 366 days × 24 hours =
+              8,784 hours — the extra day, 29 February, adds exactly 24 hours. {currentYear} is{' '}
+              {isLeapYear ? 'a leap year' : 'not a leap year'}, so {currentYear} has {daysInYear} days and{' '}
+              {hoursInYear.toLocaleString('en-US')} hours. The same arithmetic scales down: a week always
+              has 168 hours, and a 30-day month has 720 hours.
+            </p>
+          </div>
+        </section>
+
         <section className="py-12 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 sm:px-6 text-muted-foreground space-y-6">
             <h2 className="text-2xl font-bold text-foreground">Common Time Calculations, Solved</h2>
@@ -415,7 +479,7 @@ export default function TimeCalculatorPage() {
           </div>
         </section>
 
-        <FAQSection faqs={CALC_FAQS} title="Time Calculator — Frequently Asked Questions" alwaysVisible />
+        <FAQSection faqs={calcFaqs} title="Time Calculator — Frequently Asked Questions" alwaysVisible />
 
 </main>
     </>

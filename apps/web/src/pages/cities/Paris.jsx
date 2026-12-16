@@ -27,6 +27,8 @@ const CITY_META = getCityPageMeta('paris');
 
 const relatedCities = [
   { name: 'London',   path: '/london',    tz: 'Europe/London',    utc: 'UTC+0/+1' },
+  { name: 'Berlin',   path: '/berlin',    tz: 'Europe/Berlin',    utc: 'UTC+1/+2' },
+  { name: 'Rome',     path: '/rome',      tz: 'Europe/Rome',      utc: 'UTC+1/+2' },
   { name: 'Oslo',     path: '/oslo',      tz: 'Europe/Oslo',      utc: 'UTC+1/+2' },
   { name: 'Dubai',    path: '/dubai',     tz: 'Asia/Dubai',       utc: 'UTC+4' },
   { name: 'New York', path: '/new-york',  tz: 'America/New_York', utc: 'UTC-5/-4' },
@@ -35,9 +37,19 @@ const relatedCities = [
 const timeDiffLinks = [
   { label: 'Paris vs London',   path: '/time-difference/london-and-paris'   },
   { label: 'Paris vs New York', path: '/time-difference/new-york-and-paris' },
+  { label: 'Paris vs Dubai',    path: '/time-difference/paris-and-dubai'    },
+  { label: 'Paris vs Rome',     path: '/time-difference/paris-and-rome'     },
 ];
 
 const faqs = [
+  {
+    question: 'What is Paris time now?',
+    answer: 'Paris time now is shown on the live clock at the top of this page. Paris runs on Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) from the last Sunday in March to the last Sunday in October, so the offset behind the live reading depends on the season.',
+  },
+  {
+    question: 'What is the time in Paris right now?',
+    answer: 'The time in Paris right now is the live clock at the top of this page, including seconds. All of mainland France keeps the same time as Paris, and Paris is always exactly 1 hour ahead of London because France and the UK change their clocks on the same dates.',
+  },
   {
     question: 'What time zone is Paris in?',
     answer: 'Paris uses Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) in summer, from the last Sunday in March to the last Sunday in October.',
@@ -70,7 +82,7 @@ const faqs = [
 ];
 
 const BASE = 'https://myzonetime.com';
-const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+const TODAY = '2026-12-16'; // last substantive change (Push A FAQ/link updates); not the build date
 
 const schema = {
   '@context': 'https://schema.org',

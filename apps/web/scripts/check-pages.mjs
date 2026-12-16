@@ -541,6 +541,10 @@ for (const p of pages) {
   for (const langPath of ['/ar', '/es', '/hi']) {
     if (!html.includes(`href="${langPath}"`)) err(`${p}: footer language switcher missing ${langPath} link`);
   }
+  // Push A: US regional pages get a sitewide footer link push.
+  for (const usPath of ['/us/eastern-time', '/us/central-time', '/us/pacific-time']) {
+    if (!html.includes(`href="${usPath}"`)) err(`${p}: footer missing US time-zone link ${usPath}`);
+  }
   const links = new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)].map(m => m[1]));
   if (links.size < 3) warn(`${p}: only ${links.size} internal links`);
 }
@@ -610,6 +614,119 @@ for (const orphan of orphans) {
   }
   if (!dstHtml.includes('DST Transition Calendar 2027')) {
     err('/daylight-saving-time: 2027 calendar heading missing');
+  }
+}
+
+// ── Push A quick wins (2026-12-16) ────────────────────────────────────────
+// Synonym H2/FAQ wording, generated chart/year values, and FAQ
+// visible == schema on every page Push A touched. Money/home titles are
+// deliberately not asserted here beyond the generic checks above; Push A
+// must not change them.
+{
+  const readPage = route => {
+    const file = path.join(dist, route.replace(/^\//, ''), 'index.html');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/<!-- -->/g, '') : '';
+  };
+  const visibleText = html => html
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ');
+  const requiredText = {
+    '/meeting-planner': [
+      'About this world meeting planner',
+      'What is a world meeting planner?',
+      'What is a time and date meeting planner?',
+    ],
+    '/global-meeting-overlap-index': ['>world meeting planner<', '>Time and date meeting planner<'],
+    '/time-calculator': [
+      'Hours calculator', 'Time clock calculator', 'Adding times together',
+      'How many hours in a year?', 'What is an hours calculator?',
+      'How does a time clock calculator work?', 'How do you add times together?',
+      'How many hours are in a year?', '8,760 hours', '8,784 hours',
+    ],
+    '/timezone-converter': [
+      'Time conversion chart', 'How do I convert UTC to EST?',
+      'How do I convert Eastern Time (ET) to Central Time (CT)?',
+      '>international meeting planner<',
+      'href="/us/eastern-time"', 'href="/us/central-time"', 'href="/us/pacific-time"',
+    ],
+    '/unix-time': ['Current Unix time', 'What is the current Unix time?'],
+    '/india-time': [
+      'What is the current time in India with seconds?',
+      'What is India time in 12-hour format?',
+      'How many time zones are in India?',
+    ],
+    '/paris': ['What is Paris time now?', 'What is the time in Paris right now?'],
+    '/riyadh': ['What is Riyadh time now?', 'What is the time in Riyadh right now?'],
+    '/us/eastern-time': ['href="/us/central-time"', 'href="/us/pacific-time"'],
+    '/us/central-time': ['href="/us/eastern-time"', 'href="/us/pacific-time"'],
+    '/us/pacific-time': ['href="/us/eastern-time"', 'href="/us/central-time"'],
+  };
+  for (const [route, strings] of Object.entries(requiredText)) {
+    const html = readPage(route);
+    if (!html) { err(`${route}: Push A page not prerendered`); continue; }
+    for (const s of strings) if (!html.includes(s)) err(`${route}: Push A content missing "${s}"`);
+  }
+  // Leap-aware generated year answer must match this build's year.
+  {
+    const year = new Date().getUTCFullYear();
+    const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    const expected = `${year} has ${leap ? 366 : 365} days and ${(leap ? 8784 : 8760).toLocaleString('en-US')} hours`;
+    if (!visibleText(readPage('/time-calculator')).includes(expected)) {
+      err(`/time-calculator: generated hours-in-year answer missing "${expected}"`);
+    }
+  }
+  // Conversion chart cells re-derived from IANA offsets for this year.
+  {
+    const year = new Date().getUTCFullYear();
+    const fmtOffset = minutes => {
+      if (minutes === 0) return 'UTC±0';
+      const sign = minutes > 0 ? '+' : '−';
+      const abs = Math.abs(minutes);
+      const rem = abs % 60;
+      return `UTC${sign}${Math.floor(abs / 60)}${rem ? `:${String(rem).padStart(2, '0')}` : ''}`;
+    };
+    const chartHtml = readPage('/timezone-converter');
+    for (const [zone, month, abbr] of [
+      ['America/New_York', 0, 'EST'], ['America/New_York', 6, 'EDT'],
+      ['America/Chicago', 0, 'CST'], ['America/Chicago', 6, 'CDT'],
+      ['America/Los_Angeles', 0, 'PST'], ['America/Los_Angeles', 6, 'PDT'],
+      ['Europe/Paris', 0, 'CET'], ['Europe/Paris', 6, 'CEST'],
+      ['Australia/Sydney', 0, 'AEDT'], ['Australia/Sydney', 6, 'AEST'],
+      ['Asia/Kolkata', 0, 'IST'],
+    ]) {
+      const offset = fmtOffset(zoneOffsetMinutes(zone, Date.UTC(year, month, 15, 12)));
+      if (!chartHtml.includes(`${abbr} (${offset})`)) {
+        err(`/timezone-converter: chart cell "${abbr} (${offset})" for ${zone} month ${month} missing`);
+      }
+    }
+  }
+  // FAQ visible == schema on Push A pages: every FAQPage question and
+  // answer in JSON-LD must appear in the visible (non-script) text.
+  for (const route of ['/meeting-planner', '/time-calculator', '/timezone-converter',
+    '/unix-time', '/india-time', '/paris', '/riyadh',
+    '/us/eastern-time', '/us/central-time', '/us/pacific-time']) {
+    const html = readPage(route);
+    const text = visibleText(html);
+    let faqCount = 0;
+    for (const [, json] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      let parsed;
+      try { parsed = JSON.parse(json); } catch { continue; }
+      const nodes = parsed['@graph'] || [parsed];
+      for (const node of nodes) {
+        if (node['@type'] !== 'FAQPage') continue;
+        for (const q of node.mainEntity || []) {
+          faqCount++;
+          const question = (q.name || '').replace(/\s+/g, ' ');
+          const answer = (q.acceptedAnswer?.text || '').replace(/\s+/g, ' ');
+          if (!text.includes(question)) err(`${route}: FAQ schema question not visible: "${question}"`);
+          if (!text.includes(answer)) err(`${route}: FAQ schema answer not visible for "${question}"`);
+        }
+      }
+    }
+    if (faqCount === 0) err(`${route}: no FAQPage schema found for Push A visible==schema check`);
   }
 }
 

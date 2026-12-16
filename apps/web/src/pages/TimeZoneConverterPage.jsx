@@ -9,7 +9,8 @@ import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import StructuredData from '@/components/StructuredData.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
-import { wallToInstant, todayInZone } from '@/lib/wallTime.js';
+import { wallToInstant, todayInZone, zoneOffsetMinutes } from '@/lib/wallTime.js';
+import { getPageLastModified } from '@/data/pageDates.js';
 import { Link } from 'react-router-dom';
 import { formatGapSentence } from '@/lib/zoneFacts.js';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
@@ -124,6 +125,62 @@ function ConversionTable({ tz1, tz2, city1Name, city2Name, utcDate }) {
   );
 }
 
+/* ─── Time conversion chart (generated from IANA offsets) ────────────────────── */
+// January and July samples label each zone's standard/daylight offset for the
+// current year; nothing here is typed by hand, so DST seasons stay correct.
+// [label, IANA zone, standard abbreviation, daylight abbreviation]
+const CHART_ZONES = [
+  ['UTC', 'Etc/UTC', 'UTC', 'UTC'],
+  ['London', 'Europe/London', 'GMT', 'BST'],
+  ['Paris / Berlin', 'Europe/Paris', 'CET', 'CEST'],
+  ['Dubai', 'Asia/Dubai', 'GST', 'GST'],
+  ['Mumbai / Delhi', 'Asia/Kolkata', 'IST', 'IST'],
+  ['Singapore', 'Asia/Singapore', 'SGT', 'SGT'],
+  ['Tokyo', 'Asia/Tokyo', 'JST', 'JST'],
+  ['Sydney', 'Australia/Sydney', 'AEST', 'AEDT'],
+  ['Auckland', 'Pacific/Auckland', 'NZST', 'NZDT'],
+  ['New York (Eastern)', 'America/New_York', 'EST', 'EDT'],
+  ['Chicago (Central)', 'America/Chicago', 'CST', 'CDT'],
+  ['Los Angeles (Pacific)', 'America/Los_Angeles', 'PST', 'PDT'],
+];
+
+function formatChartOffset(minutes) {
+  if (minutes === 0) return 'UTC±0';
+  const sign = minutes > 0 ? '+' : '−';
+  const absolute = Math.abs(minutes);
+  const hours = Math.floor(absolute / 60);
+  const remainder = absolute % 60;
+  return `UTC${sign}${hours}${remainder ? `:${String(remainder).padStart(2, '0')}` : ''}`;
+}
+
+function chartCell(timeZone, instant, abbr) {
+  const offset = formatChartOffset(zoneOffsetMinutes(timeZone, instant.getTime()));
+  const local = new Intl.DateTimeFormat('en-US', {
+    timeZone, hour: 'numeric', minute: '2-digit', hour12: true,
+  }).format(instant);
+  return { offset, abbr, local };
+}
+
+function buildConversionChart(year) {
+  const january = new Date(Date.UTC(year, 0, 15, 12));
+  const july = new Date(Date.UTC(year, 6, 15, 12));
+  return CHART_ZONES.map(([name, timeZone, standardAbbr, daylightAbbr]) => {
+    const janOffset = zoneOffsetMinutes(timeZone, january.getTime());
+    const julOffset = zoneOffsetMinutes(timeZone, july.getTime());
+    // The larger offset is the daylight one (true in both hemispheres:
+    // Sydney/Auckland are on daylight time in January, not July).
+    const daylightOffset = Math.max(janOffset, julOffset);
+    const abbrFor = (offset) => (offset === daylightOffset && janOffset !== julOffset
+      ? daylightAbbr
+      : standardAbbr);
+    return {
+      name,
+      january: chartCell(timeZone, january, abbrFor(janOffset)),
+      july: chartCell(timeZone, july, abbrFor(julOffset)),
+    };
+  });
+}
+
 /* ─── Page ───────────────────────────────────────────────────────────────────── */
 
 const TZ_CONVERTER_FAQS = [
@@ -135,6 +192,9 @@ const TZ_CONVERTER_FAQS = [
   { question: 'What does UTC+0 mean?', answer: 'UTC+0 means a time zone that is exactly aligned with Coordinated Universal Time — zero hours ahead or behind. London in winter (GMT) and Reykjavik (year-round) use UTC+0. It serves as the reference point from which all other time zones are calculated.' },
   { question: 'What is the time difference between IST and EST?', answer: 'India Standard Time (IST, UTC+5:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC-5) in winter, and 9 hours 30 minutes ahead during Eastern Daylight Time (EDT, UTC-4) in summer. Since India does not observe DST, any change in the offset is caused entirely by the US clock change.' },
   { question: 'What is the time difference between GST (Dubai) and GMT (London)?', answer: 'Dubai (Gulf Standard Time, GST, UTC+4) is 4 hours ahead of London in winter (GMT, UTC+0) and 3 hours ahead in summer (BST, UTC+1). GST does not change — the seasonal variation is entirely due to London switching between GMT and BST.' },
+  { question: 'How do I convert UTC to EST?', answer: 'EST (Eastern Standard Time) is UTC−5, so subtract 5 hours from UTC: 17:00 UTC is 12:00 PM EST, and 14:00 UTC is 9:00 AM EST. EST applies in winter; during daylight saving time the same region uses EDT (UTC−4), so subtract 4 hours instead — 17:00 UTC is 1:00 PM EDT. For year-round scheduling, write ET (Eastern Time) and convert for the specific date.' },
+  { question: 'How do I convert Eastern Time (ET) to Central Time (CT)?', answer: 'Central Time is 1 hour behind Eastern Time: 9:00 AM ET is 8:00 AM CT, and 12:00 PM ET is 11:00 AM CT. Both zones change clocks for daylight saving on the same US dates, so the 1-hour gap holds in both winter (EST to CST) and summer (EDT to CDT), apart from the brief transition hour on clock-change nights.' },
+  { question: 'How do I read a time conversion chart?', answer: 'Find the row for the city or time zone you are converting to, then read across to the season that matches your date. Each row of the chart on this page shows the UTC offset and abbreviation in January and in July, plus what 12:00 UTC is locally in each season. Where the January and July offsets differ, daylight saving time is the reason.' },
 ];
 export default function TimeZoneConverterPage() {
   const [fromId, setFromId] = useState('nyc');
@@ -168,6 +228,9 @@ export default function TimeZoneConverterPage() {
   const fromOffset = shown ? getUTCOffsetLabel(fromCity.timezone, shown) : '—';
   const toOffset   = shown ? getUTCOffsetLabel(toCity.timezone, shown) : '—';
 
+  const chartYear = new Date().getUTCFullYear();
+  const conversionChart = useMemo(() => buildConversionChart(chartYear), [chartYear]);
+
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -185,6 +248,7 @@ export default function TimeZoneConverterPage() {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    dateModified: getPageLastModified('/timezone-converter'),
   };
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -432,6 +496,53 @@ export default function TimeZoneConverterPage() {
               </table>
             </div>
           </div>
+        </section>
+
+        {/* Time conversion chart */}
+        <section className="mt-10 text-muted-foreground leading-relaxed">
+          <h2 className="text-xl font-semibold text-foreground mb-3">Time conversion chart</h2>
+          <p className="mb-3">
+            This time conversion chart shows each zone's UTC offset and abbreviation in January and in
+            July {chartYear}, generated from the IANA time zone database, plus what 12:00 UTC is locally
+            in each season. Where the January and July columns differ, daylight saving time (DST) is in
+            effect in one of them — note Sydney and Auckland run the opposite way round, with daylight
+            time in January. To convert a specific time, add or subtract the offset for your date's
+            season, or use the converter above for the exact day.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-border/40 rounded-xl">
+              <thead className="bg-muted/50">
+                <tr>
+                  <th className="text-left px-4 py-2 font-medium">City / zone</th>
+                  <th className="text-left px-4 py-2 font-medium">January {chartYear} offset</th>
+                  <th className="text-left px-4 py-2 font-medium">12:00 UTC in January</th>
+                  <th className="text-left px-4 py-2 font-medium">July {chartYear} offset</th>
+                  <th className="text-left px-4 py-2 font-medium">12:00 UTC in July</th>
+                </tr>
+              </thead>
+              <tbody>
+                {conversionChart.map(row => (
+                  <tr key={row.name} className="border-t border-border/40">
+                    <td className="px-4 py-2 font-medium text-foreground">{row.name}</td>
+                    <td className="px-4 py-2">{`${row.january.abbr} (${row.january.offset})`}</td>
+                    <td className="px-4 py-2">{row.january.local}</td>
+                    <td className="px-4 py-2">{`${row.july.abbr} (${row.july.offset})`}</td>
+                    <td className="px-4 py-2">{row.july.local}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3">
+            For live US regional clocks, see{' '}
+            <Link to="/us/eastern-time" className="text-primary hover:underline">Eastern Time now</Link>,{' '}
+            <Link to="/us/central-time" className="text-primary hover:underline">Central Time now</Link>{' '}
+            and{' '}
+            <Link to="/us/pacific-time" className="text-primary hover:underline">Pacific Time now</Link>.
+            Planning a call across several of these zones? Open the{' '}
+            <Link to="/meeting-planner" className="text-primary hover:underline">international meeting planner</Link>{' '}
+            to compare working-hour overlap for your exact date.
+          </p>
         </section>
 
         {/* FAQ */}

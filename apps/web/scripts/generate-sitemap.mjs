@@ -17,8 +17,11 @@ const SITE = 'https://myzonetime.com';
 // (2026-12-16: Phases 6-7 plus audit-fix batches 1-3 — meta
 // descriptions, footer language switcher, internal linking, embed,
 // content expansions and schema dateModified changed across
-// effectively every page). Bump ONLY when page content
-// substantively changes; never set it to the build date.
+// effectively every page; Push A the same day added footer US
+// time-zone links to every page and substantively changed the
+// money/city pages it touched, so the uniform date stays honest).
+// Bump ONLY when page content substantively changes; never set it
+// to the build date.
 const SITE_LAST_MODIFIED = '2026-12-16';
 const LANGUAGE_HOME_PAGES = {
   '/': 'en',

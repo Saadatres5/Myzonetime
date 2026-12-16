@@ -8,6 +8,8 @@ import { Helmet } from 'react-helmet-async';
 import { Code, Copy, Check } from 'lucide-react';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
+import StructuredData from '@/components/StructuredData.jsx';
+import { getPageLastModified } from '@/data/pageDates.js';
 import AdSenseAd, { AD_SLOTS } from '@/components/AdSenseAd.jsx';
 
 function fmtDate(date, tz = Intl.DateTimeFormat().resolvedOptions().timeZone) {
@@ -18,6 +20,7 @@ function fmtDate(date, tz = Intl.DateTimeFormat().resolvedOptions().timeZone) {
 }
 
 const FAQS = [
+  { question: 'What is the current Unix time?', answer: 'The current Unix time is the live counter at the top of this page: the number of seconds elapsed since 00:00:00 UTC on January 1, 1970, updating every second. It is the same value everywhere in the world at any given moment, because Unix time has no time zone — local clocks are derived from it by applying a UTC offset.' },
   { question: 'What is Unix time?', answer: 'Unix time (also called Epoch time, POSIX time, or Unix timestamp) is the number of seconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970 (the Unix Epoch). It is widely used in computing to represent dates and times as a single integer, making date calculations and storage simpler.' },
   { question: 'What is the Unix Epoch?', answer: 'The Unix Epoch is the reference point for Unix time: 00:00:00 UTC on January 1, 1970. All Unix timestamps are measured in seconds (or milliseconds in some systems) from this moment. The date was chosen arbitrarily when Unix was being developed in the late 1960s and early 1970s.' },
   { question: 'How do I convert a Unix timestamp to a human-readable date?', answer: 'Enter any Unix timestamp in the converter above and it instantly shows the corresponding date and time in UTC, your local time, and any other time zone. In code: JavaScript uses new Date(timestamp * 1000) (multiply by 1000 since JS uses milliseconds), Python uses datetime.fromtimestamp(timestamp), and SQL uses FROM_UNIXTIME(timestamp).' },
@@ -80,6 +83,16 @@ export default function UnixTimePage() {
         <meta property="og:type" content="website" />
       </Helmet>
       <CanonicalTag pathname="/unix-time" />
+      <StructuredData schemas={[{
+        '@type': 'WebApplication',
+        name: 'Unix Time Now — Current Unix Time & Timestamp Converter',
+        url: 'https://myzonetime.com/unix-time',
+        description: 'Current Unix timestamp in seconds and milliseconds, updating live, with epoch-to-date and date-to-epoch converters.',
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'All',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        dateModified: getPageLastModified('/unix-time'),
+      }]} />
 
       <main className="flex-1 w-full bg-background text-foreground" id="main-content">
         {/* Hero */}
@@ -94,7 +107,7 @@ export default function UnixTimePage() {
             {/* Live counters */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 max-w-xl mx-auto">
               <div className="p-4 rounded-2xl bg-card border border-border/60 text-left">
-                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Seconds (Unix)</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Current Unix time (seconds)</p>
                 <div className="flex items-center gap-2">
                   <span className="text-2xl font-mono font-bold tabular-nums">{unixSec.toLocaleString()}</span>
                   <button onClick={() => copyToClipboard(unixSec)} className="p-1 hover:text-primary transition-colors" aria-label="Copy">
@@ -225,6 +238,17 @@ export default function UnixTimePage() {
         <section className="py-14 border-t border-border/40">
           <div className="container max-w-3xl mx-auto px-4 space-y-8">
             <div>
+              <h2 className="text-2xl font-bold tracking-tight mb-4">Current Unix time</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                The current Unix time is shown live at the top of this page, in both seconds and
+                milliseconds, and increments every second. It counts the seconds elapsed since
+                00:00:00 UTC on Thursday, January 1, 1970, so at any instant it is one single number
+                for the whole world — your local clock time is that number plus your time zone's UTC
+                offset. Copy the seconds value for APIs, databases, and log timestamps that expect a
+                standard Unix timestamp, or the milliseconds value for JavaScript's Date.now() format.
+              </p>
+            </div>
+            <div>
               <h2 className="text-2xl font-bold tracking-tight mb-4">What Is Unix Time?</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Unix time is a system for describing a point in time as a single integer — the number of seconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970 (the Unix Epoch). This representation is language-agnostic, timezone-agnostic, and immune to daylight saving time complications, making it the universal standard for timestamps in computing, databases, APIs, and log files.
@@ -251,7 +275,7 @@ export default function UnixTimePage() {
           </div>
         </section>
 
-        <FAQSection faqs={FAQS} title="Unix Time — Frequently Asked Questions" />
+        <FAQSection faqs={FAQS} title="Unix Time — Frequently Asked Questions" alwaysVisible />
       </main>
     </>
   );
