@@ -12,6 +12,7 @@ export default function Footer() {
     { to: '/timezone-converter',        label: 'Time Zone Converter' },
     { to: '/meeting-planner',           label: 'Meeting Planner' },
     { to: '/ai-meeting-planner',        label: 'AI Meeting Planner' },
+    { to: '/global-meeting-overlap-index', label: 'Meeting Overlap Index' },
     { to: '/time-difference-calculator',label: 'Time Difference Calculator' },
     { to: '/time-calculator',           label: 'Time Calculator' },
     { to: '/india-time',                label: 'India Time' },

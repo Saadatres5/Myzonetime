@@ -366,6 +366,9 @@ export default function HomePage() {
             <Button asChild variant="outline" className="px-8 py-6 text-lg rounded-full border-border/50 hover:bg-secondary/10 hover:text-secondary">
               <Link to="/meeting-planner"><Calendar className="w-5 h-5 mr-2" aria-hidden="true" />International Meeting Planner</Link>
             </Button>
+            <Button asChild variant="outline" className="px-8 py-6 text-lg rounded-full border-border/50 hover:bg-secondary/10 hover:text-secondary">
+              <Link to="/global-meeting-overlap-index"><Calendar className="w-5 h-5 mr-2" aria-hidden="true" />Global Meeting Overlap Index</Link>
+            </Button>
           </div>
         </div>
       </section>

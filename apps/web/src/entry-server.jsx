@@ -40,6 +40,7 @@ import TimezoneIndexPage            from './pages/TimezoneIndexPage.jsx';
 import DynamicTimezonePage          from './pages/DynamicTimezonePage.jsx';
 import TimeDifferencePairPage       from './pages/TimeDifferencePairPage.jsx';
 import AIMeetingPlannerPage         from './pages/AIMeetingPlannerPage.jsx';
+import GlobalMeetingOverlapIndexPage from './pages/GlobalMeetingOverlapIndexPage.jsx';
 // Tier-1 city pages
 import London      from './pages/cities/London.jsx';
 import Dubai       from './pages/cities/Dubai.jsx';
@@ -81,6 +82,7 @@ const STATIC_ROUTE_COMPONENTS = {
   'work-hours-calculator': WorkHoursCalculatorPage,
   'meeting-planner': MeetingPlannerPage,
   'ai-meeting-planner': AIMeetingPlannerPage,
+  'global-meeting-overlap-index': GlobalMeetingOverlapIndexPage,
   'hijri-calendar': HijriCalendarPage,
   'india-time': IndiaTimePage,
   'time-calculator': TimeCalculatorPage,

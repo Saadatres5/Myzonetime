@@ -17,6 +17,7 @@ export const STATIC_ROUTES = [
   { key: 'date-calculator', path: '/date-calculator', indexable: true, prerender: true, kind: 'core' },
   { key: 'work-hours-calculator', path: '/work-hours-calculator', indexable: true, prerender: true, kind: 'core' },
   { key: 'meeting-planner', path: '/meeting-planner', indexable: true, prerender: true, kind: 'core' },
+  { key: 'global-meeting-overlap-index', path: '/global-meeting-overlap-index', indexable: true, prerender: true, kind: 'core' },
   { key: 'ai-meeting-planner', path: '/ai-meeting-planner', indexable: true, prerender: true, kind: 'core' },
   { key: 'hijri-calendar', path: '/hijri-calendar', indexable: true, prerender: true, kind: 'core' },
   { key: 'india-time', path: '/india-time', indexable: true, prerender: true, kind: 'core' },

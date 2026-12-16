@@ -23,6 +23,7 @@ const DateCalculatorPage           = React.lazy(() => import('./pages/DateCalcul
 const WorkHoursCalculatorPage      = React.lazy(() => import('./pages/WorkHoursCalculatorPage.jsx'));
 const MeetingPlannerPage           = React.lazy(() => import('./pages/MeetingPlannerPage.jsx'));
 const AIMeetingPlannerPage         = React.lazy(() => import('./pages/AIMeetingPlannerPage.jsx'));
+const GlobalMeetingOverlapIndexPage = React.lazy(() => import('./pages/GlobalMeetingOverlapIndexPage.jsx'));
 const HijriCalendarPage            = React.lazy(() => import('./pages/HijriCalendarPage.jsx'));
 const IndiaTimePage                = React.lazy(() => import('./pages/IndiaTimePage.jsx'));
 const TimeCalculatorPage           = React.lazy(() => import('./pages/TimeCalculatorPage.jsx'));
@@ -91,6 +92,7 @@ const STATIC_ROUTE_COMPONENTS = {
   'work-hours-calculator': WorkHoursCalculatorPage,
   'meeting-planner': MeetingPlannerPage,
   'ai-meeting-planner': AIMeetingPlannerPage,
+  'global-meeting-overlap-index': GlobalMeetingOverlapIndexPage,
   'hijri-calendar': HijriCalendarPage,
   'india-time': IndiaTimePage,
   'time-calculator': TimeCalculatorPage,

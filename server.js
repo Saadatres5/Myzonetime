@@ -509,6 +509,12 @@ const META = {
     canonical: `${BASE}/meeting-planner`,
     h1: "Meeting Planner",
   },
+  "/global-meeting-overlap-index": {
+    title: "Global Meeting Overlap Index 2027: Shared Work Hours",
+    description: "Which city pairs share the most 9\u20135 work hours in 2027? Ranked overlap data for 17 business cities, generated from IANA time zone rules with DST applied.",
+    canonical: `${BASE}/global-meeting-overlap-index`,
+    h1: "Global Meeting Overlap Index 2027",
+  },
   "/ai-meeting-planner": {
     title: "AI Meeting Planner for Global Teams",
     description: "Describe a global meeting in plain English. IANA time-zone rules calculate local times and AI ranks valid DST-aware meeting slots.",

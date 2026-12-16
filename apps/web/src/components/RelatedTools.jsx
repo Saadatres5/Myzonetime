@@ -67,6 +67,12 @@ export default function RelatedTools({ city, relatedCity }) {
           </div>
         </NoCrawlLink>
       </div>
+      <p className="mt-4 text-sm text-muted-foreground">
+        Planning around clock changes? See the{' '}
+        <Link to="/daylight-saving-time" className="text-primary hover:underline">DST Transition Calendar 2027</Link>{' '}
+        and the{' '}
+        <Link to="/global-meeting-overlap-index" className="text-primary hover:underline">Global Meeting Overlap Index</Link>.
+      </p>
     </section>
   );
 }
