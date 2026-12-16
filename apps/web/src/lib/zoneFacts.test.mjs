@@ -39,3 +39,34 @@ test('preserves direction from the first zone to the second', () => {
   assert.deepEqual(getZoneGapRange('Australia/Sydney', 'Asia/Kolkata', 2026), [270, 330]);
   assert.deepEqual(getZoneGapRange('Asia/Kolkata', 'Asia/Dubai', 2026), [90]);
 });
+
+test('seasonal gaps where both cities move clocks stay constant', () => {
+  // Regression: city FAQs once claimed these narrowed in summer.
+  assert.equal(formatGapSentence('Europe/Berlin', 'America/New_York', 'Berlin', 'New York', 2027),
+    'Berlin is 6 hours ahead of New York year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('Europe/Rome', 'America/New_York', 'Rome', 'New York', 2027),
+    'Rome is 6 hours ahead of New York year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('America/Chicago', 'Europe/London', 'Chicago', 'London', 2027),
+    'Chicago is 6 hours behind London year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('America/Toronto', 'Europe/London', 'Toronto', 'London', 2027),
+    'Toronto is 5 hours behind London year-round except during DST transition weeks.');
+  // Egypt reinstated DST in 2023, so Cairo-London is 2 hours in both seasons.
+  assert.equal(formatGapSentence('Africa/Cairo', 'Europe/London', 'Cairo', 'London', 2027),
+    'Cairo is 2 hours ahead of London year-round except during DST transition weeks.');
+  assert.equal(formatGapSentence('Africa/Cairo', 'Asia/Dubai', 'Cairo', 'Dubai', 2027),
+    'Cairo is 2 hours or 1 hour behind Dubai, depending on the DST season.');
+  // Auckland-Los Angeles: 21 hours in January, 19 in July, never 20 in winter.
+  assert.deepEqual(getZoneGapRange('Pacific/Auckland', 'America/Los_Angeles', 2027), [1140, 1200, 1260]);
+});
+
+test('zones that stopped switching report current rules, not the old pattern', () => {
+  // tzdata 2026e: Vancouver stays on UTC-7 from March 2026 and Casablanca
+  // on UTC+0 from September 2026. If a future tzdata release restores
+  // seasonal switching, this test should be updated with the prose.
+  const vancouver = getZoneFacts('America/Vancouver', new Date('2026-12-16T12:00:00Z'));
+  assert.equal(vancouver.currentLabel, 'UTC−7');
+  assert.equal(vancouver.observesDst, false);
+  const casablanca = getZoneFacts('Africa/Casablanca', new Date('2026-12-16T12:00:00Z'));
+  assert.equal(casablanca.currentLabel, 'UTC+0');
+  assert.equal(casablanca.observesDst, false);
+});

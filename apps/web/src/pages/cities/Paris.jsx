@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     question: 'What is the time difference between Paris and New York?',
-    answer: 'Paris (CET, UTC+1) is 6 hours ahead of New York (EST, UTC-5) in winter. During spring and summer transitions, the difference can briefly be 5 or 7 hours depending on clock-change dates.',
+    answer: 'Paris is 6 hours ahead of New York for most of the year, in both winter (CET, UTC+1 vs EST, UTC-5) and summer (CEST, UTC+2 vs EDT, UTC-4). For a few weeks in March and late October, when the US and Europe change clocks on different dates, the gap briefly narrows to 5 hours. It is never 7 hours.',
   },
   {
     question: 'What is the time difference between Paris and Dubai?',
@@ -245,7 +245,7 @@ export default function Paris() {
           <p>Paris, the capital of France and a global hub for fashion, finance, and diplomacy, uses <strong className="text-foreground">Central European Time (CET, UTC+1)</strong> in winter and <strong className="text-foreground">Central European Summer Time (CEST, UTC+2)</strong> in summer. France follows EU-wide daylight saving rules, changing clocks on the last Sunday in March and October.</p>
           <p>Paris is always <strong className="text-foreground">exactly 1 hour ahead of London</strong> — an exceptionally convenient gap for the two cities' significant economic relationship. Paris also shares its time zone with Berlin, Madrid, Rome, Amsterdam, and Brussels, giving it seamless connectivity across Western and Central Europe.</p>
           <p>The Paris Stock Exchange (Euronext Paris) trades <strong className="text-foreground">9 AM to 5:30 PM CET/CEST</strong>. French business culture typically includes a 1–2 hour lunch break, making the morning and late afternoon the most productive windows for meetings.</p>
-          <p>From New York (EST), Paris is 6 hours ahead — a <strong className="text-foreground">2 PM–5 PM Paris window (8 AM–11 AM New York)</strong> works well for transatlantic calls.</p>
+          <p>Paris is 6 hours ahead of New York for most of the year — a <strong className="text-foreground">2 PM–5 PM Paris window (8 AM–11 AM New York)</strong> works well for transatlantic calls.</p>
         </div>
       </section>
 

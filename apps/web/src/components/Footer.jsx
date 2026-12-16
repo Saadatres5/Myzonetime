@@ -20,6 +20,9 @@ export default function Footer() {
     { to: '/work-hours-calculator',     label: 'Work Hours Calculator' },
     { to: '/date-calculator',           label: 'Date Calculator' },
     { to: '/sunrise-sunset',            label: 'Sunrise & Sunset' },
+    { to: '/prayer-times',              label: 'Prayer Times' },
+    { to: '/time-management-tips',      label: 'Time Management Tips' },
+    { to: '/windows-time-settings',     label: 'Windows Time Settings' },
   ];
 
   const cityLinks = [

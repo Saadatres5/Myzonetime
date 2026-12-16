@@ -11,7 +11,7 @@ import { gregorianToHijri, formatHijriDate, getHijriMonthSpans } from '@/utils/i
 export default function HijriCalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const { hijriDate, formattedHijri, formattedGregorian } = useIslamicDate(currentDate);
-  const [converterDate, setConverterDate] = useState('2026-12-15');
+  const [converterDate, setConverterDate] = useState(() => new Date().toLocaleDateString('en-CA'));
   const convertedHijri = gregorianToHijri(new Date(`${converterDate}T12:00:00Z`));
 
   useEffect(() => {
@@ -218,7 +218,7 @@ export default function HijriCalendarPage() {
 
       <section className="container mx-auto max-w-5xl px-4 pb-12">
         <p className="text-sm text-muted-foreground">
-          Need to count days between Gregorian dates? Use the <Link to="/date-calculator" className="text-primary hover:underline">Date Calculator</Link>.
+          Need to count days between Gregorian dates? Use the <Link to="/date-calculator" className="text-primary hover:underline">Date Calculator</Link>. For daily prayer times by city, see <Link to="/prayer-times" className="text-primary hover:underline">Prayer Times</Link>.
         </p>
       </section>
 

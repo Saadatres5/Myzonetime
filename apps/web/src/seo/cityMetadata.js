@@ -1,17 +1,6 @@
 import { CITY_SEO_DATA } from '../data/cityPageData.js';
 import { SLUG_TO_ID } from './timeDiffPairs.js';
-import { getZoneFacts } from '../lib/zoneFacts.js';
-
-function getOffsetMinutes(timezone, date) {
-  const name = new Intl.DateTimeFormat('en-US', {
-    timeZone: timezone,
-    timeZoneName: 'shortOffset',
-  }).formatToParts(date).find(part => part.type === 'timeZoneName')?.value;
-  const match = name?.match(/^GMT(?:([+-])(\d{1,2})(?::(\d{2}))?)?$/);
-  if (!match) throw new RangeError(`Unable to determine UTC offset for ${timezone}`);
-  const minutes = Number(match[2] || 0) * 60 + Number(match[3] || 0);
-  return match[1] === '-' ? -minutes : minutes;
-}
+import { getZoneFacts, formatGapSentence } from '../lib/zoneFacts.js';
 
 // City names shared with well-known places elsewhere get their country in
 // the title so the SERP result is unambiguous (Paris, France vs Paris,
@@ -85,20 +74,13 @@ export function getPairPageMeta(slug1, slug2, date = new Date()) {
     };
   }
 
-  const difference = getOffsetMinutes(city2.timezone, date) - getOffsetMinutes(city1.timezone, date);
-  const absolute = Math.abs(difference);
-  const hours = Math.floor(absolute / 60);
-  const minutes = absolute % 60;
-  const duration = [
-    hours ? `${hours} ${hours === 1 ? 'hour' : 'hours'}` : '',
-    minutes ? `${minutes} minutes` : '',
-  ].filter(Boolean).join(' ') || '0 hours';
-  const currentDifference = difference === 0
-    ? `${city1.name} and ${city2.name} currently have the same local time.`
-    : `${city2.name} is currently ${duration} ${difference > 0 ? 'ahead of' : 'behind'} ${city1.name}.`;
+  // Seasonally qualified annual sentence, not a frozen "currently" gap:
+  // prerendered meta descriptions must stay correct across DST transitions.
+  const annualDifference = formatGapSentence(
+    city2.timezone, city1.timezone, city2.name, city1.name, date.getUTCFullYear());
 
   return {
     title: pairTitle(city1.name, city2.name),
-    description: `${currentDifference} Compare live clocks and see how daylight saving affects meeting times.`,
+    description: `${annualDifference} Compare live clocks and meeting times.`,
   };
 }

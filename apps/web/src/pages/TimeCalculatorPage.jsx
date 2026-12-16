@@ -410,7 +410,7 @@ export default function TimeCalculatorPage() {
               To convert a specific time between cities, use the{' '}
               <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link>, to find a call time that suits everyone, try the{' '}
               <Link to="/meeting-planner" className="text-primary hover:underline">meeting planner</Link>, or check the{' '}
-              <Link to="/world-clock" className="text-primary hover:underline">world clock</Link> for the current time anywhere.
+              <Link to="/world-clock" className="text-primary hover:underline">world clock</Link> for the current time anywhere, or read our <Link to="/time-management-tips" className="text-primary hover:underline">time management tips</Link> for using those hours well.
             </p>
           </div>
         </section>

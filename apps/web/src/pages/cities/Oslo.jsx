@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: 'What is the time difference between Oslo and New York?',
-    answer: 'Oslo (CET, UTC+1) is 6 hours ahead of New York (EST, UTC-5) in winter and 5–6 hours ahead during spring and summer, depending on when each country switches its clocks.',
+    answer: 'Oslo is 6 hours ahead of New York for most of the year, in both winter (CET, UTC+1 vs EST, UTC-5) and summer (CEST, UTC+2 vs EDT, UTC-4). For a few weeks in March and late October, when the US and Europe change clocks on different dates, the gap briefly narrows to 5 hours.',
   },
   {
     question: 'What is the time difference between Oslo and Dubai?',

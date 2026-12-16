@@ -32,6 +32,7 @@ const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
 const { canonicalPairSlug, isIndexablePair, INDEXABLE_PAIRS } = await import(pathToFileURL(path.join(root, 'src/seo/timeDiffPairs.js')).href);
 const { getZoneFacts, getZoneGapRange, formatGap, formatGapSentence } = await import(pathToFileURL(path.join(root, 'src/lib/zoneFacts.js')).href);
+const { zoneOffsetMinutes } = await import(pathToFileURL(path.join(root, 'src/lib/wallTime.js')).href);
 const { getCallWindow } = await import(pathToFileURL(path.join(root, 'src/lib/callWindow.js')).href);
 const HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
@@ -95,6 +96,140 @@ for (const [label, pattern] of bannedPhrases) {
   if (pattern.test(sourceText)) err(`banned phrase detected: ${label}`);
 }
 
+
+// ── Seasonal gap-claim validation ────────────────────────────────────────────
+// Every "N hours ahead of/behind <city>" claim in city hero/overview/FAQ
+// copy is checked against IANA offsets for the coming calendar year.
+// Seasonal claims ("in winter"/"in summer"/"in January") must match that
+// season's gap exactly — this is the check that would have caught the
+// Berlin/Rome/Chicago/Toronto/Cairo summer errors, where the claimed value
+// occurs only in DST transition weeks. "Year-round/always" claims must hold
+// every week; "most of the year" claims must hold in both January and July.
+// Season words are read as northern-hemisphere unless the claim is marked
+// Australian/NZ (AEST/AEDT/NZST/NZDT), matching how the copy is written.
+console.log('Dataset: seasonal gap claims');
+{
+  const refYear = new Date().getUTCFullYear() + 1;
+  const nameInfo = new Map();
+  for (const c of Object.values(C)) nameInfo.set(c.name, { zone: c.timezone, lat: c.lat });
+  for (const [alias, zone, lat] of [
+    ['Delhi', 'Asia/Kolkata', 28.6], ['India', 'Asia/Kolkata', 28.6],
+    ['UAE', 'Asia/Dubai', 25.2], ['Colombia', 'America/Bogota', 4.7],
+    ['Costa Rica', 'America/Costa_Rica', 9.9],
+  ]) nameInfo.set(alias, { zone, lat });
+  const names = [...nameInfo.keys()].sort((a, b) => b.length - a.length);
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const nameRe = new RegExp(`\\b(${names.map(esc).join('|')})\\b`, 'g');
+  const wordNums = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
+  const claimRe = new RegExp(
+    String.raw`(?:(\d+(?:\.\d+)?)\s*(?:to|–|-)\s*(\d+(?:\.\d+)?)\s*hours?|(\d+(?:\.\d+)?)\s*hours?(?:\s*(\d+)\s*minutes?)?|(\d+)\s*minutes?|\b(${Object.keys(wordNums).join('|')})\s+hours?)\s+(ahead of|behind|ahead)\b`,
+    'gi');
+  const gapAt = (a, b, month) =>
+    zoneOffsetMinutes(a, Date.UTC(refYear, month, 15, 12)) -
+    zoneOffsetMinutes(b, Date.UTC(refYear, month, 15, 12));
+
+  for (const [slug, city] of Object.entries(C)) {
+    const texts = [
+      ['hero', city.heroDescription],
+      ['overview', city.overview],
+      ...(city.faqs || []).map(f => [f.q, f.a]),
+    ];
+    for (const [label, text] of texts) {
+      if (!text) continue;
+      const claims = [...text.matchAll(claimRe)];
+      let prev = null; // { subject, object, end, sentenceStart }
+      let prevEnd = 0;
+      claims.forEach((m, i) => {
+        const after = text.slice(m.index + m[0].length);
+        if (/^\s+(?:Coordinated Universal Time|UTC)\b/.test(after)) return;
+        const objectMatch = new RegExp(`^\\s+(?:the\\s+)?(${names.map(esc).join('|')})\\b`).exec(after);
+        const object = objectMatch ? objectMatch[1] : null;
+        const claimEnd = m.index + m[0].length + (objectMatch ? objectMatch[0].length : 0);
+        const sentenceStart = Math.max(text.lastIndexOf('. ', m.index), text.lastIndexOf('; ', m.index)) + 1;
+        const before = text.slice(sentenceStart, m.index);
+        const nameHits = [...before.matchAll(nameRe)];
+        const lastHit = nameHits[nameHits.length - 1];
+        let subject = null;
+        if (lastHit) {
+          const between = before.slice(lastHit.index + lastHit[0].length);
+          const explicitSubject = /^\s*(\([^)]*\))?\s+(is|was|stays|remains|sits)(\s+(always|exactly|normally))?\s*$/.test(between);
+          if (explicitSubject) subject = lastHit[1];
+        }
+        if (!subject && prev && prev.sentenceStart === sentenceStart) subject = prev.subject;
+        if (!subject) subject = city.name;
+        const resolvedObject = object || (prev && prev.sentenceStart === sentenceStart ? prev.object : null);
+        const thisPrevEnd = prevEnd;
+        prev = { subject, object: resolvedObject, end: claimEnd, sentenceStart };
+        prevEnd = claimEnd;
+        if (!resolvedObject || resolvedObject === subject) return;
+        const subj = nameInfo.get(subject);
+        const obj = nameInfo.get(resolvedObject);
+        if (!subj || !obj) return;
+
+        const direction = m[7].startsWith('ahead') ? 1 : -1;
+        const isRange = m[1] !== undefined;
+        const claimed = isRange
+          ? [Number(m[1]) * 60 * direction, Number(m[2]) * 60 * direction]
+          : [((m[3] !== undefined ? Number(m[3]) * 60 + Number(m[4] || 0)
+              : m[5] !== undefined ? Number(m[5])
+              : wordNums[m[6].toLowerCase()] * 60)) * direction];
+        const nextStart = i + 1 < claims.length ? claims[i + 1].index : text.length;
+        const sentenceEnd = text.indexOf('. ', claimEnd);
+        let afterSeg = text.slice(claimEnd, Math.min(nextStart, sentenceEnd === -1 ? text.length : sentenceEnd));
+        afterSeg = afterSeg.replace(/\(([^)]*)\)/g, (whole, inner) =>
+          /\b(AEST|AEDT|NZST|NZDT)\b/.test(inner) ? ` ${inner} ` : ' ');
+        if (!/\bboth\b[^.]*\bwinter\b[^.]*\bsummer\b|\bwinter and (?:in )?summer\b/i.test(afterSeg)) {
+          afterSeg = afterSeg.split(/,\s|\s+and\s+|\s+while\s+|;|—/)[0];
+        }
+        const beforeSeg = text.slice(i > 0 ? thisPrevEnd : sentenceStart, m.index);
+        const context = `${beforeSeg} ${afterSeg}`;
+        const fail = (why) => err(`${slug} (${label}): "${m[0]} ${resolvedObject}" — ${subject} vs ${resolvedObject} ${why} [${text.slice(Math.max(0, m.index - 40), claimEnd + 40)}]`);
+
+        const range = getZoneGapRange(subj.zone, obj.zone, refYear);
+        if (isRange) {
+          const abs = range.map(Math.abs);
+          const lo = Math.min(...claimed.map(Math.abs));
+          const hi = Math.max(...claimed.map(Math.abs));
+          if (lo !== Math.min(...abs) || hi !== Math.max(...abs)) {
+            fail(`range ${lo / 60}-${hi / 60}h does not match IANA range ${Math.min(...abs) / 60}-${Math.max(...abs) / 60}h in ${refYear}`);
+          }
+          return;
+        }
+        const value = claimed[0];
+        if (!range.includes(value)) {
+          fail(`claimed ${value / 60}h is outside IANA gap range ${range.map(g => g / 60).join(', ')}h in ${refYear}`);
+          return;
+        }
+        const southern = /\b(Australian|AEST|AEDT|NZST|NZDT)\b/.test(context);
+        const seasons = [];
+        // A season word before the claim only counts when it opens the
+        // sentence ("In summer, Paris is ..."), not when it belonged to
+        // the previous claim in the same sentence.
+        const beforeSeason = thisPrevEnd <= sentenceStart ? beforeSeg : '';
+        if (/\bwinter\b/i.test(afterSeg) || (seasons.length === 0 && /\bwinter\b/i.test(beforeSeason) && !/\bsummer\b/i.test(afterSeg))) seasons.push(southern ? 6 : 0);
+        if (/\bsummer\b/i.test(afterSeg) || (seasons.length === 0 && /\bsummer\b/i.test(beforeSeason) && !/\bwinter\b/i.test(afterSeg))) seasons.push(southern ? 0 : 6);
+        if (/\bJanuary\b/.test(afterSeg)) seasons.push(0);
+        if (/\bJuly\b/.test(afterSeg)) seasons.push(6);
+        for (const month of seasons) {
+          const expected = gapAt(subj.zone, obj.zone, month);
+          if (value !== expected) {
+            fail(`claimed ${value / 60}h but IANA gap in ${month === 0 ? 'January' : 'July'} ${refYear} is ${expected / 60}h`);
+          }
+        }
+        const qualifierContext = `${/\b(always|year-round)\s*$/.test(beforeSeg.trimEnd()) ? 'always ' : ''}${afterSeg}`;
+        if (/\b(year-round|always|throughout the year|all year)\b/i.test(qualifierContext) && range.length !== 1) {
+          fail(`claimed year-round but IANA gap varies (${range.map(g => g / 60).join(', ')}h) in ${refYear}`);
+        }
+        if (/\bmost of the year\b/i.test(afterSeg)) {
+          if (value !== gapAt(subj.zone, obj.zone, 0) || value !== gapAt(subj.zone, obj.zone, 6)) {
+            fail(`claimed ${value / 60}h for most of the year but January/July ${refYear} gaps are ${gapAt(subj.zone, obj.zone, 0) / 60}h/${gapAt(subj.zone, obj.zone, 6) / 60}h`);
+          }
+        }
+      });
+    }
+  }
+}
+
 const robotsText = fs.existsSync(path.join(dist, 'robots.txt'))
   ? fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8')
   : '';
@@ -115,6 +250,19 @@ const knownPairClaims = [
   ['London', 'Europe/London', 'New York', 'America/New_York'],
   ['Tehran', 'Asia/Tehran', 'London', 'Europe/London'],
   ['Cairo', 'Africa/Cairo', 'London', 'Europe/London'],
+  ['Cairo', 'Africa/Cairo', 'Dubai', 'Asia/Dubai'],
+  ['Berlin', 'Europe/Berlin', 'New York', 'America/New_York'],
+  ['Rome', 'Europe/Rome', 'New York', 'America/New_York'],
+  ['Paris', 'Europe/Paris', 'New York', 'America/New_York'],
+  ['Oslo', 'Europe/Oslo', 'New York', 'America/New_York'],
+  ['Chicago', 'America/Chicago', 'London', 'Europe/London'],
+  ['Toronto', 'America/Toronto', 'London', 'Europe/London'],
+  ['Auckland', 'Pacific/Auckland', 'Los Angeles', 'America/Los_Angeles'],
+  ['Vancouver', 'America/Vancouver', 'Toronto', 'America/Toronto'],
+  ['Tokyo', 'Asia/Tokyo', 'Vancouver', 'America/Vancouver'],
+  ['Casablanca', 'Africa/Casablanca', 'Dubai', 'Asia/Dubai'],
+  ['Mumbai', 'Asia/Kolkata', 'Dubai', 'Asia/Dubai'],
+  ['Mumbai', 'Asia/Kolkata', 'Singapore', 'Asia/Singapore'],
 ];
 
 function validatePairClaims(html, page) {
@@ -166,12 +314,42 @@ const directionAssertions = {
   '/dubai': [
     ['Mumbai', '1 hour 30 minutes ahead of Dubai'],
   ],
+  '/paris': [
+    ['Paris', 'Paris is 6 hours ahead of New York for most of the year'],
+    ['Paris', 'It is never 7 hours'],
+  ],
+  '/berlin': [['Berlin', 'Berlin is 6 hours ahead of New York for most of the year']],
+  '/rome': [['Rome', 'Rome is 6 hours ahead of New York for most of the year']],
+  '/chicago': [['Chicago', 'Chicago is 6 hours behind London for most of the year']],
+  '/toronto': [['Toronto', 'Toronto is 5 hours behind London for most of the year']],
+  '/cairo': [
+    ['Cairo', 'Cairo is 2 hours ahead of London in both winter'],
+    ['Cairo', '1 hour behind Dubai in summer'],
+  ],
+  '/auckland': [['Auckland', 'Auckland is 21 hours ahead of Los Angeles in January']],
+  '/vancouver': [
+    ['Vancouver', 'Vancouver stays on UTC−7 year-round'],
+    ['Tokyo', 'Tokyo (UTC+9, no DST) is 16 hours ahead of Vancouver'],
+  ],
+  '/casablanca': [
+    ['Casablanca', 'Casablanca stays on Western European Time (UTC+0) year-round'],
+    ['Casablanca', 'Casablanca (UTC+0) is 4 hours behind Dubai (UTC+4) year-round'],
+  ],
 };
 
 const bannedExactClaims = {
   '/new-york': ['+5 hrs (EST/GMT) / +4 hrs (EDT/BST)', '+6 hrs (EST/CET) / +5 hrs (EDT/CEST)'],
   '/london': ['−5 hrs (GMT/EST) / −4 hrs (BST/EDT)', '−8 hrs (GMT/PST) / −7 hrs (BST/PDT)'],
   '/dubai': ['9:30 AM to 6:30 PM'],
+  '/paris': ['briefly be 5 or 7 hours'],
+  '/berlin': ['5 hours ahead in summer (CEST vs EDT)'],
+  '/rome': ['Rome is 6 hours ahead of New York in winter and 5 hours ahead in summer'],
+  '/chicago': ['6 hours behind London in winter and 5 hours behind in summer'],
+  '/toronto': ['5 hours behind London in winter and 4 hours behind in summer'],
+  '/cairo': ["Cairo's offset stays fixed", '1 hour ahead in summer (BST)'],
+  '/auckland': ['20 hours ahead of Los Angeles in winter'],
+  '/vancouver': ['Vancouver is 3 hours behind Toronto year-round', '17 hours ahead of Vancouver in winter'],
+  '/casablanca': ['Outside Ramadan, Casablanca is 3 hours behind Dubai', 'temporarily reverting to UTC+0 during Ramadan'],
 };
 
 // ── Built-page checks ───────────────────────────────────────────────────────
@@ -205,7 +383,7 @@ for (const pair of requiredPairs) {
   if (!sitemap.includes(`${BASE}${route}`)) err(`${route}: required comparison page is missing from sitemap.xml`);
 }
 const titles = new Map(), descs = new Map();
-const pairInbound = new Map();
+const inboundLinks = new Map(pages.map(p => [p, new Set()]));
 for (const p of pages) {
   const html = fs.readFileSync(path.join(dist, p === '/' ? '' : p, 'index.html'), 'utf8');
   const pageText = html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -227,10 +405,9 @@ for (const p of pages) {
     err(`${p}: redirecting or legacy Google Ads Settings URL is present`);
   }
 
-  for (const pair of INDEXABLE_PAIRS) {
-    if (html.includes(`/time-difference/${pair}`) || html.includes(`https://myzonetime.com/time-difference/${pair}`)) {
-      pairInbound.set(pair, (pairInbound.get(pair) || 0) + 1);
-    }
+  for (const m of html.matchAll(/<a[^>]*href="(\/[^"#?]*)"/g)) {
+    const target = m[1].replace(/\/$/, '') || '/';
+    if (target !== p && inboundLinks.has(target)) inboundLinks.get(target).add(p);
   }
   if (p.startsWith('/embed')) continue;
   const gtmIdOccurrences = (html.match(/GTM-N637W5GD/g) || []).length;
@@ -277,8 +454,12 @@ if (sitemapUrls.length !== pages.length) {
 for (const pair of INDEXABLE_PAIRS) {
   const route = `/time-difference/${pair}`;
   if (!pages.includes(route)) err(`${route}: indexable pair was not prerendered`);
-  if ((pairInbound.get(pair) || 0) < 1) warn(`${route}: indexable pair has no inbound page reference`);
 }
+const orphans = pages.filter(p => p !== '/' && inboundLinks.get(p).size === 0);
+for (const orphan of orphans) {
+  err(`${orphan}: orphan page — no inbound internal links from other prerendered pages`);
+}
+console.log(`Orphan pages: ${orphans.length} of ${pages.length}`);
 
 console.log(`\n${pages.length} pages checked — ${errors} error(s), ${warns} warning(s)`);
 process.exit(errors ? 1 : 0);

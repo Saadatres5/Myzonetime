@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Clock, Globe, ArrowRight, Sun, Info } from 'lucide-react';
 import { getCityData } from '@/data/cityPageData.js';
-import { pairPath, isIndexablePair, canonicalPairSlug } from '@/seo/timeDiffPairs.js';
+import { indexablePairsForCity } from '@/seo/timeDiffPairs.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import FAQSection from '@/components/FAQSection.jsx';
@@ -92,13 +92,16 @@ export default function DynamicCityPage() {
 
   // Only link to cities that actually have a page (avoids links to 404s)
   const existingRelated = (city.relatedCities || []).filter(slug => !!getCityData(slug) || KNOWN_HAND_BUILT.has(slug));
-  // Only link to time-difference pages that are real, indexable pages
-  const pairLinks = existingRelated.slice(0, 6).map(slug => {
-    const canon = canonicalPairSlug(`${citySlug}-and-${slug}`);
-    if (!canon || !isIndexablePair(canon)) return null;
-    const rel = getCityData(slug);
-    return { slug, href: `/time-difference/${canon}`, label: rel ? rel.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) };
-  }).filter(Boolean);
+  // Link every indexable time-difference pair involving this city, so no
+  // pair page is an orphan relying on the sitemap alone.
+  const pairLinks = indexablePairsForCity(citySlug).map(({ pair, other }) => {
+    const rel = getCityData(other);
+    return {
+      slug: other,
+      href: `/time-difference/${pair}`,
+      label: rel ? rel.name : other.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+    };
+  });
   const zoneFacts = getZoneFacts(city.timezone);
 
   const faqs = [
@@ -220,7 +223,7 @@ export default function DynamicCityPage() {
                     to={href}
                     className="flex items-center justify-between px-4 py-3 rounded-xl bg-card border border-border/50 hover:border-primary/40 hover:bg-primary/5 transition-colors text-sm"
                   >
-                    <span>{city.name} vs {label}</span>
+                    <span>{city.name}–{label} time difference</span>
                     <ArrowRight className="w-4 h-4 text-primary shrink-0" />
                   </Link>
               ))}

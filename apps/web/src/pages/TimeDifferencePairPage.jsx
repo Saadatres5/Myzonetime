@@ -38,9 +38,11 @@ import {
   SLUG_TO_ID,
   splitPair,
   canonicalOrder,
-  pairPath,
+  pairCities,
   isIndexablePair,
+  relatedIndexablePairs,
 } from '@/seo/timeDiffPairs.js';
+import { getZoneFacts } from '@/lib/zoneFacts.js';
 
 // ── Time helpers ──────────────────────────────────────────────────────────────
 
@@ -90,8 +92,8 @@ function getHoursDiff(tz1, tz2) {
 }
 
 
-// Gap in hours (city2 minus city1) sampled every week of the year, so meta tags stay correct
-// all year instead of freezing whatever the gap was on the day the site was built.
+// Gap in hours (city2 minus city1) sampled every week of the coming year, so annual
+// claims stay correct instead of freezing whatever the gap was on the day the site was built.
 // Weekly (not monthly) sampling matters for pairs such as New York-London, whose clocks change
 // on different dates: the gap is 5h for most of the year but 4h for a few weeks.
 function weeklyGapInfo(tz1, tz2) {
@@ -103,11 +105,10 @@ function weeklyGapInfo(tz1, tz2) {
       return m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0)) : 0;
     } catch { return 0; }
   };
-  const y = new Date().getUTCFullYear();
   const counts = new Map();
   let total = 0;
   for (let day = 0; day < 364; day += 7) {
-    const d = new Date(Date.UTC(y, 0, 1 + day, 12));
+    const d = new Date(Date.now() + day * 24 * 60 * 60 * 1000);
     const g = (off(tz2, d) - off(tz1, d)) / 60;
     counts.set(g, (counts.get(g) || 0) + 1);
     total++;
@@ -167,10 +168,14 @@ function offsetMinutes(timezone, date) {
   } catch { return 0; }
 }
 
-/** true when the zone's UTC offset differs between January and July. */
+/** true when the zone's UTC offset changes at any point in the coming year. */
 function observesDst(timezone) {
-  const y = new Date().getUTCFullYear();
-  return offsetMinutes(timezone, new Date(Date.UTC(y, 0, 15))) !== offsetMinutes(timezone, new Date(Date.UTC(y, 6, 15)));
+  const offsets = new Set();
+  for (let day = 0; day < 364; day += 14) {
+    offsets.add(offsetMinutes(timezone, new Date(Date.now() + day * 24 * 60 * 60 * 1000)));
+    if (offsets.size > 1) return true;
+  }
+  return false;
 }
 
 const TABLE_HOURS = [6, 9, 12, 15, 18, 21];
@@ -276,8 +281,6 @@ export default function TimeDifferencePairPage() {
   const tzName1 = getTimezoneName(city1.timezone);
   const tzName2 = getTimezoneName(city2.timezone);
   const diffAbs = Math.abs(diff);
-  const ahead = diff > 0 ? city2.name : city1.name;
-  const behind = diff > 0 ? city1.name : city2.name;
   const canonicalUrl = `https://myzonetime.com/time-difference/${canonicalSlug}`;
 
   // ── Meta strings ──
@@ -296,6 +299,34 @@ export default function TimeDifferencePairPage() {
     : briefly
       ? `The time difference is ${num(lo)} ${unit(lo)} for most of the year, and ${otherGaps.map(num).join(' or ')} hours for a few weeks when the two places change their clocks on different dates.`
       : `The time difference stays at ${num(lo)} ${unit(lo)} throughout the year.`;
+  // Explicit-subject annual sentence (city2 relative to city1). The live
+  // "right now" gap is shown in the hero/banner and updates client-side;
+  // FAQ answers use this seasonally qualified form so the prerendered
+  // HTML and FAQ schema do not go stale at DST transitions.
+  const annualGapSentence = (() => {
+    const values = gapInfo.values;
+    if (values.length === 1 && values[0] === 0) {
+      return `${city2.name} and ${city1.name} have the same local time year-round.`;
+    }
+    if (values.every(v => v > 0) || values.every(v => v < 0)) {
+      const direction = values[0] > 0 ? 'ahead of' : 'behind';
+      const durations = values.map(v => fmtDiff(Math.abs(v))).join(' or ');
+      const qualifier = values.length === 1
+        ? (dst1 || dst2 ? ' for most of the year' : ' year-round')
+        : ', depending on the season';
+      return `${city2.name} is ${durations} ${direction} ${city1.name}${qualifier}.`;
+    }
+    const parts = values.map(v => v === 0
+      ? 'the same time as'
+      : `${fmtDiff(Math.abs(v))} ${v > 0 ? 'ahead of' : 'behind'}`);
+    return `${city2.name} is ${parts.join(' or ')} ${city1.name}, depending on the season.`;
+  })();
+  const zoneFactSentence = (city) => {
+    const facts = getZoneFacts(city.timezone);
+    return facts.observesDst
+      ? `${city.name} uses the ${city.timezone} timezone, at ${facts.standardLabel} in standard time and ${facts.daylightLabel} during daylight saving time.`
+      : `${city.name} uses the ${city.timezone} timezone and stays at ${facts.currentLabel} year-round under current time zone rules.`;
+  };
   const pairMeta = getPairPageMeta(slug1, slug2);
   const pageTitle = pairMeta.title;
   const pageDesc = pairMeta.description;
@@ -304,17 +335,13 @@ export default function TimeDifferencePairPage() {
   const faqs = [
     {
       question: `What is the time difference between ${city1.name} and ${city2.name}?`,
-      answer: diff === 0
-        ? `${city1.name} and ${city2.name} currently have the same local time at ${offset1}. ${annualGapText}`
-        : `${city2.name} (${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} (${offset1}). ${annualGapText}`,
+      answer: `${annualGapSentence} ${annualGapText} The live clocks at the top of this page show the gap in effect right now.`,
     },
     ...(c1 && c2 ? [{
       question: diff === 0 && !varies
         ? `Is ${c2.inSentence} time the same as ${c1.inSentence} time?`
-        : `How many hours ${diff > 0 ? 'ahead' : 'behind'} is ${c2.inSentence} from ${c1.inSentence}?`,
-      answer: diff === 0
-        ? `Yes, right now. ${c2.plain} (${city2.name}) and ${c1.plain} (${city1.name}) are both at ${offset1}. ${annualGapText}`
-        : `${c2.plain} (${city2.name}, ${offset2}) is currently ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${c1.plain} (${city1.name}, ${offset1}). ${annualGapText}`,
+        : `How many hours ahead or behind is ${c2.inSentence} from ${c1.inSentence}?`,
+      answer: `${annualGapSentence} ${annualGapText}`,
     }] : []),
     {
       question: `What is the best time to schedule a meeting between ${city1.name} and ${city2.name}?`,
@@ -324,17 +351,15 @@ export default function TimeDifferencePairPage() {
     },
     {
       question: `Is ${city1.name} ahead of or behind ${city2.name}?`,
-      answer: diff === 0
-        ? `${city1.name} and ${city2.name} currently have the same local time, so neither is ahead or behind the other.`
-        : `${ahead} is ${fmtDiff(diffAbs)} ahead of ${behind} right now.`,
+      answer: annualGapSentence,
     },
     {
       question: `What timezone does ${city1.name} use?`,
-      answer: `${city1.name} uses the ${city1.timezone} timezone (${tzName1}), currently at ${offset1} UTC.`,
+      answer: zoneFactSentence(city1),
     },
     {
       question: `What timezone does ${city2.name} use?`,
-      answer: `${city2.name} uses the ${city2.timezone} timezone (${tzName2}), currently at ${offset2} UTC.`,
+      answer: zoneFactSentence(city2),
     },
     {
       question: `Do ${city1.name} and ${city2.name} observe daylight saving time?`,
@@ -442,9 +467,10 @@ export default function TimeDifferencePairPage() {
             {/* TL;DR — the direct answer for AI extraction */}
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {diff === 0
-                ? `${city1.name} and ${city2.name} are in the same time zone. No time difference.`
+                ? `${city1.name} and ${city2.name} have the same local time right now.`
                 : `${city2.name} is ${fmtDiff(diffAbs)} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name} right now.`
-              }
+              }{' '}
+              {annualGapText}
             </p>
           </div>
 
@@ -528,18 +554,12 @@ export default function TimeDifferencePairPage() {
               About the {city1.name}–{city2.name} time difference
             </h2>
             <p>
-              {city1.name} ({city1.country}) operates on the <strong className="text-foreground">{city1.timezone}</strong> timezone,
-              currently at <strong className="text-foreground">{offset1}</strong>.{' '}
-              {city2.name} ({city2.country}) operates on <strong className="text-foreground">{city2.timezone}</strong>,
-              currently at <strong className="text-foreground">{offset2}</strong>.
+              {zoneFactSentence(city1)} {zoneFactSentence(city2)}
             </p>
-            {diff !== 0 && (
-              <p>
-                The current difference is <strong className="text-foreground">{fmtDiff(diffAbs)}</strong>, with{' '}
-                <strong className="text-foreground">{ahead}</strong> being ahead.{' '}
-                {annualGapText}
-              </p>
-            )}
+            <p>
+              {annualGapSentence} {annualGapText} The live clocks above show
+              the offsets in effect right now ({city1.name}: {offset1} · {city2.name}: {offset2}).
+            </p>
             <p>
               To check the time difference on a specific future date (important when DST transitions
               are approaching), use the{' '}
@@ -594,32 +614,21 @@ export default function TimeDifferencePairPage() {
           <section aria-labelledby="related-heading" className="space-y-3">
             <h2 id="related-heading" className="text-base font-semibold text-foreground">Related time differences</h2>
             <div className="flex flex-wrap gap-2 text-sm">
-              {[
-                { a: 'new-york', b: 'london' },
-                { a: 'dubai', b: 'london' },
-                { a: 'dubai', b: 'new-york' },
-                { a: 'london', b: 'singapore' },
-                { a: 'sydney', b: 'london' },
-                { a: 'oslo', b: 'london' },
-                { a: 'istanbul', b: 'london' },
-                { a: 'riyadh', b: 'london' },
-              ]
-                .filter(p => !(p.a === slug1 && p.b === slug2) && !(p.a === slug2 && p.b === slug1))
-                .slice(0, 6)
-                .map(p => {
-                  const c1 = citiesData.find(c => c.id === SLUG_TO_ID[p.a]);
-                  const c2 = citiesData.find(c => c.id === SLUG_TO_ID[p.b]);
-                  if (!c1 || !c2) return null;
-                  return (
-                    <Link
-                      key={`${p.a}-${p.b}`}
-                      to={pairPath(p.a, p.b)}
-                      className="px-3 py-1.5 rounded-full bg-muted border border-border/40 hover:bg-muted/70 hover:text-primary transition-colors"
-                    >
-                      {c1.name} ↔ {c2.name}
-                    </Link>
-                  );
-                })}
+              {relatedIndexablePairs(canonicalSlug).map(pair => {
+                const cities = pairCities(pair);
+                const a = citiesData.find(c => c.id === SLUG_TO_ID[cities[0]]);
+                const b = citiesData.find(c => c.id === SLUG_TO_ID[cities[1]]);
+                if (!a || !b) return null;
+                return (
+                  <Link
+                    key={pair}
+                    to={`/time-difference/${pair}`}
+                    className="px-3 py-1.5 rounded-full bg-muted border border-border/40 hover:bg-muted/70 hover:text-primary transition-colors"
+                  >
+                    {a.name}–{b.name} time difference
+                  </Link>
+                );
+              })}
               <Link
                 to="/time-difference-calculator"
                 className="px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 transition-colors"

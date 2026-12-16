@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HighImpressionLinks from './components/HighImpressionLinks.jsx';
+import CityPairLinks from './components/CityPairLinks.jsx';
 import EntitySchema from './components/EntitySchema.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
@@ -149,8 +150,14 @@ function PageSkeleton() {
   );
 }
 
+const HAND_BUILT_CITY_SLUGS = new Set([
+  'london', 'dubai', 'new-york', 'tokyo', 'singapore', 'sydney', 'riyadh',
+  'abu-dhabi', 'istanbul', 'oslo', 'bangkok', 'paris', 'kuala-lumpur',
+]);
+
 function AppContent({ settings, updateSetting }) {
   const location = useLocation();
+  const citySlug = location.pathname.replace(/^\//, '');
 
   return (
     <div className="min-h-screen flex flex-col w-full bg-background text-foreground">
@@ -193,6 +200,7 @@ function AppContent({ settings, updateSetting }) {
           </Routes>
         </Suspense>
       </ErrorBoundary>
+      {HAND_BUILT_CITY_SLUGS.has(citySlug) && <CityPairLinks slug={citySlug} />}
       <HighImpressionLinks />
       <Footer />
     </div>

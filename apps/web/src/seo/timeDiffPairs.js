@@ -220,3 +220,44 @@ export const INDEXABLE_PAIRS = new Set([
 export function isIndexablePair(canonicalSlug) {
   return INDEXABLE_PAIRS.has(canonicalSlug);
 }
+
+/** The two city slugs of a canonical pair slug, or null. */
+export function pairCities(canonicalSlug) {
+  const parts = splitPair(canonicalSlug);
+  return parts ? canonicalOrder(parts[0], parts[1]) : null;
+}
+
+/**
+ * Every indexable pair involving `slug`, as { pair, other } sorted by the
+ * other city's canonical order. City pages link to all of these so no
+ * indexable pair page is an orphan relying on the sitemap alone.
+ */
+export function indexablePairsForCity(slug) {
+  const out = [];
+  for (const pair of INDEXABLE_PAIRS) {
+    const cities = pairCities(pair);
+    if (!cities || !cities.includes(slug)) continue;
+    out.push({ pair, other: cities[0] === slug ? cities[1] : cities[0] });
+  }
+  return out.sort((a, b) => CANONICAL_ORDER.indexOf(a.other) - CANONICAL_ORDER.indexOf(b.other));
+}
+
+/**
+ * Indexable pairs sharing a city with `canonicalSlug` (excluding itself),
+ * for the pair page's Related block. Pairs sharing the first city come
+ * first, then pairs sharing the second, each in canonical order.
+ */
+export function relatedIndexablePairs(canonicalSlug, limit = 12) {
+  const cities = pairCities(canonicalSlug);
+  if (!cities) return [];
+  const seen = new Set([canonicalSlug]);
+  const out = [];
+  for (const slug of cities) {
+    for (const { pair } of indexablePairsForCity(slug)) {
+      if (seen.has(pair)) continue;
+      seen.add(pair);
+      out.push(pair);
+    }
+  }
+  return out.slice(0, limit);
+}

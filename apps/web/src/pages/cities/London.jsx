@@ -38,7 +38,7 @@ export default function London() {
     { question: 'What is the time difference between London and New York?', answer: formatGapSentence('Europe/London', 'America/New_York', 'London', 'New York') },
     { question: 'What is the time difference between London and Los Angeles?', answer: formatGapSentence('Europe/London', 'America/Los_Angeles', 'London', 'Los Angeles') },
     { question: 'What is the time difference between London and Dubai?', answer: 'Dubai (UTC+4) is 4 hours ahead of London in winter (GMT) and 3 hours ahead in summer (BST, UTC+1).' },
-    { question: 'What is the time difference between London and Sydney?', answer: 'Sydney is typically 10–11 hours ahead of London, depending on whether the UK and Australia are both observing summer time. The gap varies between 9 and 11 hours throughout the year.' },
+    { question: 'What is the time difference between London and Sydney?', answer: 'Sydney is 9 to 11 hours ahead of London, depending on the season: 11 hours in January, when Sydney is on AEDT and London is on GMT, and 9 hours in July, when Sydney is on AEST and London is on BST.' },
     { question: 'Does London observe daylight saving time?', answer: 'Yes. The UK observes British Summer Time (BST, UTC+1) from the last Sunday of March to the last Sunday of October each year.' },
     { question: 'What is GMT?', answer: 'GMT stands for Greenwich Mean Time — the time at the Royal Observatory in Greenwich, London. It is UTC+0 and serves as the baseline from which all world time zones are measured.' },
     { question: 'What is the current time in the UK?', answer: 'The whole of the United Kingdom follows London time: GMT (UTC+0) in winter and BST (UTC+1) in summer. The live clock at the top of this page shows the current UK time.' },

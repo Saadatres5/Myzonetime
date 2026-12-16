@@ -10,12 +10,14 @@ test('city metadata uses the IANA timezone and maintained offset data', () => {
   assert.match(london.description, /seasonal DST/);
 });
 
-test('pair metadata handles seasonal and half-hour differences', () => {
+test('pair metadata uses seasonally qualified annual differences', () => {
   const transition = getPairPageMeta('london', 'new-york', new Date('2026-03-15T12:00:00Z'));
   const halfHour = getPairPageMeta('london', 'mumbai', new Date('2026-01-15T12:00:00Z'));
 
-  assert.match(transition.description, /New York is currently 4 hours behind London/);
-  assert.match(halfHour.description, /Mumbai is currently 5 hours 30 minutes ahead of London/);
+  // Not the frozen transition-week gap: the annual sentence holds all year.
+  assert.match(transition.description, /New York is 5 hours behind London year-round except during DST transition weeks/);
+  assert.match(halfHour.description, /Mumbai is 4 hours 30 minutes or 5 hours 30 minutes ahead of London, depending on the DST season/);
+  assert.doesNotMatch(transition.description, /currently/);
 });
 
 test('indexable city-pair metadata stays within title and description length targets year-round', () => {

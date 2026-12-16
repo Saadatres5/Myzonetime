@@ -11,6 +11,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HighImpressionLinks from './components/HighImpressionLinks.jsx';
+import CityPairLinks from './components/CityPairLinks.jsx';
 import EntitySchema from './components/EntitySchema.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 
@@ -123,6 +124,11 @@ const STATIC_ROUTE_COMPONENTS = {
   'es-hora-miami': SpanishMiamiTimePage,
 };
 
+const HAND_BUILT_CITY_SLUGS = new Set([
+  'london', 'dubai', 'new-york', 'tokyo', 'singapore', 'sydney', 'riyadh',
+  'abu-dhabi', 'istanbul', 'oslo', 'bangkok', 'paris', 'kuala-lumpur',
+]);
+
 function SSRApp({ url, helmetContext }) {
   return (
     <HelmetProvider context={helmetContext}>
@@ -161,6 +167,9 @@ function SSRApp({ url, helmetContext }) {
             <Route path="/:citySlug"    element={<DynamicCityPage />} />
             <Route path="*"             element={<NotFoundPage />} />
           </Routes></Suspense>
+          {HAND_BUILT_CITY_SLUGS.has(url.replace(/^\//, '')) && (
+            <CityPairLinks slug={url.replace(/^\//, '')} />
+          )}
           <HighImpressionLinks />
           <Footer />
         </div>

@@ -233,7 +233,7 @@ export default function Bangkok() {
           <h2 className="text-2xl font-bold text-foreground">About Bangkok's Time Zone</h2>
           <p>Bangkok, Thailand's capital and largest city, operates on <strong className="text-foreground">Indochina Time (ICT, UTC+7)</strong>. Thailand has never observed daylight saving time, making Bangkok's offset predictable and constant year-round — a significant convenience for international business scheduling.</p>
           <p>Bangkok shares ICT with several Southeast Asian neighbours including Ho Chi Minh City, Hanoi, Phnom Penh, and Vientiane. Singapore and Kuala Lumpur are 1 hour ahead (UTC+8), while Jakarta is on the same offset (UTC+7).</p>
-          <p>For teams coordinating with Bangkok from London, the sweet spot is <strong className="text-foreground">8–11 AM London time (3–6 PM Bangkok)</strong>. From Dubai (UTC+4), Bangkok is 3 hours ahead — a 9 AM Dubai start equals noon in Bangkok, providing excellent morning overlap.</p>
+          <p>For teams coordinating with Bangkok from London, the sweet spot is <strong className="text-foreground">8–11 AM London time in winter (3–6 PM Bangkok)</strong>. From Dubai (UTC+4), Bangkok is 3 hours ahead — a 9 AM Dubai start equals noon in Bangkok, providing excellent morning overlap.</p>
           <p>The Stock Exchange of Thailand (SET) trades <strong className="text-foreground">10 AM to 12:30 PM and 2:30 PM to 4:30 PM ICT</strong> on weekdays.</p>
         </div>
       </section>

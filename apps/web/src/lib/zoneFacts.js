@@ -6,7 +6,6 @@ const ZONE_ABBREVIATIONS = {
   'America/Miami': ['EST', 'EDT'],
   'America/Chicago': ['CST', 'CDT'],
   'America/Toronto': ['EST', 'EDT'],
-  'America/Vancouver': ['PST', 'PDT'],
   'Europe/Zurich': ['CET', 'CEST'],
   'Europe/Vienna': ['CET', 'CEST'],
   'Europe/Stockholm': ['CET', 'CEST'],
@@ -32,43 +31,62 @@ function formatOffset(minutes) {
   return `UTC${sign}${hours}${remainder ? `:${String(remainder).padStart(2, '0')}` : ''}`;
 }
 
-function zoneLabel(timeZone, date) {
+function zoneLabel(timeZone, date, offset, standardOffset, daylightOffset) {
   const labels = ZONE_ABBREVIATIONS[timeZone];
-  if (labels) {
-    const year = date.getUTCFullYear();
-    const january = zoneOffsetMinutes(timeZone, Date.UTC(year, 0, 15, 12));
-    const july = zoneOffsetMinutes(timeZone, Date.UTC(year, 6, 15, 12));
-    const current = zoneOffsetMinutes(timeZone, date.getTime());
-    return labels[january !== july && current !== january ? 1 : 0];
+  // Only use the hardcoded pair when the zone still alternates between the
+  // two offsets. A zone that has stopped switching (e.g. America/Vancouver
+  // staying on UTC-7 under current rules) must fall through to Intl, which
+  // reports the abbreviation actually in effect.
+  if (labels && standardOffset !== daylightOffset) {
+    return labels[offset === daylightOffset ? 1 : 0];
   }
+  if (labels && labels[0] === labels[1]) return labels[0];
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     timeZoneName: 'short',
   }).formatToParts(date);
-  return parts.find(part => part.type === 'timeZoneName')?.value || formatOffset(zoneOffsetMinutes(timeZone, date.getTime()));
+  return parts.find(part => part.type === 'timeZoneName')?.value || formatOffset(offset);
 }
 
+const zoneFactsCache = new Map();
+
 export function getZoneFacts(timeZone, date = new Date()) {
-  const year = date.getUTCFullYear();
-  const standardDate = new Date(Date.UTC(year, 0, 15, 12));
-  const daylightDate = new Date(Date.UTC(year, 6, 15, 12));
-  const standardOffset = zoneOffsetMinutes(timeZone, standardDate.getTime());
-  const daylightOffset = zoneOffsetMinutes(timeZone, daylightDate.getTime());
+  const cacheKey = `${timeZone}|${date.toISOString().slice(0, 10)}`;
+  const cached = zoneFactsCache.get(cacheKey);
+  if (cached) return cached;
+
+  // Sample the coming year rather than January/July of the calendar year.
+  // A zone whose rules changed mid-year (America/Vancouver staying on
+  // UTC-7 from March 2026, Africa/Casablanca on UTC+0 from September 2026
+  // in current tzdata) then reports its current behaviour instead of the
+  // pattern it followed earlier in the year.
+  let standardOffset = Infinity;
+  let daylightOffset = -Infinity;
+  let standardDate = date;
+  let daylightDate = date;
+  for (let step = 0; step <= 26; step++) {
+    const sample = new Date(date.getTime() + step * 14 * 24 * 60 * 60 * 1000);
+    const offset = zoneOffsetMinutes(timeZone, sample.getTime());
+    if (offset < standardOffset) { standardOffset = offset; standardDate = sample; }
+    if (offset > daylightOffset) { daylightOffset = offset; daylightDate = sample; }
+  }
   const observesDst = standardOffset !== daylightOffset;
   const currentOffset = zoneOffsetMinutes(timeZone, date.getTime());
 
-  return {
+  const facts = {
     currentOffset,
     currentLabel: formatOffset(currentOffset),
     standardOffset,
     standardLabel: formatOffset(standardOffset),
     daylightOffset,
     daylightLabel: formatOffset(daylightOffset),
-    standardName: zoneLabel(timeZone, standardDate),
-    daylightName: zoneLabel(timeZone, daylightDate),
-    currentName: zoneLabel(timeZone, date),
+    standardName: zoneLabel(timeZone, standardDate, standardOffset, standardOffset, daylightOffset),
+    daylightName: zoneLabel(timeZone, daylightDate, daylightOffset, standardOffset, daylightOffset),
+    currentName: zoneLabel(timeZone, date, currentOffset, standardOffset, daylightOffset),
     observesDst,
   };
+  zoneFactsCache.set(cacheKey, facts);
+  return facts;
 }
 
 export function getZoneGapRange(timeZoneA, timeZoneB, year = new Date().getUTCFullYear()) {
@@ -104,7 +122,16 @@ export function getStableGap(timeZoneA, timeZoneB, year = new Date().getUTCFullY
   const july = new Date(Date.UTC(year, 6, 15, 12));
   const januaryGap = zoneOffsetMinutes(timeZoneA, january.getTime()) - zoneOffsetMinutes(timeZoneB, january.getTime());
   const julyGap = zoneOffsetMinutes(timeZoneA, july.getTime()) - zoneOffsetMinutes(timeZoneB, july.getTime());
-  return januaryGap === julyGap ? januaryGap : null;
+  if (januaryGap !== julyGap) return null;
+  // When no explicit year is being described, the gap in effect now must
+  // also match; otherwise a mid-year rule change (e.g. Vancouver-Toronto
+  // in late 2026) would yield a stale "year-round" claim.
+  if (year === new Date().getUTCFullYear()) {
+    const now = Date.now();
+    const currentGap = zoneOffsetMinutes(timeZoneA, now) - zoneOffsetMinutes(timeZoneB, now);
+    if (currentGap !== januaryGap) return null;
+  }
+  return januaryGap;
 }
 
 export function formatGap(timeZoneA, timeZoneB, year) {
@@ -121,8 +148,11 @@ export function formatGap(timeZoneA, timeZoneB, year) {
 export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
   const stableGap = getStableGap(timeZoneA, timeZoneB, year);
   if (stableGap !== null) {
+    if (stableGap === 0 && getZoneGapRange(timeZoneA, timeZoneB, year).length === 1) {
+      return `${nameA} and ${nameB} have the same local time year-round.`;
+    }
     const direction = stableGap === 0
-      ? 'same time'
+      ? 'at the same local time as'
       : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead of' : 'behind'}`;
     const neitherObservesDst = !getZoneFacts(timeZoneA).observesDst && !getZoneFacts(timeZoneB).observesDst;
     return neitherObservesDst
