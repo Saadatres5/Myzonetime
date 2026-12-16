@@ -26,7 +26,7 @@ const words = (t) => (t.match(/\S+/g) || []).length;
 
 // ── Dataset checks ───────────────────────────────────────────────────────────
 const { CITY_SEO_DATA: C } = await import(pathToFileURL(path.join(root, 'src/data/cityPageData.js')).href);
-const { TIMEZONE_DATA: T } = await import(pathToFileURL(path.join(root, 'src/data/timezoneData.js')).href);
+const { TIMEZONE_DATA: T, getDefinedOffset } = await import(pathToFileURL(path.join(root, 'src/data/timezoneData.js')).href);
 const { citiesData } = await import(pathToFileURL(path.join(root, 'src/data/citiesData.js')).href);
 const { SUPPORTED_CITY_COUNT } = await import(pathToFileURL(path.join(root, 'src/data/cityCount.js')).href);
 const { getLocalHourForUtcDate } = await import(pathToFileURL(path.join(root, 'src/utils/timeZoneHour.js')).href);
@@ -511,6 +511,13 @@ for (const p of pages) {
     err(`${p}: robots meta must include index,follow and large preview directives`);
   }
   const title = tag(/<title[^>]*>([^<]*)<\/title>/) || '';
+  // Abbreviation pages must show the abbreviation's DEFINED offset in the
+  // title (MDT = UTC-6 even in winter), not the zone's current offset.
+  if (p.startsWith('/timezone/') && T[p.slice('/timezone/'.length)]) {
+    const entry = T[p.slice('/timezone/'.length)];
+    const wantTitle = `${entry.abbr} Time Now — ${getDefinedOffset(entry).label} | MyZoneTime`;
+    if (title !== wantTitle) err(`${p}: title "${title}" does not show defined offset, want "${wantTitle}"`);
+  }
   if (title.length < 30 || title.length > 60) warn(`${p}: title length ${title.length}`);
   if (titles.has(title)) err(`${p}: duplicate title with ${titles.get(title)}`); else titles.set(title, p);
   const desc = tag(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || '';

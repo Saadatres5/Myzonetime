@@ -41,6 +41,10 @@ let CITY_META = null;
 const CITY_META_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/cityMetadata.js")).href)
   .then(m => { CITY_META = m; })
   .catch(err => { console.error("Could not load cityMetadata.js:", err.message); });
+let TZ_DATA = null;
+const TZ_DATA_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/data/timezoneData.js")).href)
+  .then(m => { TZ_DATA = m; })
+  .catch(err => { console.error("Could not load timezoneData.js:", err.message); });
 let ROUTE_REGISTRY = null;
 const ROUTE_REGISTRY_READY = import(require("url").pathToFileURL(path.join(__dirname, "apps/web/src/seo/routeRegistry.js")).href)
   .then(m => { ROUTE_REGISTRY = m; })
@@ -803,8 +807,17 @@ function renderHtml(routePath, opts = {}) {
     } else if (routePath.startsWith('/timezone/')) {
       const tzSlug = routePath.replace('/timezone/', '');
       const tzName = formatSlug(tzSlug);
-      meta.title = `${tzName} — Time Zone Info & Current UTC Offset | ${SITE_NAME}`;
-      meta.description = `Learn the current UTC offset for ${tzName}. See countries, cities, daylight saving rules, and conversion examples for this time zone.`;
+      // Abbreviation pages show the abbreviation's DEFINED offset
+      // (MDT = UTC-6 even in winter), matching DynamicTimezonePage.
+      const tzEntry = TZ_DATA?.getTimezoneData(tzSlug);
+      if (tzEntry) {
+        const defined = TZ_DATA.getDefinedOffset(tzEntry);
+        meta.title = `${tzEntry.abbr} Time Now — ${defined.label} | ${SITE_NAME}`;
+        meta.description = `${tzEntry.abbr} is ${tzEntry.fullName} (${defined.label}). Check the current ${tzEntry.abbr} time with live seconds, daylight saving rules, example cities, and conversion to UTC and other zones.`;
+      } else {
+        meta.title = `${tzName} — Time Zone Info & Current UTC Offset | ${SITE_NAME}`;
+        meta.description = `Learn the current UTC offset for ${tzName}. See countries, cities, daylight saving rules, and conversion examples for this time zone.`;
+      }
       meta.canonical = `${BASE}${routePath}`;
       meta.schema = JSON.stringify({
         '@context': 'https://schema.org',
@@ -1010,7 +1023,7 @@ app.get("*", (req, res) => {
 });
 
 // ─── 15. Start server ──────────────────────────────────────────────────────
-Promise.all([PAIRS_READY, CITY_META_READY, ROUTE_REGISTRY_READY, TT_READY]).then(() => {
+Promise.all([PAIRS_READY, CITY_META_READY, TZ_DATA_READY, ROUTE_REGISTRY_READY, TT_READY]).then(() => {
   // If routeRegistry.js failed to import, fall back to the prerendered
   // routes scanned from dist/ above instead of crashing before listen.
   try {

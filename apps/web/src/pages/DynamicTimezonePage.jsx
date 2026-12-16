@@ -6,7 +6,7 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Clock, Globe, ArrowRight, MapPin } from 'lucide-react';
-import { getTimezoneData } from '@/data/timezoneData.js';
+import { getTimezoneData, getDefinedOffset } from '@/data/timezoneData.js';
 import { getCityData } from '@/data/cityPageData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
@@ -16,15 +16,15 @@ import PageContentEnricher from '@/components/PageContentEnricher.jsx';
 import { getZoneFacts, formatDuration } from '@/lib/zoneFacts.js';
 import { correctedNow } from '@/lib/serverTime.js';
 
-function utcConversionAnswer(data, facts) {
-  const mins = facts.currentOffset;
-  if (mins === 0) return `${data.abbr} has the same time as UTC (${facts.currentLabel}), so no conversion is needed.`;
+function utcConversionAnswer(data, defined) {
+  const mins = defined.offset;
+  if (mins === 0) return `${data.abbr} has the same time as UTC (${defined.label}), so no conversion is needed.`;
   const amount = formatDuration(mins);
   const utc = (((12 * 60 - mins) % 1440) + 1440) % 1440;
   const fmt = `${String(Math.floor(utc / 60)).padStart(2, '0')}:${String(utc % 60).padStart(2, '0')}`;
   return mins > 0
-    ? `${data.abbr} is ${amount} ahead of UTC (${facts.currentLabel}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
-    : `${data.abbr} is ${amount} behind UTC (${facts.currentLabel}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
+    ? `${data.abbr} is ${amount} ahead of UTC (${defined.label}). To convert ${data.abbr} to UTC, subtract ${amount} from the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`
+    : `${data.abbr} is ${amount} behind UTC (${defined.label}). To convert ${data.abbr} to UTC, add ${amount} to the ${data.abbr} time. For example, 12:00 ${data.abbr} is ${fmt} UTC.`;
 }
 
 function LiveClock({ ianaTz }) {
@@ -52,6 +52,16 @@ export default function DynamicTimezonePage() {
   if (!data) return <Navigate to="/404" replace />;
 
   const facts = getZoneFacts(data.ianaTz);
+  // The abbreviation's defined offset (MDT = UTC-6 year-round), which may
+  // differ from the zone's current offset when the other seasonal
+  // abbreviation is in effect. Title/hero/cards/conversions use defined;
+  // only the live clock shows the zone's actual current time.
+  const defined = getDefinedOffset(data, facts);
+  const currentPhrase = defined.counterpartAbbr
+    ? `${defined.counterpartAbbr} (${facts.currentLabel})`
+    : `${defined.type === 'daylight' ? 'standard time' : 'daylight saving time'} (${facts.currentLabel})`;
+  const notInEffectNote = defined.inEffect ? null
+    : `${data.abbr} is ${defined.label} and is not currently in effect in ${data.cities[0]} — ${data.cities[0]} is currently on ${currentPhrase}. The live clock above shows ${data.cities[0]}'s current local time.`;
   // US abbreviation pages are the offset/abbreviation reference; the
   // /us/*-time pages own the "what time is it there now" intent.
   const usRegion = { EST: 'eastern', EDT: 'eastern', CST: 'central', CDT: 'central', PST: 'pacific', PDT: 'pacific' }[data.abbr];
@@ -61,19 +71,21 @@ export default function DynamicTimezonePage() {
     ...data.faqs.map(f => ({ question: f.q, answer: f.a })),
     {
       question: `What does ${data.abbr} stand for?`,
-      answer: `${data.abbr} stands for ${data.fullName}. It is ${facts.currentLabel}.`,
+      answer: `${data.abbr} stands for ${data.fullName}. It is ${defined.label}.${defined.inEffect ? '' : ` It is not currently in effect in ${data.cities[0]}, which is on ${currentPhrase} right now.`}`,
     },
     {
       question: `What time is it in ${data.abbr} now?`,
-      answer: `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}). ${data.abbr} is ${facts.currentLabel}.`,
+      answer: defined.inEffect
+        ? `The live clock at the top of this page shows the current time in ${data.abbr} (${data.fullName}, ${defined.label}).`
+        : `${data.abbr} (${defined.label}) is not currently in effect in ${data.cities[0]}. The live clock at the top of this page shows ${data.cities[0]}'s current local time on ${currentPhrase}.`,
     },
     ...(data.abbr === 'UTC' ? [] : [{
       question: `How do I convert ${data.abbr} to UTC?`,
-      answer: utcConversionAnswer(data, facts),
+      answer: utcConversionAnswer(data, defined),
     }]),
     {
       question: `How do I convert ${data.abbr} to another timezone?`,
-      answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${facts.currentLabel}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
+      answer: `Add or subtract the UTC offsets of the two locations for the selected date. ${data.abbr} is ${defined.label}; use MyZoneTime's DST-aware converter for an exact result when daylight saving time may apply.`,
     },
   ];
   const seenQuestions = new Set();
@@ -86,7 +98,7 @@ export default function DynamicTimezonePage() {
   const canonicalUrl = `https://myzonetime.com/timezone/${tzKey}`;
   // Keep the timezone and offset visible while leaving room for the snippet to display.
   const { abbr, fullName } = data;
-  const utcLabel = facts.currentLabel;
+  const utcLabel = defined.label;
   const titleOptions = [
     `${abbr} Time Now — ${utcLabel} | MyZoneTime`,
     `${abbr} Time Zone — ${utcLabel} | MyZoneTime`,
@@ -123,7 +135,7 @@ export default function DynamicTimezonePage() {
         '@type': 'DefinedTerm',
         '@id': canonicalUrl + '#timezone',
         name: data.abbr,
-        description: `${data.fullName} (${data.abbr}) is a time zone at ${facts.currentLabel}.`,
+        description: `${data.fullName} (${data.abbr}) is a time zone at ${defined.label}.`,
         url: canonicalUrl,
         inDefinedTermSet: {
           '@type': 'DefinedTermSet',
@@ -131,7 +143,7 @@ export default function DynamicTimezonePage() {
           url: 'https://www.iana.org/time-zones',
         },
         additionalProperty: [
-          { '@type': 'PropertyValue', name: 'UTC Offset', value: facts.currentLabel },
+          { '@type': 'PropertyValue', name: 'UTC Offset', value: defined.label },
           { '@type': 'PropertyValue', name: 'Full Name', value: data.fullName },
         ],
       },
@@ -184,13 +196,16 @@ export default function DynamicTimezonePage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-3xl bg-primary/10 rounded-full blur-[120px] pointer-events-none" aria-hidden="true" />
           <div className="container relative z-10 max-w-4xl mx-auto text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-              Time Zone · {facts.currentLabel} · {facts.observesDst ? 'DST Observed' : 'No DST'}
+              Time Zone · {defined.label} · {facts.observesDst ? 'DST Observed' : 'No DST'}
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">{data.abbr} Time Now — {data.fullName}</h1>
             <div className="text-4xl font-mono font-bold text-primary tabular-nums">
               <LiveClock ianaTz={data.ianaTz} />
             </div>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">{facts.currentLabel} — {facts.observesDst ? 'Observes daylight saving time' : 'No daylight saving time'}</p>
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">{defined.label} — {facts.observesDst ? 'Observes daylight saving time' : 'No daylight saving time'}</p>
+            {notInEffectNote && (
+              <p className="text-sm text-muted-foreground max-w-2xl mx-auto">{notInEffectNote}</p>
+            )}
             {usRegion && (
               <p className="text-sm text-muted-foreground">
                 Looking for the live US clock instead of the {data.abbr} reference?{' '}
@@ -208,7 +223,7 @@ export default function DynamicTimezonePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { label: 'Abbreviation', value: data.abbr },
-              { label: 'UTC Offset', value: facts.currentLabel },
+              { label: 'UTC Offset', value: defined.label },
               { label: 'Full Name', value: data.fullName },
               { label: 'DST', value: facts.observesDst ? 'Yes' : 'No' },
             ].map(item => (
@@ -266,13 +281,13 @@ export default function DynamicTimezonePage() {
                 <thead>
                   <tr className="bg-muted/40">
                     <th className="text-left px-4 py-3 font-semibold">UTC Time</th>
-                    <th className="text-left px-4 py-3 font-semibold">{data.abbr} ({facts.currentLabel})</th>
+                    <th className="text-left px-4 py-3 font-semibold">{data.abbr} ({defined.label})</th>
                   </tr>
                 </thead>
                 <tbody>
                   {['00:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'].map((utcTime, i) => {
                     const [h, m] = utcTime.split(':').map(Number);
-                    const totalMin = h * 60 + m + facts.currentOffset;
+                    const totalMin = h * 60 + m + defined.offset;
                     const normMin = ((totalMin % 1440) + 1440) % 1440;
                     const lh = String(Math.floor(normMin / 60)).padStart(2, '0');
                     const lm = String(normMin % 60).padStart(2, '0');
@@ -331,7 +346,7 @@ export default function DynamicTimezonePage() {
               data={{
                 abbr: data.abbr,
                 fullName: data.name,
-                utcOffset: facts.currentLabel,
+                utcOffset: defined.label,
                 countries: data.countries || [],
               }}
             />

@@ -2,6 +2,7 @@
  * timezoneData.js
  * Data for all /timezone/:tz pages — unique content, FAQs, schema per timezone.
  */
+import { getZoneFacts, formatOffset } from '../lib/zoneFacts.js';
 
 export const TIMEZONE_DATA = {
   utc: {
@@ -22,6 +23,7 @@ export const TIMEZONE_DATA = {
 
   gmt: {
     abbr: 'GMT', fullName: 'Greenwich Mean Time',
+    offsetType: 'standard', // defined offset is the standard one; name has no Standard/Daylight marker
     ianaTz: 'Europe/London',
     countries: ['United Kingdom (winter)', 'Ireland (winter)', 'Portugal (winter)', 'Ghana', 'Iceland'],
     cities: ['London', 'Dublin', 'Lisbon', 'Reykjavik', 'Accra', 'Dakar'],
@@ -140,6 +142,7 @@ export const TIMEZONE_DATA = {
 
   cet: {
     abbr: 'CET', fullName: 'Central European Time',
+    offsetType: 'standard', // defined offset is the standard one; name has no Standard/Daylight marker
     ianaTz: 'Europe/Paris',
     countries: ['Germany', 'France', 'Italy', 'Spain', 'Poland', 'Netherlands', 'Belgium', 'Austria', 'Switzerland', 'Czech Republic', 'Hungary', 'Sweden', 'Norway', 'Denmark', 'Croatia', 'Serbia', 'and more'],
     cities: ['Paris', 'Berlin', 'Rome', 'Madrid', 'Amsterdam', 'Brussels', 'Vienna', 'Warsaw', 'Stockholm', 'Oslo', 'Copenhagen', 'Zurich'],
@@ -156,6 +159,7 @@ export const TIMEZONE_DATA = {
 
   eet: {
     abbr: 'EET', fullName: 'Eastern European Time',
+    offsetType: 'standard', // defined offset is the standard one; name has no Standard/Daylight marker
     ianaTz: 'Africa/Cairo',
     countries: ['Greece', 'Romania', 'Bulgaria', 'Ukraine', 'Finland', 'Estonia', 'Latvia', 'Lithuania', 'Egypt', 'Jordan', 'Israel', 'Lebanon', 'South Africa'],
     cities: ['Athens', 'Bucharest', 'Sofia', 'Kyiv', 'Helsinki', 'Tallinn', 'Riga', 'Vilnius', 'Cairo', 'Johannesburg'],
@@ -238,6 +242,7 @@ export const TIMEZONE_DATA = {
 
   wet: {
     abbr: 'WET', fullName: 'Western European Time',
+    offsetType: 'standard', // defined offset is the standard one; name has no Standard/Daylight marker
     ianaTz: 'Europe/Lisbon',
     countries: ['Portugal (winter)', 'United Kingdom territories', 'West Africa'],
     cities: ['Lisbon', 'Funchal', 'Casablanca'],
@@ -727,6 +732,38 @@ export const TIMEZONE_DATA = {
   },
 
 };
+
+/**
+ * An abbreviation denotes a DEFINED offset, not whatever offset its IANA
+ * zone happens to be on today: MDT is UTC-6 even in December, when Denver
+ * is on MST (UTC-7). Daylight/Summer abbreviations take the zone's
+ * daylight offset, Standard abbreviations the standard offset, fixed
+ * zones are the same either way. Entries whose name carries no
+ * Standard/Daylight/Summer marker but whose zone observes DST (GMT, CET,
+ * EET, WET) set offsetType explicitly above.
+ */
+export function getAbbreviationOffsetType(data) {
+  if (data.offsetType) return data.offsetType;
+  return /daylight|summer/i.test(data.fullName) ? 'daylight' : 'standard';
+}
+
+export function getDefinedOffset(data, facts = getZoneFacts(data.ianaTz)) {
+  const type = getAbbreviationOffsetType(data);
+  const offset = type === 'daylight' ? facts.daylightOffset : facts.standardOffset;
+  const counterpart = Object.values(TIMEZONE_DATA).find(other =>
+    other.abbr !== data.abbr && other.ianaTz === data.ianaTz &&
+    getAbbreviationOffsetType(other) !== type);
+  return {
+    type,
+    offset,
+    label: formatOffset(offset),
+    inEffect: offset === facts.currentOffset,
+    // CET/CEST entries use different representative cities (Paris/Berlin),
+    // so fall back to the abbreviation Intl reports as currently in effect.
+    counterpartAbbr: counterpart?.abbr ||
+      (offset !== facts.currentOffset && /^[A-Z]{2,5}$/.test(facts.currentName) ? facts.currentName : null),
+  };
+}
 
 export function getAllTimezoneKeys() {
   return Object.keys(TIMEZONE_DATA);

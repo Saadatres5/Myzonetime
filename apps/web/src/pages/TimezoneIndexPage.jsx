@@ -6,7 +6,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Globe, ArrowRight } from 'lucide-react';
-import { TIMEZONE_DATA } from '@/data/timezoneData.js';
+import { TIMEZONE_DATA, getDefinedOffset } from '@/data/timezoneData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { getZoneFacts } from '@/lib/zoneFacts.js';
@@ -64,6 +64,7 @@ export default function TimezoneIndexPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {timezones.map(([key, tz]) => {
               const facts = getZoneFacts(tz.ianaTz);
+              const defined = getDefinedOffset(tz, facts);
               return (
               <Link
                 key={key}
@@ -72,7 +73,7 @@ export default function TimezoneIndexPage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-primary">{tz.abbr}</span>
-                  <span className="text-xs font-mono bg-primary/10 text-primary px-2 py-1 rounded-full">{facts.currentLabel}</span>
+                  <span className="text-xs font-mono bg-primary/10 text-primary px-2 py-1 rounded-full">{defined.label}</span>
                 </div>
                 <p className="text-sm font-medium">{tz.fullName}</p>
                 <p className="text-xs text-muted-foreground line-clamp-2">{tz.cities.slice(0, 3).join(', ')}</p>
