@@ -386,7 +386,7 @@ export default function TimeZoneConverterPage() {
               other city — twice a year. The United States changes clocks on the second Sunday in March and
               the first Sunday in November, while most of Europe changes on the last Sunday in March and the
               last Sunday in October. For the weeks between those dates, the difference between a US city and
-              a European city is one hour smaller or larger than usual. Cities near the equator, and places
+              a European city is one hour smaller than usual. Cities near the equator, and places
               such as Dubai, Mumbai, Singapore, and Tokyo, do not observe DST at all, so their offset never
               moves; any seasonal change in the gap comes entirely from the other city.
             </p>
@@ -394,6 +394,8 @@ export default function TimeZoneConverterPage() {
               That is why a conversion that is correct in January can be an hour out in July. This converter
               applies each city's DST rules for the date you choose, including the transition weekends
               themselves, so a meeting converted for a future date stays correct after the clocks change.
+              For the exact 2027 clock-change dates by region, see the{' '}
+              <Link to="/daylight-saving-time" className="text-primary hover:underline">DST Transition Calendar 2027</Link>.
             </p>
           </div>
           <div>

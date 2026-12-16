@@ -42,6 +42,18 @@ const REGIONS = [
     rule: 'New South Wales, Victoria, the ACT, South Australia and Tasmania start daylight saving on the first Sunday in October and end it on the first Sunday in April. Queensland, Western Australia and the Northern Territory do not observe it.',
   },
   {
+    name: 'Israel',
+    zone: 'Asia/Jerusalem',
+    example: 'Jerusalem (IST/IDT)',
+    rule: 'Israel starts daylight saving on the Friday before the last Sunday in March and ends it on the last Sunday in October, a few days out of step with Europe in spring.',
+  },
+  {
+    name: 'Chile',
+    zone: 'America/Santiago',
+    example: 'Santiago (CLT/CLST)',
+    rule: 'Most of Chile starts daylight saving on the first Saturday in September and ends it on the first Saturday in April. The Magallanes region stays on summer time year-round.',
+  },
+  {
     name: 'New Zealand',
     zone: 'Pacific/Auckland',
     example: 'Auckland (NZST/NZDT)',
@@ -62,6 +74,58 @@ function shortDate(zone, instantMs) {
   return new Intl.DateTimeFormat('en-US', {
     timeZone: zone, month: 'long', day: 'numeric',
   }).format(new Date(instantMs));
+}
+
+const CALENDAR_YEAR = 2027;
+
+function localClock(zone, instantMs) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: zone, hour: 'numeric', minute: '2-digit',
+  }).format(new Date(instantMs));
+}
+
+function offsetLabel(minutes) {
+  const sign = minutes < 0 ? '−' : '+';
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `UTC${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
+}
+
+/** One row per transition in CALENDAR_YEAR, generated from IANA rules. */
+function calendarRows() {
+  return REGIONS.flatMap(region =>
+    getZoneTransitions(region.zone, CALENDAR_YEAR).map(t => ({
+      region: region.name,
+      example: region.example,
+      zone: region.zone,
+      direction: t.direction,
+      instantMs: t.instantMs,
+      date: transitionLocalDate(region.zone, t.instantMs),
+      // Local clock just before the jump and just after it.
+      clockBefore: localClock(region.zone, t.instantMs - 60000),
+      clockAfter: localClock(region.zone, t.instantMs),
+      offsetBefore: offsetLabel(t.offsetBefore),
+      offsetAfter: offsetLabel(t.offsetAfter),
+    })))
+    .sort((a, b) => a.instantMs - b.instantMs);
+}
+
+function downloadCsv(rows) {
+  const header = 'Region,Example city,Change,Local date,Clock before,Clock after,Offset before,Offset after,UTC instant';
+  const lines = rows.map(r => [
+    r.region, r.example,
+    r.direction === 'forward' ? 'Clocks move forward (DST starts)' : 'Clocks move back (DST ends)',
+    r.date, r.clockBefore, r.clockAfter, r.offsetBefore, r.offsetAfter,
+    new Date(r.instantMs).toISOString(),
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+  const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `dst-transition-calendar-${CALENDAR_YEAR}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 export default function DaylightSavingTimePage() {
@@ -103,6 +167,17 @@ export default function DaylightSavingTimePage() {
       { '@type': 'ListItem', position: 2, name: 'Daylight Saving Time', item: 'https://myzonetime.com/daylight-saving-time' },
     ],
   };
+
+  const rows2027 = useMemo(() => calendarRows(), []);
+  const us2027 = rows2027.filter(r => r.region === 'United States');
+  const uk2027 = rows2027.filter(r => r.region === 'United Kingdom');
+  const faqs = [
+    {
+      question: `When do clocks change in ${CALENDAR_YEAR}?`,
+      answer: `In ${CALENDAR_YEAR}, US clocks move forward on ${us2027.find(r => r.direction === 'forward')?.date} and back on ${us2027.find(r => r.direction === 'back')?.date}. UK clocks move forward on ${uk2027.find(r => r.direction === 'forward')?.date} and back on ${uk2027.find(r => r.direction === 'back')?.date}. The full ${CALENDAR_YEAR} table above lists every region with exact local times, generated from IANA rules.`,
+    },
+    ...FAQS,
+  ];
 
   return (
     <>
@@ -152,6 +227,55 @@ export default function DaylightSavingTimePage() {
             ))}
           </div>
 
+          <div>
+            <h2 className="text-2xl font-bold mb-3">DST Transition Calendar {CALENDAR_YEAR}</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Every {CALENDAR_YEAR} clock change for the regions above, in date order, with the exact
+              local time of the jump and the UTC offset before and after. Dates are generated from
+              the IANA time zone database — the same rules the clocks on this site use — so if a
+              government changes its rules, this calendar changes with the database. Download the
+              table as CSV or print this page for your team wiki.
+            </p>
+            <div className="flex flex-wrap gap-3 mb-4 print:hidden">
+              <button type="button" onClick={() => downloadCsv(rows2027)} className="px-4 py-2 rounded-lg bg-btn-primary text-primary-foreground text-sm font-semibold hover:brightness-110 transition-colors">
+                Download {CALENDAR_YEAR} calendar (CSV)
+              </button>
+              <button type="button" onClick={() => window.print()} className="px-4 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-muted/50 transition-colors">
+                Print this page
+              </button>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-border/50">
+              <table className="w-full text-sm">
+                <caption className="sr-only">Daylight saving transition dates and times in {CALENDAR_YEAR} by region</caption>
+                <thead className="bg-muted/50 text-left">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Local date</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Region</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Change</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Local clock</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">UTC offset</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows2027.map(r => (
+                    <tr key={`${r.zone}-${r.instantMs}`} className="border-t border-border/40">
+                      <th scope="row" className="px-4 py-3 font-medium text-left whitespace-nowrap">{r.date}</th>
+                      <td className="px-4 py-3">{r.region} <span className="text-muted-foreground">({r.example})</span></td>
+                      <td className="px-4 py-3">{r.direction === 'forward' ? 'Forward — DST starts' : 'Back — DST ends'}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{r.clockBefore} → {r.clockAfter}</td>
+                      <td className="px-4 py-3 whitespace-nowrap">{r.offsetBefore} → {r.offsetAfter}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-muted-foreground mt-3">
+              Regions not listed — including the UAE, India, Japan, China and most of Africa — do
+              not change clocks in {CALENDAR_YEAR} under current IANA rules. Mexico abolished
+              seasonal clock changes in 2022, so Mexico City stays on standard time year-round.
+            </p>
+          </div>
+
           {divergence && (
             <div>
               <h2 className="text-2xl font-bold mb-3">The {year} divergence weeks: when the transatlantic gap shrinks</h2>
@@ -184,7 +308,7 @@ export default function DaylightSavingTimePage() {
             <Link to="/timezone" className="text-primary hover:underline">Browse time zones and offsets</Link>
           </div>
         </section>
-        <FAQSection faqs={FAQS} title="Daylight Saving Time — Frequently Asked Questions" alwaysVisible />
+        <FAQSection faqs={faqs} title="Daylight Saving Time — Frequently Asked Questions" alwaysVisible />
       </main>
     </>
   );
