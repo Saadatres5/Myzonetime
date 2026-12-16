@@ -168,7 +168,7 @@ export default function PrayerTimesPage() {
                   onClick={() => setSelected(city)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
                     selected.name === city.name
-                      ? 'bg-primary text-primary-foreground border-primary'
+                      ? 'bg-btn-primary text-primary-foreground border-primary'
                       : 'bg-card border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
                   }`}
                 >

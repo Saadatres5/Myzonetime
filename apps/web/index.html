@@ -5,7 +5,7 @@
        to keep it out of the initial blocking path. dataLayer/gtag stub
        stays inline so early events queue and consent defaults set by the
        container still apply when it loads. -->
-  <script>
+  <script id="gtm-loader">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -81,14 +81,11 @@
   <link rel="apple-touch-icon" sizes="180x180"      href="/apple-touch-icon.png" />
   <link rel="mask-icon"        href="/favicon.svg"   color="#0EA5E9" />
 
-  <!-- Preconnect critical origins -->
+  <!-- Preconnect critical origins (AdSense/Unsplash hints are injected
+       by prerender.mjs only into pages that use them) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="dns-prefetch" href="//api.open-meteo.com" />
-  <link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />
-  <link rel="dns-prefetch" href="//adservice.google.com" />
 
   <!-- Preload the font stylesheet before applying it -->
   <link
@@ -103,23 +100,17 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
   </noscript>
 
-  <!-- Google AdSense — deferred after load to reduce INP -->
-  <script>
-    window.addEventListener('load', function() {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5444446255342320';
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    });
-  </script>
+  <!-- Google AdSense loader is NOT in the shell: prerender.mjs injects it
+       only into pages with an ad unit, and AdSenseAd injects it on
+       client-side navigation. Auto ads are off, so ad-less pages must
+       not fetch/execute the ad loader at all. -->
 
   <!-- WebMCP: register agent tools immediately at parse time, before the
        main app bundle downloads/executes (checkers/agents may look early).
        Keep names/schemas in sync with src/lib/timeTools.js TOOL_DEFS;
        execute() delegates to the site's own /mcp endpoint. The bundle's
        registerWebMcpToolsWithRetry() is a deduped fallback. -->
-  <script>
+  <script id="webmcp-early">
     (function () {
       var done = window.__myzonetimeWebMcpTools || (window.__myzonetimeWebMcpTools = new Set());
       var zone = function (d) { return { type: 'string', description: d }; };

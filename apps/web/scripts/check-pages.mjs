@@ -352,6 +352,33 @@ const bannedExactClaims = {
   '/casablanca': ['Outside Ramadan, Casablanca is 3 hours behind Dubai', 'temporarily reverting to UTC+0 during Ramadan'],
 };
 
+
+// ── Contrast tokens ──────────────────────────────────────────────────────────
+// Filled surfaces with white text (--btn-primary/--btn-secondary/--accent in
+// every theme) must meet WCAG AA 4.5:1 against white. --primary/--secondary
+// are bright text/icon tokens on dark backgrounds and are not checked here.
+console.log('Contrast: filled-surface tokens vs white');
+{
+  const css = fs.readFileSync(path.join(root, 'src/index.css'), 'utf8');
+  const lum = (h, sat, l) => {
+    const f = (n) => {
+      const k = (n + h / 30) % 12;
+      const a = (sat / 100) * Math.min(l / 100, 1 - l / 100);
+      const c = l / 100 - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1)));
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * f(0) + 0.7152 * f(8) + 0.0722 * f(4);
+  };
+  for (const token of ['--btn-primary', '--btn-secondary', '--accent']) {
+    const values = [...css.matchAll(new RegExp(token + ':\\s*(\\d+)\\s+(\\d+)%\\s+(\\d+)%', 'g'))];
+    if (values.length < 3) err(`${token}: expected a value in each theme, found ${values.length}`);
+    for (const [, h, sat, l] of values) {
+      const ratio = 1.05 / (lum(+h, +sat, +l) + 0.05);
+      if (ratio < 4.5) err(`${token}: hsl(${h} ${sat}% ${l}%) is ${ratio.toFixed(2)}:1 vs white (< 4.5:1)`);
+    }
+  }
+}
+
 // ── Built-page checks ───────────────────────────────────────────────────────
 console.log('Built pages');
 if (!fs.existsSync(dist)) { err('dist/ not found — run npm run build first'); process.exit(1); }
@@ -396,6 +423,28 @@ for (const p of pages) {
   }
   for (const [subject, claim] of directionAssertions[p] || []) {
     if (!pageText.includes(claim)) err(`${p}: missing ${subject} direction assertion "${claim}"`);
+  }
+  // AdSense loader gating: present exactly once on ad-bearing pages, absent elsewhere.
+  const adUnits = (html.match(/class="adsbygoogle"/g) || []).length;
+  const adLoaders = (html.match(/adsbygoogle\.js\?client=/g) || []).length;
+  if (adUnits > 0 && adLoaders !== 1) err(`${p}: ${adUnits} ad unit(s) but ${adLoaders} AdSense loader(s)`);
+  if (adUnits === 0 && adLoaders !== 0) err(`${p}: AdSense loader on a page with no ad unit`);
+  // Unsplash preconnect only where an Unsplash image is actually used.
+  const usesUnsplash = html.includes('images.unsplash.com');
+  const unsplashPreconnect = /rel="preconnect" href="https:\/\/images\.unsplash\.com"/.test(html);
+  if (usesUnsplash !== unsplashPreconnect) {
+    err(`${p}: Unsplash preconnect ${unsplashPreconnect ? 'present' : 'missing'} but image ${usesUnsplash ? 'used' : 'not used'}`);
+  }
+  if (p.startsWith('/embed')) {
+    // Chrome-less utility widget: no site chrome, no GTM/AdSense, noindex.
+    if (!/name="robots" content="noindex, nofollow"/.test(html)) err(`${p}: embed must be noindex, nofollow`);
+    for (const banned of ['<header', '<footer', '<nav', 'Popular time tools', 'GTM-N637W5GD', 'googletagmanager', 'adsbygoogle']) {
+      if (html.includes(banned)) err(`${p}: embed contains banned chrome/third-party marker "${banned}"`);
+    }
+    for (const city of ['New York', 'London', 'Dubai', 'Tokyo', 'Sydney', 'Powered by MyZoneTime']) {
+      if (!html.includes(city)) err(`${p}: embed missing "${city}"`);
+    }
+    continue;
   }
   const organizationCount = (html.match(/"@type":"Organization"/g) || []).length;
   const websiteCount = (html.match(/"@type":"WebSite"/g) || []).length;
@@ -447,19 +496,21 @@ for (const p of pages) {
   if (links.size < 3) warn(`${p}: only ${links.size} internal links`);
 }
 
-if (sitemapUrls.length !== pages.length) {
-  err(`sitemap URL count ${sitemapUrls.length} does not match prerendered indexable page count ${pages.length}`);
+const indexablePages = pages.filter(p => !p.startsWith('/embed'));
+if (sitemapUrls.length !== indexablePages.length) {
+  err(`sitemap URL count ${sitemapUrls.length} does not match prerendered indexable page count ${indexablePages.length}`);
 }
+if (!pages.includes('/embed/world-clock')) err('/embed/world-clock: chrome-less embed was not prerendered');
 
 for (const pair of INDEXABLE_PAIRS) {
   const route = `/time-difference/${pair}`;
   if (!pages.includes(route)) err(`${route}: indexable pair was not prerendered`);
 }
-const orphans = pages.filter(p => p !== '/' && inboundLinks.get(p).size === 0);
+const orphans = indexablePages.filter(p => p !== '/' && inboundLinks.get(p).size === 0);
 for (const orphan of orphans) {
   err(`${orphan}: orphan page — no inbound internal links from other prerendered pages`);
 }
-console.log(`Orphan pages: ${orphans.length} of ${pages.length}`);
+console.log(`Orphan pages: ${orphans.length} of ${indexablePages.length}`);
 
-console.log(`\n${pages.length} pages checked — ${errors} error(s), ${warns} warning(s)`);
+console.log(`\n${indexablePages.length} pages checked (+ embed widget) — ${errors} error(s), ${warns} warning(s)`);
 process.exit(errors ? 1 : 0);

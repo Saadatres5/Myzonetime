@@ -174,7 +174,7 @@ export default function MultilingualHomePage({ lang }) {
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 to="/world-clock"
-                className="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors text-sm"
+                className="px-6 py-3 bg-btn-primary text-primary-foreground rounded-xl font-semibold hover:brightness-110 transition-colors text-sm"
               >
                 {t.worldClock} →
               </Link>

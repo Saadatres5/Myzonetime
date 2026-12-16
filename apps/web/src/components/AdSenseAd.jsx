@@ -76,17 +76,23 @@ export default function AdSenseAd({
       } catch (_) {}
     };
 
-    if (typeof window.adsbygoogle !== 'undefined') {
+    if (typeof window.adsbygoogle !== 'undefined' && window.adsbygoogle.loaded) {
       push();
-    } else {
-      // Script hasn't loaded yet — wait for it
-      const script = document.querySelector('script[src*="adsbygoogle"]');
-      if (script) {
-        script.addEventListener('load', push, { once: true });
-      } else {
-        window.addEventListener('load', push, { once: true });
-      }
+      return;
     }
+    // Loader is gated to ad-bearing pages at prerender time. If it is not
+    // in the document (client-side navigation from an ad-less page, or a
+    // shell-fallback route), inject it now — this component only mounts
+    // where an ad unit exists, so ad-less pages never load it.
+    let script = document.querySelector('script[src*="adsbygoogle"]');
+    if (!script) {
+      script = document.createElement('script');
+      script.async = true;
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUBLISHER_ID}`;
+      script.crossOrigin = 'anonymous';
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load', push, { once: true });
   }, [visible]);
 
   return (

@@ -100,7 +100,6 @@ export default function Singapore() {
       <CityPage
         city="Singapore" country="Singapore" timezone="Asia/Singapore"
         lat={1.3521} lon={103.8198}
-        heroImage="https://images.unsplash.com/photo-1525625293386-3f8f99389edd"
         pathname="/singapore"
         title="Singapore Time Now — Live SGT Clock | MyZoneTime"
         description="Check current time in Singapore. Asia/Singapore uses Singapore Time (SGT, UTC+8) year-round, with no daylight saving."

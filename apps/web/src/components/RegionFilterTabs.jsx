@@ -22,7 +22,7 @@ const RegionFilterTabs = ({ selectedRegion, onRegionChange }) => {
             <TabsTrigger
               key={region.value}
               value={region.value}
-              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-200"
+              className="data-[state=active]:bg-btn-primary data-[state=active]:text-primary-foreground transition-all duration-200"
             >
               {region.label}
             </TabsTrigger>

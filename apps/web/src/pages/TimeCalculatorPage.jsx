@@ -203,11 +203,11 @@ export default function TimeCalculatorPage() {
                 </div>
                 <div className="flex gap-2">
                   <button onClick={() => setOperation('add')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${operation === 'add' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${operation === 'add' ? 'bg-btn-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
                     <Plus className="w-4 h-4" /> Add
                   </button>
                   <button onClick={() => setOperation('subtract')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${operation === 'subtract' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${operation === 'subtract' ? 'bg-btn-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
                     <Minus className="w-4 h-4" /> Subtract
                   </button>
                 </div>
@@ -286,11 +286,11 @@ export default function TimeCalculatorPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div className="flex gap-2">
                   <button onClick={() => setMdOp('multiply')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'multiply' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'multiply' ? 'bg-btn-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
                     <X className="w-4 h-4" /> Multiply
                   </button>
                   <button onClick={() => setMdOp('divide')}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'divide' ? 'bg-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-semibold border transition-colors ${mdOp === 'divide' ? 'bg-btn-primary text-primary-foreground border-primary' : 'border-border/50 text-muted-foreground'}`}>
                     <Divide className="w-4 h-4" /> Divide
                   </button>
                 </div>

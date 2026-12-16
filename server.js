@@ -743,6 +743,16 @@ function renderHtml(routePath, opts = {}) {
   const shellPath = fs.existsSync(SHELL_HTML_PATH) ? SHELL_HTML_PATH : INDEX_HTML_PATH;
   let html = stripDefaultHead(fs.readFileSync(shellPath, "utf8"));
   html = html.replace("<!--app-head-->", injected).replace("<!--app-html-->", "");
+  if (routePath.startsWith("/embed/")) {
+    // Chrome-less embed: normally served from the prerendered embed file;
+    // this shell fallback must not leak GTM/WebMCP/webfonts into iframes.
+    // (The AdSense loader is not in the shell at all — prerender injects
+    // it only into pages with an ad unit.)
+    html = html
+      .replace(/<script id="gtm-loader">[\s\S]*?<\/script>\s*/, "")
+      .replace(/<script id="webmcp-early">[\s\S]*?<\/script>\s*/, "")
+      .replace(/<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, "");
+  }
   return html;
 }
 

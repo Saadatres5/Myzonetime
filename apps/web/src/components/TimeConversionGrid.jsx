@@ -179,7 +179,7 @@ const CityRow = ({ city, hours, is24Hour, isEven, isUserIslamic, isSelected }) =
         let cellClass = 'px-2 py-3 text-center text-xs tabular-nums transition-all duration-200 border-r border-border/30 last:border-r-0';
         
         if (isCurrentHour) {
-          cellClass += ' bg-primary text-primary-foreground font-bold shadow-inner relative z-0 scale-105 rounded-sm my-1 mx-0.5';
+          cellClass += ' bg-btn-primary text-primary-foreground font-bold shadow-inner relative z-0 scale-105 rounded-sm my-1 mx-0.5';
         } else if (isWorking) {
           cellClass += ' text-foreground font-medium';
         } else if (isSleep) {

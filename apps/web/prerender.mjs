@@ -69,6 +69,41 @@ function ensureSocialTags(page) {
   return missing.length ? page.replace('</head>', `    ${missing.join('\n    ')}\n  </head>`) : page;
 }
 
+
+// ── Per-page third-party gating ──────────────────────────────────────────────
+// The shell (index.html) no longer loads AdSense or preconnects Unsplash on
+// every page. AdSense loader + ad preconnects are injected only into pages
+// that actually render an ad unit (<ins class="adsbygoogle">); the Unsplash
+// preconnect only into pages that reference an Unsplash image. The loader
+// stays deferred to window load, as before. Client-side navigation to an
+// ad page from an ad-less page is covered by AdSenseAd injecting the
+// loader itself when it is missing.
+const ADSENSE_HEAD = [
+  '<link rel="preconnect" href="https://pagead2.googlesyndication.com" />',
+  '<link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />',
+  '<link rel="dns-prefetch" href="//adservice.google.com" />',
+  `<script id="adsense-loader">
+    window.addEventListener('load', function() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5444446255342320';
+      s.crossOrigin = 'anonymous';
+      document.head.appendChild(s);
+    });
+  </script>`,
+].join('\n    ');
+
+function gateThirdParty(page) {
+  const extras = [];
+  if (page.includes('class="adsbygoogle"')) extras.push(ADSENSE_HEAD);
+  if (page.includes('images.unsplash.com')) {
+    extras.push('<link rel="preconnect" href="https://images.unsplash.com" />');
+  }
+  return extras.length
+    ? page.replace('</head>', `    ${extras.join('\n    ')}\n  </head>`)
+    : page;
+}
+
 // ── Write static HTML for each route ─────────────────────────────────────────
 async function prerender() {
   // Load the SSR build (filename is hashed by Vite)
@@ -113,7 +148,7 @@ async function prerender() {
         page = page.replace(/<html[^>]*>/i, `<html ${htmlAttrs}>`);
       }
 
-      page = ensureSocialTags(page);
+      page = gateThirdParty(ensureSocialTags(page));
       // React serialises hreflang as `hrefLang`. HTML attribute names are case-insensitive, but
       // stricter crawlers (e.g. Ahrefs) only recognise the lowercase form, so normalise it.
       page = page.replace(/(<link\b[^>]*?\s)hrefLang=/g, '$1hreflang=');
@@ -132,6 +167,25 @@ async function prerender() {
       console.error(`❌  ${url} — ${err.message}`);
       failed++;
     }
+  }
+
+  // ── Embed widget (utility, noindex — not one of the indexable pages) ────
+  // Written from the chrome-less embed.html shell: no header/footer/
+  // Popular-tools, no GTM/AdSense/fonts. ?cities= is resolved client-side
+  // by the lightweight embed entry; the prerendered body shows defaults.
+  try {
+    const { renderEmbed } = await import(`./dist/server/assets/${serverEntry}`);
+    const embedShellPath = path.join(distDir, 'embed.html');
+    const embedPage = fs.readFileSync(embedShellPath, 'utf-8')
+      .replace('<!--app-html-->', renderEmbed());
+    const embedPath = path.join(distDir, 'embed', 'world-clock', 'index.html');
+    fs.mkdirSync(path.dirname(embedPath), { recursive: true });
+    fs.writeFileSync(embedPath, embedPage, 'utf-8');
+    fs.rmSync(embedShellPath); // avoid a duplicate /embed.html URL
+    console.log('✅  /embed/world-clock (chrome-less embed)');
+  } catch (err) {
+    console.error(`❌  /embed/world-clock — ${err.message}`);
+    failed++;
   }
 
   console.log(`\n📦  Pre-render complete: ${success} pages built, ${failed} failed.`);

@@ -321,7 +321,7 @@ export default function HomePage() {
           </form>
 
           {/* Local time / weather strip */}
-          <div className="w-full flex flex-col items-center justify-center">
+          <div className="w-full flex flex-col items-center justify-center min-h-[7.5rem] sm:min-h-[4.75rem]">
             {!geoLoading && latitude !== null && longitude !== null && localTime && (
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 px-6 rounded-2xl bg-card/40 border border-border/40 backdrop-blur-sm text-sm w-full max-w-lg mx-auto">
                 <div className="flex items-center gap-2">
@@ -386,13 +386,13 @@ export default function HomePage() {
                 className="block group relative h-48 rounded-2xl overflow-hidden border border-border hover:border-primary/40 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300"
                 aria-label={`Current time in ${city.name}`}>
                 <img
-                  src={unsplashUrl(city.img, 400, index === 0 ? 50 : 30)}
-                  srcSet={`${unsplashUrl(city.img, 200, 30)} 200w, ${unsplashUrl(city.img, 400, index === 0 ? 50 : 30)} 400w`}
+                  src={unsplashUrl(city.img, 400, 30)}
+                  srcSet={`${unsplashUrl(city.img, 200, 30)} 200w, ${unsplashUrl(city.img, 400, 30)} 400w`}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   alt={city.name}
                   title={`${city.name} city`}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={index === 0 ? 'high' : 'low'}
+                  loading="lazy"
+                  fetchpriority="low"
                   decoding="async"
                   width="400"
                   height="200"

@@ -816,7 +816,7 @@ export default function MeetingPlannerPage() {
             </div>
             <Link
               to="/ai-meeting-planner"
-              className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors flex-shrink-0"
+              className="flex items-center gap-2 bg-btn-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 transition-colors flex-shrink-0"
             >
               Try AI Planner →
             </Link>

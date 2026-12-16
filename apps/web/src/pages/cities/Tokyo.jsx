@@ -101,7 +101,6 @@ export default function Tokyo() {
       <CityPage
         city="Tokyo" country="Japan" timezone="Asia/Tokyo"
         lat={35.6762} lon={139.6503}
-        heroImage="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf"
         pathname="/tokyo"
         title="Tokyo Time Now — Live JST Clock | MyZoneTime"
         description="Check current time in Tokyo, Japan. Asia/Tokyo uses Japan Standard Time (JST, UTC+9) year-round; Japan does not observe daylight saving."

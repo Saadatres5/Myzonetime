@@ -158,7 +158,7 @@ export default function WeekNumberPage() {
                     >
                       <td className="px-4 py-2.5">
                         <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg text-sm font-bold ${
-                          isCurrentWeek ? 'bg-primary text-primary-foreground' : 'bg-card border border-border'
+                          isCurrentWeek ? 'bg-btn-primary text-primary-foreground' : 'bg-card border border-border'
                         }`}>
                           {week}
                         </span>

@@ -42,7 +42,7 @@ const DailyInfoCards = () => {
           
           <div className="bg-card border border-border rounded-xl p-6 shadow-md">
             <div className="flex items-start gap-3">
-              <Calendar className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+              <Calendar className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
               <div>
                 <h2 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Today's Observance</h2>
                 <p className="text-lg text-foreground font-medium">

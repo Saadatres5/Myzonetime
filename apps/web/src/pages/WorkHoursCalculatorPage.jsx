@@ -171,7 +171,7 @@ export default function WorkHoursCalculatorPage() {
           </div>
         </div>
 
-        <div className="bg-primary text-primary-foreground rounded-2xl p-8 shadow-lg">
+        <div className="bg-btn-primary text-primary-foreground rounded-2xl p-8 shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center">
             <div className="space-y-2">
               <h3 className="text-sm font-medium uppercase tracking-wider opacity-80">Daily Hours</h3>

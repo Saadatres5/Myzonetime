@@ -528,7 +528,7 @@ Select one best candidate and up to three distinct alternatives. Do not include 
                           <Bot className="w-4 h-4 text-primary" />
                         </div>
                       )}
-                      <div className={`max-w-[85%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-3 text-sm' : 'flex-1'}`}>
+                      <div className={`max-w-[85%] ${msg.role === 'user' ? 'bg-btn-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-3 text-sm' : 'flex-1'}`}>
                         {msg.role === 'assistant' ? (
                           <div className="group relative">
                             <div className="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -584,7 +584,7 @@ Select one best candidate and up to three distinct alternatives. Do not include 
                   <button
                     type="submit"
                     disabled={loading || !input.trim()}
-                    className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-xl text-sm font-semibold hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                    className="flex items-center gap-2 bg-btn-primary text-primary-foreground px-5 py-3 rounded-xl text-sm font-semibold hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                   >
                     <Send className="w-4 h-4" />
                     <span className="hidden sm:inline">Plan</span>

@@ -5,12 +5,13 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import HighImpressionLinks from './components/HighImpressionLinks.jsx';
-import CityPairLinks from './components/CityPairLinks.jsx';
 import EntitySchema from './components/EntitySchema.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useSettings } from './hooks/useSettings.js';
-import HomePage from './pages/HomePage.jsx';
-import { STATIC_ROUTES } from './seo/routeRegistry.js';
+import { STATIC_ROUTES } from './seo/clientRoutes.js';
+
+const HomePage = React.lazy(() => import('./pages/HomePage.jsx'));
+const CityPairLinks = React.lazy(() => import('./components/CityPairLinks.jsx'));
 
 // ── Core tool pages ──────────────────────────────────────────────────────────
 const WorldClockPage               = React.lazy(() => import('./pages/WorldClockPage.jsx'));
@@ -159,8 +160,32 @@ function AppContent({ settings, updateSetting }) {
   const location = useLocation();
   const citySlug = location.pathname.replace(/^\//, '');
 
+  // Embed widget: chrome-less. No header/footer/Popular-tools/entity
+  // schema around the clocks — adopters iframe this at ~400px tall.
+  // (The production /embed/world-clock is a separate lightweight entry;
+  // this branch covers SPA navigation / shell fallback.)
+  if (location.pathname.startsWith('/embed/')) {
+    return (
+      <>
+        <Helmet>
+          <title>World Clock — MyZoneTime</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
+        <ErrorBoundary key={location.pathname}>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/embed/world-clock" element={<EmbedPage />} />
+              <Route path="*" element={<EmbedPage />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col w-full bg-background text-foreground">
+      <EntitySchema />
       <Header settings={settings} updateSetting={updateSetting} />
       <ErrorBoundary key={location.pathname}>
         <Suspense fallback={<PageSkeleton />}>
@@ -200,7 +225,9 @@ function AppContent({ settings, updateSetting }) {
           </Routes>
         </Suspense>
       </ErrorBoundary>
-      {HAND_BUILT_CITY_SLUGS.has(citySlug) && <CityPairLinks slug={citySlug} />}
+      {HAND_BUILT_CITY_SLUGS.has(citySlug) && (
+        <Suspense fallback={null}><CityPairLinks slug={citySlug} /></Suspense>
+      )}
       <HighImpressionLinks />
       <Footer />
     </div>
@@ -232,10 +259,8 @@ export default function App() {
         {/* DNS prefetch for performance */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="//api.open-meteo.com" />
       </Helmet>
-      <EntitySchema />
       <Router>
         <ScrollToTop />
         <AppContent settings={settings} updateSetting={updateSetting} />

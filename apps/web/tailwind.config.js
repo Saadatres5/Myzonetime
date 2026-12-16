@@ -20,6 +20,9 @@ export default {
         destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
         muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
         accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
+        // Filled surfaces with white text (WCAG AA >= 5.4:1 in all themes);
+        // --primary/--secondary remain the bright text/icon tokens.
+        btn: { primary: "hsl(var(--btn-primary))", secondary: "hsl(var(--btn-secondary))" },
         popover: { DEFAULT: "hsl(var(--popover))", foreground: "hsl(var(--popover-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
       },

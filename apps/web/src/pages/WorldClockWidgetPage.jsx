@@ -142,7 +142,7 @@ export default function WorldClockWidgetPage() {
                   'Automatic daylight saving time adjustments',
                   'Fully responsive — works on mobile and desktop',
                   '100% free — no API key or account required',
-                  'Shows five fixed city clocks in the default embed',
+                  'Five cities by default (New York, London, Dubai, Tokyo, Sydney) — or choose your own with ?cities=lon,nyc,dxb in the iframe URL',
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
@@ -212,7 +212,7 @@ export default function WorldClockWidgetPage() {
               },
               {
                 q: 'Can I customise the cities shown?',
-                a: 'The current embed shows New York, London, Dubai, Tokyo, and Sydney. It does not provide a control for choosing a custom city set.',
+                a: 'Yes. By default the embed shows New York, London, Dubai, Tokyo, and Sydney. To choose your own cities, add ?cities= followed by comma-separated city ids to the iframe URL — for example https://myzonetime.com/embed/world-clock?cities=lon,nyc,dxb shows London, New York, and Dubai. Up to 12 cities are supported.',
               },
               {
                 q: 'Does the widget handle daylight saving time?',

@@ -132,7 +132,7 @@ export default function UnixTimePage() {
               />
               <button
                 onClick={handleConvert}
-                className="px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors"
+                className="px-5 py-2.5 bg-btn-primary text-primary-foreground rounded-xl text-sm font-semibold hover:brightness-110 transition-colors"
               >
                 Convert
               </button>
@@ -168,7 +168,7 @@ export default function UnixTimePage() {
               />
               <button
                 onClick={handleDateConvert}
-                className="px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors"
+                className="px-5 py-2.5 bg-btn-primary text-primary-foreground rounded-xl text-sm font-semibold hover:brightness-110 transition-colors"
               >
                 Convert
               </button>

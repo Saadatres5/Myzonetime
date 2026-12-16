@@ -109,7 +109,6 @@ export default function Riyadh() {
       <CityPage
         city="Riyadh" country="Saudi Arabia" timezone="Asia/Riyadh"
         lat={24.7136} lon={46.6753}
-        heroImage="https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6"
         pathname="/riyadh"
         title="Riyadh Time Now — Live Saudi Arabia Clock | AST"
         description="Check Riyadh time now live. Arabia Standard Time (AST, UTC+3) does not change for DST. Compare Riyadh time with Dubai, London and New York."

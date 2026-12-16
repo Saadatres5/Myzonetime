@@ -215,7 +215,7 @@ export default function WindowsTimeSettingsPage() {
                   Use the world clock to find the correct local time anywhere before setting it manually in Windows.
                 </p>
               </div>
-              <Link to="/world-clock" className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors flex-shrink-0">
+              <Link to="/world-clock" className="flex items-center gap-2 bg-btn-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 transition-colors flex-shrink-0">
                 Open World Clock <ChevronRight className="w-4 h-4" />
               </Link>
             </div>

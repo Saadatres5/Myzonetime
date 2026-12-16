@@ -17,7 +17,7 @@ const UTCBanner = ({ is24Hour }) => {
             <span className="text-muted-foreground">Unix: {unixTimestamp}</span>
           </div>
           
-          <Badge variant="secondary" className="bg-secondary text-secondary-foreground glow-green">
+          <Badge variant="secondary" className="bg-btn-secondary text-secondary-foreground glow-green">
             <CheckCircle2 className="w-3 h-3 mr-1" />
             CLOCK SYNCED
           </Badge>

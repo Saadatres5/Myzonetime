@@ -225,7 +225,7 @@ export default function AboutPage() {
             <p className="text-muted-foreground mb-6">
               Questions, suggestions, or feedback? We'd love to hear from you.
             </p>
-            <Link to="/contact-us" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors">
+            <Link to="/contact-us" className="inline-flex items-center gap-2 bg-btn-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:brightness-110 transition-colors">
               Contact Us <ChevronRight className="w-4 h-4" />
             </Link>
           </div>

@@ -1,4 +1,14 @@
-/* Fonts are loaded via <link> in index.html — no @import here (was render-blocking) */
+/* Fonts are loaded via <link> in index.html — no @import here (was render-blocking).
+   display=swap is in the Google Fonts URL; the metric-adjusted local fallback
+   below keeps line breaks/height close to Geist while it swaps in (CLS). */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Segoe UI'), local('Arial'), local('Helvetica Neue');
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
 
 @tailwind base;
 @tailwind components;
@@ -11,7 +21,7 @@
   z-index: 9999;
   padding: 8px 16px;
   border-radius: 8px;
-  background: #0EA5E9;
+  background: hsl(200 100% 32%);
   color: white;
   font-size: 14px;
   font-weight: 500;
@@ -36,17 +46,18 @@
     --card-foreground: 210 40% 96%;
     --popover: 216 24% 9%;
     --popover-foreground: 210 40% 96%;
-    --primary: 192 100% 58%;
-    --btn-primary: 193 100% 50%;
+    --primary: 192 100% 58%; /* text/icon on dark: 10.61:1 */
+    --btn-primary: 192 100% 28%; /* filled bg, white text: 5.51:1 */
+    --btn-secondary: 278 82% 52%; /* filled bg, white text: 5.43:1 */
     --primary-foreground: 0 0% 100%;
     --secondary: 278 82% 62%;
     --secondary-foreground: 0 0% 100%;
     --muted: 216 24% 19%;
     --muted-foreground: 217 25% 72%;
-    --accent: 180 95% 55%;
+    --accent: 180 95% 23%; /* filled hover bg, white text: 5.72:1 */
     --accent-foreground: 0 0% 100%;
     --destructive: 348 90% 62%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 217 28% 8%; /* 5.32:1 on --destructive */
     --border: 223 32% 18%;
     --input: 223 32% 16%;
     --ring: 193 100% 58%;
@@ -60,17 +71,18 @@
     --card-foreground: 210 40% 96%;
     --popover: 216 24% 9%;
     --popover-foreground: 210 40% 96%;
-    --primary: 192 100% 58%;
-    --btn-primary: 193 100% 50%;
+    --primary: 192 100% 58%; /* text/icon on dark: 10.61:1 */
+    --btn-primary: 192 100% 28%; /* filled bg, white text: 5.51:1 */
+    --btn-secondary: 278 82% 52%; /* filled bg, white text: 5.43:1 */
     --primary-foreground: 0 0% 100%;
     --secondary: 278 82% 62%;
     --secondary-foreground: 0 0% 100%;
     --muted: 216 24% 19%;
     --muted-foreground: 217 25% 72%;
-    --accent: 180 95% 55%;
+    --accent: 180 95% 23%; /* filled hover bg, white text: 5.72:1 */
     --accent-foreground: 0 0% 100%;
     --destructive: 348 90% 62%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 217 28% 8%; /* 5.32:1 on --destructive */
     --border: 223 32% 18%;
     --input: 223 32% 16%;
     --ring: 193 100% 58%;
@@ -83,14 +95,15 @@
     --card-foreground: 222 16% 14%;
     --popover: 210 20% 96%;
     --popover-foreground: 222 16% 14%;
-    --primary: 200 100% 42%;
-    --btn-primary: 200 100% 38%;
+    --primary: 200 100% 35%; /* text on light bg: 4.68:1 */
+    --btn-primary: 200 100% 32%; /* filled bg, white text: 5.66:1 */
+    --btn-secondary: 214 100% 42%; /* filled bg, white text: 5.94:1 */
     --primary-foreground: 0 0% 100%;
     --secondary: 214 100% 45%;
     --secondary-foreground: 0 0% 100%;
     --muted: 206 18% 88%;
     --muted-foreground: 217 25% 40%; /* AA: 4.84:1 on --muted, 6.09:1 on --background */
-    --accent: 189 95% 45%;
+    --accent: 189 95% 27%; /* filled hover bg, white text: 5.55:1 */
     --accent-foreground: 0 0% 100%;
     --destructive: 348 90% 62%;
     --destructive-foreground: 222 16% 14%;
@@ -106,17 +119,18 @@
     --card-foreground: 205 34% 96%;
     --popover: 206 40% 12%;
     --popover-foreground: 205 34% 96%;
-    --primary: 187 100% 52%;
-    --btn-primary: 187 100% 46%;
+    --primary: 187 100% 52%; /* text/icon on ocean bg: 11.18:1 */
+    --btn-primary: 187 100% 25%; /* filled bg, white text: 5.75:1 */
+    --btn-secondary: 187 83% 26%; /* filled bg, white text: 6.07:1 */
     --primary-foreground: 0 0% 100%;
     --secondary: 187 83% 55%;
     --secondary-foreground: 0 0% 100%;
     --muted: 205 40% 18%;
     --muted-foreground: 210 30% 72%;
-    --accent: 187 100% 58%;
+    --accent: 187 100% 25%; /* filled hover bg, white text: 5.75:1 */
     --accent-foreground: 0 0% 100%;
     --destructive: 348 90% 62%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 217 28% 8%; /* 5.32:1 on --destructive */
     --border: 204 45% 16%;
     --input: 204 45% 14%;
     --ring: 187 100% 58%;
@@ -165,7 +179,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     color-scheme: dark;
-    font-family: 'Geist', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Geist', 'Geist Fallback', 'Segoe UI', system-ui, sans-serif;
     line-height: 1.7;
     width: 100%;
     max-width: 100vw;
@@ -249,7 +263,7 @@
 
   .premium-button {
     @apply text-primary-foreground transition-all duration-300 shadow-xl shadow-primary/20;
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    background: linear-gradient(135deg, hsl(var(--btn-primary)), hsl(var(--btn-secondary)));
   }
   .premium-button:hover {
     transform: translateY(-1px);

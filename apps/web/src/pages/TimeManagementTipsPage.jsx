@@ -189,7 +189,7 @@ export default function TimeManagementTipsPage() {
                   Stop wasting time on scheduling back-and-forth. Find the best meeting slot across multiple time zones instantly.
                 </p>
               </div>
-              <Link to="/meeting-planner" className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors flex-shrink-0">
+              <Link to="/meeting-planner" className="flex items-center gap-2 bg-btn-primary text-primary-foreground px-5 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 transition-colors flex-shrink-0">
                 Try Meeting Planner <ChevronRight className="w-4 h-4" />
               </Link>
             </div>

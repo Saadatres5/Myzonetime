@@ -109,7 +109,6 @@ export default function AbuDhabi() {
       <CityPage
         city="Abu Dhabi" country="United Arab Emirates" timezone="Asia/Dubai"
         lat={24.4539} lon={54.3773}
-        heroImage="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
         pathname="/abu-dhabi"
         title="Abu Dhabi Time Now — Live Clock | MyZoneTime"
         description="Current time in Abu Dhabi, UAE. Gulf Standard Time (GST, UTC+4), no DST. ADX hours, time differences to London and New York."

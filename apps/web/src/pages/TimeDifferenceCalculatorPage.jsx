@@ -92,7 +92,7 @@ export default function TimeDifferenceCalculatorPage() {
             src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1200&h=450&auto=format&q=40&fit=crop&fm=webp"
             srcSet="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=640&h=240&auto=format&q=40&fit=crop&fm=webp 640w, https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1200&h=450&auto=format&q=40&fit=crop&fm=webp 1200w, https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?w=1600&h=600&auto=format&q=40&fit=crop&fm=webp 1600w"
             sizes="100vw"
-            fetchPriority="high"
+            fetchpriority="high"
             alt="Clocks on wall" 
             title="World clocks on a wall"
             className="w-full h-full object-cover opacity-20" 

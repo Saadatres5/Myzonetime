@@ -47,6 +47,11 @@ export default defineConfig(({ mode }) => ({
     },
 
     rollupOptions: {
+      // Main app + chrome-less embed widget (vanilla entry, no app bundle)
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        embed: path.resolve(__dirname, 'embed.html'),
+      },
       output: {
         // ── Manual chunk splitting for optimal caching ──────────────────
         manualChunks(id) {

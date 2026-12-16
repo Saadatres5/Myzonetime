@@ -14,7 +14,7 @@ export default function NotFoundPage() {
         <h1 className="text-3xl font-bold">Page not found</h1>
         <p className="text-muted-foreground">The page you're looking for doesn't exist or has moved.</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link to="/" className="px-6 py-3 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors">Go Home</Link>
+          <Link to="/" className="px-6 py-3 bg-btn-primary text-primary-foreground rounded-xl font-medium hover:brightness-110 transition-colors">Go Home</Link>
           <Link to="/world-clock" className="px-6 py-3 border border-border rounded-xl font-medium hover:bg-muted transition-colors">World Clock</Link>
         </div>
       </div>

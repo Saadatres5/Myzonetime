@@ -108,7 +108,6 @@ export default function Sydney() {
       <CityPage
         city="Sydney" country="Australia" timezone="Australia/Sydney"
         lat={-33.8688} lon={151.2093}
-        heroImage="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9"
         pathname="/sydney"
         title="Sydney Time Now — Live Clock, AEST/AEDT UTC+10/+11"
         description="Current time in Sydney. AEST (UTC+10) winter, AEDT (UTC+11) summer. ASX hours, DST dates, time differences to London and New York."

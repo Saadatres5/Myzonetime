@@ -68,7 +68,7 @@ import HolidaysPage from './pages/HolidaysPage.jsx';
 import MoonPhasePage from './pages/MoonPhasePage.jsx';
 import SpanishMiamiTimePage from './pages/SpanishMiamiTimePage.jsx';
 import EmbedPage from './pages/EmbedPage.jsx';
-import { STATIC_ROUTES } from './seo/routeRegistry.js';
+import { STATIC_ROUTES } from './seo/clientRoutes.js';
 
 const STATIC_ROUTE_COMPONENTS = {
   home: HomePage,
@@ -181,4 +181,10 @@ function SSRApp({ url, helmetContext }) {
 export function render(url, helmetContext = {}) {
   const html = renderToString(<SSRApp url={url} helmetContext={helmetContext} />);
   return { html, helmetContext };
+}
+
+// Chrome-less embed body for dist/embed/world-clock/index.html.
+// No router/helmet/entity schema — embed.html carries the noindex head.
+export function renderEmbed() {
+  return renderToString(<EmbedPage />);
 }
