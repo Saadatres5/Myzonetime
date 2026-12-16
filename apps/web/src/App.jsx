@@ -58,6 +58,9 @@ const DaylightSavingTimePage = React.lazy(() => import('./pages/DaylightSavingTi
 const HolidaysPage         = React.lazy(() => import('./pages/HolidaysPage.jsx'));
 const MoonPhasePage        = React.lazy(() => import('./pages/MoonPhasePage.jsx'));
 const SpanishMiamiTimePage = React.lazy(() => import('./pages/SpanishMiamiTimePage.jsx'));
+const SpanishCountryTimePage = React.lazy(() => import('./pages/SpanishCountryTimePage.jsx'));
+const FloridaTimePage = React.lazy(() => import('./pages/FloridaTimePage.jsx'));
+const WhatTimeZoneAmIInPage = React.lazy(() => import('./pages/WhatTimeZoneAmIInPage.jsx'));
 
 // ── Programmatic city pages ───────────────────────────────────────────────────
 // Static hand-crafted city pages (Tier 1 — retain for SEO continuity)
@@ -130,10 +133,15 @@ const STATIC_ROUTE_COMPONENTS = {
   'us-eastern-time': USRegionalTimePage,
   'us-central-time': USRegionalTimePage,
   'us-pacific-time': USRegionalTimePage,
+  'us-mountain-time': USRegionalTimePage,
+  'florida-time': FloridaTimePage,
+  'what-time-zone-am-i-in': WhatTimeZoneAmIInPage,
   'ar-home': MultilingualHomePage,
   'hi-home': MultilingualHomePage,
   'es-home': MultilingualHomePage,
   'es-hora-miami': SpanishMiamiTimePage,
+  'es-hora-colombia': SpanishCountryTimePage,
+  'es-hora-venezuela': SpanishCountryTimePage,
 };
 
 // ── Loading skeleton ──────────────────────────────────────────────────────────

@@ -14,11 +14,15 @@ Time zone data follows the IANA time zone database and is daylight-saving aware.
 - [Time Calculator](https://myzonetime.com/time-calculator): add and subtract hours and minutes
 - [Hijri Calendar](https://myzonetime.com/hijri-calendar): Islamic date and converter
 - [India Time Now](https://myzonetime.com/india-time): current time in India (IST, UTC+5:30)
+- [What Time Zone Am I In?](https://myzonetime.com/what-time-zone-am-i-in): detects the visitor's device time zone, UTC offset and DST status in the browser (no geolocation or IP lookup)
 
 ## Reference pages
 - [Time zones by abbreviation](https://myzonetime.com/timezone): EST, PST, GMT, IST, GST, AEST and more
 - [Daylight saving time](https://myzonetime.com/daylight-saving-time): rules and transition dates
-- [United States time zones](https://myzonetime.com/us/eastern-time): Eastern, Central and Pacific time
+- [United States time zones](https://myzonetime.com/us/eastern-time): Eastern, Central, Mountain and Pacific time
+- [Florida Time Now](https://myzonetime.com/florida-time): Florida is split — Eastern Time for most of the state, Central Time for the western Panhandle (Pensacola)
+- [Hora en Colombia](https://myzonetime.com/es/hora-colombia): hora actual en Bogotá, COT (UTC−5) todo el año
+- [Hora en Venezuela](https://myzonetime.com/es/hora-venezuela): hora actual en Caracas, VET (UTC−4) todo el año
 
 ## City and comparison pages
 - [Dubai time](https://myzonetime.com/dubai)

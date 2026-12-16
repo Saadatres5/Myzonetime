@@ -6,7 +6,7 @@ import { getZoneFacts, formatGapSentence } from '../lib/zoneFacts.js';
 // the title so the SERP result is unambiguous (Paris, France vs Paris,
 // Texas; San José, Costa Rica vs San Jose, California; Perth, Australia
 // vs Perth, Scotland).
-const AMBIGUOUS_CITY_SLUGS = new Set(['paris', 'san-jose', 'perth']);
+const AMBIGUOUS_CITY_SLUGS = new Set(['paris', 'san-jose', 'perth', 'santiago']);
 
 export function getCityPageMeta(slug) {
   const city = CITY_SEO_DATA[slug];

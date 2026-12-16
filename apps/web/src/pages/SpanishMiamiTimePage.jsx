@@ -90,7 +90,7 @@ export default function SpanishMiamiTimePage() {
           <div className="mt-8 space-y-4 text-muted-foreground leading-relaxed">
             <h2 className="text-2xl font-bold text-foreground">Diferencia horaria entre Miami, Colombia y Venezuela</h2>
             <p>La hora en Miami cambia entre EST (UTC−5) y EDT (UTC−4) según el horario de verano de Estados Unidos. Colombia mantiene COT (UTC−5) y Venezuela mantiene VET (UTC−4) todo el año. Por eso, la diferencia con Miami puede cambiar durante el año; usa el reloj y la fecha actual para comparar.</p>
-            <p>Consulta también las páginas de <Link to="/miami" className="text-primary hover:underline">hora en Miami</Link>, <Link to="/bogota" className="text-primary hover:underline">hora en Bogotá, Colombia</Link> y el <Link to="/timezone-converter" className="text-primary hover:underline">convertidor de zonas horarias</Link>.</p>
+            <p>Consulta también las páginas de <Link to="/es/hora-colombia" className="text-primary hover:underline">hora en Colombia</Link>, <Link to="/es/hora-venezuela" className="text-primary hover:underline">hora en Venezuela</Link>, <Link to="/miami" className="text-primary hover:underline">hora en Miami (en inglés)</Link>, <Link to="/bogota" className="text-primary hover:underline">hora en Bogotá, Colombia</Link> y el <Link to="/timezone-converter" className="text-primary hover:underline">convertidor de zonas horarias</Link>.</p>
           </div>
         </section>
         <FAQSection faqs={FAQS} title="Preguntas frecuentes sobre la hora en Miami" alwaysVisible />

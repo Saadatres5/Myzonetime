@@ -56,8 +56,13 @@ export const STATIC_ROUTES = [
   { key: 'us-eastern-time', path: '/us/eastern-time', indexable: true, prerender: true, kind: 'core', props: { region: 'eastern' } },
   { key: 'us-central-time', path: '/us/central-time', indexable: true, prerender: true, kind: 'core', props: { region: 'central' } },
   { key: 'us-pacific-time', path: '/us/pacific-time', indexable: true, prerender: true, kind: 'core', props: { region: 'pacific' } },
+  { key: 'us-mountain-time', path: '/us/mountain-time', indexable: true, prerender: true, kind: 'core', props: { region: 'mountain' } },
+  { key: 'florida-time', path: '/florida-time', indexable: true, prerender: true, kind: 'core' },
+  { key: 'what-time-zone-am-i-in', path: '/what-time-zone-am-i-in', indexable: true, prerender: true, kind: 'core' },
   { key: 'ar-home', path: '/ar', indexable: true, prerender: true, kind: 'core', props: { lang: 'ar' } },
   { key: 'hi-home', path: '/hi', indexable: true, prerender: true, kind: 'core', props: { lang: 'hi' } },
   { key: 'es-home', path: '/es', indexable: true, prerender: true, kind: 'core', props: { lang: 'es' } },
   { key: 'es-hora-miami', path: '/es/hora-miami', indexable: true, prerender: true, kind: 'core' },
+  { key: 'es-hora-colombia', path: '/es/hora-colombia', indexable: true, prerender: true, kind: 'core', props: { country: 'colombia' } },
+  { key: 'es-hora-venezuela', path: '/es/hora-venezuela', indexable: true, prerender: true, kind: 'core', props: { country: 'venezuela' } },
 ];

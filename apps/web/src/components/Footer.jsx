@@ -24,6 +24,7 @@ export default function Footer() {
     { to: '/prayer-times',              label: 'Prayer Times' },
     { to: '/time-management-tips',      label: 'Time Management Tips' },
     { to: '/windows-time-settings',     label: 'Windows Time Settings' },
+    { to: '/what-time-zone-am-i-in',   label: 'What Time Zone Am I In?' },
   ];
 
   const cityLinks = [
@@ -33,6 +34,8 @@ export default function Footer() {
     { to: '/us/eastern-time', label: 'Eastern Time (ET) Now' },
     { to: '/us/central-time', label: 'Central Time (CT) Now' },
     { to: '/us/pacific-time', label: 'Pacific Time (PT) Now' },
+    { to: '/us/mountain-time', label: 'Mountain Time (MT) Now' },
+    { to: '/florida-time', label: 'Florida Time Now' },
     { to: '/tokyo',       label: 'Tokyo Time' },
     { to: '/seoul',       label: 'Seoul Time' },
     { to: '/miami',       label: 'Miami Time' },

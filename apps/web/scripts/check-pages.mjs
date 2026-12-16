@@ -730,6 +730,161 @@ for (const orphan of orphans) {
   }
 }
 
+// ── Push B batch-2 new pages (2026-12-16) ────────────────────────────────
+// +31 pages: /florida-time, /what-time-zone-am-i-in, /us/mountain-time,
+// /es/hora-colombia, /es/hora-venezuela and 26 city pages. (The spec
+// enumerates 30 and defers /time-zone-map; Mountain Time completes the US
+// regional set so Denver links up like the other US cities.) Gates: pages
+// prerendered + in sitemap + markdown, >=2 inbound links per new city,
+// US city <-> regional links, Florida both zones, detector prerender is
+// generic with device-setting caveat and no geolocation/IP in source,
+// Spanish hreflang, generated 2027 DST dates on city pages, FAQ visible
+// == schema on every new page, and no bulk-indexing of new-city pairs.
+{
+  const readPage = route => {
+    const file = path.join(dist, route.replace(/^\//, ''), 'index.html');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/<!-- -->/g, '') : '';
+  };
+  const visibleText = html => html
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ');
+  const newCities = ['san-francisco', 'boston', 'washington-dc', 'houston', 'denver', 'las-vegas',
+    'copenhagen', 'helsinki', 'dublin', 'brisbane', 'santiago', 'taipei', 'osaka', 'kyiv',
+    'bucharest', 'sofia', 'zagreb', 'tallinn', 'riga', 'vilnius', 'reykjavik', 'tunis',
+    'algiers', 'amman', 'beirut', 'tel-aviv'];
+  const newStatic = ['/florida-time', '/what-time-zone-am-i-in', '/us/mountain-time',
+    '/es/hora-colombia', '/es/hora-venezuela'];
+  const newRoutes = [...newStatic, ...newCities.map(slug => `/${slug}`)];
+  if (newRoutes.length !== 31) err(`Push B route list has ${newRoutes.length} entries, expected 31`);
+  for (const route of newRoutes) {
+    const html = readPage(route);
+    if (!html) { err(`${route}: Push B page not prerendered`); continue; }
+    if (!sitemap.includes(`${BASE}${route}`)) err(`${route}: Push B page missing from sitemap.xml`);
+    if (!fs.existsSync(path.join(dist, route.replace(/^\//, ''), 'index.md'))) {
+      err(`${route}: Push B markdown version missing`);
+    }
+    if (!html.includes('2026-12-16')) err(`${route}: Push B page missing 2026-12-16 dateModified`);
+    // FAQ visible == schema on every new page.
+    const text = visibleText(html);
+    let faqCount = 0;
+    for (const [, json] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      let parsed;
+      try { parsed = JSON.parse(json); } catch { continue; }
+      const nodes = [];
+      (function collect(node) {
+        if (!node || typeof node !== 'object') return;
+        if (Array.isArray(node['@graph'])) node['@graph'].forEach(collect);
+        else nodes.push(node);
+      })(parsed);
+      for (const node of nodes) {
+        if (node['@type'] !== 'FAQPage') continue;
+        for (const q of node.mainEntity || []) {
+          faqCount++;
+          const question = (q.name || '').replace(/\s+/g, ' ');
+          const answer = (q.acceptedAnswer?.text || '').replace(/\s+/g, ' ');
+          if (!text.includes(question)) err(`${route}: FAQ schema question not visible: "${question}"`);
+          if (!text.includes(answer)) err(`${route}: FAQ schema answer not visible for "${question}"`);
+        }
+      }
+    }
+    if (faqCount === 0) err(`${route}: no FAQPage schema found for Push B visible==schema check`);
+  }
+  for (const slug of newCities) {
+    const inboundCount = inboundLinks.get(`/${slug}`)?.size || 0;
+    if (inboundCount < 2) err(`/${slug}: Push B city has only ${inboundCount} inbound internal link(s), need >= 2`);
+  }
+  // US cannibalization guard: city links up, regional page links down.
+  for (const [slug, region] of [['san-francisco', 'pacific'], ['las-vegas', 'pacific'],
+    ['boston', 'eastern'], ['washington-dc', 'eastern'], ['houston', 'central'], ['denver', 'mountain']]) {
+    if (!readPage(`/${slug}`).includes(`href="/us/${region}-time"`)) {
+      err(`/${slug}: missing link up to /us/${region}-time`);
+    }
+    if (!readPage(`/us/${region}-time`).includes(`href="/${slug}"`)) {
+      err(`/us/${region}-time}: missing link down to /${slug}`);
+    }
+  }
+  // Generated 2027 DST dates on every new city page.
+  const { getZoneTransitions, transitionLocalDate } =
+    await import(pathToFileURL(path.join(root, 'src/lib/dstTransitions.js')).href);
+  for (const slug of newCities) {
+    const html = readPage(`/${slug}`);
+    const transitions = getZoneTransitions(C[slug].timezone, 2027);
+    if (transitions.length === 0) {
+      if (!html.includes('has no clock changes in 2027')) {
+        err(`/${slug}: missing generated no-clock-change statement for 2027`);
+      }
+    } else {
+      for (const tr of transitions) {
+        const date = transitionLocalDate(C[slug].timezone, tr.instantMs);
+        if (!html.includes(date)) err(`/${slug}: generated 2027 DST date "${date}" missing`);
+      }
+    }
+  }
+  // Florida: both zones named, both clocks, required links, never single-zone.
+  {
+    const html = readPage('/florida-time');
+    for (const s of ['Eastern Time — most of Florida', 'Central Time — western Panhandle',
+      'Pensacola', 'Miami', 'href="/us/eastern-time"', 'href="/us/central-time"', 'href="/miami"']) {
+      if (!html.includes(s)) err(`/florida-time: missing "${s}"`);
+    }
+    if (/all of Florida (?:is|uses) Eastern/i.test(visibleText(html))
+      && !visibleText(html).includes('Is all of Florida on Eastern Time?')) {
+      err('/florida-time: presents Florida as single-zone');
+    }
+  }
+  // Detector: prerender is generic + labelled example, device-setting
+  // caveat present, converter/planner links, and the source uses only
+  // resolvedOptions().timeZone (no geolocation, no IP lookup).
+  {
+    const html = readPage('/what-time-zone-am-i-in');
+    const text = visibleText(html);
+    for (const s of ['Example: a device set to', 'America/New_York',
+      'can differ from your physical location', 'href="/timezone-converter"', 'href="/meeting-planner"']) {
+      if (!html.includes(s) && !text.includes(s)) err(`/what-time-zone-am-i-in: missing "${s}"`);
+    }
+    const source = fs.readFileSync(path.join(root, 'src/pages/WhatTimeZoneAmIInPage.jsx'), 'utf8');
+    if (!source.includes('Intl.DateTimeFormat().resolvedOptions().timeZone')) {
+      err('/what-time-zone-am-i-in: source must read Intl.DateTimeFormat().resolvedOptions().timeZone');
+    }
+    for (const banned of ['navigator.geolocation', 'getCurrentPosition', 'ipapi', 'ip-api', 'ipinfo']) {
+      if (source.includes(banned)) err(`/what-time-zone-am-i-in: source must not use ${banned}`);
+    }
+  }
+  // Spanish pages: self-referencing hreflang="es", inbound from /es home
+  // and /es/hora-miami, correct fixed offsets.
+  for (const [route, offset] of [['/es/hora-colombia', 'UTC−5'], ['/es/hora-venezuela', 'UTC−4']]) {
+    const html = readPage(route);
+    if (!html.includes(`hrefLang="es" href="${BASE}${route}"`)
+      && !html.includes(`hreflang="es" href="${BASE}${route}"`)) {
+      err(`${route}: missing self-referencing hreflang="es"`);
+    }
+    if (!html.includes(offset)) err(`${route}: missing fixed offset ${offset}`);
+    if (!readPage('/es').includes(`href="${route}"`)) err(`/es: missing inbound link to ${route}`);
+    if (!readPage('/es/hora-miami').includes(`href="${route}"`)) {
+      err(`/es/hora-miami: missing inbound link to ${route}`);
+    }
+  }
+  if (!readPage('/es/hora-colombia').includes(`hreflang="en" href="${BASE}/bogota"`)) {
+    err('/es/hora-colombia: missing hreflang="en" alternate to /bogota');
+  }
+  if (!readPage('/bogota').includes(`hreflang="es" href="${BASE}/es/hora-colombia"`)) {
+    err('/bogota: missing reciprocal hreflang="es" alternate to /es/hora-colombia');
+  }
+  // Pair round 2 stays gated: no bulk-indexing of new-city pairs.
+  if (INDEXABLE_PAIRS.size !== 153) {
+    err(`indexable pair count is ${INDEXABLE_PAIRS.size}, expected 153 (Push B must not bulk-index pairs)`);
+  }
+  for (const pair of INDEXABLE_PAIRS) {
+    const [a, b] = pair.split('-and-');
+    if (newCities.includes(a) || newCities.includes(b)) {
+      err(`time-difference/${pair}: Push B must not index new-city pairs yet`);
+    }
+  }
+}
+
 console.log(`Orphan pages: ${orphans.length} of ${indexablePages.length}`);
 
 console.log(`\n${indexablePages.length} pages checked (+ embed widget) — ${errors} error(s), ${warns} warning(s)`);

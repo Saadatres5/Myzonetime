@@ -3,7 +3,10 @@
 // language switcher, internal links, prose), and Push A quick wins the
 // same day substantively changed the meeting planner, time calculator,
 // timezone converter, unix-time, india-time, Paris/Riyadh and US
-// regional pages, plus footer US-time-zone links on every page. Bump
+// regional pages, plus footer US-time-zone links on every page. Push B
+// the same day added /florida-time, /what-time-zone-am-i-in,
+// /us/mountain-time, /es/hora-colombia, /es/hora-venezuela and 26 city
+// pages, and substantively changed the pages linking to them. Bump
 // only on a real change.
 export const PAGE_LAST_MODIFIED = {
   '/about': '2026-12-16',
@@ -15,6 +18,10 @@ export const PAGE_LAST_MODIFIED = {
   '/timezone-converter': '2026-12-16',
   '/unix-time': '2026-12-16',
   '/us': '2026-12-16',
+  '/florida-time': '2026-12-16',
+  '/what-time-zone-am-i-in': '2026-12-16',
+  '/es/hora-colombia': '2026-12-16',
+  '/es/hora-venezuela': '2026-12-16',
 };
 
 export function getPageLastModified(pathname) {

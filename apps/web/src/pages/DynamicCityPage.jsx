@@ -20,6 +20,7 @@ import LiveZoneStatus from '@/components/LiveZoneStatus.jsx';
 import { SUPPORTED_CITY_COUNT } from '@/data/cityCount.js';
 import { getCityPageMeta, getCityPlannerUrl } from '@/seo/cityMetadata.js';
 import { getZoneFacts } from '@/lib/zoneFacts.js';
+import { getZoneTransitions, transitionLocalDate } from '@/lib/dstTransitions.js';
 
 function buildSchema(city, slug, faqs, meta) {
   return {
@@ -77,9 +78,9 @@ function buildSchema(city, slug, faqs, meta) {
 
 // Countries that use one standard time across their main territory. For these, a
 // "what is the current time in <country>?" answer is accurate and matches how people search.
-const SINGLE_ZONE_COUNTRIES = new Set(['GB','FR','DE','IT','ES','NL','BE','AT','CH','SE','NO','PL','CZ','HU','GR','PT','TR','SA','AE','QA','OM','KW','IN','PK','BD','LK','NP','JP','KR','TH','MY','PH','EG','KE','NG','GH','ZA','MA','IR','ET','CO','PE','AR']);
+const SINGLE_ZONE_COUNTRIES = new Set(['GB','FR','DE','IT','ES','NL','BE','AT','CH','SE','NO','PL','CZ','HU','GR','PT','TR','SA','AE','QA','OM','KW','IN','PK','BD','LK','NP','JP','KR','TH','MY','PH','EG','KE','NG','GH','ZA','MA','IR','ET','CO','PE','AR','DK','FI','IE','TW','UA','RO','BG','HR','EE','LV','LT','IS','TN','DZ','JO','LB','IL']);
 // Countries with overseas territories on other clocks: say "mainland".
-const MAINLAND_WORDING = new Set(['GB','FR','ES','PT','NO','NL']);
+const MAINLAND_WORDING = new Set(['GB','FR','ES','PT','NO','NL','DK']);
 
 const KNOWN_HAND_BUILT = new Set(['london','dubai','new-york','tokyo','singapore','sydney','riyadh','abu-dhabi','istanbul','oslo','bangkok','paris','kuala-lumpur']);
 
@@ -103,6 +104,13 @@ export default function DynamicCityPage() {
     };
   });
   const zoneFacts = getZoneFacts(city.timezone);
+  // US city pages link up to their regional time page (cannibalization
+  // guard: city intent here, zone intent there); regional pages link down.
+  const US_REGION_LABELS = { eastern: 'Eastern Time (ET)', central: 'Central Time (CT)', mountain: 'Mountain Time (MT)', pacific: 'Pacific Time (PT)' };
+  const usRegion = city.usRegion ? { slug: city.usRegion, label: US_REGION_LABELS[city.usRegion] } : null;
+  // Exact transition dates generated from IANA rules for 2027 (the year of
+  // the site DST calendar), never hardcoded per city.
+  const dstTransitions2027 = getZoneTransitions(city.timezone, 2027);
 
   const faqs = [
     ...city.faqs.map(f => ({ question: f.q, answer: f.a })),
@@ -146,6 +154,13 @@ export default function DynamicCityPage() {
         <meta name="twitter:title" content={cityMeta.title} />
         <meta name="twitter:description" content={cityMeta.description} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
+        {citySlug === 'bogota' && (
+          <>
+            <link rel="alternate" hrefLang="en" href="https://myzonetime.com/bogota" />
+            <link rel="alternate" hrefLang="es" href="https://myzonetime.com/es/hora-colombia" />
+            <link rel="alternate" hrefLang="x-default" href="https://myzonetime.com/bogota" />
+          </>
+        )}
         {citySlug === 'miami' && (
           <>
             <link rel="alternate" hrefLang="en" href="https://myzonetime.com/miami" />
@@ -155,7 +170,7 @@ export default function DynamicCityPage() {
         )}
       </Helmet>
       <CanonicalTag pathname={`/${citySlug}`} />
-      <StructuredData schema={schema} />
+      <StructuredData schemas={schema['@graph']} />
       <CityPage
         city={city.name}
         country={city.country}
@@ -172,6 +187,19 @@ export default function DynamicCityPage() {
           <div className="container max-w-3xl mx-auto space-y-4">
             <h2 className="text-2xl font-bold tracking-tight">About {city.name} Time Zone</h2>
             <p className="text-muted-foreground leading-relaxed">{city.overview}</p>
+            {usRegion && (
+              <p className="text-muted-foreground leading-relaxed">
+                {city.name} follows{' '}
+                <Link to={`/us/${usRegion.slug}-time`} className="text-primary hover:underline">{usRegion.label} now</Link>
+                {' '}— see the regional clock for the whole zone, its abbreviations and its daylight saving dates.
+              </p>
+            )}
+            {citySlug === 'miami' && (
+              <p className="text-muted-foreground leading-relaxed">
+                Miami is on Eastern Time, but Florida is not single-zone: the western Panhandle uses Central Time.
+                See <Link to="/florida-time" className="text-primary hover:underline">Florida time now, Eastern and Central clocks</Link> for both.
+              </p>
+            )}
             <LiveZoneStatus city={city} />
           </div>
         </section>
@@ -259,6 +287,13 @@ export default function DynamicCityPage() {
                 {Math.abs(zoneFacts.currentOffset) % 60 !== 0
                   ? <> Note the {Math.abs(zoneFacts.currentOffset) % 60}-minute component in the offset: meetings with {city.name} rarely start on the hour in whole-hour zones, so check the minutes, not just the hour.</>
                   : null}
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                {dstTransitions2027.length > 0
+                  ? <>In 2027, {city.name} changes its clocks on {dstTransitions2027.map((t, i) => (
+                      <span key={t.instantMs}>{i > 0 ? ' and ' : ''}<strong className="text-foreground">{transitionLocalDate(city.timezone, t.instantMs)}</strong> ({t.direction === 'forward' ? 'clocks go forward' : 'clocks go back'})</span>
+                    ))}. These dates are generated from the IANA rules for {city.timezone}, the same rules the live clock above uses.</>
+                  : <>{city.name} has no clock changes in 2027: {city.timezone} keeps the same UTC offset for the whole year, so only the other end of a conversion can move the gap.</>}
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 All offsets on this page are calculated from the IANA Time Zone Database for the relevant date — the same

@@ -15,6 +15,7 @@ const REGIONS = {
     standard: 'Eastern Standard Time (EST, UTC−5)',
     daylight: 'Eastern Daylight Time (EDT, UTC−4)',
     examples: 'New York, Miami, Atlanta, Washington, D.C., and Toronto',
+    cityLinks: [['/new-york', 'New York time'], ['/boston', 'Boston time'], ['/washington-dc', 'Washington, D.C. time'], ['/miami', 'Miami time'], ['/toronto', 'Toronto time'], ['/florida-time', 'Florida time (Eastern and Central)']],
     description: 'Eastern Time covers the US East Coast and parts of eastern Canada. It is EST in winter and EDT during daylight saving time.',
     faq: [
       { question: 'What time is it in Eastern Time right now?', answer: 'The live clock above shows the current Eastern Time for the selected date and automatically switches between EST (UTC−5) and EDT (UTC−4) under current daylight-saving rules.' },
@@ -31,6 +32,7 @@ const REGIONS = {
     standard: 'Central Standard Time (CST, UTC−6)',
     daylight: 'Central Daylight Time (CDT, UTC−5)',
     examples: 'Chicago, Dallas, Houston, Minneapolis, and New Orleans',
+    cityLinks: [['/chicago', 'Chicago time'], ['/houston', 'Houston time'], ['/dallas', 'Dallas time'], ['/florida-time', 'Florida Panhandle time (Central)']],
     description: 'US Central Time covers much of the central United States. It is CST in winter and CDT during daylight saving time; some regions outside the US use CST year-round.',
     faq: [
       { question: 'What is Central Time now?', answer: 'The live clock above shows current US Central Time using America/Chicago. It switches between CST (UTC−6) and CDT (UTC−5) according to US daylight-saving rules.' },
@@ -46,6 +48,7 @@ const REGIONS = {
     standard: 'Pacific Standard Time (PST, UTC−8)',
     daylight: 'Pacific Daylight Time (PDT, UTC−7)',
     examples: 'Los Angeles, San Francisco, Seattle, and Portland',
+    cityLinks: [['/los-angeles', 'Los Angeles time'], ['/san-francisco', 'San Francisco time'], ['/las-vegas', 'Las Vegas time'], ['/seattle', 'Seattle time']],
     description: 'Pacific Time covers the US West Coast. It is PST in winter and PDT during daylight saving time. Vancouver has traditionally switched seasonally with the US Pacific zone, although the newest time zone rules keep it on UTC−7 year-round.',
     faq: [
       { question: 'What time is it in Pacific Time now?', answer: 'The live clock above shows current Pacific Time using America/Los_Angeles. It switches between PST (UTC−8) and PDT (UTC−7) according to daylight-saving rules.' },
@@ -54,6 +57,23 @@ const REGIONS = {
       { question: 'What does PT time mean?', answer: 'PT means Pacific Time and is used year-round to cover both PST and PDT. It avoids ambiguity when arranging a meeting across the seasonal clock change.' },
       { question: 'What time is it in Pacific Standard Time?', answer: 'Pacific Standard Time is UTC−8. During daylight saving months, the region changes to Pacific Daylight Time at UTC−7.' },
       { question: 'Does all of California use Pacific Time?', answer: 'Yes. California uses Pacific Time. The US state of Arizona is mostly on Mountain Standard Time year-round, with the Navajo Nation observing daylight saving time.' },
+    ],
+  },
+  mountain: {
+    name: 'Mountain Time',
+    timezone: 'America/Denver',
+    standard: 'Mountain Standard Time (MST, UTC−7)',
+    daylight: 'Mountain Daylight Time (MDT, UTC−6)',
+    examples: 'Denver, Salt Lake City, Albuquerque, Boise, and El Paso',
+    cityLinks: [['/denver', 'Denver time'], ['/las-vegas', 'Las Vegas time (Pacific)'], ['/houston', 'Houston time (Central)']],
+    description: 'Mountain Time covers the Rocky Mountain states. It is MST in winter and MDT during daylight saving time; most of Arizona stays on MST year-round.',
+    faq: [
+      { question: 'What time is it in Mountain Time right now?', answer: 'The live clock above shows current Mountain Time using America/Denver. It switches between MST (UTC−7) and MDT (UTC−6) according to US daylight-saving rules.' },
+      { question: 'What is MST time now?', answer: 'MST is Mountain Standard Time (UTC−7), used in winter. During daylight saving time, most of the same region uses MDT (UTC−6); the live clock shows the correct local time for today.' },
+      { question: 'What does MT time mean?', answer: 'MT means Mountain Time and is a year-round label for the US Mountain zone. Depending on the date, the local abbreviation is MST or MDT.' },
+      { question: 'What time is it in Mountain Standard Time?', answer: 'Mountain Standard Time is UTC−7. During daylight saving months, most of the region changes to Mountain Daylight Time at UTC−6.' },
+      { question: 'Does Arizona use Mountain Time?', answer: 'Most of Arizona stays on Mountain Standard Time (MST, UTC−7) year-round and does not observe daylight saving time, while the Navajo Nation does observe it. Denver and most other Mountain cities move to MDT in summer.' },
+      { question: 'What is the time difference between Mountain Time and Pacific Time?', answer: 'Mountain Time is 1 hour ahead of Pacific Time all year, in both winter (MST vs PST) and summer (MDT vs PDT).' },
     ],
   },
 };
@@ -75,7 +95,9 @@ export default function USRegionalTimePage({ region }) {
 
   if (!data) return null;
 
-  const title = `${data.name} Now — Live Clock, ${region === 'eastern' ? 'EST / EDT' : region === 'central' ? 'CST / CDT' : 'PST / PDT'} | MyZoneTime`;
+  const REGION_ABBR = { eastern: ['EST', 'EDT'], central: ['CST', 'CDT'], mountain: ['MST', 'MDT'], pacific: ['PST', 'PDT'] };
+  const [standardAbbr, daylightAbbr] = REGION_ABBR[region];
+  const title = `${data.name} Now — Live Clock, ${standardAbbr} / ${daylightAbbr} | MyZoneTime`;
   const description = `See current ${data.name} on a live clock. Check ${data.standard} or ${data.daylight} and daylight-saving details.`;
   const abbreviation = now
     ? getLocalTime(data.timezone, { timeZoneName: 'short' }).split(' ').pop()
@@ -91,6 +113,7 @@ export default function USRegionalTimePage({ region }) {
   const otherRegions = [
     ['eastern', 'Eastern Time (ET) now'],
     ['central', 'Central Time (CT) now'],
+    ['mountain', 'Mountain Time (MT) now'],
     ['pacific', 'Pacific Time (PT) now'],
   ].filter(([key]) => key !== region);
   const breadcrumb = {
@@ -137,12 +160,17 @@ export default function USRegionalTimePage({ region }) {
         <section className="container max-w-3xl mx-auto px-4 py-12 space-y-8">
           <div>
             <h2 className="text-2xl font-bold mb-3">Cities in {data.name}</h2>
-            <p className="text-muted-foreground leading-relaxed">{data.examples} use this time zone. For year-round planning, use {region === 'eastern' ? 'ET' : region === 'central' ? 'CT' : 'PT'} rather than a seasonal abbreviation: EST, CST, or PST apply only during standard time.</p>
+            <p className="text-muted-foreground leading-relaxed">{data.examples} use this time zone. For year-round planning, use {region === 'eastern' ? 'ET' : region === 'central' ? 'CT' : region === 'mountain' ? 'MT' : 'PT'} rather than a seasonal abbreviation: {standardAbbr} applies only during standard time.</p>
+            <div className="flex flex-wrap gap-4 mt-3">
+              {data.cityLinks.map(([path, label]) => (
+                <Link key={path} to={path} className="text-primary hover:underline">{label}</Link>
+              ))}
+            </div>
           </div>
           <div>
             <h2 className="text-2xl font-bold mb-3">Daylight saving and seasonal clock changes</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Most US locations in {data.name} move clocks forward on the second Sunday in March and back on the first Sunday in November. The clock above uses the IANA time-zone database for America/{region === 'eastern' ? 'New_York' : region === 'central' ? 'Chicago' : 'Los_Angeles'}, so it automatically shows the right offset for the date. Local exceptions exist, so check the specific city when accuracy matters.
+              Most US locations in {data.name} move clocks forward on the second Sunday in March and back on the first Sunday in November. The clock above uses the IANA time-zone database for America/{region === 'eastern' ? 'New_York' : region === 'central' ? 'Chicago' : region === 'mountain' ? 'Denver' : 'Los_Angeles'}, so it automatically shows the right offset for the date. Local exceptions exist, so check the specific city when accuracy matters.
             </p>
           </div>
           <div>
@@ -150,12 +178,12 @@ export default function USRegionalTimePage({ region }) {
             <p className="text-muted-foreground leading-relaxed">
               This page answers “what time is it in {data.name} now?”. For the abbreviation and UTC offset
               reference behind the live clock, see{' '}
-              <Link to={`/timezone/${region === 'eastern' ? 'est' : region === 'central' ? 'cst' : 'pst'}`} className="text-primary hover:underline">
-                {region === 'eastern' ? 'EST' : region === 'central' ? 'CST' : 'PST'} abbreviation and UTC offset
+              <Link to={`/timezone/${standardAbbr.toLowerCase()}`} className="text-primary hover:underline">
+                {standardAbbr} abbreviation and UTC offset
               </Link>{' '}
               and{' '}
-              <Link to={`/timezone/${region === 'eastern' ? 'edt' : region === 'central' ? 'cdt' : 'pdt'}`} className="text-primary hover:underline">
-                {region === 'eastern' ? 'EDT' : region === 'central' ? 'CDT' : 'PDT'} abbreviation and UTC offset
+              <Link to={`/timezone/${daylightAbbr.toLowerCase()}`} className="text-primary hover:underline">
+                {daylightAbbr} abbreviation and UTC offset
               </Link>.
             </p>
           </div>

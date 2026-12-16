@@ -68,6 +68,9 @@ import DaylightSavingTimePage from './pages/DaylightSavingTimePage.jsx';
 import HolidaysPage from './pages/HolidaysPage.jsx';
 import MoonPhasePage from './pages/MoonPhasePage.jsx';
 import SpanishMiamiTimePage from './pages/SpanishMiamiTimePage.jsx';
+import SpanishCountryTimePage from './pages/SpanishCountryTimePage.jsx';
+import FloridaTimePage from './pages/FloridaTimePage.jsx';
+import WhatTimeZoneAmIInPage from './pages/WhatTimeZoneAmIInPage.jsx';
 import EmbedPage from './pages/EmbedPage.jsx';
 import { STATIC_ROUTES } from './seo/clientRoutes.js';
 
@@ -120,10 +123,15 @@ const STATIC_ROUTE_COMPONENTS = {
   'us-eastern-time': USRegionalTimePage,
   'us-central-time': USRegionalTimePage,
   'us-pacific-time': USRegionalTimePage,
+  'us-mountain-time': USRegionalTimePage,
+  'florida-time': FloridaTimePage,
+  'what-time-zone-am-i-in': WhatTimeZoneAmIInPage,
   'ar-home': MultilingualHomePage,
   'hi-home': MultilingualHomePage,
   'es-home': MultilingualHomePage,
   'es-hora-miami': SpanishMiamiTimePage,
+  'es-hora-colombia': SpanishCountryTimePage,
+  'es-hora-venezuela': SpanishCountryTimePage,
 };
 
 const HAND_BUILT_CITY_SLUGS = new Set([
