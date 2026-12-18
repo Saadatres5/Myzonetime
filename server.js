@@ -247,6 +247,8 @@ app.get([
   '/timezone-sitemap',
   '/time-difference-sitemap.xml',
   '/time-difference-sitemap',
+  '/pages-sitemap.xml',
+  '/pages-sitemap',
 ], (req, res) => res.redirect(301, '/sitemap.xml'));
 
 // ─── 7. ads.txt ────────────────────────────────────────────────────────────
