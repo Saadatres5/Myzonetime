@@ -90,7 +90,7 @@ export default function GlobalMeetingOverlapIndexPage() {
     },
     {
       question: 'Can I cite this data?',
-      answer: 'Yes. Please link to this page and state the index year and the 9 AM–5 PM definition. The underlying offsets come from the IANA time zone database; if a government changes its clock rules, the next index edition will reflect the new rules.',
+      answer: 'Yes. This dataset is available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Please link to this page and state the index year and the 9 AM–5 PM definition. The underlying offsets come from the IANA time zone database; if a government changes its clock rules, the next index edition will reflect the new rules.',
     },
   ];
 
@@ -102,6 +102,8 @@ export default function GlobalMeetingOverlapIndexPage() {
     inLanguage: 'en',
     dateModified: '2026-12-16',
     creator: { '@id': 'https://myzonetime.com/#organization' },
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
     variableMeasured: 'Shared 09:00–17:00 local work hours between city combinations',
     measurementTechnique: 'Intersection of local work windows converted to UTC with IANA offsets sampled on the 15th of each month',
   };

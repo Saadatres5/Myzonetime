@@ -605,6 +605,9 @@ for (const orphan of orphans) {
   if (!overlapHtml.includes('"@type":"Dataset"') && !overlapHtml.includes('"@type": "Dataset"')) {
     err('overlap index: Dataset schema missing');
   }
+  if (!overlapHtml.includes('https://creativecommons.org/licenses/by/4.0/')) {
+    err('overlap index: Dataset license missing');
+  }
   const dstHtml = readPage('/daylight-saving-time');
   for (const zone of ['America/New_York', 'Europe/London', 'Europe/Berlin', 'America/Toronto', 'Australia/Sydney', 'Pacific/Auckland', 'Asia/Jerusalem', 'America/Santiago']) {
     for (const tr of getZoneTransitions(zone, 2027)) {
