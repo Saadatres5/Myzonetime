@@ -253,7 +253,7 @@ export const TIMEZONE_DATA = {
     ianaTz: 'Europe/Lisbon',
     countries: ['Portugal (winter)', 'United Kingdom territories', 'West Africa'],
     cities: ['Lisbon', 'Funchal', 'Casablanca'],
-    description: 'Western European Time (WET) is UTC+0 and is used by parts of Western Europe in winter and by several Atlantic and West African locations year-round. Portugal observes WET in winter and Western European Summer Time (WEST, UTC+1) during the summer period. WET shares the same UTC offset as GMT, although the abbreviations describe different regional usage. Casablanca observes UTC+0 or UTC+1 depending on the Moroccan rules in effect; the newest rules keep it on UTC+0 year-round. WET is commonly relevant for Lisbon, Casablanca, the Madeira and Azores islands, and international rail, aviation, and broadcasting schedules.',
+    description: 'Western European Time (WET) is UTC+0 and is used by parts of Western Europe in winter and by several Atlantic and West African locations year-round. Portugal observes WET in winter and Western European Summer Time (WEST, UTC+1) during the summer period. WET shares the same UTC offset as GMT, although the abbreviations describe different regional usage. Morocco keeps Casablanca on UTC+1 most of the year and moves clocks back to UTC+0 during Ramadan. WET is commonly relevant for Lisbon, Casablanca, the Madeira and Azores islands, and international rail, aviation, and broadcasting schedules.',
     faqs: [
       { q: 'What is Western European Time (WET)?', a: 'WET is UTC+0, used in Portugal in winter and year-round in several West African locations.' },
       { q: 'Is WET the same as GMT?', a: 'WET and GMT both have a UTC+0 offset. GMT is historically tied to Greenwich, while WET is the regional abbreviation used in western Europe.' },
@@ -290,6 +290,7 @@ export const TIMEZONE_DATA = {
       { q: 'What is Indochina Time (ICT)?', a: 'ICT is UTC+7 and is used permanently in Thailand, Vietnam, Cambodia, and Laos.' },
       { q: 'Does Bangkok observe daylight saving time?', a: 'No. Bangkok remains on UTC+7 year-round.' },
       { q: 'What is the time difference between Bangkok and Singapore?', a: 'Singapore is 1 hour ahead of Bangkok; Singapore uses UTC+8 and Bangkok uses UTC+7.' },
+      { q: 'Which countries use ICT time?', a: 'Thailand, Vietnam, Cambodia and Laos use Indochina Time (ICT, UTC+7) all year; western Indonesia uses the same UTC+7 offset as WIB.' },
       { q: 'What is the time difference between ICT and India?', a: 'ICT at UTC+7 is 1 hour 30 minutes ahead of India Standard Time at UTC+5:30.' },
     ],
     relatedTimezones: ['sgt', 'myt', 'ist', 'wib'],

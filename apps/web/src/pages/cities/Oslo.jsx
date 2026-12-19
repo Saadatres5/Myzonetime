@@ -67,11 +67,12 @@ const faqs = [
     question: 'What is the best time to call Oslo from London?',
     answer: 'Any time during London business hours works — Oslo is only 1 hour ahead. An 8 AM start in London equals 9 AM in Oslo; a 5 PM close in London equals 6 PM in Oslo.',
   },
+    { question: 'What is the time difference between Norway and Japan?', answer: 'Japan (JST, UTC+9) is 8 hours ahead of Norway in winter, when Oslo is on CET (UTC+1), and 7 hours ahead in summer, when Oslo is on CEST (UTC+2). Japan does not observe daylight saving time. For example, 9:00 AM in Oslo is 5:00 PM in Tokyo in winter and 4:00 PM in summer.' },
     { question: 'What is the current time in Norway?', answer: 'Across mainland Norway the clock follows Oslo time: Central European Time (CET, UTC+1) in winter and Central European Summer Time (CEST, UTC+2) in summer. The live clock at the top of this page shows the current time in Norway.' },
 ];
 
 const BASE = 'https://myzonetime.com';
-const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+const TODAY = '2026-12-19'; // last substantive change (audit batches 1-3); not the build date
 
 const schema = {
   '@context': 'https://schema.org',

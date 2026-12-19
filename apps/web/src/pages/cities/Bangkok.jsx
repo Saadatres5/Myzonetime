@@ -65,11 +65,12 @@ const faqs = [
     question: 'What is the best time to call Bangkok from London?',
     answer: 'The best time to call Bangkok from London is 8 AM–11 AM London time (3 PM–6 PM Bangkok). In summer (BST), 9 AM–11 AM London equals 3 PM–5 PM Bangkok.',
   },
+    { question: 'Which countries use Indochina Time (ICT)?', answer: 'Indochina Time (ICT, UTC+7) is used by Thailand, Vietnam, Cambodia and Laos, and by western Indonesia (WIB, also UTC+7). None of these places observe daylight saving time, so Bangkok, Hanoi, Phnom Penh and Vientiane always show the same time.' },
     { question: 'What is the current time in Thailand?', answer: 'Across Thailand the clock follows Bangkok time: Indochina Time (ICT, UTC+7) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Thailand.' },
 ];
 
 const BASE = 'https://myzonetime.com';
-const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+const TODAY = '2026-12-19'; // last substantive change (audit batches 1-3); not the build date
 
 const schema = {
   '@context': 'https://schema.org',

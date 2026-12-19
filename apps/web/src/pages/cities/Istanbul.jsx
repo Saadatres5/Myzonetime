@@ -75,11 +75,12 @@ const faqs = [
     question: 'What is the best time to call Istanbul from London?',
     answer: 'The best time to call Istanbul from London is 9 AM–3 PM London time, which is 12 noon–6 PM Istanbul time. Both cities share most of the business day since Istanbul is only 2–3 hours ahead.',
   },
+    { question: 'What is the time difference between Turkey and Qatar?', answer: 'There is none. Turkey (TRT) and Qatar both stay on UTC+3 all year with no daylight saving time, so Istanbul and Doha always show the same clock time.' },
     { question: 'What is the current time in Turkey?', answer: 'Across Turkey the clock follows Istanbul time: Turkey Time (TRT, UTC+3) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Turkey.' },
 ];
 
 const BASE = 'https://myzonetime.com';
-const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+const TODAY = '2026-12-19'; // last substantive change (audit batches 1-3); not the build date
 
 const schema = {
   '@context': 'https://schema.org',

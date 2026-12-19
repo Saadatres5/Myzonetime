@@ -25,11 +25,12 @@ export default function AbuDhabi() {
     { question: 'What is the time difference between Abu Dhabi and New York?', answer: 'Abu Dhabi (GST, UTC+4) is 9 hours ahead of New York in winter (EST, UTC−5) and 8 hours ahead in summer (EDT, UTC−4). The variation is due entirely to New York\'s daylight saving schedule.' },
     { question: 'What is the time difference between Abu Dhabi and India?', answer: 'Abu Dhabi (GST, UTC+4) is 1 hour 30 minutes behind India (IST, UTC+5:30). For example, when it is 9:00 AM in Abu Dhabi, it is 10:30 AM in Mumbai, New Delhi and Kolkata. Both countries have fixed offsets, so this 1-hour-30-minute gap never changes.' },
     { question: 'What is the best time to call Abu Dhabi from the US?', answer: 'From New York, the best time to call Abu Dhabi is 8:00 PM–11:00 PM EST (which is 9:00 AM–12:00 PM the next day in Abu Dhabi). From Los Angeles (PST, UTC−8), call 5:00 PM–8:00 PM to reach Abu Dhabi at the start of its business day.' },
+    { question: 'What is the time difference between Qatar and Abu Dhabi?', answer: 'Abu Dhabi (GST, UTC+4) is 1 hour ahead of Qatar (UTC+3) all year, because neither place observes daylight saving time. When it is 9:00 AM in Doha, it is 10:00 AM in Abu Dhabi.' },
     { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Abu Dhabi time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+  const TODAY = '2026-12-19'; // last substantive change (audit batches 1-3); not the build date
 
   const schema = {
     '@context': 'https://schema.org',

@@ -44,11 +44,12 @@ export default function London() {
     { question: 'What is GMT?', answer: 'GMT stands for Greenwich Mean Time — the time at the Royal Observatory in Greenwich, London. It is UTC+0 and serves as the baseline from which all world time zones are measured.' },
     { question: 'What is the current time in the UK?', answer: 'The whole of the United Kingdom follows London time: GMT (UTC+0) in winter and BST (UTC+1) in summer. The live clock at the top of this page shows the current UK time.' },
     { question: 'Is the UK on GMT or BST right now?', answer: 'The UK is on GMT (UTC+0) from the last Sunday in October to the last Sunday in March, and on BST (UTC+1) from the last Sunday in March to the last Sunday in October. The status line on this page shows which one applies today.' },
+    { question: 'Is Lisbon in the same time zone as London?', answer: 'Yes. Mainland Portugal follows the same clock as London all year: Western European Time (WET, UTC+0) in winter, matching GMT, and Western European Summer Time (WEST, UTC+1) in summer, matching BST. Both move clocks on the last Sundays of March and October, so there is no time difference between Lisbon and London.' },
     { question: 'What is British time called?', answer: 'British time is Greenwich Mean Time (GMT) in winter and British Summer Time (BST) in summer. BST is simply GMT plus one hour, so it is the same as UTC+1.' },
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+  const TODAY = '2026-12-19'; // last substantive change (audit batches 1-3); not the build date
 
   const schema = {
     '@context': 'https://schema.org',
