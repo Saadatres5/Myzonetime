@@ -15,6 +15,7 @@ const CityPairLinks = React.lazy(() => import('./components/CityPairLinks.jsx'))
 
 // ── Core tool pages ──────────────────────────────────────────────────────────
 const WorldClockPage               = React.lazy(() => import('./pages/WorldClockPage.jsx'));
+const TimeZoneMapPage              = React.lazy(() => import('./pages/TimeZoneMapPage.jsx'));
 const TimeZoneConverterPage        = React.lazy(() => import('./pages/TimeZoneConverterPage.jsx'));
 const StopwatchPage                = React.lazy(() => import('./pages/StopwatchPage.jsx'));
 const TimerPage                    = React.lazy(() => import('./pages/TimerPage.jsx'));
@@ -87,6 +88,7 @@ const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage.jsx'));
 const STATIC_ROUTE_COMPONENTS = {
   home: HomePage,
   'world-clock': WorldClockPage,
+  'time-zone-map': TimeZoneMapPage,
   'timezone-converter': TimeZoneConverterPage,
   stopwatch: StopwatchPage,
   timer: TimerPage,

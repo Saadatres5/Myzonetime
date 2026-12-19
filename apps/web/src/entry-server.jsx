@@ -18,6 +18,7 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 // ── Import all pages directly (no React.lazy for SSR) ────────────────────────
 import HomePage                     from './pages/HomePage.jsx';
 import WorldClockPage               from './pages/WorldClockPage.jsx';
+import TimeZoneMapPage              from './pages/TimeZoneMapPage.jsx';
 import TimeZoneConverterPage        from './pages/TimeZoneConverterPage.jsx';
 import StopwatchPage                from './pages/StopwatchPage.jsx';
 import TimerPage                    from './pages/TimerPage.jsx';
@@ -77,6 +78,7 @@ import { STATIC_ROUTES } from './seo/clientRoutes.js';
 const STATIC_ROUTE_COMPONENTS = {
   home: HomePage,
   'world-clock': WorldClockPage,
+  'time-zone-map': TimeZoneMapPage,
   'timezone-converter': TimeZoneConverterPage,
   stopwatch: StopwatchPage,
   timer: TimerPage,

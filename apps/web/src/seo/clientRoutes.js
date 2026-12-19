@@ -10,6 +10,7 @@
 export const STATIC_ROUTES = [
   { key: 'home', path: '/', indexable: true, prerender: true, kind: 'core' },
   { key: 'world-clock', path: '/world-clock', indexable: true, prerender: true, kind: 'core' },
+  { key: 'time-zone-map', path: '/time-zone-map', indexable: true, prerender: true, kind: 'core' },
   { key: 'timezone-converter', path: '/timezone-converter', indexable: true, prerender: true, kind: 'core' },
   { key: 'stopwatch', path: '/stopwatch', indexable: true, prerender: true, kind: 'core' },
   { key: 'timer', path: '/timer', indexable: true, prerender: true, kind: 'core' },

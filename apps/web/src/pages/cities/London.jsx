@@ -32,6 +32,7 @@ function DiffRow({ name, tz, label }) {
 
 export default function London() {
   const faqs = [
+    { question: 'What time is it in London right now?', answer: 'The live clock at the top of this page shows the current time in London with seconds. London uses GMT (UTC+0) in winter and BST (UTC+1) in summer.' },
     { question: 'What time zone is London in?', answer: 'London uses GMT (Greenwich Mean Time, UTC+0) in winter and BST (British Summer Time, UTC+1) in summer. Clocks go forward in late March and back in late October.' },
     { question: 'When does London change clocks?', answer: 'London clocks go forward by 1 hour at 1:00 AM on the last Sunday of March (start of BST) and go back at 2:00 AM on the last Sunday of October (return to GMT).' },
     { question: 'What are business hours in London?', answer: 'Standard London business hours are Monday to Friday, 9:00 AM to 5:30 PM GMT/BST. The London Stock Exchange (LSE) operates from 8:00 AM to 4:30 PM GMT.' },

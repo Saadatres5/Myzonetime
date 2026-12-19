@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import FAQSection from '@/components/FAQSection.jsx';
 import { calculateDateRange, toDateInputValue } from '@/utils/dateCalculator.js';
 
 export default function DateCalculatorPage() {
@@ -161,6 +162,12 @@ export default function DateCalculatorPage() {
           </p>
         </div>
       </section>
+      <FAQSection faqs={[
+        { question: 'How many days are between two dates?', answer: 'Select a start and end date above. This date calculator counts both selected dates, so the same date counts as one day and January 1 to January 7 counts as seven days.' },
+        { question: 'How do I calculate business days between dates?', answer: 'The business-days result counts Monday to Friday within the inclusive date range. Public holidays are not subtracted because they differ by country, state and employer.' },
+        { question: 'Does the date calculator include leap years?', answer: 'Yes. Calendar arithmetic handles February 29 in leap years, so ranges crossing a leap day count it correctly.' },
+        { question: 'How many weeks is 90 days?', answer: '90 days is 12 weeks and 6 days. Enter any start date and a date 90 days later to see the inclusive count, weeks and business days together.' },
+      ]} title="Date Calculator — Frequently Asked Questions" />
       <ToolGuide id="date-calculator" />
     </main>
   );
