@@ -10,7 +10,7 @@
 // only on a real change.
 export const PAGE_LAST_MODIFIED = {
   '/about': '2026-12-16',
-  '/india-time': '2026-12-16',
+  '/india-time': '2026-12-19',
   '/meeting-planner': '2026-12-16',
   '/time-calculator': '2026-12-16',
   '/time-difference': '2026-12-16',

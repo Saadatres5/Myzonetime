@@ -17,7 +17,12 @@ import { correctedNow } from '@/lib/serverTime.js';
 const BASE = 'https://myzonetime.com';
 const INDIA_TITLE = 'India Time Now – Live IST Clock & Time Difference';
 const INDIA_DESCRIPTION = 'Current time in India right now (IST, UTC+5:30) with live seconds, plus time difference to London, New York, Dubai, Singapore, Tokyo and Sydney.';
-const IST_CITIES = ['Mumbai', 'New Delhi', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata', 'Pune', 'Ahmedabad'];
+const IST_CITIES = [
+  { name: 'Mumbai', href: '/mumbai' },
+  { name: 'New Delhi', href: '/delhi' },
+  { name: 'Bengaluru' }, { name: 'Chennai' }, { name: 'Hyderabad' },
+  { name: 'Kolkata' }, { name: 'Pune' }, { name: 'Ahmedabad' },
+];
 
 const COMPARE_CITIES = [
   { name: 'London', tz: 'Europe/London' },
@@ -26,6 +31,10 @@ const COMPARE_CITIES = [
   { name: 'Singapore', tz: 'Asia/Singapore' },
   { name: 'Tokyo', tz: 'Asia/Tokyo' },
   { name: 'Sydney', tz: 'Australia/Sydney', label: 'AEST/AEDT', subject: 'Sydney', comparisonZone: 'Asia/Kolkata' },
+  { name: 'Doha', tz: 'Asia/Qatar' },
+  { name: 'Toronto', tz: 'America/Toronto' },
+  { name: 'Los Angeles', tz: 'America/Los_Angeles' },
+  { name: 'Hong Kong', tz: 'Asia/Hong_Kong' },
 ].map(city => ({
   ...city,
   gaps: formatGapRange(city.subject === 'Sydney' ? city.tz : 'Asia/Kolkata', city.subject === 'Sydney' ? city.comparisonZone : city.tz),
@@ -55,8 +64,8 @@ function useISTClock() {
 
 const INDIA_FAQS = [
   {
-    question: 'What is the current time in India right now?',
-    answer: 'India follows a single national time zone called India Standard Time (IST), which is UTC+5:30. This applies across the entire country — from Mumbai to Kolkata, Delhi to Chennai — regardless of the time zone widget above showing the live current time in India.',
+    question: 'What is the time difference between India and Doha?',
+    answer: 'India Standard Time (UTC+5:30) is 2 hours 30 minutes ahead of Doha, Qatar (AST, UTC+3). When it is 10:00 AM in Doha, it is 12:30 PM in India. Neither India nor Qatar observes daylight saving time, so this difference stays the same all year.',
   },
   {
     question: 'What is IST time?',
@@ -186,6 +195,10 @@ export default function IndiaTimePage() {
             <p className="text-base text-muted-foreground max-w-2xl mx-auto">
               India Standard Time (IST) — UTC+5:30, used uniformly across the entire country with no daylight saving time.
             </p>
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-3">
+              Quick facts: India has one time zone, Asia/Kolkata (IST, UTC+5:30), with no daylight saving
+              time — so the time in India is the same in Mumbai, Delhi, Bengaluru, Chennai and Kolkata.
+            </p>
           </div>
         </section>
 
@@ -203,9 +216,14 @@ export default function IndiaTimePage() {
               All Indian cities share the exact same time — India Standard Time (IST). Unlike large countries such as the US or Russia, India uses a single time zone nationwide.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {IST_CITIES.map(city => (
-                <div key={city} className="premium-card p-4 text-center">
-                  <div className="font-semibold text-sm">{city}</div>
+              {IST_CITIES.map(city => city.href ? (
+                <Link key={city.name} to={city.href} className="premium-card p-4 text-center hover:border-primary/40 transition-colors">
+                  <div className="font-semibold text-sm text-primary">{city.name} time</div>
+                  <div className="text-xs text-muted-foreground mt-1">IST · UTC+5:30</div>
+                </Link>
+              ) : (
+                <div key={city.name} className="premium-card p-4 text-center">
+                  <div className="font-semibold text-sm">{city.name}</div>
                   <div className="text-xs text-muted-foreground mt-1">IST · UTC+5:30</div>
                 </div>
               ))}
@@ -222,8 +240,8 @@ export default function IndiaTimePage() {
                 <thead>
                   <tr className="border-b border-border/50">
                     <th className="text-left py-3 px-3 font-semibold">City</th>
-                    <th className="text-left py-3 px-3 font-semibold">Standard-time difference</th>
-                    <th className="text-left py-3 px-3 font-semibold">Daylight-time difference</th>
+                    <th className="text-left py-3 px-3 font-semibold">Time difference</th>
+                    <th className="text-left py-3 px-3 font-semibold">Seasonal alternative</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -299,6 +317,40 @@ export default function IndiaTimePage() {
                 page for live clocks and a conversion table.
               </p>
             </div>
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to Doha</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'Asia/Qatar', 'India', 'Doha')} Doha uses Arabia Standard
+                Time (AST, UTC+3) and neither Qatar nor India observes daylight saving time, so the
+                difference between Doha and India time never changes. When it is 10:00 AM in Doha it is
+                12:30 PM in India, and a 9:00 AM–5:00 PM Doha working day overlaps India from 11:30 AM to
+                5:00 PM IST. See the{' '}
+                <Link to="/time-difference/doha-and-mumbai" className="text-primary hover:underline">Doha–Mumbai time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to Singapore</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'Asia/Singapore', 'India', 'Singapore')} Singapore uses
+                Singapore Time (SGT, UTC+8) with no daylight saving time, so the gap is fixed all year.
+                When it is 10:00 AM in India it is 12:30 PM in Singapore, and the two 9:00 AM–5:00 PM
+                working days overlap from 9:00 AM to 2:30 PM IST. See the{' '}
+                <Link to="/time-difference/singapore-and-delhi" className="text-primary hover:underline">Singapore–New Delhi time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-3">India time to Tokyo</h2>
+              <p>
+                {formatGapSentence('Asia/Kolkata', 'Asia/Tokyo', 'India', 'Tokyo')} Tokyo uses Japan
+                Standard Time (JST, UTC+9) with no daylight saving time, so the gap is fixed all year.
+                When it is 10:00 AM in India it is 1:30 PM in Tokyo, and the two 9:00 AM–5:00 PM working
+                days overlap from 9:00 AM to 1:30 PM IST. See the{' '}
+                <Link to="/time-difference/mumbai-and-tokyo" className="text-primary hover:underline">Mumbai–Tokyo time difference</Link>{' '}
+                page for live clocks and a conversion table.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -312,6 +364,8 @@ export default function IndiaTimePage() {
             <Link to="/time-difference/london-and-delhi" className="text-primary hover:underline">India time versus London</Link>
             <Link to="/time-difference/dubai-and-mumbai" className="text-primary hover:underline">India time versus Dubai</Link>
             <Link to="/time-difference/new-york-and-mumbai" className="text-primary hover:underline">India time versus New York</Link>
+            <Link to="/time-difference/doha-and-mumbai" className="text-primary hover:underline">India time versus Doha</Link>
+            <Link to="/time-difference/toronto-and-mumbai" className="text-primary hover:underline">India time versus Toronto</Link>
             <Link to="/hijri-calendar" className="text-primary hover:underline">Check today&apos;s Hijri date</Link>
           </div>
         </section>

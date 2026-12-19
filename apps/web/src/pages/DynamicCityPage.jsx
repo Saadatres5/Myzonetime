@@ -194,6 +194,13 @@ export default function DynamicCityPage() {
                 {' '}— see the regional clock for the whole zone, its abbreviations and its daylight saving dates.
               </p>
             )}
+            {city.timezone === 'Asia/Kolkata' && (
+              <p className="text-muted-foreground leading-relaxed">
+                {city.name} shares one national clock with the rest of the country — see{' '}
+                <Link to="/india-time" className="text-primary hover:underline">India time now, the live IST clock</Link>{' '}
+                for the current time across India and its difference to Doha, London, Dubai and other cities.
+              </p>
+            )}
             {citySlug === 'miami' && (
               <p className="text-muted-foreground leading-relaxed">
                 Miami is on Eastern Time, but Florida is not single-zone: the western Panhandle uses Central Time.

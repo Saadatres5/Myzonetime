@@ -629,6 +629,14 @@ export default function TimeDifferencePairPage() {
                   </Link>
                 );
               })}
+              {['mumbai', 'delhi'].some(slug => canonicalSlug.split('-and-').includes(slug)) && (
+                <Link
+                  to="/india-time"
+                  className="px-3 py-1.5 rounded-full bg-muted border border-border/40 hover:bg-muted/70 hover:text-primary transition-colors"
+                >
+                  India time now (IST) →
+                </Link>
+              )}
               <Link
                 to="/time-difference-calculator"
                 className="px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 transition-colors"
