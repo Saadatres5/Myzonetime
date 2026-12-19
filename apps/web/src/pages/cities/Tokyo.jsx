@@ -17,6 +17,7 @@ export default function Tokyo() {
     { question: 'What is the time difference between Tokyo and Sydney?', answer: 'Tokyo (UTC+9) is typically 1–2 hours behind Sydney. In Sydney\'s summer (AEDT, UTC+11), Tokyo is 2 hours behind. In Sydney\'s winter (AEST, UTC+10), Tokyo is 1 hour behind.' },
     { question: 'What is the best time to call Tokyo from Europe?', answer: 'The best time to call Tokyo from London is 8:00 AM–10:00 AM GMT, when it is 5:00 PM–7:00 PM in Tokyo — just before or right at the end of the business day. Earlier morning in Europe catches Tokyo\'s full business hours.' },
     { question: 'Why does Japan use only one time zone despite its size?', answer: 'Japan spans about 30 degrees of longitude, enough for two time zones, but chose to standardize on a single zone (JST, UTC+9) after adopting the Western time system in 1886. This simplifies domestic scheduling across the country\'s four main islands.' },
+    { question: 'What time zone does Japan use?', answer: 'Japan uses Japan Standard Time (JST, UTC+9) nationwide, all year, with no daylight saving time. Tokyo, Osaka and every other Japanese city read the same clock.' },
     { question: 'What is the current time in Japan?', answer: 'Across Japan the clock follows Tokyo time: Japan Standard Time (JST, UTC+9) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Japan.' },
   ];
 

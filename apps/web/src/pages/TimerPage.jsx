@@ -8,6 +8,13 @@ import { toast } from 'sonner';
 import ToolGuide from '@/components/ToolGuide.jsx';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import FAQSection from '@/components/FAQSection.jsx';
+
+const TIMER_FAQS = [
+  { question: 'How do I use this countdown timer?', answer: 'Set the hours, minutes and seconds, then press start. The countdown runs in your browser and plays an audio alert when it reaches zero; pause, resume or reset it at any time.' },
+  { question: 'What is a countdown timer used for?', answer: 'A countdown timer counts down from a set duration to zero. Common uses include cooking, workouts, study sessions, meetings, presentations and Pomodoro focus blocks.' },
+  { question: 'Can I set a timer for more than an hour?', answer: 'Yes. Enter the hours as well as minutes and seconds — for example 1 hour 30 minutes for a 90-minute session — and the timer counts down the full duration.' },
+];
 
 export default function TimerPage() {
   const [inputHours, setInputHours] = useState('00');
@@ -253,6 +260,7 @@ export default function TimerPage() {
           </p>
         </div>
       </section>
+      <FAQSection faqs={TIMER_FAQS} title="Countdown Timer — Frequently Asked Questions" alwaysVisible />
       <ToolGuide id="timer" />
     </main>
   );

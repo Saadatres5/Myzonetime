@@ -65,6 +65,7 @@ function getUSHolidays(year) {
 }
 
 const FAQS = [
+  { question: 'Is today a holiday?', answer: 'This page checks today against US federal holidays and selected observances. If a date is listed for today it is shown at the top of the calendar; state, local, religious, school and employer holidays can differ.' },
   { question: 'Is today a US holiday?', answer: 'The calendar checks today against the US federal holidays and observances listed on this page. Holiday observance can differ by state, employer, school, and organization, and this calendar does not include every religious or local holiday.' },
   { question: 'When is Thanksgiving?', answer: 'US Thanksgiving is observed on the fourth Thursday in November. Choose a year above to see the exact date in the holiday calendar.' },
   { question: 'When is Father’s Day?', answer: 'In the United States, Father’s Day is observed on the third Sunday in June. The date changes each year and is listed in the calendar above.' },

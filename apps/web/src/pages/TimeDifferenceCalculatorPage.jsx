@@ -8,6 +8,7 @@ import FAQSection from '@/components/FAQSection.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
 import { citiesData } from '@/data/citiesData.js';
 import { useLocalTime } from '@/hooks/useLocalTime.js';
+import { meetingTip } from '@/lib/meetingTip.js';
 
 
 const TD_CALC_FAQS = [
@@ -47,12 +48,7 @@ export default function TimeDifferenceCalculatorPage() {
     ? `${city1.name} and ${city2.name} are in the same time zone.` 
     : `${city2.name} is ${diffAbs} hour${diffAbs !== 1 ? 's' : ''} ${diff > 0 ? 'ahead of' : 'behind'} ${city1.name}.`;
 
-  const getMeetingTip = () => {
-    if (diff === 0) return `Business hours align perfectly. Call anytime between 9 AM and 5 PM.`;
-    if (diffAbs > 8) return `Large time difference. Consider early morning in ${diff > 0 ? city1.name : city2.name} and late evening in ${diff > 0 ? city2.name : city1.name}.`;
-    if (diff > 0) return `Best time to call: Morning in ${city1.name} (e.g., 9 AM) is afternoon in ${city2.name} (e.g., ${9 + diffAbs > 12 ? (9 + diffAbs - 12) + ' PM' : (9 + diffAbs) + ' AM'}).`;
-    return `Best time to call: Afternoon in ${city1.name} (e.g., 4 PM) is morning in ${city2.name} (e.g., ${16 - diffAbs > 12 ? (16 - diffAbs - 12) + ' PM' : (16 - diffAbs) + ' AM'}).`;
-  };
+  const getMeetingTip = () => meetingTip(diff, city1.name, city2.name);
 
   const schema = {
     "@type": "WebApplication",

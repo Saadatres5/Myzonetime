@@ -678,7 +678,12 @@ for (const orphan of orphans) {
       'href="/time-difference/madrid-and-singapore"',
       'href="/time-difference/amsterdam-and-sydney"',
     ],
-    '/world-clock': ['What is the world clock time in the UK?', 'What is global time right now?', 'Where can I see a time zone map?'],
+    '/world-clock': ['What is the world clock time in the UK?', 'What is global time right now?', 'Where can I see a time zone map?', 'Time Zone Map: Reading UTC Offset Bands', 'href="/timezone"', 'href="/tokyo"', 'href="/sydney"'],
+    '/sydney': ['What time is it in Australia right now?'],
+    '/tokyo': ['What time zone does Japan use?'],
+    '/sunrise-sunset': ['What time is sunrise today?', 'What time is sunset today?'],
+    '/holidays': ['Is today a holiday?', 'When is Thanksgiving?'],
+    '/timer': ['How do I use this countdown timer?', 'What is a countdown timer used for?'],
     '/timezone/sgt': ['What does SGT stand for?'],
     '/timezone/eet': ['How do I convert EET (UTC+2) to UTC?'],
     '/hijri-calendar': ["What is today's Islamic date?", 'What is the Hijri era?'],
@@ -697,7 +702,7 @@ for (const orphan of orphans) {
     '/riyadh': ['What is Riyadh time now?', 'What is the time in Riyadh right now?'],
     '/us/eastern-time': ['href="/us/central-time"', 'href="/us/pacific-time"'],
     '/us/central-time': ['href="/us/eastern-time"', 'href="/us/pacific-time"'],
-    '/us/pacific-time': ['href="/us/eastern-time"', 'href="/us/central-time"'],
+    '/us/pacific-time': ['href="/us/eastern-time"', 'href="/us/central-time"', 'What time is it in California right now?', 'What is California time compared with New York?'],
   };
   for (const [route, strings] of Object.entries(requiredText)) {
     const html = readPage(route);

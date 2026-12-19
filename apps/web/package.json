@@ -10,7 +10,7 @@
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist/server",
     "prerender": "node prerender.mjs",
     "markdown": "node scripts/generate-markdown.mjs",
-    "test:unit": "node --test src/utils/dateCalculator.test.mjs src/utils/meetingSlots.test.mjs src/seo/cityMetadata.test.mjs src/lib/zoneFacts.test.mjs src/lib/wallTime.test.mjs src/lib/callWindow.test.mjs src/utils/islamicDateConverter.test.mjs src/utils/sunrise.test.mjs src/lib/embedCities.test.mjs src/lib/serverTime.test.mjs src/lib/dstTransitions.test.mjs src/lib/overlapIndex.test.mjs src/lib/calendarExport.test.mjs src/lib/deviceTimeZone.test.mjs",
+    "test:unit": "node --test src/utils/dateCalculator.test.mjs src/utils/meetingSlots.test.mjs src/seo/cityMetadata.test.mjs src/lib/zoneFacts.test.mjs src/lib/wallTime.test.mjs src/lib/callWindow.test.mjs src/utils/islamicDateConverter.test.mjs src/utils/sunrise.test.mjs src/lib/embedCities.test.mjs src/lib/serverTime.test.mjs src/lib/dstTransitions.test.mjs src/lib/overlapIndex.test.mjs src/lib/calendarExport.test.mjs src/lib/deviceTimeZone.test.mjs src/lib/meetingTip.test.mjs",
     "build:ssg": "npm run sitemap && npm run build && npm run build:ssr && npm run prerender",
     "preview": "vite preview --port 3001",
     "check:pages": "node scripts/check-pages.mjs"

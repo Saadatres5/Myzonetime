@@ -29,6 +29,12 @@ export const PAGE_LAST_MODIFIED = {
   '/hijri-calendar': '2026-12-19',
   '/es/hora-colombia': '2026-12-16',
   '/es/hora-venezuela': '2026-12-16',
+  '/us/pacific-time': '2026-12-19',
+  '/sydney': '2026-12-19',
+  '/tokyo': '2026-12-19',
+  '/sunrise-sunset': '2026-12-19',
+  '/holidays': '2026-12-19',
+  '/timer': '2026-12-19',
 };
 
 export function getPageLastModified(pathname) {
