@@ -9,6 +9,7 @@ import { Globe, ArrowRight } from 'lucide-react';
 import { TIMEZONE_DATA, getDefinedOffset } from '@/data/timezoneData.js';
 import CanonicalTag from '@/components/CanonicalTag.jsx';
 import StructuredData from '@/components/StructuredData.jsx';
+import FAQSection from '@/components/FAQSection.jsx';
 import { getZoneFacts } from '@/lib/zoneFacts.js';
 
 export default function TimezoneIndexPage() {
@@ -158,6 +159,12 @@ export default function TimezoneIndexPage() {
             </div>
           </div>
         </section>
+        <FAQSection alwaysVisible title="Time Zones — Frequently Asked Questions" faqs={[
+          { question: 'What is a time zone offset?', answer: 'A time zone offset is how far a local clock is from Coordinated Universal Time (UTC). UTC+5:30 (India) is five and a half hours ahead of UTC, while UTC−5 (US Eastern Standard Time) is five hours behind. Add the offset to UTC to get local time; for example, 12:00 UTC is 5:30 PM in India and 7:00 AM EST.' },
+          { question: 'How many time zones are there in the world?', answer: 'There are 24 primary hourly time zones, but 27 UTC offsets are in use because the range runs from UTC−12 to UTC+14, and several places use half-hour or 45-minute offsets such as India (UTC+5:30) and Nepal (UTC+5:45). See the interactive time zone map for every offset band.' },
+          { question: 'What are all the time zones?', answer: 'All time zones are defined by their offset from UTC, from UTC−12 in the west to UTC+14 at Kiritimati in Kiribati. This page lists the major named zones — UTC, GMT, EST, PST, IST, GST, CET, JST and more — with their offsets, countries and daylight saving rules.' },
+        ]} />
+        <p className="container max-w-3xl mx-auto px-4 pb-12 text-sm"><Link to="/time-zone-map" className="text-primary hover:underline">Interactive time zone map by UTC offset</Link></p>
       </main>
     </>
   );

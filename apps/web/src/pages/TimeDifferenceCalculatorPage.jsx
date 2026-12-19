@@ -12,6 +12,8 @@ import { meetingTip } from '@/lib/meetingTip.js';
 
 
 const TD_CALC_FAQS = [
+  { question: 'What is the time difference between New York and Thailand?', answer: 'Thailand (Indochina Time, UTC+7, no daylight saving) is 12 hours ahead of New York in winter (EST, UTC−5) and 11 hours ahead in summer (EDT, UTC−4). When it is 9:00 AM in New York, it is 9:00 PM the same day in Bangkok in winter and 8:00 PM in summer.' },
+  { question: 'What is the time difference between Kuwait and Qatar?', answer: 'There is no time difference. Kuwait and Qatar both use Arabia Standard Time (AST, UTC+3) year-round and neither observes daylight saving time, so Kuwait City and Doha always show the same clock time.' },
   { question: 'How do I calculate the time difference between two cities?', answer: 'Select any two cities from the search boxes. The calculator instantly shows the exact difference in hours and minutes, accounting for both cities current UTC offsets and whether either city is currently on daylight saving time.' },
   { question: 'What is the time difference between India and the UK?', answer: 'India Standard Time (IST, UTC+5:30) is 5 hours 30 minutes ahead of UK winter time (GMT, UTC+0) and 4 hours 30 minutes ahead of UK summer time (BST, UTC+1). India does not change its clocks, so the variation is entirely due to the UK switching between GMT and BST.' },
   { question: 'What is the time difference between Dubai and New York?', answer: 'Dubai (GST, UTC+4) is 9 hours ahead of New York in winter (EST, UTC-5) and 8 hours ahead during US Eastern Daylight Time (EDT, UTC-4) in summer. Dubai does not observe daylight saving time, so the difference changes only when New York switches.' },

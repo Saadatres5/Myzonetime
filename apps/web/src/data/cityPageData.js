@@ -785,7 +785,7 @@ export const CITY_SEO_DATA = {
     faqs: [
       { q: 'What time zone is Athens in?', a: 'Athens uses EET (UTC+2) in winter and EEST (UTC+3) in summer.' },
       { q: 'What is the time difference between Athens and London?', a: 'Athens is always 2 hours ahead of London, since both regions shift for daylight saving on the same dates.' },
-      { q: 'Is Athens time the same as Istanbul?', a: 'Yes, both cities use the same offset year-round.' },
+      { q: 'Is Athens time the same as Istanbul?', a: 'Only in summer. Athens is on EEST (UTC+3) then, matching Istanbul (TRT, UTC+3). In winter Athens returns to EET (UTC+2), one hour behind Istanbul.' },
       { q: 'What is the time difference between Athens and Dubai?', a: 'Dubai (UTC+4, no DST) is 2 hours ahead of Athens in winter and 1 hour ahead in summer.' },
     ],
     relatedCities: ['istanbul', 'dubai', 'rome', 'paris', 'london', 'bucharest', 'sofia', 'beirut', 'tel-aviv'],
