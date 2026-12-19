@@ -15,6 +15,9 @@ const TD_CALC_FAQS = [
   { question: 'What is the time difference between India and the UK?', answer: 'India Standard Time (IST, UTC+5:30) is 5 hours 30 minutes ahead of UK winter time (GMT, UTC+0) and 4 hours 30 minutes ahead of UK summer time (BST, UTC+1). India does not change its clocks, so the variation is entirely due to the UK switching between GMT and BST.' },
   { question: 'What is the time difference between Dubai and New York?', answer: 'Dubai (GST, UTC+4) is 9 hours ahead of New York in winter (EST, UTC-5) and 8 hours ahead during US Eastern Daylight Time (EDT, UTC-4) in summer. Dubai does not observe daylight saving time, so the difference changes only when New York switches.' },
   { question: 'What is the time difference between London and Singapore?', answer: 'Singapore Standard Time (SGT, UTC+8) is 8 hours ahead of London in winter (GMT) and 7 hours ahead in summer (BST). Singapore does not observe DST, so the gap narrows by one hour when London moves to BST in late March.' },
+  { question: 'What is the time difference between London and Doha?', answer: 'Doha (Arabia Standard Time, UTC+3) is 3 hours ahead of London in winter (GMT, UTC+0) and 2 hours ahead in summer (BST, UTC+1). Qatar does not observe daylight saving time, so when it is 9:00 AM in London it is 12:00 PM in Doha in winter and 11:00 AM in summer.' },
+  { question: 'What is the time difference between the UK and Saudi Arabia?', answer: 'Saudi Arabia (Arabia Standard Time, UTC+3, based on Riyadh) is 3 hours ahead of the UK in winter (GMT) and 2 hours ahead in summer (BST). Saudi Arabia does not change its clocks, so 9:00 AM in London is 12:00 PM in Riyadh in winter and 11:00 AM in summer.' },
+  { question: 'What is the time difference between Spain and Singapore?', answer: 'Singapore (SGT, UTC+8) is 7 hours ahead of Spain in winter (CET, UTC+1) and 6 hours ahead in summer (CEST, UTC+2). Singapore does not observe daylight saving time, so 9:00 AM in Madrid is 4:00 PM in Singapore in winter and 3:00 PM in summer.' },
   { question: 'Can two cities in the same country have different time differences?', answer: 'Yes. Large countries like the US, Russia, Australia, and Brazil have multiple time zones. New York and Los Angeles have a 3-hour difference. In Australia, Sydney and Perth have a 2–3 hour difference depending on DST. India and China are exceptions — each uses a single national time zone despite their geographic span.' },
 ];
 export default function TimeDifferenceCalculatorPage() {
@@ -203,6 +206,10 @@ export default function TimeDifferenceCalculatorPage() {
           <p className="text-muted-foreground leading-relaxed mb-6">
             Select any two cities from the dropdowns above and the calculator instantly shows the exact hour difference between them. All results are DST-aware — when either city is observing daylight saving time, the offset adjusts automatically so you always get the correct current difference, not a static UTC comparison.
           </p>
+          <h2 className="text-2xl font-bold tracking-tight mb-4">Popular time difference calculations</h2>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            Doha is ahead of London by 3 hours in winter and 2 hours in summer — see the <a href="/time-difference/london-and-doha" className="underline">London and Doha time difference</a>. Singapore is ahead of Madrid by 7 hours in winter and 6 hours in summer — see the <a href="/time-difference/madrid-and-singapore" className="underline">Madrid and Singapore time difference</a>. For a long-haul comparison, see the <a href="/time-difference/amsterdam-and-sydney" className="underline">Amsterdam and Sydney time difference</a>, which changes with both European and Australian daylight saving.
+          </p>
           <h2 className="text-2xl font-bold tracking-tight mb-4">Why Time Differences Matter for Remote Teams</h2>
           <p className="text-muted-foreground leading-relaxed">
             Knowing the exact time gap between two cities helps you schedule calls during overlapping business hours, set accurate deadlines, and avoid the common mistake of booking a meeting at 3 AM for a colleague. Use the meeting tip shown after each calculation to find the best shared window for both locations.
@@ -227,6 +234,7 @@ export default function TimeDifferenceCalculatorPage() {
         <a href="/time-difference/london-and-tokyo">Tokyo and London</a>
         <a href="/time-difference/new-york-and-singapore">Singapore and New York</a>
       </nav>
+      <FAQSection faqs={TD_CALC_FAQS} title="Time Difference Calculator — Frequently Asked Questions" alwaysVisible />
       <ToolGuide id="time-difference-calculator" withFaq={false} />
     </main>
   );

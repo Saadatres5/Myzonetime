@@ -169,6 +169,7 @@ export const TIMEZONE_DATA = {
     faqs: [
       { q: 'What is Eastern European Time (EET)?', a: 'EET is UTC+2 in winter. Egypt observes EEST (UTC+3) in summer after reinstating daylight saving time in 2023.' },
       { q: 'Which countries use EET?', a: 'The EET label is used by several countries with different DST rules. Cairo uses UTC+2/UTC+3; other countries may remain fixed or follow separate European transition dates.' },
+      { q: 'How do I convert EET (UTC+2) to UTC?', a: 'EET is 2 hours ahead of UTC, so subtract 2 hours: 12:00 PM EET is 10:00 AM UTC. During Egypt\u2019s summer period EEST (UTC+3) applies instead, so check the date before converting.' },
       { q: 'What is the difference between EET and CET?', a: 'EET (UTC+2) is 1 hour ahead of CET (UTC+1). Both are European winter time zones.' },
       { q: 'Does every country in EET observe daylight saving time?', a: 'No. Egypt observes DST after 2023, while South Africa remains fixed at UTC+2 and European EET regions follow their own transition dates. Check the specific IANA timezone rather than assuming all countries follow the same rules.' },
       { q: 'What is EEST and how does it differ from EET?', a: 'EEST is Eastern European Summer Time at UTC+3. EET is the standard offset at UTC+2. Most European EET regions advance one hour for summer.' },
@@ -201,6 +202,7 @@ export const TIMEZONE_DATA = {
     description: 'Singapore Standard Time (SGT) is UTC+8, a highly significant time zone shared by Singapore, Malaysia, Hong Kong, China, Taipei, Manila, and Perth. UTC+8 covers some of the world\'s most economically dynamic cities and is the time zone for a combined GDP that rivals any other regional bloc. Singapore, Hong Kong, and Shanghai are all major global financial centers operating on UTC+8. No country or territory using UTC+8 as a primary time zone currently observes daylight saving time.',
     faqs: [
       { q: 'What is Singapore Standard Time (SGT)?', a: 'SGT is UTC+8, the permanent time zone of Singapore. It is shared by Malaysia, Hong Kong, China, Taiwan, Philippines, and Perth (Australia).' },
+      { q: 'What does SGT stand for?', a: 'SGT stands for Singapore Standard Time, the UTC+8 time zone used in Singapore. It is also written as Singapore time; Malaysia, Hong Kong and China use the same UTC+8 offset under their own names.' },
       { q: 'Which cities share the UTC+8 time zone?', a: 'Singapore, Kuala Lumpur, Hong Kong, Beijing, Shanghai, Taipei, Manila, and Perth all use UTC+8. None observe daylight saving time.' },
       { q: 'What is the time difference between SGT and GMT?', a: 'SGT (UTC+8) is 8 hours ahead of GMT (UTC+0).' },
       { q: 'What is the time difference between SGT and EST?', a: 'SGT (UTC+8) is 13 hours ahead of EST (UTC−5) in winter and 12 hours ahead of EDT (UTC−4) in summer.' },

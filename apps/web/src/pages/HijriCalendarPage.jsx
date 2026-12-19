@@ -54,6 +54,10 @@ export default function HijriCalendarPage() {
       answer: "The Hijri era is the dating system of the Islamic calendar. It counts years from the Hijra, the Prophet Muhammad's migration from Mecca to Medina in 622 CE, which is year 1 AH (Anno Hegirae). A Hijri year has 12 lunar months and is about 354 or 355 days, roughly 11 days shorter than a Gregorian year, so Islamic dates move earlier through the seasons each year.",
     },
     {
+      question: "What is today's Islamic date?",
+      answer: `Today's Islamic (Hijri) date is ${formattedHijri || 'shown at the top of this page'}, calculated alongside today's Gregorian date. The Hijri era counts from 622 CE (1 AH); because the Islamic year is lunar, the date moves about 11 days earlier each Gregorian year, and local moon sighting can differ by a day.`
+    },
+    {
       question: "When does Ramadan start?",
       answer: "Ramadan is the ninth month of the Hijri calendar. Its Gregorian start date changes each year because the Hijri year is lunar-based, and the observed first day can vary by location and moon-sighting practice. Check the current Hijri date and follow local religious authorities for observance dates."
     },
