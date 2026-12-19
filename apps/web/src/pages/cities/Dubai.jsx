@@ -40,12 +40,13 @@ export default function Dubai() {
     { question: 'What is the time difference between Dubai and New York?', answer: formatGapSentence('Asia/Dubai', 'America/New_York', 'Dubai', 'New York') },
     { question: 'What is the time difference between Dubai and India?', answer: formatGapSentence('Asia/Dubai', 'Asia/Kolkata', 'Dubai', 'India') },
     { question: 'Is Dubai a good location for international business calls?', answer: 'Yes. Dubai\'s UTC+4 position overlaps with European afternoons and Asian mornings, making 9 AM–12 PM Dubai time an excellent window for calls with both London (5–8 AM GMT) and Mumbai (10:30 AM–1:30 PM IST).' },
+    { question: 'Is Dubai time the same as GST time?', answer: 'Yes. Dubai time is Gulf Standard Time (GST, UTC+4) year-round, so GST time now is exactly the Dubai clock at the top of this page — no conversion is needed between the two.' },
     { question: 'How do I convert Dubai time to my local time?', answer: 'Add or subtract from UTC+4. For Los Angeles (UTC−8), subtract 12 hours. For Paris (UTC+1 in winter), subtract 3 hours. Use MyZoneTime\'s free time zone converter for an instant, DST-aware result.' },
     { question: 'What is the current time in the UAE?', answer: 'Across the United Arab Emirates the clock follows Dubai time: Gulf Standard Time (GST, UTC+4) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in the UAE.' },
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = '2026-12-16'; // last substantive change (audit batches 1-3); not the build date
+  const TODAY = '2026-12-19'; // Batch A keyword strengthening; not the build date
 
   const schema = {
     '@context': 'https://schema.org',

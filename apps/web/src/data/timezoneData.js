@@ -134,6 +134,8 @@ export const TIMEZONE_DATA = {
       { q: 'What is Gulf Standard Time (GST)?', a: 'GST is UTC+4, the permanent time zone for the United Arab Emirates (Dubai, Abu Dhabi, Sharjah) and Oman (Muscat). No daylight saving time is observed.' },
       { q: 'Which countries use GST?', a: 'The United Arab Emirates and Oman use Gulf Standard Time (UTC+4) year-round without daylight saving.' },
       { q: 'What is the time difference between GST and GMT?', a: 'GST (UTC+4) is 4 hours ahead of GMT (UTC+0).' },
+      { q: 'Is GST the same as Dubai time?', a: 'Yes. Dubai time is Gulf Standard Time (GST, UTC+4), so there is nothing to convert between GST and Dubai time — 2:00 PM GST is 2:00 PM in Dubai. Abu Dhabi, Sharjah, and Muscat keep the same time.' },
+      { q: 'What is the time difference between GST and India (IST)?', a: 'GST (UTC+4) is 1 hour 30 minutes behind India Standard Time (IST, UTC+5:30). When it is 12:00 PM GST in Dubai, it is 1:30 PM in India.' },
       { q: 'Is GST the same as Gulf Cooperation Council time?', a: 'Not entirely. Qatar, Bahrain, Saudi Arabia, Kuwait, and Iraq use UTC+3 (Arabia Standard Time), not UTC+4. Only the UAE and Oman use GST (UTC+4).' },
     ],
     relatedTimezones: ['ast', 'ist', 'gmt', 'msk'],

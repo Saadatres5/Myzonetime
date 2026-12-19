@@ -650,21 +650,28 @@ for (const orphan of orphans) {
       'About this world meeting planner',
       'What is a world meeting planner?',
       'What is a time and date meeting planner?',
+      'Turkey meeting planner: Istanbul time and overlap',
+      'How do I plan a meeting with Turkey (Istanbul)?',
     ],
     '/global-meeting-overlap-index': ['>world meeting planner<', '>Time and date meeting planner<'],
     '/time-calculator': [
       'Hours calculator', 'Time clock calculator', 'Adding times together',
       'How many hours in a year?', 'What is an hours calculator?',
       'How does a time clock calculator work?', 'How do you add times together?',
+      'Date and time calculator', 'What is a date and time calculator?', 'href="/date-calculator"',
       'How many hours are in a year?', '8,760 hours', '8,784 hours',
     ],
     '/timezone-converter': [
       'Time conversion chart', 'How do I convert UTC to EST?',
       'How do I convert Eastern Time (ET) to Central Time (CT)?',
-      '>international meeting planner<',
+      '>international meeting planner<', 'Convert UTC to local time',
+      'How do I convert UTC to my local time?', 'href="/what-time-zone-am-i-in"',
+      'href="/timezone/gst"', 'href="/india-time"',
       'href="/us/eastern-time"', 'href="/us/central-time"', 'href="/us/pacific-time"',
     ],
     '/unix-time': ['Current Unix time', 'What is the current Unix time?'],
+    '/timezone/gst': ['Is GST the same as Dubai time?', 'What is the time difference between GST and India (IST)?'],
+    '/dubai': ['Is Dubai time the same as GST time?'],
     '/india-time': [
       'What is the time difference between India and Doha?',
       'Quick facts: India has one time zone, Asia/Kolkata',
@@ -782,7 +789,7 @@ for (const orphan of orphans) {
     if (!fs.existsSync(path.join(dist, route.replace(/^\//, ''), 'index.md'))) {
       err(`${route}: Push B markdown version missing`);
     }
-    if (!html.includes('2026-12-16')) err(`${route}: Push B page missing 2026-12-16 dateModified`);
+    if (!html.includes('2026-12-16') && !html.includes('2026-12-19')) err(`${route}: Push B page missing dateModified`);
     // FAQ visible == schema on every new page.
     const text = visibleText(html);
     let faqCount = 0;
@@ -858,7 +865,8 @@ for (const orphan of orphans) {
     const html = readPage('/what-time-zone-am-i-in');
     const text = visibleText(html);
     for (const s of ['Example: a device set to', 'America/New_York',
-      'can differ from your physical location', 'href="/timezone-converter"', 'href="/meeting-planner"']) {
+      'can differ from your physical location', 'href="/timezone-converter"', 'href="/meeting-planner"',
+      'What is my time zone?', 'What is my local time right now?', 'href="/world-clock"']) {
       if (!html.includes(s) && !text.includes(s)) err(`/what-time-zone-am-i-in: missing "${s}"`);
     }
     const source = fs.readFileSync(path.join(root, 'src/pages/WhatTimeZoneAmIInPage.jsx'), 'utf8');

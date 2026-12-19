@@ -21,6 +21,8 @@ const FAQS = [
   { question: 'Is my device time zone the same as my physical location?', answer: 'Not always. This page reads the time zone setting on your device, which can differ from where you physically are — for example if you travelled without updating it, set it manually, or use a device configured for another region.' },
   { question: 'Why does the detector show the wrong time zone?', answer: 'Usually because the device setting itself is wrong or set manually. Check your operating system date and time settings, enable automatic time zone if available, then reload this page.' },
   { question: 'What is my UTC offset?', answer: 'Your current UTC offset is shown with your detected zone at the top of this page. If your zone observes daylight saving time, the offset changes by an hour when the clocks move, and this page shows which offset applies today.' },
+  { question: 'What is my time zone?', answer: 'Your time zone is the IANA zone your device is set to, shown at the top of this page with its abbreviation and UTC offset — for example Europe/London (GMT, UTC+0 in winter) or Asia/Dubai (GST, UTC+4). It comes from your device setting, not from your location, so check it after travelling.' },
+  { question: 'What is my local time right now?', answer: 'Your local time is the live clock shown with your detected zone at the top of this page. It follows your device clock and zone setting; if either is set manually or has not updated after travel, the local time shown can differ from the place you are physically in.' },
   { question: 'How do I convert my time zone to another city?', answer: 'Use the time zone converter and select your detected zone as the source, or open the meeting planner to compare your working hours with other cities. Both apply daylight saving rules for the date you choose.' },
 ];
 
@@ -128,6 +130,18 @@ export default function WhatTimeZoneAmIInPage() {
         </section>
 
         <section className="container max-w-3xl mx-auto px-4 py-12 space-y-8">
+          <div>
+            <h2 className="text-2xl font-bold mb-3">What time is it? Your local time and time zone</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              “What time is it?” has two answers: your local time, the clock reading where you are, and
+              my time zone, the rule that produces it. This page shows both from your device — the live
+              local time, the IANA zone name behind it, and the UTC offset in effect today. Knowing the
+              zone name matters when you share a time with someone elsewhere: “3 PM Europe/London” stays
+              unambiguous across daylight saving changes, while “3 PM” alone does not. For the current
+              time in other places, open the{' '}
+              <Link to="/world-clock" className="text-primary hover:underline">world clock</Link>.
+            </p>
+          </div>
           <div>
             <h2 className="text-2xl font-bold mb-3">How the detector works</h2>
             <p className="text-muted-foreground leading-relaxed">

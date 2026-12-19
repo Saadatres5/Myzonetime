@@ -152,6 +152,10 @@ const MEETING_FAQS = [
     answer: 'A time and date meeting planner plans for a specific calendar date, not just a generic time difference. That matters because daylight saving changes move the gap between cities on set weekends each year, so a slot that works in January can shift by an hour in July. Pick the actual meeting date above and the grid recalculates every city for that day.',
   },
   {
+    question: 'How do I plan a meeting with Turkey (Istanbul)?',
+    answer: 'Turkey stays on TRT (UTC+3) year-round with no daylight saving time, so Istanbul is a stable anchor: it is 3 hours ahead of London in winter and 2 hours ahead in summer, 1 hour behind Dubai (GST, UTC+4), and 8 hours ahead of New York in winter or 7 in summer. A 9 AM-5 PM Istanbul day overlaps London from 9 AM to 2 PM GMT in winter. Add Istanbul and your other cities to the planner above for the exact window on your date.',
+  },
+  {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
     answer: `Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to ${MAX_CITIES} cities, configure each city's work hours, see the overlap for your date, and copy a share link so your team opens the same grid.`,
   },
@@ -888,6 +892,20 @@ export default function MeetingPlannerPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          {/* ── Turkey / Istanbul section ── */}
+          <section aria-labelledby="turkey-heading" className="premium-card p-6">
+            <h2 id="turkey-heading" className="text-lg font-semibold mb-3">Turkey meeting planner: Istanbul time and overlap</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Turkey uses TRT (UTC+3) all year and does not observe daylight saving time, which makes
+              Istanbul easy to plan around: its gap to London is 3 hours in winter and 2 hours in summer,
+              Dubai is always 1 hour ahead of Istanbul, and New York is 8 hours behind in winter and
+              7 hours behind in summer. A standard 9 AM–5 PM Istanbul working day overlaps a London day
+              from 9 AM to 2 PM GMT in winter (9 AM to 3 PM BST in summer) and a Dubai day from 10 AM to
+              5 PM GST. Add Istanbul to the planner above alongside your other cities to see the shared
+              window for your exact meeting date.
+            </p>
           </section>
 
           {/* ── Popular worldwide combinations ── */}

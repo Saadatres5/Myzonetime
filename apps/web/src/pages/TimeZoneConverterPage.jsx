@@ -194,6 +194,7 @@ const TZ_CONVERTER_FAQS = [
   { question: 'What is the time difference between GST (Dubai) and GMT (London)?', answer: 'Dubai (Gulf Standard Time, GST, UTC+4) is 4 hours ahead of London in winter (GMT, UTC+0) and 3 hours ahead in summer (BST, UTC+1). GST does not change — the seasonal variation is entirely due to London switching between GMT and BST.' },
   { question: 'How do I convert UTC to EST?', answer: 'EST (Eastern Standard Time) is UTC−5, so subtract 5 hours from UTC: 17:00 UTC is 12:00 PM EST, and 14:00 UTC is 9:00 AM EST. EST applies in winter; during daylight saving time the same region uses EDT (UTC−4), so subtract 4 hours instead — 17:00 UTC is 1:00 PM EDT. For year-round scheduling, write ET (Eastern Time) and convert for the specific date.' },
   { question: 'How do I convert Eastern Time (ET) to Central Time (CT)?', answer: 'Central Time is 1 hour behind Eastern Time: 9:00 AM ET is 8:00 AM CT, and 12:00 PM ET is 11:00 AM CT. Both zones change clocks for daylight saving on the same US dates, so the 1-hour gap holds in both winter (EST to CST) and summer (EDT to CDT), apart from the brief transition hour on clock-change nights.' },
+  { question: 'How do I convert UTC to my local time?', answer: 'Add your UTC offset to the UTC time: at UTC+4, 12:00 UTC is 4:00 PM local; at UTC-5, 12:00 UTC is 7:00 AM local. If your zone observes daylight saving time, use the offset in effect on that date. To convert a time to your time zone without arithmetic, pick a city in your zone as the To city in the converter above, or check what time zone your device is set to first.' },
   { question: 'How do I read a time conversion chart?', answer: 'Find the row for the city or time zone you are converting to, then read across to the season that matches your date. Each row of the chart on this page shows the UTC offset and abbreviation in January and in July, plus what 12:00 UTC is locally in each season. Where the January and July offsets differ, daylight saving time is the reason.' },
 ];
 export default function TimeZoneConverterPage() {
@@ -460,6 +461,25 @@ export default function TimeZoneConverterPage() {
               themselves, so a meeting converted for a future date stays correct after the clocks change.
               For the exact 2027 clock-change dates by region, see the{' '}
               <Link to="/daylight-saving-time" className="text-primary hover:underline">DST Transition Calendar 2027</Link>.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-foreground mb-3">Convert UTC to local time</h2>
+            <p className="mb-3">
+              Converting UTC to local time means applying your offset: add it if your zone is ahead of UTC,
+              subtract it if you are behind. 12:00 UTC is 4:00 PM in Dubai (GST, UTC+4), 5:30 PM in India
+              (IST, UTC+5:30), and 7:00 AM in New York in winter (EST, UTC−5) or 8:00 AM in summer
+              (EDT, UTC−4). GMT is the same offset as UTC (UTC+0), so converting GMT to local time works
+              identically — but London itself is only on GMT in winter and moves to BST (UTC+1) in summer,
+              which is why converting by city and date beats converting by abbreviation.
+            </p>
+            <p>
+              Not sure which offset applies to you? The{' '}
+              <Link to="/what-time-zone-am-i-in" className="text-primary hover:underline">what time zone am I in detector</Link>{' '}
+              reads your device zone and current offset, and the{' '}
+              <Link to="/timezone/gst" className="text-primary hover:underline">GST time page</Link> and{' '}
+              <Link to="/india-time" className="text-primary hover:underline">India time page</Link>{' '}
+              show live clocks for two of the most converted offsets.
             </p>
           </div>
           <div>

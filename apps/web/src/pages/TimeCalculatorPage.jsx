@@ -70,6 +70,10 @@ const CALC_FAQS = [
     answer: 'Add the minutes first, carry every 60 minutes into one extra hour, then add the hours. For example, 2 hours 45 minutes plus 1 hour 30 minutes is 4 hours 15 minutes: 45 + 30 = 75 minutes, which is 1 hour 15 minutes, and 2 + 1 + 1 carried hour = 4 hours. Adding times on this page keeps minutes in base 60, so results never show impossible values like 3 hours 75 minutes.',
   },
   {
+    question: 'What is a date and time calculator?',
+    answer: 'A date and time calculator works with calendar dates as well as clock times: how many days and hours sit between two dates, or what date you land on after adding a duration. This page handles the clock-time part (hours, minutes, seconds between two times); for the calendar part, use the date calculator, which counts days between dates and adds or subtracts days, weeks, and months.',
+  },
+  {
     question: 'Does this calculator account for daylight saving time?',
     answer: 'This calculator performs clock-time arithmetic and does not convert between DST-aware calendar timestamps. For scheduling across cities or time zones, use the DST-aware timezone converter or meeting planner.',
   },
@@ -391,6 +395,19 @@ export default function TimeCalculatorPage() {
 
         <section className="py-12 border-t border-border/40 bg-muted/10">
           <div className="container max-w-3xl mx-auto px-4 sm:px-6 prose prose-sm max-w-none text-muted-foreground space-y-4">
+            <h2 className="text-2xl font-bold text-foreground">Date and time calculator</h2>
+            <p>
+              A time and date calculator answers two kinds of question. Clock questions — how long between
+              8:30 and 17:00, what time 4 hours after 10:30 PM is — are solved by the calculators above.
+              Calendar questions — how many days between two dates, or what date falls 90 days from today —
+              need date arithmetic, because months have different lengths and leap years add a day. For
+              those, use the{' '}
+              <Link to="/date-calculator" className="text-primary hover:underline">date calculator</Link>,
+              which counts the exact days between dates and adds or subtracts days, weeks, and months.
+              A date and time duration that spans both — for example from 9:00 AM on 1 March to 5:00 PM on
+              3 March — is the whole days from the date calculator plus the remaining clock hours from the
+              duration calculator here: 2 days and 8 hours.
+            </p>
             <h2 className="text-2xl font-bold text-foreground">Hours calculator</h2>
             <p>
               Used as an hours calculator, this page answers the two sums people most often need: how many
