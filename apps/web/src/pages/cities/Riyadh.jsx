@@ -29,11 +29,12 @@ export default function Riyadh() {
     { question: 'What is the best time to call Riyadh from the UK?', answer: 'The best time to call Riyadh from London is 7:00 AM–1:00 PM GMT in winter (10:00 AM–4:00 PM Riyadh time) or 7:00 AM–12:00 PM BST in summer. Avoid calling around prayer times, especially Dhuhr (midday) and Asr (mid-afternoon).' },
     { question: 'What is Riyadh time called in English?', answer: 'Riyadh time is officially called Arabia Standard Time (AST), abbreviated as AST and running at UTC+3. It is shared by Saudi Arabia, Iraq, Kuwait, Yemen, Bahrain and Qatar (though Qatar officially uses its own Qatar Time label for the same UTC+3 offset).' },
     { question: 'Is Doha in the same time zone as Riyadh?', answer: 'Yes. Doha (Qatar) and Riyadh (Saudi Arabia) both keep UTC+3 all year with no daylight saving time — Arabia Standard Time in Saudi Arabia and Qatar Time in Qatar — so there is no time difference between them.' },
+    { question: 'How do I convert Riyadh time to other cities?', answer: 'Riyadh is fixed at AST (UTC+3), so 9:00 AM in Riyadh is 6:00 AM in London in winter (7:00 AM in summer), 10:00 AM in Dubai, 11:30 AM in Mumbai and 1:00 AM in New York in winter. Use the time zone converter for an exact date when the other city observes daylight saving time.' },
     { question: 'What is the current time in Saudi Arabia?', answer: 'Across Saudi Arabia the clock follows Riyadh time: Arabia Standard Time (AST, UTC+3) all year, with no daylight saving changes. The live clock at the top of this page shows the current time in Saudi Arabia.' },
   ];
 
   const BASE = 'https://myzonetime.com';
-  const TODAY = '2026-12-19'; // last substantive change (Push A FAQ/link updates); not the build date
+  const TODAY = '2026-12-20'; // last substantive change (Push A FAQ/link updates); not the build date
 
   const schema = {
     '@context': 'https://schema.org',

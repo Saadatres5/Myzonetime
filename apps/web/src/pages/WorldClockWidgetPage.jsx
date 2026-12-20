@@ -207,6 +207,10 @@ export default function WorldClockWidgetPage() {
                 a: 'Copy the iframe code above and paste it anywhere in your page HTML. It works in WordPress (Custom HTML block), Webflow (Embed element), Squarespace (Code block), and any raw HTML page.',
               },
               {
+                q: 'What is an embedded clock?',
+                a: 'An embedded clock is a live clock placed inside another web page with a small iframe snippet, so visitors see current local times without leaving your site. The embedded world clock above updates every second and applies daylight saving rules automatically.',
+              },
+              {
                 q: 'Is the widget free?',
                 a: 'Yes, completely free. No account, no API key, no payment. Just copy and paste.',
               },

@@ -156,6 +156,14 @@ const MEETING_FAQS = [
     answer: 'Turkey stays on TRT (UTC+3) year-round with no daylight saving time, so Istanbul is a stable anchor: it is 3 hours ahead of London in winter and 2 hours ahead in summer, 1 hour behind Dubai (GST, UTC+4), and 8 hours ahead of New York in winter or 7 in summer. A 9 AM-5 PM Istanbul day overlaps London from 9 AM to 2 PM GMT in winter. Add Istanbul and your other cities to the planner above for the exact window on your date.',
   },
   {
+    question: 'How do I set up an international meeting?',
+    answer: 'Add each participant city to the planner, pick the exact meeting date, and adjust work hours if a team does not work 9 AM-5 PM. Choose a green shared-overlap hour, or the highest-ranked alternative when no hour fits everyone, then share the planner link or add the slot to your calendar so every participant sees their own local time.'
+  },
+  {
+    question: 'What is the best meeting time between Los Angeles and Tokyo?',
+    answer: 'Los Angeles and Tokyo have almost no shared 9 AM-5 PM overlap: Tokyo is 17 hours ahead of Los Angeles in winter (PST) and 16 hours ahead in summer (PDT). A common compromise is 5 PM-6 PM in Los Angeles, which is 10 AM-11 AM the next day in Tokyo in winter, or 9 AM-10 AM Tokyo time in summer. Add both cities above to check your exact date.'
+  },
+  {
     question: 'Is there a free international meeting scheduler that needs no sign-up?',
     answer: `Yes. The MyZoneTime meeting planner works as an international meeting scheduler with no account or payment. Add up to ${MAX_CITIES} cities, configure each city's work hours, see the overlap for your date, and copy a share link so your team opens the same grid.`,
   },
