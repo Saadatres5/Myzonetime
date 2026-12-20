@@ -336,6 +336,13 @@ const exactFactClaims = {
   '/dubai': [
     getCallWindow('Asia/Dubai', 'Asia/Kolkata').label,
   ],
+  // London–Lisbon both observe DST on the same schedule: the gap is
+  // constant, so the enricher must say so instead of claiming DST
+  // changes the number (Batch F verification, 2026-12-19).
+  '/time-difference/london-and-lisbon': [
+    'both observe daylight saving time on the same schedule',
+    'London and Lisbon have the same local time year-round',
+  ],
 };
 
 const directionAssertions = {
@@ -397,6 +404,7 @@ const bannedExactClaims = {
   '/auckland': ['20 hours ahead of Los Angeles in winter'],
   '/vancouver': ['Vancouver is 3 hours behind Toronto year-round', '17 hours ahead of Vancouver in winter'],
   '/casablanca': ['Outside Ramadan, Casablanca is 3 hours behind Dubai', 'temporarily reverting to UTC+0 during Ramadan'],
+  '/time-difference/london-and-lisbon': ['Why DST Changes This Number'],
 };
 
 

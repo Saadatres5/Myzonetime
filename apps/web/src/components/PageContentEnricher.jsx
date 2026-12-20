@@ -15,7 +15,7 @@ import {
   Globe, Clock, CalendarCheck, Users, Lightbulb,
   ArrowRight, BookOpen, Wifi, MapPin, Shield
 } from 'lucide-react';
-import { getZoneFacts } from '@/lib/zoneFacts.js';
+import { getZoneFacts, getZoneGapRange, formatDuration } from '@/lib/zoneFacts.js';
 
 // ─── helpers ───────────────────────────────────────────────────────────────
 
@@ -177,6 +177,21 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
     ? [getZoneFacts(city1Tz), getZoneFacts(city2Tz)]
     : null;
   const hasDst = facts?.some(fact => fact.observesDst);
+  // Both zones can observe DST yet move on the same schedule (e.g.
+  // London–Lisbon, Paris–Rome): the gap then never changes, so the
+  // generic "DST changes this number" copy would contradict the FAQ.
+  const gapRange = city1Tz && city2Tz ? getZoneGapRange(city1Tz, city2Tz) : [];
+  const gapIsConstant = gapRange.length === 1;
+  const constantGapSentence = gapIsConstant
+    ? (gapRange[0] === 0
+        ? `${c1} and ${c2} have the same local time year-round.`
+        : `${c1} is ${formatDuration(gapRange[0])} ${gapRange[0] > 0 ? 'ahead of' : 'behind'} ${c2} year-round.`)
+    : '';
+  const bothObserveDst = facts?.every(fact => fact.observesDst);
+  const isUsEuropePair = city1Tz && city2Tz && (
+    (city1Tz.startsWith('America/') && city2Tz.startsWith('Europe/')) ||
+    (city1Tz.startsWith('Europe/') && city2Tz.startsWith('America/'))
+  );
 
   return (
     <div className="space-y-12 py-10">
@@ -206,12 +221,23 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
 
       {hasDst && (
         <section className="rounded-2xl border border-border/50 bg-card/40 p-6 space-y-4">
-          <h2 className="text-lg font-bold">Why DST Changes This Number</h2>
+          <h2 className="text-lg font-bold">
+            {gapIsConstant ? 'Daylight Saving and This Number' : 'Why DST Changes This Number'}
+          </h2>
           <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-            <p>
-              The time difference between {c1} and {c2} can change when either zone enters or leaves daylight saving time.
-              The exact range is calculated from the IANA rules for the selected zones rather than assumed from a fixed offset.
-            </p>
+            {gapIsConstant && bothObserveDst ? (
+              <p>
+                {c1} and {c2} both observe daylight saving time on the same schedule, so their clocks
+                move together and the gap does not change during the year.{' '}
+                {constantGapSentence}
+              </p>
+            ) : (
+              <p>
+                The time difference between {c1} and {c2} can change when either zone enters or leaves daylight saving time.
+                The exact range is calculated from the IANA rules for the selected zones rather than assumed from a fixed offset.
+              </p>
+            )}
+          {isUsEuropePair && (
           <p>
             Even within DST-observing regions, transitions happen on different dates: the United States and
             Canada switch clocks on the second Sunday in March and first Sunday in November, while most of
@@ -219,6 +245,7 @@ function TimeDiffContent({ city1Name, city2Name, city1Country, city2Country, cit
             weeks between these dates, time differences between US and European cities are 1 hour different
             from their usual values.
           </p>
+          )}
           <p>
             To check the exact time difference between {c1} and {c2} on a specific future date — especially
             around a DST transition — use the{' '}
