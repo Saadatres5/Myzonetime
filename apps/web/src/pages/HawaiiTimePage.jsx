@@ -12,6 +12,8 @@ const FAQS = [
   { question: 'What time zone does Hawaii use?', answer: 'Hawaii uses Hawaii-Aleutian Standard Time (HST), which is UTC−10. Hawaii does not observe daylight saving time.' },
   { question: 'Does Hawaii change its clocks for daylight saving time?', answer: 'No. Hawaii stays on HST (UTC−10) all year. When most of the mainland United States changes clocks, Hawaii does not.' },
   { question: 'Is the time the same across Hawaii?', answer: 'Yes. The Hawaiian Islands, including Oahu, Maui, Kauai, and Hawaii Island, use the same time zone: HST (UTC−10).' },
+  { question: 'What is the time difference between California and Hawaii?', answer: 'California is 2 hours ahead of Hawaii in winter (PST, UTC−8 versus HST, UTC−10) and 3 hours ahead in summer (PDT, UTC−7). For example, 12:00 PM in Hawaii is 2:00 PM in California in winter and 3:00 PM in summer.' },
+  { question: 'What is Eastern Time compared with Hawaii time?', answer: 'Eastern Time is 5 hours ahead of Hawaii in winter (EST, UTC−5) and 6 hours ahead in summer (EDT, UTC−4), because Hawaii does not change clocks. So 12:00 PM HST is 5:00 PM EST or 6:00 PM EDT.' },
   { question: 'How can I convert Hawaii time to another city?', answer: 'Use the time zone converter and select Honolulu or Pacific/Honolulu. The result uses the selected date, so seasonal clock changes in the other city are handled correctly.' },
 ];
 
@@ -94,7 +96,7 @@ export default function HawaiiTimePage() {
           </div>
           <div>
             <h2 className="text-2xl font-bold mb-3">Hawaii and mainland time differences</h2>
-            <p className="text-muted-foreground leading-relaxed">The time difference between Hawaii and mainland cities changes when those cities observe daylight saving time, while Hawaii stays on HST. Choose a date in the <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link> for an exact comparison.</p>
+            <p className="text-muted-foreground leading-relaxed">The time difference between Hawaii and mainland cities changes when those cities observe daylight saving time, while Hawaii stays on HST. California is 2 hours ahead in winter and 3 in summer; Chicago (Central) is 4 hours ahead in winter and 5 in summer; New York (Eastern) is 5 hours ahead in winter and 6 in summer. Choose a date in the <Link to="/timezone-converter" className="text-primary hover:underline">time zone converter</Link> for an exact comparison.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/world-clock" className="text-primary hover:underline">Compare Hawaii with world clocks</Link>

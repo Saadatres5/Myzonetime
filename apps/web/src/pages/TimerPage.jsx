@@ -13,6 +13,8 @@ import FAQSection from '@/components/FAQSection.jsx';
 const TIMER_FAQS = [
   { question: 'How do I use this countdown timer?', answer: 'Set the hours, minutes and seconds, then press start. The countdown runs in your browser and plays an audio alert when it reaches zero; pause, resume or reset it at any time.' },
   { question: 'What is a countdown timer used for?', answer: 'A countdown timer counts down from a set duration to zero. Common uses include cooking, workouts, study sessions, meetings, presentations and Pomodoro focus blocks.' },
+  { question: 'How do I set a timer for 1 hour?', answer: 'Tap the 60 min preset above, or enter 01 in the Hours field with 00 minutes and seconds, then press Start. The 1-hour countdown shows hours, minutes and seconds and plays an alarm at zero.' },
+  { question: 'Can I set a 40 minute timer?', answer: 'Yes — tap the 40 min preset, or enter 40 in the Minutes field. Presets for 5, 10, 25, 40 and 60 minutes are provided for common cooking, workout and focus sessions.' },
   { question: 'Can I set a timer for more than an hour?', answer: 'Yes. Enter the hours as well as minutes and seconds — for example 1 hour 30 minutes for a 90-minute session — and the timer counts down the full duration.' },
 ];
 
@@ -99,6 +101,15 @@ export default function TimerPage() {
     const total = h * 3600 + m * 60 + s;
     setTotalSeconds(total);
     setRemainingSeconds(total);
+  };
+
+  const applyPreset = (minutes) => {
+    setIsRunning(false);
+    setInputHours(String(Math.floor(minutes / 60)).padStart(2, '0'));
+    setInputMinutes(String(minutes % 60).padStart(2, '0'));
+    setInputSeconds('00');
+    setTotalSeconds(minutes * 60);
+    setRemainingSeconds(minutes * 60);
   };
 
   const formatDisplay = (totalSecs) => {
@@ -210,6 +221,14 @@ export default function TimerPage() {
             <Progress value={progress} className="w-full h-2" />
           </div>
         )}
+
+        <div className="flex flex-wrap justify-center gap-2" aria-label="Timer presets">
+          {[5, 10, 25, 40, 60].map((minutes) => (
+            <Button key={minutes} variant="outline" onClick={() => applyPreset(minutes)}>
+              {minutes} min timer
+            </Button>
+          ))}
+        </div>
 
         <div className="flex justify-center gap-4">
           {!isRunning ? (

@@ -1,6 +1,6 @@
 /**
  * SunriseSunsetPage.jsx
- * Sunrise, sunset, day length, solar noon, and twilight times for 12 major cities.
+ * Sunrise, sunset, day length, solar noon, and twilight times for 14 major cities.
  * time.is shows this on every city page — we offer it as a dedicated tool.
  */
 import React, { useState, useEffect, useCallback } from 'react';
@@ -33,6 +33,8 @@ const POPULAR_CITIES = [
   { name: 'Los Angeles',lat: 34.0522, lon: -118.2437,tz: 'America/Los_Angeles' },
   { name: 'Istanbul',   lat: 41.0082, lon: 28.9784,  tz: 'Europe/Istanbul' },
   { name: 'Cairo',      lat: 30.0444, lon: 31.2357,  tz: 'Africa/Cairo' },
+  { name: 'Honolulu',   lat: 21.3099, lon: -157.8581, tz: 'Pacific/Honolulu' },
+  { name: 'San Diego',  lat: 32.7157, lon: -117.1611, tz: 'America/Los_Angeles' },
 ];
 
 const FAQS = [
@@ -41,8 +43,10 @@ const FAQS = [
   { question: 'Why does day length change throughout the year?', answer: 'Day length varies because the Earth is tilted on its axis at approximately 23.5°. As the Earth orbits the sun, different hemispheres are tilted toward or away from the sun. Near the summer solstice (around June 21), the northern hemisphere has its longest day. Near the winter solstice (around December 21), the shortest day occurs.' },
   { question: 'What is solar noon?', answer: 'Solar noon is the moment when the sun is at its highest point in the sky — directly south in the northern hemisphere and directly north in the southern hemisphere. It is not always 12:00 PM clock time because clocks are set to time zones that span 15° of longitude, and because of the Equation of Time.' },
   { question: 'Does sunrise time depend on my exact location?', answer: 'Yes. Sunrise and sunset times vary with both latitude and longitude. Sites closer to the equator have more consistent day lengths year-round, while polar regions experience extreme variation — including midnight sun (24-hour daylight) in summer and polar night in winter.' },
-  { question: 'What time is sunrise today?', answer: 'Sunrise time depends on your location and the date. Select one of the 12 cities above to see today’s local sunrise time, calculated for that city’s coordinates and time zone.' },
-  { question: 'What time is sunset today?', answer: 'Sunset time depends on your location and the date. Select one of the 12 cities above to see today’s local sunset time, calculated for that city’s coordinates and time zone.' },
+  { question: 'What time is sunrise today?', answer: 'Sunrise time depends on your location and the date. Select one of the 14 cities above to see today’s local sunrise time, calculated for that city’s coordinates and time zone.' },
+  { question: 'What time is sunset today?', answer: 'Sunset time depends on your location and the date. Select one of the 14 cities above to see today’s local sunset time, calculated for that city’s coordinates and time zone.' },
+  { question: 'What time is sunset tonight?', answer: 'Sunset tonight is today’s local sunset time for your city. Select Honolulu, San Diego, New York or another of the 14 cities above to see tonight’s sunset, solar noon and day length in that city’s time zone.' },
+  { question: 'What time is sunset in Hawaii?', answer: 'Select Honolulu above for today’s Hawaii sunrise and sunset times. Hawaii stays on HST (UTC−10) year-round, so its solar times shift only with the season, not with daylight saving clock changes.' },
   { question: 'What is the Equation of Time?', answer: 'The Equation of Time is the difference between solar time (based on the sun\'s actual position) and clock time (based on the mean solar day). It can vary by up to ±16 minutes throughout the year, causing apparent solar noon to shift relative to 12:00 PM clock time.' },
 ];
 
@@ -71,10 +75,10 @@ export default function SunriseSunsetPage() {
     <>
       <Helmet>
         <title>Sunset Today &amp; Sunrise Times by City</title>
-        <meta name="description" content="See today's sunset and sunrise times, solar noon, and daylight length for 12 major cities. Choose a city to check its local solar times." />
+        <meta name="description" content="See today's sunset and sunrise times, solar noon, and daylight length for 14 major cities. Choose a city to check its local solar times." />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:title" content="Sunset Today &amp; Sunrise Times by City" />
-        <meta property="og:description" content="See today's sunrise, sunset, solar noon, and daylight length for 12 major cities." />
+        <meta property="og:description" content="See today's sunrise, sunset, solar noon, and daylight length for 14 major cities." />
         <meta property="og:type" content="website" />
       </Helmet>
       <CanonicalTag pathname="/sunrise-sunset" />
@@ -88,7 +92,7 @@ export default function SunriseSunsetPage() {
               <Sun className="w-4 h-4" aria-hidden="true" /> Solar Times Calculator
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Today&apos;s Sunrise &amp; Sunset Times by City</h1>
-            <p className="text-lg text-muted-foreground">Check today&apos;s local sunset and sunrise, solar noon, and daylight length in 12 major cities.</p>
+            <p className="text-lg text-muted-foreground">Check today&apos;s local sunset and sunrise, solar noon, and daylight length in 14 major cities.</p>
           </div>
         </section>
 

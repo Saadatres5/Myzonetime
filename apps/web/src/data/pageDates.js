@@ -40,9 +40,11 @@ export const PAGE_LAST_MODIFIED = {
   '/us/pacific-time': '2026-12-19',
   '/sydney': '2026-12-19',
   '/tokyo': '2026-12-19',
-  '/sunrise-sunset': '2026-12-19',
+  '/sunrise-sunset': '2026-12-20',
   '/holidays': '2026-12-19',
-  '/timer': '2026-12-19',
+  '/timer': '2026-12-20',
+  '/moon-phase': '2026-12-20',
+  '/hawaii-time': '2026-12-20',
 };
 
 export function getPageLastModified(pathname) {

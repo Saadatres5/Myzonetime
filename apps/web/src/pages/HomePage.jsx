@@ -513,7 +513,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-xl font-semibold mb-3">Sunrise &amp; Sunset Times</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Find today&apos;s sunrise, sunset, solar noon, and day length for 12 major cities. Our <a href="/sunrise-sunset" className="text-primary underline underline-offset-4">sunrise and sunset calculator</a> is updated daily and accounts for each city&apos;s coordinates and daylight saving time.
+                Find today&apos;s sunrise, sunset, solar noon, and day length for 14 major cities. Our <a href="/sunrise-sunset" className="text-primary underline underline-offset-4">sunrise and sunset calculator</a> is updated daily and accounts for each city&apos;s coordinates and daylight saving time.
               </p>
             </div>
             <div>
@@ -539,7 +539,7 @@ export default function HomePage() {
             <li>{SUPPORTED_CITY_COUNT} supported cities worldwide</li>
             <li>DST-aware conversions — no manual adjustments needed</li>
             <li>Hijri Islamic calendar built in</li>
-            <li>Sunrise and sunset times for 12 major cities</li>
+            <li>Sunrise and sunset times for 14 major cities</li>
             <li>ISO week number calendar for the full year</li>
             <li>Unix/Epoch timestamp converter for developers</li>
             <li>No signup; advertising and analytics use consent-managed cookies where applicable</li>
