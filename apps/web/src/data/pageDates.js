@@ -18,7 +18,7 @@ export const PAGE_LAST_MODIFIED = {
   '/timezone': '2026-12-19',
   '/timezone/aest': '2026-12-19',
   '/timezone/jst': '2026-12-19',
-  '/timezone/cst': '2026-12-19',
+  '/timezone/cst': '2026-12-20',
   '/athens': '2026-12-19',
   '/timezone-converter': '2026-12-20',
   '/unix-time': '2026-12-19',
@@ -45,6 +45,10 @@ export const PAGE_LAST_MODIFIED = {
   '/timer': '2026-12-20',
   '/moon-phase': '2026-12-20',
   '/hawaii-time': '2026-12-20',
+  '/timezone/utc': '2026-12-20',
+  '/timezone/gmt': '2026-12-20',
+  '/timezone/est': '2026-12-20',
+  '/timezone/pst': '2026-12-20',
 };
 
 export function getPageLastModified(pathname) {

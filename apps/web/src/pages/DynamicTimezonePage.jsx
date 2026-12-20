@@ -117,7 +117,7 @@ export default function DynamicTimezonePage() {
     || descCandidates.at(-1);
 
   const BASE = 'https://myzonetime.com';
-  const lastModified = getPageLastModified('/timezone');
+  const lastModified = getPageLastModified(`/timezone/${tzKey}`);
 
   const schema = {
     '@context': 'https://schema.org',
