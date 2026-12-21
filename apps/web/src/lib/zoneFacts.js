@@ -140,7 +140,9 @@ export function formatGap(timeZoneA, timeZoneB, year) {
     const direction = stableGap === 0
       ? 'same time'
       : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead' : 'behind'}`;
-    return `${direction} (year-round except transition weeks)`;
+    return getZoneGapRange(timeZoneA, timeZoneB, year).length === 1
+      ? `${direction} (year-round)`
+      : `${direction} (year-round except transition weeks)`;
   }
   return formatGapRange(timeZoneA, timeZoneB, year).join(' / ');
 }
@@ -154,8 +156,8 @@ export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
     const direction = stableGap === 0
       ? 'at the same local time as'
       : `${formatDuration(Math.abs(stableGap))} ${stableGap > 0 ? 'ahead of' : 'behind'}`;
-    const neitherObservesDst = !getZoneFacts(timeZoneA).observesDst && !getZoneFacts(timeZoneB).observesDst;
-    return neitherObservesDst
+    const constantGap = getZoneGapRange(timeZoneA, timeZoneB, year).length === 1;
+    return constantGap
       ? `${nameA} is ${direction} ${nameB} year-round.`
       : `${nameA} is ${direction} ${nameB} year-round except during DST transition weeks.`;
   }
@@ -163,7 +165,7 @@ export function formatGapSentence(timeZoneA, timeZoneB, nameA, nameB, year) {
   const gaps = gapValues.map(gap =>
     gap === 0 ? 'the same time as' : `${formatDuration(gap)} ${gap > 0 ? 'ahead of' : 'behind'}`);
   if (gaps.length === 1) {
-    return `${nameA} is ${gaps[0]} ${nameB} year-round except during DST transition weeks.`;
+    return `${nameA} is ${gaps[0]} ${nameB} year-round.`;
   }
   // Same direction all year: state it once ("4 hours 30 minutes or
   // 5 hours 30 minutes ahead of X") instead of repeating it per value.

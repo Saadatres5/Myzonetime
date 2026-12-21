@@ -312,7 +312,7 @@ export default function TimeDifferencePairPage() {
       const direction = values[0] > 0 ? 'ahead of' : 'behind';
       const durations = values.map(v => fmtDiff(Math.abs(v))).join(' or ');
       const qualifier = values.length === 1
-        ? (dst1 || dst2 ? ' for most of the year' : ' year-round')
+        ? ' year-round'
         : ', depending on the season';
       return `${city2.name} is ${durations} ${direction} ${city1.name}${qualifier}.`;
     }
@@ -603,9 +603,13 @@ export default function TimeDifferencePairPage() {
                 </table>
               </div>
               <p className="text-xs text-muted-foreground">
-                Based on today's offsets. {dst1 || dst2
-                  ? `${[dst1 && city1.name, dst2 && city2.name].filter(Boolean).join(' and ')} change${dst1 && dst2 ? '' : 's'} clocks for daylight saving time, so this table can shift by an hour during the year.`
-                  : `Neither ${city1.name} nor ${city2.name} uses daylight saving time, so this difference stays the same all year.`}
+                Based on today's offsets. {gapInfo.values.length === 1
+                  ? (dst1 && dst2
+                    ? 'Both cities change clocks for daylight saving time on the same schedule, so this difference stays the same all year.'
+                    : dst1 || dst2
+                      ? 'This difference stays the same all year.'
+                      : `Neither ${city1.name} nor ${city2.name} uses daylight saving time, so this difference stays the same all year.`)
+                  : `${[dst1 && city1.name, dst2 && city2.name].filter(Boolean).join(' and ')} change${dst1 && dst2 ? '' : 's'} clocks for daylight saving time, so this table can shift by an hour during the year.`}
               </p>
             </section>
           )}

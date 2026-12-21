@@ -342,6 +342,16 @@ const exactFactClaims = {
   '/time-difference/london-and-lisbon': [
     'both observe daylight saving time on the same schedule',
     'London and Lisbon have the same local time year-round',
+    'Both cities change clocks for daylight saving time on the same schedule, so this difference stays the same all year',
+  ],
+  // Constant non-zero gap: year-round qualifier + same-schedule footnote.
+  '/time-difference/london-and-paris': [
+    'Paris is 1 hour ahead of London year-round',
+    'Both cities change clocks for daylight saving time on the same schedule, so this difference stays the same all year',
+  ],
+  // Varying gap keeps the seasonal footnote.
+  '/time-difference/new-york-and-london': [
+    'this table can shift by an hour during the year',
   ],
 };
 
@@ -395,7 +405,7 @@ const bannedExactClaims = {
   '/new-york': ['+5 hrs (EST/GMT) / +4 hrs (EDT/BST)', '+6 hrs (EST/CET) / +5 hrs (EDT/CEST)'],
   '/london': ['−5 hrs (GMT/EST) / −4 hrs (BST/EDT)', '−8 hrs (GMT/PST) / −7 hrs (BST/PDT)'],
   '/dubai': ['9:30 AM to 6:30 PM'],
-  '/paris': ['briefly be 5 or 7 hours'],
+  '/paris': ['briefly be 5 or 7 hours', 'Use the converter above'],
   '/berlin': ['5 hours ahead in summer (CEST vs EDT)'],
   '/rome': ['Rome is 6 hours ahead of New York in winter and 5 hours ahead in summer'],
   '/chicago': ['6 hours behind London in winter and 5 hours behind in summer'],
@@ -404,7 +414,8 @@ const bannedExactClaims = {
   '/auckland': ['20 hours ahead of Los Angeles in winter'],
   '/vancouver': ['Vancouver is 3 hours behind Toronto year-round', '17 hours ahead of Vancouver in winter'],
   '/casablanca': ['Outside Ramadan, Casablanca is 3 hours behind Dubai', 'temporarily reverting to UTC+0 during Ramadan'],
-  '/time-difference/london-and-lisbon': ['Why DST Changes This Number'],
+  '/time-difference/london-and-lisbon': ['Why DST Changes This Number', 'this table can shift by an hour during the year'],
+  '/time-difference/london-and-paris': ['Paris is 1 hour ahead of London for most of the year', 'this table can shift by an hour during the year'],
 };
 
 

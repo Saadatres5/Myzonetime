@@ -30,6 +30,10 @@ test('reports stable year-round gaps without exposing transition-only values', (
     'Paris is 6 hours ahead of New York year-round except during DST transition weeks.');
   assert.equal(formatGapSentence('Asia/Kolkata', 'Asia/Dubai', 'Mumbai', 'Dubai', 2026),
     'Mumbai is 1 hour 30 minutes ahead of Dubai year-round.');
+  // Same DST schedule: gap never changes, not even in transition weeks.
+  assert.equal(formatGapSentence('Europe/Paris', 'Europe/London', 'Paris', 'London', 2026),
+    'Paris is 1 hour ahead of London year-round.');
+  assert.equal(formatGap('Europe/Paris', 'Europe/London', 2026), '1 hour ahead (year-round)');
   assert.equal(formatGapSentence('Australia/Sydney', 'Asia/Kolkata', 'Sydney', 'India', 2026),
     'Sydney is 4 hours 30 minutes or 5 hours 30 minutes ahead of India, depending on the DST season.');
 });

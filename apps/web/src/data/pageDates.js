@@ -14,7 +14,7 @@ export const PAGE_LAST_MODIFIED = {
   '/meeting-planner': '2026-12-20',
   '/world-clock-widget': '2026-12-20',
   '/time-calculator': '2026-12-19',
-  '/time-difference': '2026-12-16',
+  '/time-difference': '2026-12-21',
   '/timezone': '2026-12-19',
   '/timezone/aest': '2026-12-19',
   '/timezone/jst': '2026-12-19',
