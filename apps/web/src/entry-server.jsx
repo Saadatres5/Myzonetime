@@ -162,8 +162,6 @@ function SSRApp({ url, helmetContext }) {
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="default" />
           <meta name="apple-mobile-web-app-title" content="MyZoneTime" />
-          <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-          <link rel="dns-prefetch" href="//fonts.gstatic.com" />
           <link rel="dns-prefetch" href="//pagead2.googlesyndication.com" />
           <link rel="dns-prefetch" href="//api.open-meteo.com" />
         </Helmet>

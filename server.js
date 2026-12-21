@@ -936,6 +936,10 @@ app.use(express.static(DIST, {
   setHeaders: (res, filePath) => {
     if (filePath.endsWith(".xml") || filePath.endsWith(".txt")) {
       res.set("Cache-Control", "public, max-age=3600");
+    } else if (/\.(?:png|jpe?g|svg|ico|webp|avif|woff2?)$/i.test(filePath)) {
+      // Stable brand/icon assets (logo, favicon, og-image): long cache,
+      // revalidate after 30d so a logo change still propagates.
+      res.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
     }
   },
 }));
