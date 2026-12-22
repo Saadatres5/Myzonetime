@@ -68,6 +68,7 @@ Disallow: /health
 Disallow: /_next/
 
 Sitemap: ${SITE}/sitemap.xml
+Agentmap: ${SITE}/.well-known/ai-catalog.json
 `;
   const robotsPath = path.resolve(__dirname, '../public/robots.txt');
   fs.writeFileSync(robotsPath, robots, 'utf-8');

@@ -132,7 +132,7 @@
       ];
       function register() {
         var mc;
-        try { mc = navigator.modelContext; } catch (e) { return false; }
+        try { mc = document.modelContext || navigator.modelContext; } catch (e) { return false; }
         if (!mc || typeof mc.registerTool !== 'function') return false;
         tools.forEach(function (tool) {
           if (done.has(tool.name)) return;

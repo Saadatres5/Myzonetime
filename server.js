@@ -339,6 +339,8 @@ app.use((req, res, next) => {
     }
     if (p === "/") {
       res.append("Link", `<${BASE}/llms.txt>; rel="describedby"; type="text/plain"`);
+      res.append("Link", `<${BASE}/.well-known/ai-catalog.json>; rel="describedby"; type="application/ai-catalog+json"`);
+      res.append("Link", `<${BASE}/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"`);
     }
   }
   next();
@@ -457,6 +459,65 @@ app.get("/.well-known/mcp/server-card.json", (req, res) => {
     instructions: MCP_INSTRUCTIONS,
     tools: TT ? TT.TOOL_DEFS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema })) : [],
   });
+});
+
+// ─── 9b. ARD AI catalog + RFC 9727 API catalog ─────────────────────────────
+// Agentic Resource Discovery (ARD 1.0): one manifest at the well-known path
+// listing the MCP server, so agents/registries can discover it. Entries must
+// carry a urn:air identifier, displayName, an IANA media type, and url XOR data.
+function aiCatalog() {
+  return {
+    specVersion: "1.0",
+    host: { displayName: "MyZoneTime", identifier: "did:web:myzonetime.com" },
+    entries: [
+      {
+        identifier: "urn:air:myzonetime.com:mcp:time-tools",
+        displayName: "MyZoneTime Time Tools",
+        type: "application/mcp-server-card+json",
+        url: `${BASE}/.well-known/mcp/server-card.json`,
+        description: "Read-only MCP server: current time in any city, time zone conversion and time difference. Daylight-saving aware, no authentication.",
+        representativeQueries: [
+          "What time is it in Dubai?",
+          "Convert 2:30 PM New York time to Dubai time",
+          "How many hours difference between London and India?",
+        ],
+        updatedAt: "2026-12-22T00:00:00Z",
+      },
+      {
+        identifier: "urn:air:myzonetime.com:docs:llms",
+        displayName: "MyZoneTime llms.txt",
+        type: "text/plain",
+        url: `${BASE}/llms.txt`,
+        description: "Machine-readable guide to MyZoneTime tools and pages for AI agents.",
+        representativeQueries: ["Find a world clock and meeting planner for global teams"],
+        updatedAt: "2026-12-22T00:00:00Z",
+      },
+    ],
+  };
+}
+app.options(["/.well-known/ai-catalog.json", "/.well-known/ard.json", "/.well-known/api-catalog"], (req, res) => {
+  agentCors(res);
+  res.status(204).end();
+});
+app.get(["/.well-known/ai-catalog.json", "/.well-known/ard.json"], (req, res) => {
+  agentCors(res);
+  res.set("Content-Type", "application/ai-catalog+json; charset=utf-8");
+  res.set("Cache-Control", "public, max-age=3600");
+  res.send(JSON.stringify(aiCatalog(), null, 2));
+});
+// RFC 9727 API catalog (linkset) pointing at the MCP endpoint + docs.
+app.get("/.well-known/api-catalog", (req, res) => {
+  agentCors(res);
+  res.set("Content-Type", "application/linkset+json; charset=utf-8");
+  res.set("Cache-Control", "public, max-age=3600");
+  res.send(JSON.stringify({
+    linkset: [{
+      anchor: `${BASE}/mcp`,
+      "service-desc": [{ href: `${BASE}/.well-known/mcp/server-card.json`, type: "application/mcp-server-card+json" }],
+      "service-doc": [{ href: `${BASE}/llms.txt`, type: "text/plain" }],
+      "service-meta": [{ href: `${BASE}/.well-known/ai-catalog.json`, type: "application/ai-catalog+json" }],
+    }],
+  }, null, 2));
 });
 
 // ─── 10. Health check (noindex) ────────────────────────────────────────────

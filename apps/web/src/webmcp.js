@@ -1,6 +1,7 @@
 /**
  * WebMCP — exposes MyZoneTime's time tools to in-browser AI agents.
- * Spec: navigator.modelContext.registerTool({ name, description, inputSchema, execute }).
+ * Spec: document.modelContext.registerTool({ name, description, inputSchema, execute })
+ * (moved from navigator.modelContext in 2026; navigator kept as fallback for older previews).
  * Does nothing in browsers without WebMCP, so it is safe to ship everywhere.
  */
 import { TOOL_DEFS, runTool } from '@/lib/timeTools.js';
@@ -14,7 +15,8 @@ const globallyRegistered = globalThis.__myzonetimeWebMcpTools
 export function registerWebMcpTools() {
   let mc;
   try {
-    mc = typeof navigator !== 'undefined' ? navigator.modelContext : undefined;
+    mc = (typeof document !== 'undefined' && document.modelContext)
+      || (typeof navigator !== 'undefined' ? navigator.modelContext : undefined);
   } catch (error) {
     console.error('Could not access WebMCP modelContext:', error);
     return false;
@@ -56,7 +58,7 @@ export function registerWebMcpTools() {
 
 /**
  * Register now, and keep retrying briefly: some WebMCP implementations
- * inject navigator.modelContext after load. Safe in normal browsers
+ * inject modelContext after load. Safe in normal browsers
  * (no modelContext -> retries expire silently after ~10s).
  */
 export function registerWebMcpToolsWithRetry() {

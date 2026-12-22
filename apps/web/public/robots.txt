@@ -9,3 +9,4 @@ Disallow: /health
 Disallow: /_next/
 
 Sitemap: https://myzonetime.com/sitemap.xml
+Agentmap: https://myzonetime.com/.well-known/ai-catalog.json
