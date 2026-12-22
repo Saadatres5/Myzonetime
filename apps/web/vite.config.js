@@ -32,6 +32,11 @@ export default defineConfig(({ mode }) => ({
     sourcemap: false,
     minify: 'terser',
     cssCodeSplit: true,
+    // Don't modulepreload lazy-only chunks (Radix menus load after idle)
+    modulePreload: {
+      resolveDependencies: (filename, deps) =>
+        deps.filter((d) => !d.includes('vendor-radix') && !d.includes('HeaderMenus')),
+    },
     assetsInlineLimit: 4096, // inline assets < 4kb
 
     terserOptions: {
@@ -71,14 +76,19 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('node_modules/react-helmet-async')) {
             return 'vendor-helmet';
           }
-          // UI primitives
+          // UI core (Button slot + class helpers) — needed at first paint
           if (
-            id.includes('@radix-ui') ||
+            id.includes('@radix-ui/react-slot') ||
             id.includes('class-variance-authority') ||
             id.includes('clsx') ||
             id.includes('tailwind-merge')
           ) {
             return 'vendor-ui';
+          }
+          // Other Radix primitives (dialog/dropdown/select/tabs...) — only
+          // lazy chunks use them, keep out of the initial preload
+          if (id.includes('@radix-ui')) {
+            return 'vendor-radix';
           }
           // Large data files — lazy-loaded on demand
           if (id.includes('src/data/cityPageData')) return 'data-cities-seo';

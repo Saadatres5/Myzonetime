@@ -83,12 +83,12 @@ const ADSENSE_HEAD = [
   '<link rel="dns-prefetch" href="//googleads.g.doubleclick.net" />',
   '<link rel="dns-prefetch" href="//adservice.google.com" />',
   `<script id="adsense-loader">
-    window.addEventListener('load', function() { var load=function(){
+    window.addEventListener('load', function() { var done=false; var load=function(){ if(done) return; done=true;
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5444446255342320';
       s.crossOrigin = 'anonymous';
-      document.head.appendChild(s); }; if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:2000}); else setTimeout(load,0);
+      document.head.appendChild(s); }; ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});}); if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:5000}); else setTimeout(load,0);
     });
   </script>`,
 ].join('\n    ');

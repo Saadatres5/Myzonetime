@@ -2,22 +2,30 @@
  * Header.jsx — Updated with improved accessibility, internal linking,
  * and SEO-friendly nav structure.
  */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Clock, Globe2, ArrowRightLeft, Calendar, Moon, Code, Timer, Sun, Droplet, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
-import {
-  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
-  DropdownMenuLabel, DropdownMenuSeparator,
-  DropdownMenuRadioGroup, DropdownMenuRadioItem,
-} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+
+const HeaderMenusTheme = React.lazy(() => import('./HeaderMenus.jsx').then((m) => ({ default: m.ThemeMenu })));
+const HeaderMenusMobile = React.lazy(() => import('./HeaderMenus.jsx').then((m) => ({ default: m.MobileMenu })));
 
 export default function Header({ settings, updateSetting }) {
   const location  = useLocation();
   const [scrolled, setScrolled]     = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  // Radix menus load after idle (or on first click of the plain fallback
+  // buttons, which then open) — keeps dialog/dropdown JS off first paint.
+  const [menusReady, setMenusReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if ('requestIdleCallback' in window) requestIdleCallback(() => setMenusReady(true), { timeout: 3000 });
+      else setMenusReady(true);
+    }, 1500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
@@ -89,31 +97,17 @@ export default function Header({ settings, updateSetting }) {
             </Link>
           ))}
 
-          {/* Theme picker */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-full px-4 py-2 border-border text-muted-foreground hover:text-foreground"
-                aria-label="Choose color theme"
-              >
-                {themeOptions.find((o) => o.value === settings?.theme)?.label ?? 'Theme'}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-[12rem]">
-              <DropdownMenuLabel>Theme</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuRadioGroup value={settings?.theme} onValueChange={(v) => updateSetting('theme', v)}>
-                {themeOptions.map((option) => (
-                  <DropdownMenuRadioItem key={option.value} value={option.value}>
-                    <option.icon className="h-4 w-4 text-primary mr-2" aria-hidden="true" />
-                    {option.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {/* Theme picker (Radix lazy-loaded; plain button until ready) */}
+          {menusReady ? (
+            <Suspense fallback={null}>
+              <HeaderMenusTheme settings={settings} updateSetting={updateSetting} themeOptions={themeOptions} open={themeOpen} onOpenChange={setThemeOpen} />
+            </Suspense>
+          ) : (
+            <Button variant="outline" size="sm" className="rounded-full px-4 py-2 border-border text-muted-foreground hover:text-foreground" aria-label="Choose color theme"
+              onClick={() => { setMenusReady(true); setThemeOpen(true); }}>
+              {themeOptions.find((o) => o.value === settings?.theme)?.label ?? 'Theme'}
+            </Button>
+          )}
 
           <Button asChild className="ml-2 rounded-full px-6 py-3 shadow-xl shadow-primary/15">
             <Link to="/world-clock">Get Started</Link>
@@ -122,66 +116,16 @@ export default function Header({ settings, updateSetting }) {
 
         {/* ── Mobile hamburger ── */}
         <div className="lg:hidden">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hover:bg-primary/10 hover:text-primary"
-                aria-label="Open navigation menu"
-                aria-expanded={mobileOpen}
-              >
-                <Menu className="w-6 h-6" aria-hidden="true" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] border-l-border bg-background/95 backdrop-blur-2xl overflow-y-auto">
-              <SheetTitle className="mb-8 flex items-center gap-3 text-lg font-semibold text-foreground">
-                <Clock className="w-5 h-5 text-primary" aria-hidden="true" /> Navigation
-              </SheetTitle>
-
-              <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
-                {[{ name: 'Home', path: '/', icon: Clock }, ...navLinks].map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={cn(
-                      'flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-medium transition-colors duration-200',
-                      isActive(link.path)
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
-                    )}
-                    aria-current={isActive(link.path) ? 'page' : undefined}
-                  >
-                    <link.icon className="w-5 h-5" aria-hidden="true" />
-                    {link.name}
-                  </Link>
-                ))}
-              </nav>
-
-              {/* Theme section in mobile */}
-              <div className="mt-6 rounded-[1.75rem] border border-border/60 bg-card/80 p-4 text-sm text-muted-foreground">
-                <p className="mb-3 uppercase tracking-[0.26em] text-[0.65rem] font-semibold text-muted-foreground">Theme</p>
-                <div className="grid gap-2">
-                  {themeOptions.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => { updateSetting('theme', option.value); setMobileOpen(false); }}
-                      className={cn(
-                        'flex w-full items-center gap-3 rounded-2xl px-4 py-3 transition-colors text-left',
-                        settings?.theme === option.value
-                          ? 'bg-primary/10 text-primary'
-                          : 'hover:bg-muted/40 text-foreground'
-                      )}
-                    >
-                      <option.icon className="w-4 h-4" aria-hidden="true" />
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+          {menusReady ? (
+            <Suspense fallback={null}>
+              <HeaderMenusMobile settings={settings} updateSetting={updateSetting} themeOptions={themeOptions} navLinks={navLinks} isActive={isActive} open={mobileOpen} onOpenChange={setMobileOpen} />
+            </Suspense>
+          ) : (
+            <Button variant="ghost" size="icon" className="hover:bg-primary/10 hover:text-primary" aria-label="Open navigation menu" aria-expanded={mobileOpen}
+              onClick={() => { setMenusReady(true); setMobileOpen(true); }}>
+              <Menu className="w-6 h-6" aria-hidden="true" />
+            </Button>
+          )}
         </div>
       </div>
     </header>

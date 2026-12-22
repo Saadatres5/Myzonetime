@@ -995,7 +995,11 @@ app.use(express.static(DIST, {
   index: false,      // We handle index.html ourselves below
   redirect: false,   // never bounce /dubai -> /dubai/ (we serve one URL: no trailing slash)
   setHeaders: (res, filePath) => {
-    if (filePath.endsWith(".xml") || filePath.endsWith(".txt")) {
+    if (/\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(?:js|css)$/.test(filePath)) {
+      // Content-hashed Vite assets: immutable, cache 1 year (Lighthouse
+      // cache-lifetime audit; a new deploy gets new filenames)
+      res.set("Cache-Control", "public, max-age=31536000, immutable");
+    } else if (filePath.endsWith(".xml") || filePath.endsWith(".txt")) {
       res.set("Cache-Control", "public, max-age=3600");
     } else if (/\.(?:png|jpe?g|svg|ico|webp|avif|woff2?)$/i.test(filePath)) {
       // Stable brand/icon assets (logo, favicon, og-image): long cache,
