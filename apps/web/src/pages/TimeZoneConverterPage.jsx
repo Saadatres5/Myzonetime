@@ -264,7 +264,7 @@ export default function TimeZoneConverterPage() {
   };
 
   const pageTitle = 'Time Zone Converter – Convert Time Between Any Two Cities';
-  const pageDesc = 'Convert time between any two cities or time zones, DST-aware for the exact date you pick. See the hour difference and share the result with a link.';
+  const pageDesc = 'Free time zone converter to convert time between any two cities, DST-aware for the exact date you pick. See the hour difference and share the result.';
 
   return (
     <main className="flex-1 w-full" id="main-content">
@@ -293,7 +293,7 @@ export default function TimeZoneConverterPage() {
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Time Zone Converter</h1>
           <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            Convert a specific date and time between cities, compare current local times, or calculate a date-specific time difference.
+            Use this time zone converter to convert a specific date and time between cities, compare current local times, or calculate a date-specific time difference.
           </p>
         </div>
 
@@ -432,7 +432,7 @@ export default function TimeZoneConverterPage() {
             <p className="mb-3">
               To convert a time from one city to another, pick the city you are converting from and the city
               you are converting to, then enter the date and time in the first city under “Convert a specific
-              time”. The converter reads each city's UTC offset for that exact date from the IANA time zone
+              time”. The time zone converter reads each city's UTC offset for that exact date from the IANA time zone
               database and shows the equivalent local time in the second city. Leave the date and time empty
               to compare the current local times instead. Because the date matters — offsets change when
               daylight saving starts or ends — always convert for the day the call, flight, or deadline
@@ -459,7 +459,7 @@ export default function TimeZoneConverterPage() {
               moves; any seasonal change in the gap comes entirely from the other city.
             </p>
             <p>
-              That is why a conversion that is correct in January can be an hour out in July. This converter
+              That is why a conversion that is correct in January can be an hour out in July. This time zone converter
               applies each city's DST rules for the date you choose, including the transition weekends
               themselves, so a meeting converted for a future date stays correct after the clocks change.
               For the exact 2027 clock-change dates by region, see the{' '}
@@ -530,7 +530,7 @@ export default function TimeZoneConverterPage() {
             in each season. Where the January and July columns differ, daylight saving time (DST) is in
             effect in one of them — note Sydney and Auckland run the opposite way round, with daylight
             time in January. To convert a specific time, add or subtract the offset for your date's
-            season, or use the converter above for the exact day.
+            season, or use the time zone converter above for the exact day.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border/40 rounded-xl">

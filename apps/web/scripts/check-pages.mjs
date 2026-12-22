@@ -687,6 +687,7 @@ for (const orphan of orphans) {
       'How do I convert UTC to my local time?', 'What is UTC time right now?', 'href="/what-time-zone-am-i-in"',
       'href="/timezone/gst"', 'href="/india-time"',
       'href="/us/eastern-time"', 'href="/us/central-time"', 'href="/us/pacific-time"', 'What is 1400 UK time in 12-hour format?', 'How do I convert UK time to USA time?',
+      'Free time zone converter to convert time between any two cities', 'Use this time zone converter to convert', 'The time zone converter reads', 'This time zone converter', 'use the time zone converter above',
     ],
     '/unix-time': ['Current Unix time', 'What is the current Unix time?', 'What is epoch time?', 'What is a Linux timestamp?'],
     '/time-difference-calculator': [

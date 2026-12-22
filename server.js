@@ -566,7 +566,7 @@ const META = {
   },
   "/timezone-converter": {
     title: "Time Zone Converter – Convert Time Between Any Two Cities",
-    description: "Convert time between any two cities or time zones, DST-aware for the exact date you pick. See the hour difference and share the result with a link.",
+    description: "Free time zone converter to convert time between any two cities, DST-aware for the exact date you pick. See the hour difference and share the result.",
     canonical: `${BASE}/timezone-converter`,
     h1: "Time Zone Converter",
   },

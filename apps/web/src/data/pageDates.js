@@ -20,7 +20,7 @@ export const PAGE_LAST_MODIFIED = {
   '/timezone/jst': '2026-12-19',
   '/timezone/cst': '2026-12-20',
   '/athens': '2026-12-19',
-  '/timezone-converter': '2026-12-20',
+  '/timezone-converter': '2026-12-22',
   '/unix-time': '2026-12-19',
   '/us': '2026-12-16',
   '/florida-time': '2026-12-16',
