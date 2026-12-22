@@ -184,21 +184,21 @@ function buildConversionChart(year) {
 /* ─── Page ───────────────────────────────────────────────────────────────────── */
 
 const TZ_CONVERTER_FAQS = [
-  { question: 'What is a time zone converter?', answer: 'A time zone converter, also called a time converter, shows the equivalent local time in another city or time zone. It applies each place\'s UTC offset and daylight saving rules automatically.' },
-  { question: 'How do I convert a specific time between two time zones?', answer: 'Choose your two cities, then enter the date and time in the From city under "Convert a specific time". The converter shows the exact time in the To city for that date, including any daylight saving difference. Leave it empty to compare the current time.' },
-  { question: 'Does this converter account for daylight saving time?', answer: 'Yes. It uses the IANA time zone database built into your browser, so each city\'s daylight saving rules are applied for the date you choose.' },
+  { question: 'What is a time zone converter?', answer: 'A time zone converter shows the same time in another city. It is also called a time converter. Also, it uses each place\'s UTC offset. It also applies daylight saving rules for you.' },
+  { question: 'How do I convert a specific time between two time zones?', answer: 'First, choose your two cities. Then enter the date and time in the From city. Use the "Convert a specific time" box. Next, the converter shows the time in the To city. It also includes any daylight saving change. However, leave it empty to compare current times.' },
+  { question: 'Does this converter account for daylight saving time?', answer: 'Yes. It uses the IANA time zone database in your browser. Therefore, it applies each city\'s daylight saving rules. It does this for the date you choose.' },
   { question: 'How many cities can I convert between?', answer: `Choose from ${SUPPORTED_CITY_COUNT} supported cities across all continents.` },
-  { question: 'Why does the time conversion differ in summer vs winter?', answer: 'Many countries observe daylight saving time (DST), advancing their clocks by one hour in summer and returning to standard time in winter. When two cities have different DST schedules — or one observes DST and the other does not — the time difference between them changes seasonally. For example, the gap between London and Dubai is 4 hours in winter and 3 hours in summer.' },
-  { question: 'What does UTC+0 mean?', answer: 'UTC+0 means a time zone that is exactly aligned with Coordinated Universal Time — zero hours ahead or behind. London in winter (GMT) and Reykjavik (year-round) use UTC+0. It serves as the reference point from which all other time zones are calculated.' },
-  { question: 'What is the time difference between IST and EST?', answer: 'India Standard Time (IST, UTC+5:30) is 10 hours 30 minutes ahead of US Eastern Standard Time (EST, UTC-5) in winter, and 9 hours 30 minutes ahead during Eastern Daylight Time (EDT, UTC-4) in summer. Since India does not observe DST, any change in the offset is caused entirely by the US clock change.' },
-  { question: 'What is the time difference between GST (Dubai) and GMT (London)?', answer: 'Dubai (Gulf Standard Time, GST, UTC+4) is 4 hours ahead of London in winter (GMT, UTC+0) and 3 hours ahead in summer (BST, UTC+1). GST does not change — the seasonal variation is entirely due to London switching between GMT and BST.' },
-  { question: 'How do I convert UTC to EST?', answer: 'EST (Eastern Standard Time) is UTC−5, so subtract 5 hours from UTC: 17:00 UTC is 12:00 PM EST, and 14:00 UTC is 9:00 AM EST. EST applies in winter; during daylight saving time the same region uses EDT (UTC−4), so subtract 4 hours instead — 17:00 UTC is 1:00 PM EDT. For year-round scheduling, write ET (Eastern Time) and convert for the specific date.' },
-  { question: 'How do I convert Eastern Time (ET) to Central Time (CT)?', answer: 'Central Time is 1 hour behind Eastern Time: 9:00 AM ET is 8:00 AM CT, and 12:00 PM ET is 11:00 AM CT. Both zones change clocks for daylight saving on the same US dates, so the 1-hour gap holds in both winter (EST to CST) and summer (EDT to CDT), apart from the brief transition hour on clock-change nights.' },
-  { question: 'What is UTC time right now?', answer: 'UTC time is the worldwide reference time at 0\u00b0 longitude, with no daylight saving adjustment. London shows UTC in winter (GMT) and UTC+1 in summer (BST), so do not use London as a UTC substitute in summer; convert from a UTC offset instead using the chart on this page.' },
-  { question: 'How do I convert UTC to my local time?', answer: 'Add your UTC offset to the UTC time: at UTC+4, 12:00 UTC is 4:00 PM local; at UTC-5, 12:00 UTC is 7:00 AM local. If your zone observes daylight saving time, use the offset in effect on that date. To convert a time to your time zone without arithmetic, pick a city in your zone as the To city in the converter above, or check what time zone your device is set to first.' },
-  { question: 'What is 1400 UK time in 12-hour format?', answer: '1400 UK time is 2:00 PM. In the same 24-hour format, 12:00 is 12:00 PM (noon), 15:00 is 3:00 PM and 23:00 is 11:00 PM. Whether the UK clock is on GMT (UTC+0) in winter or BST (UTC+1) in summer does not change how the hour is read.' },
-  { question: 'How do I convert UK time to USA time?', answer: 'Subtract the gap for the US zone: London is 5 hours ahead of New York for most of the year, so 2:00 PM in London is 9:00 AM in New York; London is 8 hours ahead of Los Angeles, so 2:00 PM London is 6:00 AM Los Angeles. For a few weeks in March and late October the gaps narrow by an hour, so convert for your exact date above.' },
-  { question: 'How do I read a time conversion chart?', answer: 'Find the row for the city or time zone you are converting to, then read across to the season that matches your date. Each row of the chart on this page shows the UTC offset and abbreviation in January and in July, plus what 12:00 UTC is locally in each season. Where the January and July offsets differ, daylight saving time is the reason.' },
+  { question: 'Why does the time conversion differ in summer vs winter?', answer: 'Many countries use daylight saving time (DST). For example, clocks move forward one hour in summer. Then they move back in winter. However, cities do not all change on the same dates. Some cities never change at all. Therefore, the gap between two cities can change. For example, London and Dubai differ by 4 hours in winter. In summer, however, the gap is 3 hours.' },
+  { question: 'What does UTC+0 mean?', answer: 'UTC+0 means zero hours ahead of UTC. It also means zero hours behind UTC. For example, London uses UTC+0 in winter (GMT). Reykjavik uses UTC+0 all year. Therefore, UTC+0 is the base for all other zones.' },
+  { question: 'What is the time difference between IST and EST?', answer: 'India (IST, UTC+5:30) is ahead of US Eastern time. In winter, the gap is 10 hours 30 minutes. EST is UTC-5 then. In summer, however, the gap is 9 hours 30 minutes. EDT is UTC-4 then. India does not use DST. Therefore, only the US clock change moves the gap.' },
+  { question: 'What is the time difference between GST (Dubai) and GMT (London)?', answer: 'Dubai (GST, UTC+4) is ahead of London. In winter, the gap is 4 hours. London is on GMT (UTC+0) then. In summer, however, the gap is 3 hours. London is on BST (UTC+1) then. GST never changes. Therefore, London alone causes the change.' },
+  { question: 'How do I convert UTC to EST?', answer: 'EST is UTC−5. Therefore, subtract 5 hours from UTC. For example, 17:00 UTC is 12:00 PM EST. Also, 14:00 UTC is 9:00 AM EST. However, EST is only for winter. In summer, the same area uses EDT (UTC−4). Then subtract 4 hours instead. For example, 17:00 UTC is 1:00 PM EDT. For plans all year, write ET. Then convert for your exact date.' },
+  { question: 'How do I convert Eastern Time (ET) to Central Time (CT)?', answer: 'Central Time is 1 hour behind Eastern Time. For example, 9:00 AM ET is 8:00 AM CT. Also, 12:00 PM ET is 11:00 AM CT. Both zones change clocks on the same US dates. Therefore, the 1-hour gap stays all year. This holds in winter and summer. However, the brief clock-change hour is an exception.' },
+  { question: 'What is UTC time right now?', answer: 'UTC is the world base time. It is set at 0\u00b0 longitude. It also has no daylight saving change. London shows UTC in winter (GMT). However, London is UTC+1 in summer (BST). Therefore, do not use London as UTC in summer. Instead, convert from a UTC offset. You can use the chart on this page.' },
+  { question: 'How do I convert UTC to my local time?', answer: 'First, add your UTC offset to the UTC time. For example, at UTC+4, 12:00 UTC is 4:00 PM. At UTC-5, however, 12:00 UTC is 7:00 AM. If your zone uses DST, check the date first. Then use the offset for that date. Also, you can skip the maths. Pick a city in your zone as the To city. Or check your device time zone first.' },
+  { question: 'What is 1400 UK time in 12-hour format?', answer: '1400 UK time is 2:00 PM. For example, 12:00 is 12:00 PM (noon). Also, 15:00 is 3:00 PM. And 23:00 is 11:00 PM. However, GMT or BST does not change this. You read the hour the same way.' },
+  { question: 'How do I convert UK time to USA time?', answer: 'First, subtract the gap for the US zone. London is 5 hours ahead of New York. This holds for most of the year. For example, 2:00 PM in London is 9:00 AM in New York. London is also 8 hours ahead of Los Angeles. So 2:00 PM London is 6:00 AM there. However, gaps shrink for a few weeks. This happens in March and late October. Therefore, convert for your exact date above.' },
+  { question: 'How do I read a time conversion chart?', answer: 'First, find the row for your city or zone. Then read across to your season. Each row shows the UTC offset. It also shows the short zone name. This is for January and for July. It also shows 12:00 UTC in each season. If the two offsets differ, DST is the reason.' },
 ];
 export default function TimeZoneConverterPage() {
   const [fromId, setFromId] = useState('nyc');
@@ -293,7 +293,7 @@ export default function TimeZoneConverterPage() {
           </div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Time Zone Converter</h1>
           <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-            Use this time zone converter to convert a specific date and time between cities, compare current local times, or calculate a date-specific time difference.
+            Use this time zone converter for any city pair. First, pick two cities. Then convert a date and time. You can also compare current local times.
           </p>
         </div>
 
@@ -430,66 +430,67 @@ export default function TimeZoneConverterPage() {
           <div>
             <h2 className="text-xl font-semibold text-foreground mb-3">How to convert time between time zones</h2>
             <p className="mb-3">
-              To convert a time from one city to another, pick the city you are converting from and the city
-              you are converting to, then enter the date and time in the first city under “Convert a specific
-              time”. The time zone converter reads each city's UTC offset for that exact date from the IANA time zone
-              database and shows the equivalent local time in the second city. Leave the date and time empty
-              to compare the current local times instead. Because the date matters — offsets change when
-              daylight saving starts or ends — always convert for the day the call, flight, or deadline
-              actually falls on, not for today. The share button copies a link that reopens the same
-              conversion, so the person at the other end sees exactly the time you meant.
+              First, pick the city you convert from. Then pick the city you convert to. Next, enter the
+              date and time in the first city. Use the “Convert a specific time” box. The time zone converter reads
+              each city's UTC offset for that date. It gets the offset from the IANA database. Then it shows
+              the same time in the second city. However, you can leave the date empty. Then it compares
+              current local times instead. The date matters a lot. Offsets change when daylight saving
+              starts or ends. Therefore, convert for the day of your call. Do the same for a flight or
+              deadline. Do not just use today. Also, the share button copies a link. The link opens the
+              same result again. Therefore, the other person sees your exact time.
             </p>
             <p>
-              A common mistake is converting with abbreviations alone. EST and EDT are different offsets for
-              the same region, and abbreviations like CST are reused in different countries. Converting by
-              city and date avoids both traps: the city fixes the IANA rules, and the date fixes which offset
-              those rules give on the day in question.
+              However, short zone names can mislead you. For example, EST and EDT are not the same offset.
+              They are for the same area, though. Also, CST is used in more than one country. Therefore,
+              convert by city and date instead. The city sets the IANA rules. Then the date sets the offset
+              for that day.
             </p>
           </div>
           <div>
             <h2 className="text-xl font-semibold text-foreground mb-3">Daylight saving time and time zone conversion</h2>
             <p className="mb-3">
-              Daylight saving time (DST) moves clocks forward by one hour in spring and back in autumn in the
-              countries that observe it, which changes their UTC offset — and therefore the gap to every
-              other city — twice a year. The United States changes clocks on the second Sunday in March and
-              the first Sunday in November, while most of Europe changes on the last Sunday in March and the
-              last Sunday in October. For the weeks between those dates, the difference between a US city and
-              a European city is one hour smaller than usual. Cities near the equator, and places
-              such as Dubai, Mumbai, Singapore, and Tokyo, do not observe DST at all, so their offset never
-              moves; any seasonal change in the gap comes entirely from the other city.
+              Daylight saving time (DST) moves clocks by one hour. Clocks go forward in spring. Then they
+              go back in autumn. This changes the UTC offset. Therefore, the gap to other cities also
+              changes. This happens twice a year. The United States changes clocks in March. It uses the
+              second Sunday in March. Then it changes back in November. It uses the first Sunday in
+              November. Most of Europe, however, uses other dates. It changes on the last Sunday in March.
+              Then it changes back on the last Sunday in October. Therefore, gaps shrink for a few weeks.
+              A US and European city differ by one hour less then. Some cities never use DST. For example,
+              Dubai, Mumbai, Singapore, and Tokyo do not. Their offset never moves. Therefore, any change
+              comes from the other city.
             </p>
             <p>
-              That is why a conversion that is correct in January can be an hour out in July. This time zone converter
-              applies each city's DST rules for the date you choose, including the transition weekends
-              themselves, so a meeting converted for a future date stays correct after the clocks change.
-              For the exact 2027 clock-change dates by region, see the{' '}
+              Therefore, a January result can be wrong in July. It can be out by one hour. This time zone converter
+              applies DST rules for your date. It also covers clock-change weekends. So a future meeting
+              stays correct. It stays correct after clocks change. For exact 2027 dates by region, see the{' '}
               <Link to="/daylight-saving-time" className="text-primary hover:underline">DST Transition Calendar 2027</Link>.
             </p>
           </div>
           <div>
             <h2 className="text-xl font-semibold text-foreground mb-3">Convert UTC to local time</h2>
             <p className="mb-3">
-              Converting UTC to local time means applying your offset: add it if your zone is ahead of UTC,
-              subtract it if you are behind. 12:00 UTC is 4:00 PM in Dubai (GST, UTC+4), 5:30 PM in India
-              (IST, UTC+5:30), and 7:00 AM in New York in winter (EST, UTC−5) or 8:00 AM in summer
-              (EDT, UTC−4). GMT is the same offset as UTC (UTC+0), so converting GMT to local time works
-              identically — but London itself is only on GMT in winter and moves to BST (UTC+1) in summer,
-              which is why converting by city and date beats converting by abbreviation.
+              To convert UTC, first use your offset. Add it if you are ahead of UTC. Subtract it if you are
+              behind. For example, 12:00 UTC is 4:00 PM in Dubai. Dubai is GST, UTC+4. It is also 5:30 PM
+              in India. India is IST, UTC+5:30. In New York, it is 7:00 AM in winter. New York is EST,
+              UTC−5 then. In summer, however, it is 8:00 AM. New York is EDT, UTC−4 then. GMT is the same
+              as UTC (UTC+0). Therefore, GMT converts the same way. However, London is on GMT in winter
+              only. In summer, London moves to BST (UTC+1). Therefore, convert by city and date. Do not
+              rely on short names alone.
             </p>
             <p>
               Not sure which offset applies to you? The{' '}
               <Link to="/what-time-zone-am-i-in" className="text-primary hover:underline">what time zone am I in detector</Link>{' '}
-              reads your device zone and current offset, and the{' '}
+              reads your device zone and offset. Also, the{' '}
               <Link to="/timezone/gst" className="text-primary hover:underline">GST time page</Link> and{' '}
               <Link to="/india-time" className="text-primary hover:underline">India time page</Link>{' '}
-              show live clocks for two of the most converted offsets.
+              show live clocks. These are two common offsets.
             </p>
           </div>
           <div>
             <h2 className="text-xl font-semibold text-foreground mb-3">Popular time zone conversions</h2>
             <p className="mb-3">
-              These are the city pairs people convert most often. Each row links to a dedicated page with
-              live clocks, a conversion table, and meeting-time guidance for that pair.
+              These city pairs are converted most often. Each row links to its own page. That page has live
+              clocks. It also has a conversion table. Also, it gives meeting-time tips for the pair.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-border/40 rounded-xl">
@@ -525,12 +526,12 @@ export default function TimeZoneConverterPage() {
         <section className="mt-10 text-muted-foreground leading-relaxed">
           <h2 className="text-xl font-semibold text-foreground mb-3">Time conversion chart</h2>
           <p className="mb-3">
-            This time conversion chart shows each zone's UTC offset and abbreviation in January and in
-            July {chartYear}, generated from the IANA time zone database, plus what 12:00 UTC is locally
-            in each season. Where the January and July columns differ, daylight saving time (DST) is in
-            effect in one of them — note Sydney and Auckland run the opposite way round, with daylight
-            time in January. To convert a specific time, add or subtract the offset for your date's
-            season, or use the time zone converter above for the exact day.
+            This chart shows each zone's UTC offset. It also shows the short zone name. This is for
+            January and July {chartYear}. The data comes from the IANA database. It also shows 12:00 UTC
+            in each season. If January and July differ, DST is active. It is active in one season only.
+            However, Sydney and Auckland work in reverse. Their daylight time is in January. To convert a
+            time, first check your season. Then add or subtract that offset. Or use the time zone converter above
+            for the exact day.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border/40 rounded-xl">
@@ -562,9 +563,9 @@ export default function TimeZoneConverterPage() {
             <Link to="/us/central-time" className="text-primary hover:underline">Central Time now</Link>{' '}
             and{' '}
             <Link to="/us/pacific-time" className="text-primary hover:underline">Pacific Time now</Link>.
-            Planning a call across several of these zones? Open the{' '}
+            Planning a call across zones? Then open the{' '}
             <Link to="/meeting-planner" className="text-primary hover:underline">international meeting planner</Link>{' '}
-            to compare working-hour overlap for your exact date.
+            to compare work hours. It uses your exact date.
           </p>
         </section>
 
