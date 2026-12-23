@@ -109,7 +109,9 @@ export const TIMEZONE_DATA = {
       { q: 'How do I convert PST to GMT or UTC?', a: 'PST is 8 hours behind UTC and GMT at UTC+0, so 9:00 AM PST is 5:00 PM UTC. During PDT, add only 7 hours.' },
     ],
     relatedTimezones: ['pdt', 'mst', 'est', 'jst', 'akst'],
-    relatedCities: ['los-angeles', 'seattle', 'san-francisco', 'vancouver'],
+    // Vancouver excluded: newest IANA rules keep it on UTC−7 year-round,
+    // so it is not a PST (UTC−8) city. It remains listed under PDT.
+    relatedCities: ['los-angeles', 'seattle', 'san-francisco', 'las-vegas'],
   },
 
   ist: {
