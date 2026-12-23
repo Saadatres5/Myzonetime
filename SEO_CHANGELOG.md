@@ -5,6 +5,19 @@ Each entry records date, affected URLs, change, reason, tests and result.
 Production deployment requires owner approval for the specific change;
 entries marked "branch only" are not live until merged and deployed.
 
+## 2026-12-23 — branch `converter-optimize` (branch only, not deployed)
+
+- **URLs:** `/timezone-converter`
+- **Change:** Added dynamic IANA examples (9:00 AM today Dubai–London,
+  New York–London, Mumbai–Dubai, Sydney–Singapore; tap to load in
+  converter), contextual links to `/world-clock` and
+  `/time-difference-calculator`. Title/meta/canonical unchanged.
+- **Reason:** GSC query "time zone converter" ~6,152 imp/1 click;
+  competitor page is short/tool-only — practical examples add usefulness
+  without pushing converter down.
+- **Tests:** see commit; unit + full build run before push.
+- **Result:** Pending owner approval to merge/deploy.
+
 ## 2026-12-23 — branch `seo-changelog` (branch only, not deployed)
 
 - **URLs:** repository root; `/timezone/pst`

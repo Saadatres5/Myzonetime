@@ -181,6 +181,21 @@ function buildConversionChart(year) {
   });
 }
 
+/* Dynamic examples: 9:00 AM in the first city today, converted with IANA
+   rules for that exact date — never hardcoded gaps, so DST stays correct. */
+const EXAMPLE_PAIRS = [
+  ['dxb', 'lon'], ['nyc', 'lon'], ['bom', 'dxb'], ['syd', 'sin'],
+];
+function exampleConversion(fromId, toId) {
+  const from = getCityById(fromId); const to = getCityById(toId);
+  const instant = wallToInstant(from.timezone, todayInZone(from.timezone), '09:00');
+  const fmt = (tz) => new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true,
+    weekday: 'short', month: 'short', day: 'numeric',
+  }).format(instant);
+  return { from, to, fromText: fmt(from.timezone), toText: fmt(to.timezone) };
+}
+
 /* ─── Page ───────────────────────────────────────────────────────────────────── */
 
 const TZ_CONVERTER_FAQS = [
@@ -520,6 +535,38 @@ export default function TimeZoneConverterPage() {
               </table>
             </div>
           </div>
+        </section>
+
+        {/* Dynamic examples */}
+        <section className="mt-10 text-muted-foreground leading-relaxed">
+          <h2 className="text-xl font-semibold text-foreground mb-3">Time zone conversion examples</h2>
+          <p className="mb-3">
+            Each example starts at 9:00 AM today. It uses the first city's date. Then the converter
+            applies IANA rules for that date. Therefore, daylight saving is already included. Tap an
+            example to load it above. Then change the date or time as needed.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {EXAMPLE_PAIRS.map(([fromId, toId]) => {
+              const ex = now ? exampleConversion(fromId, toId) : null;
+              const from = getCityById(fromId); const to = getCityById(toId);
+              return (
+                <button key={`${fromId}-${toId}`} type="button"
+                  onClick={() => { setFromId(fromId); setToId(toId); setCustomDate(''); setCustomTime('09:00'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="text-left rounded-xl border border-border/40 bg-card p-4 hover:border-primary/50 transition-colors">
+                  <span className="font-semibold text-foreground text-sm">{from.name} to {to.name}</span>
+                  <span className="block mt-1 text-sm">
+                    {ex ? `9:00 AM in ${from.name} (${ex.fromText}) is ${ex.toText} in ${to.name}.` : `Convert 9:00 AM in ${from.name} to ${to.name} time.`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3">
+            For live clocks in many cities, see the{' '}
+            <Link to="/world-clock" className="text-primary hover:underline">world clock</Link>.
+            For the gap alone, use the{' '}
+            <Link to="/time-difference-calculator" className="text-primary hover:underline">time difference calculator</Link>.
+          </p>
         </section>
 
         {/* Time conversion chart */}
