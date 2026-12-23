@@ -290,20 +290,32 @@ export function indexablePairsForCity(slug) {
 
 /**
  * Indexable pairs sharing a city with `canonicalSlug` (excluding itself),
- * for the pair page's Related block. Pairs sharing the first city come
- * first, then pairs sharing the second, each in canonical order.
+ * for the pair page's Related block. The two cities' lists are interleaved
+ * and, within each list, pairs whose other city has the fewest indexable
+ * pairs come first. The previous first-city-first order filled all 12 slots
+ * with hub pairs, so extra pairs (e.g. dubai-and-dhaka) received almost no
+ * related-block inbound links (Semrush 2026-12-23: six Dubai pair pages
+ * with only one internal link in the crawled sample). Hub pairs keep their
+ * city-page inbound links, so surfacing rare pairs here balances the graph.
  */
 export function relatedIndexablePairs(canonicalSlug, limit = 12) {
   const cities = pairCities(canonicalSlug);
   if (!cities) return [];
+  const degree = {};
+  for (const pair of INDEXABLE_PAIRS) {
+    for (const city of pairCities(pair)) degree[city] = (degree[city] || 0) + 1;
+  }
+  const lists = cities.map(slug => indexablePairsForCity(slug)
+    .sort((a, b) => (degree[a.other] - degree[b.other]) || a.pair.localeCompare(b.pair)));
   const seen = new Set([canonicalSlug]);
   const out = [];
-  for (const slug of cities) {
-    for (const { pair } of indexablePairsForCity(slug)) {
-      if (seen.has(pair)) continue;
-      seen.add(pair);
-      out.push(pair);
+  for (let i = 0; out.length < limit && lists.some(list => i < list.length); i++) {
+    for (const list of lists) {
+      if (i >= list.length || seen.has(list[i].pair)) continue;
+      seen.add(list[i].pair);
+      out.push(list[i].pair);
+      if (out.length >= limit) break;
     }
   }
-  return out.slice(0, limit);
+  return out;
 }

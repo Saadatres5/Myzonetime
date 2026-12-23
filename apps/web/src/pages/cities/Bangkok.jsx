@@ -110,16 +110,11 @@ const schema = {
       },
     },
     {
-      '@type': 'WebApplication',
-      '@id': BASE + '/bangkok#webapp',
+      '@type': 'WebPage',
+      '@id': BASE + '/bangkok#toolpage',
       name: 'Bangkok World Clock',
       url: BASE + '/bangkok',
       description: CITY_META.description,
-      applicationCategory: 'UtilitiesApplication',
-      applicationSubCategory: 'World Clock',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      provider: { '@id': BASE + '/#organization' },
       isPartOf: { '@id': BASE + '/#website' },
     },
   ],
@@ -247,6 +242,13 @@ export default function Bangkok() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Bangkok', timezone: 'Asia/Bangkok' }} />
       </div>
+      <section className="py-10 border-t border-border/40">
+        <div className="container max-w-3xl mx-auto px-4 space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight">Scheduling with Bangkok</h2>
+          <p className="text-muted-foreground leading-relaxed">Bangkok stays on Indochina Time, UTC+7, all year and does not observe daylight saving time. That makes it a stable reference for Southeast Asia, but the gap to Europe and North America still changes when those regions move their clocks. A call that is comfortable in January can drift by an hour in July even though Bangkok time itself never moved.</p>
+          <p className="text-muted-foreground leading-relaxed">For business calls, Bangkok mornings overlap with the end of the working day in Australia and New Zealand, while Bangkok afternoons line up with the European morning. Calls with the US West Coast usually fall early in the Bangkok morning or late in the evening, so rotating those slots keeps the burden fair for both sides.</p>
+        </div>
+      </section>
       <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">

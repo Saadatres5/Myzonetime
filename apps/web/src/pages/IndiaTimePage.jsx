@@ -132,17 +132,12 @@ export default function IndiaTimePage() {
     },
   };
 
-  const webAppSchema = {
-    '@type': 'WebApplication',
-    '@id': `${BASE}/india-time#webapp`,
+  const toolPageSchema = {
+    '@type': 'WebPage',
+    '@id': `${BASE}/india-time#toolpage`,
     name: 'India Time — Live IST Clock',
     url: `${BASE}/india-time`,
     description: 'Live current time in India (IST, UTC+5:30). Time difference calculator to major world cities.',
-    applicationCategory: 'UtilitiesApplication',
-    applicationSubCategory: 'World Clock',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    provider: { '@id': `${BASE}/#organization` },
     isPartOf: { '@id': `${BASE}/#website` },
   };
 
@@ -172,7 +167,7 @@ export default function IndiaTimePage() {
         <meta name="twitter:description" content={INDIA_DESCRIPTION} />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
-      <StructuredData schemas={[webPageSchema, webAppSchema, placeSchema]} />
+      <StructuredData schemas={[webPageSchema, toolPageSchema, placeSchema]} />
 
       <main id="main-content" className="min-h-screen bg-background">
 

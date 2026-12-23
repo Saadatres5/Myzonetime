@@ -35,10 +35,8 @@ export default function TimeZoneMapPage() {
     || FRACTIONAL_ZONES.find(z => z.offset === selected);
   const W = 1080, bandW = W / MAP_BANDS.length;
   const schema = {
-    '@context': 'https://schema.org', '@type': 'WebApplication',
-    name: 'Interactive Time Zone Map', applicationCategory: 'UtilityApplication',
-    description: 'Interactive world time zone map with UTC offset bands from UTC−12 to UTC+14 and live times.',
-    operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: 'Interactive Time Zone Map',     description: 'Interactive world time zone map with UTC offset bands from UTC−12 to UTC+14 and live times.',
   };
   const breadcrumbSchema = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',

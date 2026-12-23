@@ -352,6 +352,13 @@ export default function DynamicTimezonePage() {
             />
           </div>
 
+          <section className="py-10 border-t border-border/40">
+            <div className="space-y-4">
+              <h2 className="text-2xl font-bold tracking-tight">Reading {data.abbr} correctly</h2>
+              <p className="text-muted-foreground leading-relaxed">An abbreviation on its own is not a complete time reference. The same letters are reused in different countries, and places that observe daylight saving time switch between a standard and a daylight abbreviation during the year. Pair {data.abbr} with a city name and a date, or use the UTC offset shown on this page, so the reader knows exactly which clock you mean.</p>
+              <p className="text-muted-foreground leading-relaxed">When you convert a meeting time, always convert for the date of the meeting rather than today. Around the spring and autumn clock changes, the difference between two zones can shift by an hour for a few weeks, and a conversion that was correct last month can send people to a call an hour early or late. The converter and meeting planner linked above apply the IANA rules for the date you pick.</p>
+            </div>
+          </section>
           <FAQSection faqs={faqs} includeSchema={false} title={`${data.abbr} — Frequently Asked Questions`} />
         </section>
       </main>

@@ -31,9 +31,8 @@ export default function DateCalculatorPage() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Date Calculator",
-    "applicationCategory": "UtilityApplication",
     "description": "Calculate days, weeks, and business days between two dates."
   };
 

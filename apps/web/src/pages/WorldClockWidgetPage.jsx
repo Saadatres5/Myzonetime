@@ -41,13 +41,10 @@ export default function WorldClockWidgetPage() {
 
   // SSR injects the authoritative JSON-LD from server.js; this is a client fallback.
   const schema = {
-    '@type': 'WebApplication',
+    '@type': 'WebPage',
     name: 'World Clock Widget — Free Embeddable Clock',
     url: 'https://myzonetime.com/world-clock-widget',
     description: 'Free embeddable world clock widget for any website. Copy-paste HTML iframe. Shows live time for multiple cities.',
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'All',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 
   const breadcrumbSchema = {
@@ -234,6 +231,13 @@ export default function WorldClockWidgetPage() {
           </div>
         </section>
 
+        <section className="py-10 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">Choosing cities for your widget</h2>
+            <p className="text-muted-foreground leading-relaxed">Pick cities your readers actually work with, rather than filling the widget with every capital you can name. A short list that covers your team, your customers and one reference zone such as London or New York is easier to scan and loads as a compact block in a sidebar or footer. If your audience is regional, start with the nearest business hub and add the places people most often call.</p>
+            <p className="text-muted-foreground leading-relaxed">Because the widget follows IANA time-zone rules, the displayed times move automatically when a city enters or leaves daylight saving time. That matters most in March and October, when North America and Europe change clocks on different weekends and a fixed offset table quietly becomes wrong. Test the embed on mobile as well as desktop so the city names and times stay readable at narrow widths.</p>
+          </div>
+        </section>
       </div>
     </main>
   );

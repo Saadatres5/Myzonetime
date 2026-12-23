@@ -68,9 +68,8 @@ export default function WorkHoursCalculatorPage() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Work Hours Calculator",
-    "applicationCategory": "UtilityApplication",
     "description": "Calculate daily and weekly working hours."
   };
 
@@ -213,6 +212,13 @@ export default function WorkHoursCalculatorPage() {
           </div>
         </div>
       </section>
+        <section className="py-10 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">Checking a schedule before you commit to it</h2>
+            <p className="text-muted-foreground leading-relaxed">A work-hours total is only useful when the breaks, start time and finish time match the real shift. Enter the unpaid break separately from paid rest breaks, because deducting a paid break understates the hours worked, while forgetting an unpaid lunch overstates them. For overnight shifts, check that the finish time is treated as the next calendar day so the total does not come out negative or far too short.</p>
+            <p className="text-muted-foreground leading-relaxed">Remote teams should also compare the weekly total with the contracted hours in each country, not just the daily figure. Public holidays, Ramadan schedules, part-time patterns and overtime rules can all change what a normal week looks like. Keeping the calculation visible makes it easier for a manager and an employee in different time zones to agree on the same number before payroll or invoicing.</p>
+          </div>
+        </section>
       <ToolGuide id="work-hours-calculator" />
     </main>
   );

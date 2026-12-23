@@ -41,9 +41,8 @@ export default function StopwatchPage() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Stopwatch",
-    "applicationCategory": "UtilityApplication",
     "description": "Precision online stopwatch with lap tracking."
   };
 

@@ -108,16 +108,11 @@ const schema = {
       },
     },
     {
-      '@type': 'WebApplication',
-      '@id': BASE + '/kuala-lumpur#webapp',
+      '@type': 'WebPage',
+      '@id': BASE + '/kuala-lumpur#toolpage',
       name: 'Kuala Lumpur World Clock',
       url: BASE + '/kuala-lumpur',
       description: CITY_META.description,
-      applicationCategory: 'UtilitiesApplication',
-      applicationSubCategory: 'World Clock',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      provider: { '@id': BASE + '/#organization' },
       isPartOf: { '@id': BASE + '/#website' },
     },
   ],
@@ -255,6 +250,13 @@ export default function KualaLumpur() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Kuala Lumpur', timezone: 'Asia/Kuala_Lumpur' }} />
       </div>
+      <section className="py-10 border-t border-border/40">
+        <div className="container max-w-3xl mx-auto px-4 space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight">Scheduling with Kuala Lumpur</h2>
+          <p className="text-muted-foreground leading-relaxed">Kuala Lumpur stays on Malaysia Time, UTC+8, all year with no daylight saving time. It shares that offset with Singapore, Perth and much of China, so regional calls are simple, while the difference to Europe and North America changes when those regions move their clocks in spring and autumn.</p>
+          <p className="text-muted-foreground leading-relaxed">Kuala Lumpur mornings overlap with the Australian working day, and its afternoons reach Europe in the morning and the Gulf around midday. Calls with North America are the difficult ones, usually landing late at night in Malaysia or early in the morning in the US, so those meetings benefit most from a rotating schedule agreed in advance.</p>
+        </div>
+      </section>
       <FAQSection faqs={faqs} alwaysVisible />
 
       <div className="container max-w-4xl mx-auto px-4">

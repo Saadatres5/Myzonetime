@@ -245,12 +245,9 @@ export default function WorldClockPage() {
   // Schemas
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'WebPage',
     name: 'World Clock',
-    applicationCategory: 'UtilityApplication',
     description: `Live world clock with seconds for ${SUPPORTED_CITY_COUNT} cities. Search any city and compare up to eight clocks at once.`,
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 
   const breadcrumbSchema = {

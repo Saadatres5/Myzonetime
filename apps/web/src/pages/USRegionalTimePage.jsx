@@ -208,6 +208,13 @@ export default function USRegionalTimePage({ region }) {
             <Link to="/daylight-saving-time" className="text-primary hover:underline">See when clocks change</Link>
           </div>
         </section>
+        <section className="py-10 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">Using {data.name} in invitations</h2>
+            <p className="text-muted-foreground leading-relaxed">Write the full zone name and the date in every invitation, not just the abbreviation. Abbreviations change with daylight saving time, and the same letters can mean a different offset in another country. A line such as “9:00 AM {data.name} on Tuesday” plus the equivalent time for the other city removes the guesswork for everyone receiving it.</p>
+            <p className="text-muted-foreground leading-relaxed">Most of the United States moves clocks forward in spring and back in autumn, but a few places stay on standard time all year. That means the gap between this region and Arizona, Hawaii or an overseas office is not fixed across the year. Converting for the exact meeting date, rather than copying last month’s difference, is the reliable way to avoid a one-hour mistake.</p>
+          </div>
+        </section>
         <FAQSection faqs={data.faq} title={`${data.name} — Frequently Asked Questions`} alwaysVisible />
       </main>
     </>

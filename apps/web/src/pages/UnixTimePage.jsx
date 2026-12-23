@@ -86,13 +86,10 @@ export default function UnixTimePage() {
       </Helmet>
       <CanonicalTag pathname="/unix-time" />
       <StructuredData schemas={[{
-        '@type': 'WebApplication',
+        '@type': 'WebPage',
         name: 'Unix Time Now — Current Unix Time & Timestamp Converter',
         url: 'https://myzonetime.com/unix-time',
         description: 'Current Unix timestamp in seconds and milliseconds, updating live, with epoch-to-date and date-to-epoch converters.',
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         dateModified: getPageLastModified('/unix-time'),
       }]} />
 

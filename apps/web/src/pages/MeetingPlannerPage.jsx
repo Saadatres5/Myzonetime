@@ -338,14 +338,11 @@ export default function MeetingPlannerPage() {
 
 
   // ── Structured data (client-side supplement to server-side SSR) ──
-  const webAppSchema = {
-    '@type': 'WebApplication',
+  const toolPageSchema = {
+    '@type': 'WebPage',
     name: 'Global Meeting Planner — International & Worldwide Time Zone Scheduler',
     url: 'https://myzonetime.com/meeting-planner',
     description: `Free international meeting planner for calls across time zones. Compare working-hour overlap for up to ${MAX_CITIES} cities on a selected UTC date, with per-city work-hour settings.`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'All',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: getPageLastModified('/meeting-planner'),
   };
   const howToSchema = {
@@ -387,7 +384,7 @@ export default function MeetingPlannerPage() {
       </Helmet>
 
       <CanonicalTag pathname="/meeting-planner" />
-      <StructuredData schemas={[webAppSchema, howToSchema]} breadcrumbSchema={breadcrumbSchema} />
+      <StructuredData schemas={[toolPageSchema, howToSchema]} breadcrumbSchema={breadcrumbSchema} />
 
       <main className="flex-1 container mx-auto px-4 py-10 max-w-6xl">
         <div className="space-y-8">

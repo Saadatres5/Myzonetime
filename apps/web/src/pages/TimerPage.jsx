@@ -128,9 +128,8 @@ export default function TimerPage() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Timer",
-    "applicationCategory": "UtilityApplication",
     "description": "Customizable countdown timer with alerts."
   };
 

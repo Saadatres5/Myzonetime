@@ -87,9 +87,8 @@ export default function CountdownPage() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Countdown Timer",
-    "applicationCategory": "UtilityApplication",
     "description": "Create a countdown to any future date and time."
   };
 

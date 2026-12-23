@@ -151,17 +151,12 @@ export default function TimeCalculatorPage() {
   };
   const calcFaqs = [...CALC_FAQS, hoursInYearFaq];
 
-  const webAppSchema = {
-    '@type': 'WebApplication',
-    '@id': `${BASE}/time-calculator#webapp`,
+  const toolPageSchema = {
+    '@type': 'WebPage',
+    '@id': `${BASE}/time-calculator#toolpage`,
     name: 'Time Calculator — Add, Subtract & Find Duration',
     url: `${BASE}/time-calculator`,
     description: 'Free online time calculator. Add or subtract hours and minutes from any time, or calculate the exact duration between two times.',
-    applicationCategory: 'UtilitiesApplication',
-    applicationSubCategory: 'Time Calculator',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    provider: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
     isPartOf: { '@id': `${BASE}/#website` },
     dateModified: lastModified,
@@ -199,7 +194,7 @@ export default function TimeCalculatorPage() {
         <meta name="twitter:description" content="Free time calculator: add or subtract hours and minutes, find duration between times, and convert to decimal hours. Handles midnight rollover." />
         <meta name="twitter:image" content="https://myzonetime.com/og-image.png" />
       </Helmet>
-      <StructuredData schemas={[webPageSchema, webAppSchema]} />
+      <StructuredData schemas={[webPageSchema, toolPageSchema]} />
 
       <main id="main-content" className="min-h-screen bg-background">
 

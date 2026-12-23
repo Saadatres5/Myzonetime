@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getCityPageMeta, getCityPlannerUrl, getPairPageMeta } from './cityMetadata.js';
-import { INDEXABLE_PAIRS } from './timeDiffPairs.js';
+import { INDEXABLE_PAIRS, relatedIndexablePairs } from './timeDiffPairs.js';
 import { CITY_SEO_DATA } from '../data/cityPageData.js';
 
 test('city metadata uses the IANA timezone and maintained offset data', () => {
@@ -67,5 +67,21 @@ test('every city meta description lands in the 120-155 char range and is unique'
       `${slug} description length ${description.length}`);
     assert.ok(!seen.has(description), `${slug} duplicate description`);
     seen.add(description);
+  }
+});
+
+test('related pair links surface rare extra pairs, not only hub pairs', () => {
+  const inbound = new Map([...INDEXABLE_PAIRS].map(pair => [pair, 0]));
+  for (const pair of INDEXABLE_PAIRS) {
+    for (const related of relatedIndexablePairs(pair)) {
+      inbound.set(related, inbound.get(related) + 1);
+    }
+  }
+  // Semrush 2026-12-23 flagged these six as single-internal-link pages.
+  for (const pair of [
+    'dubai-and-dhaka', 'dubai-and-kuwait-city', 'dubai-and-madrid',
+    'dubai-and-manila', 'dubai-and-muscat', 'dubai-and-nairobi',
+  ]) {
+    assert.ok(inbound.get(pair) >= 4, `${pair} related inbound ${inbound.get(pair)}`);
   }
 });

@@ -160,6 +160,13 @@ export default function HolidaysPage() {
             <Link to="/countdown" className="text-primary hover:underline">Start a countdown to a holiday</Link>
           </div>
         </section>
+        <section className="py-10 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">Planning around US holidays</h2>
+            <p className="text-muted-foreground leading-relaxed">Federal holidays affect far more than office closures. Banks, postal services, schools, courts and many delivery networks reduce or stop service, while retail and hospitality businesses often stay open with holiday hours. When a federal holiday falls on a weekend, federal employees usually observe it on the nearest weekday, which can move the practical closure to Friday or Monday even though the calendar date stays the same.</p>
+            <p className="text-muted-foreground leading-relaxed">For international teams, the safest approach is to confirm the exact observance date for the year you are planning, then check whether the people you need follow the federal schedule or a state, school or company calendar. Adding the holiday to a shared calendar with the city and time zone attached prevents the common mistake of assuming a meeting is cancelled, or still on, in another country.</p>
+          </div>
+        </section>
         <FAQSection faqs={FAQS} title="Holidays — Frequently Asked Questions" alwaysVisible />
       </main>
     </>

@@ -119,16 +119,11 @@ const schema = {
       },
     },
     {
-      '@type': 'WebApplication',
-      '@id': BASE + '/istanbul#webapp',
+      '@type': 'WebPage',
+      '@id': BASE + '/istanbul#toolpage',
       name: 'Istanbul World Clock',
       url: BASE + '/istanbul',
       description: CITY_META.description,
-      applicationCategory: 'UtilitiesApplication',
-      applicationSubCategory: 'World Clock',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      provider: { '@id': BASE + '/#organization' },
       isPartOf: { '@id': BASE + '/#website' },
     },
   ],
@@ -324,6 +319,13 @@ export default function Istanbul() {
       <div className="container max-w-3xl mx-auto px-4 pb-6">
         <LiveZoneStatus city={{ name: 'Istanbul', timezone: 'Europe/Istanbul' }} />
       </div>
+      <section className="py-10 border-t border-border/40">
+        <div className="container max-w-3xl mx-auto px-4 space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight">Scheduling with Istanbul</h2>
+          <p className="text-muted-foreground leading-relaxed">Istanbul uses Turkey Time, UTC+3, throughout the year; Turkey stopped seasonal clock changes in 2016. The city therefore sits one hour ahead of Central European Time in winter and matches it in summer, which is why a fixed “one hour ahead of Berlin” rule fails for half the year. Always convert for the exact date of the call.</p>
+          <p className="text-muted-foreground leading-relaxed">Istanbul’s position makes it a useful bridge between Europe, the Gulf and Central Asia. Morning calls reach the Gulf before midday, afternoon calls overlap with Western Europe, and evening calls can still catch the US East Coast during its working day. Checking the shared working hours before sending an invitation avoids pushing any one team outside a reasonable day.</p>
+        </div>
+      </section>
       <FAQSection faqs={faqs} alwaysVisible />
 
       {/* ── Internal links ── */}

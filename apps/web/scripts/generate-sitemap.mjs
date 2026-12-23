@@ -58,7 +58,6 @@ ${entries.join('\n')}
 
   // ── robots.txt ──────────────────────────────────────────────────────────
   const robots = `User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Tool-state parameters remain indexable through canonical URLs
@@ -68,7 +67,6 @@ Disallow: /health
 Disallow: /_next/
 
 Sitemap: ${SITE}/sitemap.xml
-Agentmap: ${SITE}/.well-known/ai-catalog.json
 `;
   const robotsPath = path.resolve(__dirname, '../public/robots.txt');
   fs.writeFileSync(robotsPath, robots, 'utf-8');

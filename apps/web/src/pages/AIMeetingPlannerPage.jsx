@@ -11,15 +11,12 @@ import { buildMeetingCandidates, MAX_MEETING_CITIES } from '@/utils/meetingSlots
 import { Bot, Send, Clock, Globe2, AlertTriangle, Lightbulb, Calendar, Users, ChevronRight, RotateCcw, Copy, Check } from 'lucide-react';
 
 // ─── Structured data ─────────────────────────────────────────────────────────
-const webAppSchema = {
+const toolPageSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@type': 'WebPage',
   name: 'AI Meeting Planner Worldwide',
   url: 'https://myzonetime.com/ai-meeting-planner',
   description: 'AI-assisted meeting planning with candidate local times calculated using IANA time-zone and daylight-saving rules.',
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 
 const breadcrumbSchema = {
@@ -443,7 +440,7 @@ Select one best candidate and up to three distinct alternatives. Do not include 
         <meta name="twitter:title" content="AI Meeting Planner for Global Teams" />
         <meta name="twitter:description" content="Describe your meeting; deterministic IANA time-zone calculations produce valid local slots for AI to rank." />
       </Helmet>
-      <StructuredData schemas={[webAppSchema]} breadcrumbSchema={breadcrumbSchema} />
+      <StructuredData schemas={[toolPageSchema]} breadcrumbSchema={breadcrumbSchema} />
 
       <main id="main-content" className="min-h-screen bg-background">
 

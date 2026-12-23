@@ -85,16 +85,11 @@ export default function Dubai() {
         },
       },
       {
-        '@type': 'WebApplication',
-        '@id': BASE + '/dubai#webapp',
+        '@type': 'WebPage',
+        '@id': BASE + '/dubai#toolpage',
         name: 'Dubai World Clock',
         url: BASE + '/dubai',
         description: 'Live current time in Dubai, UAE. Gulf Standard Time (GST, UTC+4). Accurate clock with DST-aware time zone comparison tools.',
-        applicationCategory: 'UtilitiesApplication',
-        applicationSubCategory: 'World Clock',
-        operatingSystem: 'Any',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        provider: { '@id': BASE + '/#organization' },
       },
     ],
   };

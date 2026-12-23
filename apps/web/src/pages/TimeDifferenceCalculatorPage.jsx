@@ -57,7 +57,7 @@ export default function TimeDifferenceCalculatorPage() {
   const getMeetingTip = () => meetingTip(diff, city1.name, city2.name);
 
   const schema = {
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "Time Difference Calculator",
     "description": "Calculate the exact time difference between any two cities globally."
   };

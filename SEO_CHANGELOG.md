@@ -5,6 +5,33 @@ Each entry records date, affected URLs, change, reason, tests and result.
 Production deployment requires owner approval for the specific change;
 entries marked "branch only" are not live until merged and deployed.
 
+## 2026-12-23 — branch `semrush-fixes-2026-12-23` (branch only, not deployed)
+
+- **URLs:** sitewide robots/schema; `/time-difference/*`; `/dubai`;
+  `/ar`, `/es`, `/hi`, `/bangkok`, `/istanbul`, `/kuala-lumpur`,
+  `/holidays`, `/timezone/mdt`, `/timezone/mst`, `/us/central-time`,
+  `/week-number`, `/work-hours-calculator`, `/world-clock-widget`
+- **Change:** Semrush audit (100 pages, 2026-12-23) fixes: removed
+  non-standard `Content-Signal` and `Agentmap` robots.txt directives
+  (generator + public file + check guard; AI catalog remains discoverable
+  via Link headers/llms.txt, content-signal preference is lost);
+  converted all `WebApplication` JSON-LD nodes to `WebPage` and removed
+  app-only properties (69 pages flagged: Google software-app rich results
+  require a real aggregateRating/review, which must not be invented);
+  pair-page H1 changed to "City vs City: Time Difference" so it no longer
+  duplicates the title; related-pair blocks now interleave both cities
+  and surface rare extra pairs first (the six flagged Dubai pair pages
+  gain multiple related inbound links; Dubai city page already linked
+  them); added genuine explanatory sections to the 13 low text-to-HTML
+  ratio pages/templates.
+- **Reason:** Owner asked to fix everything Semrush pointed out; no fake
+  ratings, no paid anything, money-page titles unchanged.
+- **Tests:** unit tests 62/62 pass (one new related-links regression
+  test); full build 336 pages, check:pages 0 errors / 0 warnings,
+  orphans 0 (2026-12-23).
+- **Result:** Pending owner approval to merge/deploy. Semrush re-audit
+  needed after deploy to confirm counts clear.
+
 ## 2026-12-23 — branch `converter-optimize` (branch only, not deployed)
 
 - **URLs:** `/timezone-converter`

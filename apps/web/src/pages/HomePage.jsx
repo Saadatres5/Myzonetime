@@ -159,29 +159,13 @@ export default function HomePage() {
     ],
   };
 
-  const webApplicationSchema = {
-    '@type': 'WebApplication',
-    '@id': `${BASE}/#webapp`,
+  const toolPageSchema = {
+    '@type': 'WebPage',
+    '@id': `${BASE}/#toolpage`,
     name: 'MyZoneTime — Global Time Intelligence Platform',
     url: `${BASE}/`,
     description: `Free world clock and time zone tools for global teams, with live city times across ${SUPPORTED_CITY_COUNT} supported cities.`,
-    applicationCategory: 'UtilitiesApplication',
-    applicationSubCategory: 'Time & Clock Tools',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requires JavaScript',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/OnlineOnly' },
-    provider: { '@id': `${BASE}/#organization` },
     publisher: { '@id': `${BASE}/#organization` },
-    featureList: [
-      `Live world clock for ${SUPPORTED_CITY_COUNT} cities`,
-      'DST-aware time zone converter',
-      'International meeting planner with business hours grid',
-      'AI meeting planner with natural language scheduling',
-      'Today’s Hijri date and Islamic calendar',
-      'Time difference calculator',
-      'Work hours calculator for remote teams',
-      'Stopwatch, timer, and countdown tools',
-    ],
   };
 
   const siteNavSchema = {
@@ -245,7 +229,7 @@ export default function HomePage() {
         <meta name="twitter:image:alt" content="MyZoneTime — World Clock" />
       </Helmet>
       <CanonicalTag pathname="/" />
-      <StructuredData schemas={[homePageSchema, webApplicationSchema, siteNavSchema, {
+      <StructuredData schemas={[homePageSchema, toolPageSchema, siteNavSchema, {
         '@type': 'WebPage',
         '@id': 'https://myzonetime.com/#speakable',
         speakable: {

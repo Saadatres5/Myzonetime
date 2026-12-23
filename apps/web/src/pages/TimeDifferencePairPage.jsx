@@ -394,16 +394,11 @@ export default function TimeDifferencePairPage() {
         },
       },
       {
-        '@type': 'WebApplication',
-        '@id': canonicalUrl + '#webapp',
+        '@type': 'WebPage',
+        '@id': canonicalUrl + '#toolpage',
         name: `Time Difference: ${city1.name} and ${city2.name}`,
         url: canonicalUrl,
         description: pageDesc,
-        applicationCategory: 'UtilitiesApplication',
-        applicationSubCategory: 'Time Difference Calculator',
-        operatingSystem: 'Any',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        provider: { '@id': BASE + '/#organization' },
         isPartOf: { '@id': BASE + '/#website' },
       },
       {
@@ -462,7 +457,7 @@ export default function TimeDifferencePairPage() {
           {/* ── Hero ── */}
           <div className="text-center space-y-3">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Time Difference Between {city1.name} and {city2.name}
+              {city1.name} vs {city2.name}: Time Difference
             </h1>
             {/* TL;DR — the direct answer for AI extraction */}
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

@@ -212,6 +212,13 @@ export default function WeekNumberPage() {
           </div>
         </section>
 
+        <section className="py-10 border-t border-border/40">
+          <div className="container max-w-3xl mx-auto px-4 space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight">Week numbers in project planning</h2>
+            <p className="text-muted-foreground leading-relaxed">Week numbers are useful because they give distributed teams a short, unambiguous label for a seven-day period. A deadline written as 2027-W04 is easier to compare across countries than a local date format that can be read as month-first or day-first. The ISO system also keeps every week at exactly seven days, starting on Monday, so plans, production schedules and school terms line up cleanly from one year to the next.</p>
+            <p className="text-muted-foreground leading-relaxed">The boundary weeks need the most care. The last days of December can belong to week 1 of the next ISO year, and the first days of January can belong to week 52 or 53 of the previous one. When you share a week number, include the ISO year as well, and confirm the Monday date if the other team uses Sunday-based calendars.</p>
+          </div>
+        </section>
         <FAQSection faqs={FAQS} title="Week Numbers — Frequently Asked Questions" />
       </main>
     </>

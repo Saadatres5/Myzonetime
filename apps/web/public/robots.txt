@@ -1,5 +1,4 @@
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Tool-state parameters remain indexable through canonical URLs
@@ -9,4 +8,3 @@ Disallow: /health
 Disallow: /_next/
 
 Sitemap: https://myzonetime.com/sitemap.xml
-Agentmap: https://myzonetime.com/.well-known/ai-catalog.json

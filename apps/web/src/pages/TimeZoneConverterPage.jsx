@@ -260,13 +260,10 @@ export default function TimeZoneConverterPage() {
   const swap = () => { setFromId(toId); setToId(fromId); };
 
   const schema = {
-    '@type': 'WebApplication',
+    '@type': 'WebPage',
     name: 'Time Zone Converter — MyZoneTime',
     url: 'https://myzonetime.com/timezone-converter',
     description: `Convert local time between cities with a world time zone converter. Check date-specific time differences and DST rules across ${SUPPORTED_CITY_COUNT} supported cities.`,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'All',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     dateModified: getPageLastModified('/timezone-converter'),
   };
   const breadcrumb = {

@@ -19,6 +19,19 @@ if (missing.length) {
   process.exit(1);
 }
 
+// Semrush 2026-12-23 flagged non-standard directives (Content-Signal,
+// Agentmap) as invalid robots.txt format; keep only standard directives.
+const nonStandard = robots.split(/\r?\n/).filter((line) => {
+  const directive = line.split(":")[0].trim().toLowerCase();
+  return line.includes(":") && !line.trim().startsWith("#")
+    && !["user-agent", "allow", "disallow", "sitemap", "crawl-delay"].includes(directive);
+});
+if (nonStandard.length) {
+  console.error("Invalid robots.txt. Non-standard directives:");
+  nonStandard.forEach((rule) => console.error(`- ${rule}`));
+  process.exit(1);
+}
+
 const accidentallyBlocked = [
   "Disallow: /*.html",
 ];
