@@ -355,10 +355,12 @@ export default function ContactPage() {
 
         {/* Direct contact + corrections policy */}
         <section className="rounded-2xl border border-border/60 bg-card px-6 py-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-          <h2 className="text-base font-semibold text-foreground">Email and corrections</h2>
+          <h2 className="text-base font-semibold text-foreground">Email, phone and corrections</h2>
           <p>
             Prefer email? Write to{' '}
-            <a href={`mailto:${BUSINESS.email}`} className="text-primary hover:underline">{BUSINESS.email}</a>.{' '}
+            <a href={`mailto:${BUSINESS.email}`} className="text-primary hover:underline">{BUSINESS.email}</a>
+            {' '}or call{' '}
+            <a href={`tel:${BUSINESS.telephone}`} className="text-primary hover:underline">{BUSINESS.telephone}</a>.
             MyZoneTime is edited by Saadat Ali, Founder &amp; Editor, based in Dubai, UAE — see the{' '}
             <a href="/about" className="text-primary hover:underline">About page</a> for who runs the site and how its time data is calculated.
           </p>

@@ -157,6 +157,8 @@ export default function Footer() {
             <p>© {currentYear} MyZoneTime. All rights reserved.</p>
             <p className="mt-1">
               <a href={`mailto:${BUSINESS.email}`} className="hover:text-primary transition-colors">{BUSINESS.email}</a>
+              {' · '}
+              <a href={`tel:${BUSINESS.telephone}`} className="hover:text-primary transition-colors">{BUSINESS.telephone}</a>
             </p>
           </div>
           <a

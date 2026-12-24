@@ -10,7 +10,7 @@
  */
 export const BUSINESS = {
   email: 'info@myzonetime.com',
-  telephone: '', // email-only contact: the owner does not publish a phone number
+  telephone: '+971561500773',
   address: {
     addressLocality: 'Dubai',
     addressCountry: 'AE',
