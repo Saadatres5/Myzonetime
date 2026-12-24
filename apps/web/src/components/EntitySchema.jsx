@@ -25,7 +25,6 @@ const entityGraph = {
       contactPoint: {
         '@type': 'ContactPoint',
         email: BUSINESS.email,
-        telephone: BUSINESS.telephone,
         contactType: 'customer support',
         url: `${BASE}/contact-us`,
       },

@@ -806,9 +806,8 @@ const ENTITY_JSONLD = JSON.stringify({
       logo: { "@type": "ImageObject", "@id": `${BASE}/#logo`, url: `${BASE}/logo.png`, width: 512, height: 512 },
       founder: { "@id": `${BASE}/#founder` },
       email: "info@myzonetime.com",
-      telephone: "+971561500773",
       address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
-      contactPoint: { "@type": "ContactPoint", email: "info@myzonetime.com", telephone: "+971561500773", contactType: "customer support", url: `${BASE}/contact-us` },
+      contactPoint: { "@type": "ContactPoint", email: "info@myzonetime.com", contactType: "customer support", url: `${BASE}/contact-us` },
       sameAs: ["https://www.facebook.com/myzonetime", "https://www.instagram.com/myzonetime"],
     },
     {
